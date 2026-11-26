@@ -1,0 +1,73 @@
+name: Weekly Instagram Insights
+
+on:
+  schedule:
+    # Every Sunday at 12:30 IST = 07:00 UTC
+    - cron: "0 7 * * 0"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (compute but don't save)"
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: instagram-insights
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  insights:
+    name: Fetch Insights & Re-weight Calendar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run insights job
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IN_DRY_RUN: ${{ inputs.dry_run }}
+          PYTHONPATH: .
+        run: |
+          if [ "$IN_DRY_RUN" = "true" ]; then python -m src.insights --dry-run; else python -m src.insights; fi
+
+      - name: Commit insights data
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/insights.json data/insights_report.md 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "bot: weekly insights $(date -u +%Y-%m-%d) [skip ci]"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Upload insights report
+        uses: actions/upload-artifact@v4
+        with:
+          name: insights-report
+          path: data/insights_report.md
+          if-no-files-found: ignore
+          retention-days: 30

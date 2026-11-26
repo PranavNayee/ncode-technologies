@@ -1,0 +1,58 @@
+# Posting schedule configuration
+# All times are in Asia/Kolkata (IST) timezone
+
+# Primary posting slot per weekday
+# Format: HH:MM (24-hour)
+primary_slots:
+  Monday: "11:00"
+  Tuesday: "11:00"
+  Wednesday: "11:00"
+  Thursday: "11:00"
+  Friday: "11:00"
+  Saturday: "11:00"
+  Sunday: "11:00"
+
+# Secondary / backup slots (used if primary run fails)
+backup_slots:
+  Monday: "12:00"
+  Tuesday: "12:00"
+  Wednesday: "12:00"
+  Thursday: "12:00"
+  Friday: "12:00"
+  Saturday: "12:00"
+  Sunday: "12:00"
+
+# GitHub Actions cron expressions (UTC)
+# IST = UTC+5:30, so 11:00 IST = 05:30 UTC
+cron:
+  primary: "30 5 * * *"     # 11:00 IST daily
+  backup: "30 6 * * *"      # 12:00 IST daily (1 hour after primary)
+  insights: "0 7 * * 0"     # 12:30 IST every Sunday
+
+# Approval mode: if true, the bot generates & sends a Telegram preview
+# and waits for a manual "approve" workflow_dispatch before publishing.
+approval_mode: false
+
+# Content settings
+content:
+  # Number of days to look ahead for major festival advance wishes
+  festival_advance_days: 1
+  # Maximum hashtags per post
+  max_hashtags: 8
+  # Minimum hashtags per post
+  min_hashtags: 5
+  # Carousel slide count range
+  carousel_min_slides: 3
+  carousel_max_slides: 7
+  # Days to retain generated images
+  image_retention_days: 30
+  # LLM retry attempts
+  llm_max_retries: 3
+  # API retry attempts
+  api_max_retries: 5
+  # Base delay (seconds) for exponential backoff
+  api_backoff_base: 2
+  # Container status polling interval (seconds)
+  container_poll_interval: 5
+  # Container status polling max attempts
+  container_poll_max: 60

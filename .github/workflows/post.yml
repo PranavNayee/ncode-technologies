@@ -1,0 +1,117 @@
+name: Instagram Auto-Post
+
+on:
+  schedule:
+    - cron: "30 5 * * *"   # 11:00 AM IST (primary)
+    - cron: "30 6 * * *"   # 12:00 PM IST (backup; exits at once if already posted)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (generate only, do not post)"
+        type: boolean
+        default: false
+      force_topic:
+        description: "Force a topic ID (optional)"
+        type: string
+        default: ""
+      date_override:
+        description: "Override date YYYY-MM-DD (optional)"
+        type: string
+        default: ""
+      reel:
+        description: "Post an AI video Reel instead of a static image post"
+        type: boolean
+        default: false
+      ai_image:
+        description: "Generate AI 3D hero artwork for image posts"
+        type: boolean
+        default: false
+      approve:
+        description: "Publish the pending post (approval_mode only)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: instagram-post
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run tests
+        run: pytest tests -x -q --timeout=60
+        env:
+          PYTHONPATH: .
+
+      - name: Run bot
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          ENABLE_AI_IMAGE_GEN: "true"
+          # Inputs go through env vars (never interpolated into the shell script).
+          IN_DRY_RUN: ${{ inputs.dry_run }}
+          IN_FORCE_TOPIC: ${{ inputs.force_topic }}
+          IN_DATE: ${{ inputs.date_override }}
+          IN_REEL: ${{ inputs.reel }}
+          IN_AI_IMAGE: ${{ inputs.ai_image }}
+          IN_APPROVE: ${{ inputs.approve }}
+          PYTHONPATH: .
+        run: |
+          args=()
+          [ "$IN_DRY_RUN" = "true" ] && args+=(--dry-run)
+          [ "$IN_REEL" = "true" ] && args+=(--reel)
+          [ "$IN_AI_IMAGE" = "true" ] && args+=(--ai-image)
+          [ "$IN_APPROVE" = "true" ] && args+=(--approve)
+          [ -n "$IN_FORCE_TOPIC" ] && args+=(--force-topic "$IN_FORCE_TOPIC")
+          [ -n "$IN_DATE" ] && args+=(--date "$IN_DATE")
+          python -m src.main "${args[@]}"
+
+      - name: Commit post log
+        if: ${{ always() && inputs.dry_run != true }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A data/posted_log.json data/pending_post.json assets/generated || true
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+          else
+            git commit -m "bot: log $(date -u +%Y-%m-%d) [skip ci]"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Upload dry-run preview
+        if: ${{ inputs.dry_run == true }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: dry-run-preview
+          path: assets/generated/
+          retention-days: 3

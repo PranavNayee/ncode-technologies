@@ -1,0 +1,209 @@
+# Hashtag pools per content pillar.
+# Triple-Tier Reach Engine:
+#   1. Niche (10k - 50k): Fast ranking on hashtag feeds
+#   2. Mid-size (100k - 500k): Targeted B2B buyers & tech leaders
+#   3. Broad (1M+): Broad explore feed & Instagram search discovery
+#   4. Branded: #NCodeTechnologies (brand building)
+
+branded:
+  - "#ZentoraDigital"
+
+education:
+  niche:
+    - "#DevTips"
+    - "#CodingTips"
+    - "#TechTips"
+    - "#DeveloperLife"
+    - "#CleanCode"
+    - "#WebDevTips"
+    - "#MobileDevTips"
+    - "#FlutterDev"
+    - "#ReactDev"
+    - "#LaravelTips"
+  mid_size:
+    - "#SoftwareDevelopment"
+    - "#WebDevelopment"
+    - "#AppDevelopment"
+    - "#TechEducation"
+    - "#FullStackDeveloper"
+    - "#CodeNewbie"
+    - "#SoftwareEngineer"
+  broad:
+    - "#Programming"
+    - "#Technology"
+    - "#Coding"
+    - "#Developer"
+    - "#Tech"
+
+service_spotlight:
+  niche:
+    - "#CustomSoftware"
+    - "#MobileAppDevelopment"
+    - "#eCommerceDevelopment"
+    - "#ShopifyDeveloper"
+    - "#FlutterDeveloper"
+    - "#LaravelDeveloper"
+    - "#DevOpsEngineer"
+    - "#AWSCloud"
+  mid_size:
+    - "#SoftwareDevelopment"
+    - "#AppDevelopment"
+    - "#WebDevelopment"
+    - "#ITServices"
+    - "#SoftwareCompany"
+    - "#TechSolutions"
+    - "#DigitalTransformation"
+  broad:
+    - "#TechStartup"
+    - "#Technology"
+    - "#Innovation"
+    - "#CloudComputing"
+    - "#Business"
+
+portfolio:
+  niche:
+    - "#CaseStudy"
+    - "#ProjectShowcase"
+    - "#BuildingProducts"
+    - "#StartupProduct"
+    - "#SoftwarePortfolio"
+    - "#ClientSuccess"
+  mid_size:
+    - "#ProductDevelopment"
+    - "#AppDevelopment"
+    - "#WebDevelopment"
+    - "#DigitalProduct"
+    - "#SoftwareDevelopment"
+    - "#TechInnovation"
+  broad:
+    - "#Startup"
+    - "#BuildInPublic"
+    - "#Technology"
+    - "#BusinessGrowth"
+    - "#Tech"
+
+trust:
+  niche:
+    - "#HireDevelopers"
+    - "#DedicatedDevelopers"
+    - "#RemoteDevelopers"
+    - "#OutsourceDevelopment"
+    - "#ITOutsourcing"
+    - "#HireFlutterDeveloper"
+    - "#HireReactDeveloper"
+    - "#ISO9001"
+  mid_size:
+    - "#SoftwareCompany"
+    - "#ITServices"
+    - "#StaffAugmentation"
+    - "#TechPartner"
+    - "#SoftwareDevelopment"
+    - "#RemoteWork"
+  broad:
+    - "#Outsourcing"
+    - "#Business"
+    - "#TechTeam"
+    - "#Technology"
+    - "#Startup"
+
+culture:
+  niche:
+    - "#DeveloperCulture"
+    - "#TechTeam"
+    - "#AgileTeam"
+    - "#RemoteTeam"
+    - "#BuildingTogether"
+    - "#TechCulture"
+  mid_size:
+    - "#Motivation"
+    - "#TechLife"
+    - "#StartupLife"
+    - "#WorkCulture"
+    - "#Innovation"
+    - "#Leadership"
+  broad:
+    - "#Entrepreneur"
+    - "#Inspiration"
+    - "#Technology"
+    - "#GrowthMindset"
+    - "#Success"
+
+engagement:
+  niche:
+    - "#TechDebate"
+    - "#DevDiscussion"
+    - "#TechTrends2026"
+    - "#FutureOfTech"
+    - "#AskTheDev"
+  mid_size:
+    - "#TechCommunity"
+    - "#SoftwareDevelopment"
+    - "#DigitalTransformation"
+    - "#TechTalk"
+  broad:
+    - "#Startup"
+    - "#Technology"
+    - "#Innovation"
+    - "#Coding"
+    - "#Tech"
+
+trending_tech:
+  niche:
+    - "#TechTrends2026"
+    - "#SoftwareArchitecture"
+    - "#EmergingTech"
+    - "#TechNews"
+    - "#DevCommunity"
+  mid_size:
+    - "#ArtificialIntelligence"
+    - "#CloudArchitecture"
+    - "#TechInnovation"
+    - "#SoftwareDevelopment"
+    - "#FutureOfWork"
+  broad:
+    - "#Technology"
+    - "#Programming"
+    - "#Tech"
+    - "#Innovation"
+    - "#Coding"
+
+festival:
+  niche:
+    - "#FestiveGreetings"
+    - "#Greetings"
+    - "#BestWishes"
+    - "#CelebrateTogether"
+  mid_size:
+    - "#Festival"
+    - "#Celebration"
+    - "#India"
+    - "#ZentoraFamily"
+    - "#ITServices"
+  broad:
+    - "#Technology"
+    - "#TechCommunity"
+    - "#FestivalOfLights"
+    - "#Joy"
+
+festival_specific:
+  new_year: ["#HappyNewYear", "#NewYear2027", "#NewBeginnings"]
+  republic_day_india: ["#RepublicDay", "#HappyRepublicDay", "#IncredibleIndia"]
+  uttarayan: ["#Uttarayan", "#MakarSankranti", "#KiteFestival", "#Gujarat"]
+  valentines_day: ["#ValentinesDay", "#SpreadLove"]
+  safer_internet_day: ["#SaferInternetDay", "#CyberSafety", "#OnlineSafety"]
+  pi_day: ["#PiDay", "#MathAndCode", "#DeveloperLife"]
+  holi: ["#HappyHoli", "#Holi", "#FestivalOfColours"]
+  world_backup_day: ["#WorldBackupDay", "#DataBackup", "#DataSecurity"]
+  good_friday: ["#GoodFriday"]
+  easter: ["#HappyEaster", "#Easter"]
+  eid_al_fitr: ["#EidMubarak", "#EidAlFitr"]
+  eid_al_adha: ["#EidMubarak", "#EidAlAdha"]
+  world_wide_web_day: ["#WorldWideWebDay", "#WebDevelopment", "#Internet"]
+  independence_day_india: ["#IndependenceDay", "#HappyIndependenceDay", "#Jaihind"]
+  programmers_day: ["#ProgrammersDay", "#DeveloperLife", "#CodeLife"]
+  navratri: ["#HappyNavratri", "#Navratri", "#Garba"]
+  ada_lovelace_day: ["#AdaLovelaceDay", "#WomenInTech", "#WomenInSTEM"]
+  dussehra: ["#HappyDussehra", "#Vijayadashami"]
+  cybersecurity_awareness_month: ["#CybersecurityAwarenessMonth", "#CyberSecurity", "#StaySafeOnline"]
+  halloween: ["#Halloween", "#HappyHalloween"]
+  diwali: ["#HappyDiwali", "#Diwali", "#FestivalOfLights", "#Deepavali"]

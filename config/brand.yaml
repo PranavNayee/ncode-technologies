@@ -1,0 +1,165 @@
+company:
+  name: "Zentora Digital"
+  legal_name: "Zentora Digital"
+  tagline: "Innovate. Automate. Elevate."
+  slogan: "Build Smarter. Scale Faster. Grow Bigger."
+  headline: "Digital Solutions That Drive Real Growth."
+  website: "https://www.zentoradigital.com"
+  instagram_handle: "@zentoradigital"
+  email: "nayenpranav727@gmail.com"
+  whatsapp: "+91-8780664338"
+  phone: "+91 8780664338"
+  mission: "We help businesses transform ideas into powerful digital solutions that deliver real results."
+  partner_statement: "Zentora Digital is your trusted partner for IT solutions, automation, development, and digital marketing that help your business grow smarter and faster."
+  locations:
+    - city: "Ahmedabad"
+      country: "India"
+    - city: "Global"
+      country: "Worldwide"
+
+# Brand stats & value markers
+stats:
+  client_satisfaction: "100%"
+  support: "24/7"
+  delivery: "On-Time"
+  quality: "Enterprise-Grade"
+  growth_focus: "Result-Driven"
+  security: "Reliable & Secure"
+
+# Brand colors (extracted directly from Zentora Digital logo and branding materials)
+colors:
+  primary: "#060B18"           # Zentora signature deep space obsidian navy
+  secondary: "#00E5FF"         # Vibrant electric neon cyan
+  accent: "#E024C3"            # Signature glowing neon magenta / pink
+  accent_blue: "#3B82F6"       # Electric royal blue
+  accent_purple: "#9D00FF"     # Deep violet / purple
+  accent_gold: "#FFB901"       # Warm glowing amber
+  background_light: "#F0F4FF"  # Clean high-contrast light background
+  background_dark: "#060B18"   # Deep dark space background for cards & story
+  text_dark: "#0A0E27"         # High-contrast dark text
+  text_light: "#FFFFFF"        # Pure crisp white text
+  text_muted: "#94A3B8"        # Modern secondary silver text
+  gradient_start: "#00E5FF"    # Cyan to Magenta brand gradient
+  gradient_end: "#E024C3"
+  success: "#10B981"           # Emerald green
+  card_bg: "#0C142A"           # Translucent dark glassmorphism
+  card_border: "#1E3A8A"
+
+# Typography
+fonts:
+  heading: "Poppins-Bold"
+  subheading: "Poppins-SemiBold"
+  body: "Poppins-Regular"
+  caption: "Poppins-Light"
+  accent: "Poppins-Medium"
+
+# Asset paths
+assets:
+  logo: "assets/logo.png"
+  fonts_dir: "assets/fonts"
+  generated_dir: "assets/generated"
+
+# Voice and tone
+voice:
+  tone: "innovative, ambitious, professional, result-driven"
+  language: "simple English"
+  emoji_max_per_caption: 3
+  style_notes:
+    - "Focus on growth, efficiency, automation, and modern tech"
+    - "No hype or false claims"
+    - "Speak directly to founders, startups, SMBs, and business leaders"
+    - "Highlight tangible business impact: smarter workflows, faster scaling, bigger growth"
+    - "Include clear call to action: DM us, WhatsApp, or email"
+
+# Services list (4 core pillars from official Zentora Digital company portfolio)
+services:
+  - name: "Web Development"
+    slug: "web-development"
+    description: "Modern, responsive & high-performance websites."
+    tags: ["web", "development", "react", "nextjs", "frontend", "fullstack"]
+    technologies: ["React", "Next.js", "Node.js", "Tailwind CSS", "TypeScript"]
+  - name: "App Development"
+    slug: "app-development"
+    description: "Custom mobile apps for Android & iOS."
+    tags: ["mobile", "apps", "flutter", "react-native", "ios", "android"]
+    technologies: ["Flutter", "React Native", "iOS", "Android", "Firebase"]
+  - name: "Automation Solutions"
+    slug: "automation-solutions"
+    description: "Streamline workflows and boost productivity."
+    tags: ["automation", "ai-agents", "workflow", "productivity", "cloud", "integration"]
+    technologies: ["Python", "AI Agents", "Zapier", "Cloud APIs", "Workflow Automation"]
+  - name: "Digital Marketing"
+    slug: "digital-marketing"
+    description: "Result-driven strategies to grow your brand online."
+    tags: ["marketing", "seo", "growth", "performance", "social-media", "conversion"]
+    technologies: ["SEO", "Performance Marketing", "Content Strategy", "Social Media Growth"]
+
+# Why Choose Zentora Digital
+why_choose_us:
+  - title: "Reliable & Secure Solutions"
+    desc: "We prioritize quality, data security, and long-term architectural stability."
+  - title: "Result-Oriented Approach"
+    desc: "We focus on strategies that bring measurable real growth to your business."
+  - title: "Innovative & Creative"
+    desc: "Fresh ideas and smart, modern tech solutions engineered for every business."
+  - title: "Client-Centric Support"
+    desc: "Your success is our top priority with dedicated communication and care."
+  - title: "On-Time Delivery"
+    desc: "We deliver projects on time, every time, with rigorous quality standards."
+  - title: "Scalable for Growth"
+    desc: "Built to scale smoothly as your customer base and operations expand."
+
+# Target audience segments
+audience_segments:
+  - "Startups"
+  - "SMBs"
+  - "Founders"
+  - "E-commerce Brands"
+  - "Agencies"
+  - "Growing Enterprises"
+
+audience_regions:
+  - "India"
+  - "USA"
+  - "UK"
+  - "UAE"
+  - "Australia"
+  - "Canada"
+
+# CTA rotation pool
+cta_lines:
+  - "Let's Build Something Amazing Together!"
+  - "Get a Free Consultation — DM us or WhatsApp +91 8780664338"
+  - "Email us: nayenpranav727@gmail.com"
+  - "Let's Build the Future Together!"
+  - "DM 'GROWTH' to elevate your digital presence"
+  - "Drop a 💬 below — what's your biggest digital challenge right now?"
+  - "Save this for your next project 🔖"
+  - "Share this with a founder who needs to scale faster 🚀"
+
+# Content safety
+banned_words:
+  - "guaranteed"
+  - "best in the world"
+  - "cheapest"
+  - "number one"
+  - "unbeatable"
+  - "risk-free"
+  - "100% success"
+  - "cure"
+  - "medical advice"
+  - "investment advice"
+  - "legal advice"
+
+banned_topics:
+  - "politics"
+  - "religious controversy"
+  - "competitor names"
+  - "medical claims"
+  - "financial advice"
+  - "legal advice"
+  - "sensitive religious disputes"
+  - "mourning/tragedy events"
+
+# Hashtag branded tag
+branded_hashtag: "#ZentoraDigital"

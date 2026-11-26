@@ -1,0 +1,21 @@
+{
+  "last_updated": null,
+  "pillar_weights": {
+    "education": 0.25,
+    "service_spotlight": 0.20,
+    "portfolio": 0.15,
+    "trust": 0.15,
+    "culture": 0.13,
+    "engagement": 0.12
+  },
+  "hook_style_weights": {
+    "question": 0.20,
+    "stat": 0.20,
+    "myth_buster": 0.20,
+    "how_to": 0.20,
+    "bold_claim": 0.20
+  },
+  "top_posting_hours": [],
+  "pillar_performance": {},
+  "posts_analyzed": 0
+}
