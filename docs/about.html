@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>About &middot; NCode Technologies, Inc. &middot; Quantum OS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+            orbitron: ['"Orbitron"', 'sans-serif']
+          },
+          colors: {
+            void: '#02040A',
+            cyberDark: '#050914',
+            cyberPanel: '#080E1C',
+            cyberBorder: '#16233B',
+            neonCyan: '#00F0FF',
+            neonOrange: '#FF5440',
+            neonAmber: '#FFB800',
+            neonEmerald: '#00FF9D',
+            neonViolet: '#8B5CF6',
+            brandNavy: '#0C1862',
+            brandOrange: '#FC5B31'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #02040A;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.08) 0%, transparent 60%),
+        radial-gradient(circle at 100% 40%, rgba(255, 84, 64, 0.06) 0%, transparent 50%),
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+      background-attachment: fixed;
+    }
+
+    .cyber-card {
+      background: rgba(8, 14, 28, 0.85);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(0, 240, 255, 0.15);
+      position: relative;
+    }
+    .cyber-card::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: -1px;
+      width: 10px; height: 10px;
+      border-top: 2px solid #00F0FF;
+      border-left: 2px solid #00F0FF;
+      pointer-events: none;
+    }
+    .cyber-card::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; right: -1px;
+      width: 10px; height: 10px;
+      border-bottom: 2px solid #FF5440;
+      border-right: 2px solid #FF5440;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-neonCyan selection:text-black">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-40 bg-void/90 backdrop-blur-2xl border-b border-cyberBorder/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="flex items-center space-x-3 group">
+        <div class="w-11 h-11 rounded-xl bg-cyberPanel flex items-center justify-center border border-neonCyan/40 text-neonCyan shadow-lg group-hover:scale-105 transition">
+          <i class="fa-solid fa-atom text-xl text-neonCyan"></i>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-black font-orbitron bg-gradient-to-r from-white via-cyan-100 to-neonCyan bg-clip-text text-transparent">
+            NCODE TECHNOLOGIES
+          </h1>
+          <p class="text-[11px] font-mono text-slate-400">Transforming Ideas into Digital Realities &middot; ISO 9001:2015</p>
+        </div>
+      </a>
+
+      <!-- Navigation & Action Buttons -->
+      <div class="flex items-center space-x-2.5 sm:space-x-3.5 font-mono text-xs">
+        <a href="index.html" class="px-3.5 py-2 rounded-xl bg-cyberPanel hover:bg-slate-800 text-neonCyan border border-cyan-500/30 transition flex items-center space-x-1.5 shadow active:scale-95">
+          <i class="fa-solid fa-gauge-high text-xs"></i>
+          <span>Command Center</span>
+        </a>
+        <a href="https://www.ncodetechnologies.com" target="_blank" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-bold transition flex items-center space-x-1.5 shadow-lg active:scale-95">
+          <span>Official Website</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN ABOUT HERO -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex-1 space-y-10 w-full">
+
+    <!-- HERO INTRODUCTION -->
+    <div class="cyber-card rounded-3xl p-6 sm:p-10 relative overflow-hidden shadow-2xl">
+      <div class="max-w-3xl space-y-4">
+        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-neonCyan text-xs font-mono">
+          <span class="w-2 h-2 rounded-full bg-neonCyan animate-ping"></span>
+          <span>ESTABLISHED 2006 &middot; ISO 9001:2015 CERTIFIED IT FIRM</span>
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white font-orbitron leading-tight">
+          Engineering Durable Software & Digital Authority
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed font-sans pt-2">
+          <strong class="text-white">NCode Technologies, Inc.</strong> is an ISO 9001:2015 certified software development and digital transformation company. For over <strong>20+ years</strong>, we have empowered startups, mid-market businesses, and Fortune enterprises worldwide by architecting scalable custom web applications, native mobile apps, intelligent AI workflows, and high-conversion digital ecosystems.
+        </p>
+      </div>
+
+      <!-- KEY STATS STRIP -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8 pt-6 border-t border-white/10 font-mono">
+        <div class="p-4 rounded-2xl bg-cyberDark/90 border border-white/5">
+          <span class="text-2xl sm:text-3xl font-black text-neonCyan block">20+</span>
+          <span class="text-xs text-slate-400 uppercase tracking-wider block mt-1">Years in IT</span>
+        </div>
+        <div class="p-4 rounded-2xl bg-cyberDark/90 border border-white/5">
+          <span class="text-2xl sm:text-3xl font-black text-neonEmerald block">1,000+</span>
+          <span class="text-xs text-slate-400 uppercase tracking-wider block mt-1">Projects Delivered</span>
+        </div>
+        <div class="p-4 rounded-2xl bg-cyberDark/90 border border-white/5">
+          <span class="text-2xl sm:text-3xl font-black text-neonOrange block">98%</span>
+          <span class="text-xs text-slate-400 uppercase tracking-wider block mt-1">Client Satisfaction</span>
+        </div>
+        <div class="p-4 rounded-2xl bg-cyberDark/90 border border-white/5">
+          <span class="text-2xl sm:text-3xl font-black text-neonAmber block">70+</span>
+          <span class="text-xs text-slate-400 uppercase tracking-wider block mt-1">In-House Engineers</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEADERSHIP & SPOKESPERSON SECTION -->
+    <div class="cyber-card rounded-3xl p-6 sm:p-10 relative overflow-hidden shadow-2xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <!-- Portrait Photo -->
+        <div class="lg:col-span-4 flex justify-center">
+          <div class="w-64 sm:w-72 aspect-[4/5] rounded-3xl overflow-hidden border-2 border-cyan-500/30 shadow-2xl relative bg-cyberDark">
+            <img src="assets/ashish_shah_portrait.png" alt="Ashish Shah, Managing Director" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4 text-left">
+              <span class="text-[10px] font-mono text-neonCyan uppercase tracking-widest block font-bold">MANAGING DIRECTOR</span>
+              <h3 class="text-lg font-bold text-white">Ashish Shah</h3>
+              <p class="text-[11px] text-slate-300 font-mono">NCode Technologies, Inc.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leadership Bio & Philosophy -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="flex items-center space-x-2">
+            <span class="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-neonOrange/15 text-neonOrange border border-neonOrange/30">EXECUTIVE LEADERSHIP</span>
+            <span class="text-xs font-mono text-slate-400">Founder & CEO Philosophy</span>
+          </div>
+
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-white font-orbitron">
+            "Clarity beats volume. Value beats feature bloat."
+          </h3>
+
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Under Ashish Shah's leadership, NCode Technologies has cultivated a culture of disciplined engineering, transparent delivery, and customer-first software craftsmanship. Rather than chasing fleeting tech trends, NCode focuses on building durable software architectures that solve real operational bottlenecks and compound enterprise valuation.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 font-mono text-xs">
+            <div class="p-3 rounded-xl bg-cyberDark border border-white/5 flex items-start space-x-2.5">
+              <i class="fa-solid fa-check text-neonEmerald mt-0.5"></i>
+              <div>
+                <strong class="text-white block font-sans text-sm">Discipline in Execution</strong>
+                <span class="text-slate-400 text-[11px]">Deploying small, testable increments with zero unmanaged technical debt.</span>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-cyberDark border border-white/5 flex items-start space-x-2.5">
+              <i class="fa-solid fa-check text-neonEmerald mt-0.5"></i>
+              <div>
+                <strong class="text-white block font-sans text-sm">Proactive Trust</strong>
+                <span class="text-slate-400 text-[11px]">Honest communication and deterministic deadlines over buzzword promises.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CORE ENGINEERING SERVICES -->
+    <div class="space-y-4">
+      <div class="flex items-center space-x-2">
+        <span class="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-neonCyan/15 text-neonCyan border border-neonCyan/30">CAPABILITIES</span>
+        <h3 class="text-lg sm:text-xl font-bold font-orbitron text-white">Full-Stack Digital Engineering Solutions</h3>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        
+        <!-- Service 1 -->
+        <div class="cyber-card rounded-2xl p-5 space-y-2.5">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center text-neonCyan border border-cyan-500/20 text-lg">
+            <i class="fa-solid fa-laptop-code"></i>
+          </div>
+          <h4 class="font-bold text-white text-base">Custom Web Applications</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Scalable SaaS architectures, internal ERP/CRM portals, and high-performance workflow engines built with React, Node.js, Python, and modern cloud stacks.
+          </p>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="cyber-card rounded-2xl p-5 space-y-2.5">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-neonEmerald border border-emerald-500/20 text-lg">
+            <i class="fa-solid fa-mobile-screen"></i>
+          </div>
+          <h4 class="font-bold text-white text-base">Mobile App Development</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Native iOS & Android and cross-platform Flutter/React Native applications engineered for sub-second onboarding, offline caching, and high retention.
+          </p>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="cyber-card rounded-2xl p-5 space-y-2.5">
+          <div class="w-10 h-10 rounded-xl bg-orange-500/10 flex items-center justify-center text-neonOrange border border-orange-500/20 text-lg">
+            <i class="fa-solid fa-brain"></i>
+          </div>
+          <h4 class="font-bold text-white text-base">AI & Intelligent Automation</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Custom LLM integrations, retrieval-augmented generation (RAG), automated support triage pipelines, and AI agent workflows with enterprise governance.
+          </p>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="cyber-card rounded-2xl p-5 space-y-2.5">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-neonAmber border border-amber-500/20 text-lg">
+            <i class="fa-solid fa-cart-shopping"></i>
+          </div>
+          <h4 class="font-bold text-white text-base">Enterprise eCommerce</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            High-converting digital storefronts, Shopify Plus, Magento, and custom headless commerce systems built for lightning-fast mobile checkouts.
+          </p>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="cyber-card rounded-2xl p-5 space-y-2.5">
+          <div class="w-10 h-10 rounded-xl bg-violet-500/10 flex items-center justify-center text-neonViolet border border-violet-500/20 text-lg">
+            <i class="fa-solid fa-cloud"></i>
+          </div>
+          <h4 class="font-bold text-white text-base">Cloud & DevOps Infrastructure</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Multi-cloud architecture on AWS and Azure, CI/CD automated deployment pipelines, Docker containerization, and 99.99% high-availability clusters.
+          </p>
+        </div>
+
+        <!-- Service 6 -->
+        <div class="cyber-card rounded-2xl p-5 space-y-2.5">
+          <div class="w-10 h-10 rounded-xl bg-pink-500/10 flex items-center justify-center text-pink-400 border border-pink-500/20 text-lg">
+            <i class="fa-solid fa-users-gear"></i>
+          </div>
+          <h4 class="font-bold text-white text-base">Dedicated Engineering Teams</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Pre-vetted senior software engineers, architects, and QA specialists who integrate seamlessly into your internal sprint cycles as your long-term offshore arm.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ABOUT QUANTUM OS ENGINE -->
+    <div class="cyber-card rounded-3xl p-6 sm:p-8 relative overflow-hidden shadow-2xl">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-cyan-500/15 text-neonCyan border border-cyan-500/30">SYSTEM ARCHITECTURE</span>
+            <h3 class="text-base sm:text-lg font-bold font-orbitron text-white">About the NCode Quantum OS Engine</h3>
+          </div>
+          <p class="text-xs text-slate-400 font-mono mt-1">Autonomous Social Media Command & Multi-Platform Publishing System</p>
+        </div>
+        <a href="index.html" class="px-3.5 py-1.5 rounded-xl bg-cyberPanel hover:bg-slate-800 text-neonCyan border border-cyan-500/30 text-xs font-mono transition flex items-center space-x-1 self-start sm:self-auto">
+          <span>Launch Command Center</span>
+          <i class="fa-solid fa-arrow-right text-[10px]"></i>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 text-xs font-mono">
+        <div class="p-3.5 rounded-xl bg-cyberDark border border-white/5 space-y-1">
+          <span class="text-neonCyan font-bold block">[01] Vector Creative Engine</span>
+          <p class="text-slate-400 font-sans leading-relaxed">
+            High-DPI 1080x1350 canvas rendering with 2x supersampling, exact typography hierarchy, and branded corporate aesthetic.
+          </p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-cyberDark border border-white/5 space-y-1">
+          <span class="text-neonEmerald font-bold block">[02] Content Calendar Control</span>
+          <p class="text-slate-400 font-sans leading-relaxed">
+            Automated date-matching from Excel/CSV schedules with exact manual caption preservation and real-time status syncing.
+          </p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-cyberDark border border-white/5 space-y-1">
+          <span class="text-neonOrange font-bold block">[03] Multi-Platform Publishing</span>
+          <p class="text-slate-400 font-sans leading-relaxed">
+            Unified dispatch pipeline for Instagram, LinkedIn, Facebook, and X with token telemetry, dry-run safety, and ISO 9001 checks.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT & GET IN TOUCH -->
+    <div class="cyber-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div>
+        <h3 class="text-lg font-bold text-white font-orbitron">Ready to build durable enterprise software?</h3>
+        <p class="text-xs text-slate-400 mt-1">Connect with our managing director and senior engineering team.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="mailto:sales@ncodetechnologies.com" class="px-4 py-2.5 rounded-xl bg-cyberPanel hover:bg-slate-800 text-white border border-cyberBorder text-xs font-mono transition flex items-center space-x-2">
+          <i class="fa-solid fa-envelope text-neonCyan"></i>
+          <span>sales@ncodetechnologies.com</span>
+        </a>
+        <a href="https://www.ncodetechnologies.com" target="_blank" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-bold text-xs font-mono transition flex items-center space-x-1.5 shadow-lg">
+          <span>Visit ncodetechnologies.com</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-cyberBorder/60 bg-cyberDark/90 py-6 px-4 font-mono text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+      <div>
+        <span class="text-white font-bold">&copy; 2026 NCode Technologies, Inc.</span>
+        <span class="mx-2">&middot;</span>
+        <span>ISO 9001:2015 Certified Company</span>
+        <span class="mx-2 hidden sm:inline">&middot;</span>
+        <span class="hidden sm:inline">Transforming Ideas into Digital Realities</span>
+      </div>
+      <div class="flex items-center space-x-4">
+        <a href="index.html" class="text-neonCyan hover:underline">Command Center</a>
+        <a href="https://www.instagram.com/ncodetechnologiesinc/" target="_blank" class="text-slate-300 hover:text-white">Instagram</a>
+        <a href="https://www.ncodetechnologies.com" target="_blank" class="text-slate-300 hover:text-white">ncodetechnologies.com</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -282,6 +282,12 @@ html_content = f"""<!DOCTYPE html>
           </div>
         </div>
 
+        <!-- About Page Link -->
+        <a href="about.html" class="px-3 py-2 rounded-xl text-xs font-mono font-bold flex items-center space-x-1.5 bg-cyberPanel hover:bg-slate-800 text-slate-200 hover:text-white border border-cyberBorder hover:border-cyan-500/40 transition shadow-lg active:scale-95" title="About NCode Technologies & Leadership">
+          <i class="fa-solid fa-circle-info text-neonCyan text-xs"></i>
+          <span class="hidden sm:inline">About</span>
+        </a>
+
         <!-- Connection Test Button -->
         <button onclick="runQuantumDiagnostic()" class="px-3 py-2 rounded-xl text-xs font-mono font-bold flex items-center space-x-1.5 bg-cyan-500/10 hover:bg-cyan-500/20 text-neonCyan border border-cyan-500/30 transition shadow-lg active:scale-95" title="Test GitHub API & System Connectivity">
           <i id="diagBtnIcon" class="fa-solid fa-satellite-dish text-xs"></i>
