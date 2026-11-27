@@ -1,6 +1,6 @@
-"""Zentora Digital Instagram Reels — Script Generator.
+"""NCode Technologies Instagram Reels — Script Generator.
 
-Generates high-retention, 20-35 second vertical video scripts across Zentora's 4 core pillars:
+Generates high-retention, 20-35 second vertical video scripts across NCode Technologies' core pillars:
   1. AI & Automation Solutions
   2. Web Development & Scalable Cloud
   3. Mobile App Development
@@ -60,12 +60,12 @@ FALLBACK_SCRIPTS: Dict[str, ReelScript] = {
             "Delete Excel right now! 💥\n\n"
             "2026 mein agar aapki team abhi bhi manual copy-pasting, emails ya data entry kar rahi hai, "
             "toh aap literally payroll pe aag laga rahe hain.\n\n"
-            "Zentora Digital ke autonomous AI agents lead qualification, CRM updates aur client onboarding "
+            "NCode Technologies ke autonomous AI agents lead qualification, CRM updates aur client onboarding "
             "ko 100% autopilot pe chalate hain—sub-second speed aur zero mistakes ke saath.\n\n"
             "Comment karein 'AUTOMATE' aur paayein hamara exclusive 2026 AI Architecture Roadmap bilkul free! 👇\n\n"
-            "#ZentoraDigital #InnovateAutomateElevate #AIAgent #AutomationSolutions #TechFounders #ScaleFaster"
+            "#NCodeTechnologies #InnovateTransformScale #AIAgent #AutomationSolutions #TechFounders #ScaleFaster"
         ),
-        hashtags=["#zentoradigital", "#aiautomation", "#businessgrowth", "#techsolutions", "#automation", "#futureofwork"],
+        hashtags=["#ncodetechnologies", "#aiautomation", "#businessgrowth", "#techsolutions", "#automation", "#futureofwork"],
         target_duration=25.0,
         scenes=[
             ReelScene(
@@ -76,11 +76,11 @@ FALLBACK_SCRIPTS: Dict[str, ReelScript] = {
             ),
             ReelScene(
                 kind="compare",
-                narration="Purana tareeka slow aur expensive hai, jabki Zentora AI agent 24/7 autopilot pe kaam karta hai.",
-                speech="पुराना तरीका slow और expensive है, जबकि Zentora AI agent चौबीस घंटे autopilot पे काम करता है।",
+                narration="Purana tareeka slow aur expensive hai, jabki NCode AI agent 24/7 autopilot pe kaam karta hai.",
+                speech="पुराना तरीका slow और expensive है, जबकि NCode AI agent चौबीस घंटे autopilot पे काम करता है।",
                 visual={
                     "left_title": "Old Manual Trap",
-                    "right_title": "Zentora Autopilot",
+                    "right_title": "NCode Autopilot",
                     "left": ["3 Team Members", "High Salary Burn", "Slow Output"],
                     "right": ["1 AI Agent", "0.4s Speed", "100% Autopilot"],
                 },
@@ -102,15 +102,15 @@ FALLBACK_SCRIPTS: Dict[str, ReelScript] = {
             ),
             ReelScene(
                 kind="takeaway",
-                narration="Don't work FOR your business. Make AI work FOR you. Yahi hai Zentora formula.",
-                speech="Don't work FOR your business. Make AI work FOR you. यही है Zentora formula.",
+                narration="Don't work FOR your business. Make AI work FOR you. Yahi hai NCode formula.",
+                speech="Don't work FOR your business. Make AI work FOR you. यही है NCode formula.",
                 visual={"text": "Don't Work For Your Business. Make AI Work For You.", "terms": ["AI Agents", "Automate", "10X Scale"]},
             ),
             ReelScene(
                 kind="cta",
-                narration="Abhi follow karein Zentora Digital aur comment karein AUTOMATE for our free blueprint.",
-                speech="अभी follow करें Zentora Digital और comment करें AUTOMATE for our free blueprint.",
-                visual={"text": "Comment 'AUTOMATE' for Free Blueprint", "brand": "ZENTORA DIGITAL"},
+                narration="Abhi follow karein NCode Technologies aur comment karein AUTOMATE for our free blueprint.",
+                speech="अभी follow करें NCode Technologies और comment करें AUTOMATE for our free blueprint.",
+                visual={"text": "Comment 'AUTOMATE' for Free Blueprint", "brand": "NCODE TECHNOLOGIES"},
             ),
         ],
     ),
@@ -122,12 +122,12 @@ FALLBACK_SCRIPTS: Dict[str, ReelScript] = {
         caption=(
             "Most businesses waste 20+ hours a week on repetitive manual workflows: "
             "copying lead data, answering FAQs, and syncing databases.\n\n"
-            "At Zentora Digital, we build custom autonomous AI agents that handle lead qualification, "
+            "At NCode Technologies, we build custom autonomous AI agents that handle lead qualification, "
             "CRM updates, and instant client support 24/7 without breaking a sweat.\n\n"
             "Ready to automate your operations and scale faster? DM us 'AUTOMATE' or tap the link in bio.\n\n"
-            "#ZentoraDigital #InnovateAutomateElevate #AIAgent #Automation"
+            "#NCodeTechnologies #InnovateTransformScale #AIAgent #Automation"
         ),
-        hashtags=["#zentoradigital", "#aiautomation", "#businessautomation", "#techinnovation", "#futureofwork"],
+        hashtags=["#ncodetechnologies", "#aiautomation", "#businessautomation", "#techinnovation", "#futureofwork"],
         target_duration=22.0,
         scenes=[
             ReelScene(
@@ -140,7 +140,7 @@ FALLBACK_SCRIPTS: Dict[str, ReelScript] = {
                 narration="Manual operations are slow, error-prone, and drain your team's energy.",
                 visual={
                     "left_title": "Manual Way",
-                    "right_title": "Zentora AI",
+                    "right_title": "NCode AI",
                     "left": ["Slow copy-pasting", "Human errors", "High payroll burn"],
                     "right": ["Sub-second speed", "Zero mistakes", "24/7 Autopilot"],
                 },
@@ -160,13 +160,13 @@ FALLBACK_SCRIPTS: Dict[str, ReelScript] = {
             ),
             ReelScene(
                 kind="takeaway",
-                narration="Innovate. Automate. Elevate. That is the Zentora formula.",
-                visual={"text": "Build Smarter. Scale Faster. Grow Bigger.", "terms": ["AI Agents", "Workflows", "Growth"]},
+                narration="Innovate. Transform. Scale. That is the NCode formula.",
+                visual={"text": "Innovate. Transform. Scale.", "terms": ["AI Agents", "Workflows", "Growth"]},
             ),
             ReelScene(
                 kind="cta",
-                narration="Follow Zentora Digital and DM us AUTOMATE to transform your business today.",
-                visual={"text": "DM 'AUTOMATE' to Transform Your Business", "brand": "ZENTORA DIGITAL"},
+                narration="Follow NCode Technologies and DM us AUTOMATE to transform your business today.",
+                visual={"text": "DM 'AUTOMATE' to Transform Your Business", "brand": "NCODE TECHNOLOGIES"},
             ),
         ],
     ),
@@ -179,11 +179,11 @@ FALLBACK_SCRIPTS: Dict[str, ReelScript] = {
             "Every single 100ms of latency costs you real revenue.\n\n"
             "Modern users don't wait for bloated websites to load. If your site takes longer than 2.5 seconds, "
             "over half of your visitors bounce straight to your competitors.\n\n"
-            "Zentora Digital builds ultra-fast, high-converting websites engineered with Next.js, "
+            "NCode Technologies builds ultra-fast, high-converting websites engineered with Next.js, "
             "edge caching, and sleek micro-interactions that turn visitors into paying clients.\n\n"
-            "#ZentoraDigital #WebDevelopment #NextJS #ConversionOptimization"
+            "#NCodeTechnologies #WebDevelopment #NextJS #ConversionOptimization"
         ),
-        hashtags=["#zentoradigital", "#webdev", "#nextjs", "#techstartup", "#digitaltransformation"],
+        hashtags=["#ncodetechnologies", "#webdev", "#nextjs", "#techstartup", "#digitaltransformation"],
         target_duration=24.0,
         scenes=[
             ReelScene(
@@ -211,16 +211,16 @@ FALLBACK_SCRIPTS: Dict[str, ReelScript] = {
             ),
             ReelScene(
                 kind="bullets",
-                narration="Zentora optimizes 3 core pillars: edge caching, clean code, and reactive UI.",
+                narration="NCode optimizes 3 core pillars: edge caching, clean code, and reactive UI.",
                 visual={
-                    "heading": "The Zentora Stack",
+                    "heading": "The NCode Stack",
                     "items": ["Global Edge CDN Caching", "Zero Bloat Modern Frameworks", "High-Converting UX Design"],
                 },
             ),
             ReelScene(
                 kind="cta",
-                narration="Build a website that actually prints revenue. Follow Zentora Digital today.",
-                visual={"text": "Build Smarter. Scale Faster.", "brand": "ZENTORA DIGITAL"},
+                narration="Build a website that actually prints revenue. Follow NCode Technologies today.",
+                visual={"text": "Innovate. Transform. Scale.", "brand": "NCODE TECHNOLOGIES"},
             ),
         ],
     ),
@@ -233,10 +233,10 @@ FALLBACK_SCRIPTS: Dict[str, ReelScript] = {
             "Should you build two separate codebases for iOS and Android, or ship one unified high-performance app?\n\n"
             "With modern Flutter & Kotlin Multiplatform, you get 60 FPS native performance, "
             "a unified codebase, and 50% lower maintenance costs.\n\n"
-            "At Zentora Digital, we engineer enterprise-grade mobile applications from idea to App Store launch.\n\n"
-            "#ZentoraDigital #AppDevelopment #Flutter #MobileApps #TechSolutions"
+            "At NCode Technologies, we engineer enterprise-grade mobile applications from idea to App Store launch.\n\n"
+            "#NCodeTechnologies #AppDevelopment #Flutter #MobileApps #TechSolutions"
         ),
-        hashtags=["#zentoradigital", "#appdevelopment", "#flutterdev", "#mobileapp", "#softwareengineering"],
+        hashtags=["#ncodetechnologies", "#appdevelopment", "#flutterdev", "#mobileapp", "#softwareengineering"],
         target_duration=23.0,
         scenes=[
             ReelScene(
@@ -258,9 +258,9 @@ FALLBACK_SCRIPTS: Dict[str, ReelScript] = {
                 kind="code",
                 narration="One clean reactive codebase compiles natively to both Apple and Google devices.",
                 visual={
-                    "heading": "Zentora App Architecture",
+                    "heading": "NCode App Architecture",
                     "lines": [
-                        "class ZentoraApp extends StatelessWidget {",
+                        "class NCodeApp extends StatelessWidget {",
                         "  Widget build(BuildContext context) {",
                         "    return CupertinoScaffold(",
                         "      speed: 60.fps,",
@@ -278,8 +278,8 @@ FALLBACK_SCRIPTS: Dict[str, ReelScript] = {
             ),
             ReelScene(
                 kind="cta",
-                narration="Got an app idea? Follow Zentora Digital and let us engineer your vision.",
-                visual={"text": "Launch Your Dream App with Zentora", "brand": "ZENTORA DIGITAL"},
+                narration="Got an app idea? Follow NCode Technologies and let us engineer your vision.",
+                visual={"text": "Launch Your Dream App with NCode", "brand": "NCODE TECHNOLOGIES"},
             ),
         ],
     ),
@@ -299,13 +299,13 @@ REEL_PROMPT_SCHEMA = """Scene kinds and their "visual" fields (keep texts SHORT,
 - stat:     {"big": "bold number/metric, max 8 chars", "caption": "max 6 words", "emoji": "one emoji"}
 - chat:     {"user": "client query, max 60 chars", "ai": "AI answer showing result, max 100 chars"}
 - takeaway: {"text": "core business insight, max 10 words", "terms": ["term1", "term2", "term3"]}
-- cta:      {"text": "Comment 'AUTOMATE' for Free Blueprint", "brand": "ZENTORA DIGITAL"}"""
+- cta:      {"text": "Comment 'AUTOMATE' for Free Blueprint", "brand": "NCODE TECHNOLOGIES"}"""
 
 
-REEL_SYSTEM_PROMPT = """You are an elite Tech Content Creator, Viral Video Producer & Creative Director for "Zentora Digital".
-Brand Tagline: INNOVATE. AUTOMATE. ELEVATE.
-Brand Slogan: Build Smarter. Scale Faster. Grow Bigger.
-Company Services: AI Automation, Web Development, Mobile Apps, Digital Growth Marketing.
+REEL_SYSTEM_PROMPT = """You are an elite Tech Content Creator, Viral Video Producer & Creative Director for "NCode Technologies".
+Brand Tagline: Transforming Ideas into Digital Realities
+Brand Slogan: Innovate. Transform. Scale.
+Company Services: Web Development, Mobile Apps, eCommerce, AI Automation, Digital Engineering.
 
 Goal: Write a high-retention, viral 20-30 second Instagram Reel / Short script that stops the viewer's thumb in the first 1.5 seconds.
 Creator Mindset: Think like top tech influencers (@levelsio, @sama, Hormozi, Vox). Confident, direct, energetic founder energy. No boring corporate brochures. No "Hello guys" or filler intros.
@@ -327,7 +327,7 @@ Return ONLY a valid JSON object matching this schema:
   "title": "Short title",
   "headline": "Curiosity hook headline for caption, 1 emoji",
   "caption": "Full Instagram caption with hook, explanation, value proposition, and call to action",
-  "hashtags": ["#zentoradigital", "#tech", "#ai", "#coding", "#businessgrowth"],
+  "hashtags": ["#ncodetechnologies", "#tech", "#ai", "#coding", "#businessgrowth"],
   "scenes": [
     {"kind": "hook", "narration": "...", "visual": {"text": "...", "tag": "...", "emoji": "..."}},
     {"kind": "compare", "narration": "...", "visual": {...}},
@@ -358,12 +358,12 @@ def generate_reel_script(
     try:
         lang_note = (
             "LANGUAGE (CRITICAL): Write in natural, modern conversational HINGLISH (Hindi + English tech terms written in Latin/English alphabets). "
-            "Example: 'Kya aapka business abhi bhi manual data entry mein ghanto waste kar raha hai?', 'Zentora AI ke saath aapke operations 100% autopilot pe chalenge.' "
+            "Example: 'Kya aapka business abhi bhi manual data entry mein ghanto waste kar raha hai?', 'NCode AI ke saath aapke operations 100% autopilot pe chalenge.' "
             if language == "hinglish"
             else "LANGUAGE: Professional and punchy spoken English."
         )
         user_prompt = (
-            f"Write a viral Instagram Reel about: {topic or chosen_pillar} for Zentora Digital.\n"
+            f"Write a viral Instagram Reel about: {topic or chosen_pillar} for NCode Technologies.\n"
             f"Pillar: {chosen_pillar}\n"
             f"{lang_note}\n\n"
             f"{REEL_PROMPT_SCHEMA}\n"
@@ -381,10 +381,10 @@ def generate_reel_script(
             script = ReelScript(
                 pillar=data.get("pillar", chosen_pillar),
                 topic_id=data.get("topic_id", f"{chosen_pillar}_reel"),
-                title=data.get("title", f"Zentora Digital: {chosen_pillar.title()}"),
-                headline=data.get("headline", "Digital Solutions That Drive Real Growth 🚀"),
-                caption=data.get("caption", "Build Smarter. Scale Faster. Grow Bigger with Zentora Digital."),
-                hashtags=data.get("hashtags", ["#zentoradigital", "#techsolutions", "#innovation"]),
+                title=data.get("title", f"NCode Technologies: {chosen_pillar.title()}"),
+                headline=data.get("headline", "Enterprise Digital Solutions That Drive Real Growth 🚀"),
+                caption=data.get("caption", "Innovate. Transform. Scale. with NCode Technologies."),
+                hashtags=data.get("hashtags", ["#ncodetechnologies", "#techsolutions", "#innovation"]),
                 scenes=scenes,
             )
             logger.info("Successfully generated Reel script via LLM: %s (%d scenes, lang=%s)", script.title, len(scenes), language)

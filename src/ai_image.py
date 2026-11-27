@@ -37,7 +37,7 @@ def build_image_prompt(topic: str, pillar: str = "", alt_text: str = "") -> str:
     if len(concept) > 200:
         concept = concept[:200].rsplit(" ", 1)[0]
 
-    # Theme guidelines: Zentora Cyber Obsidian, Neon Cyan & Magenta
+    # Theme guidelines: NCode Cyber Obsidian, Neon Cyan & Amber Accent
     style_keywords = (
         "futuristic 3D isometric render, ultra-detailed technological concept, "
         "glowing electric neon cyan and vibrant cyber magenta holographic lighting, "

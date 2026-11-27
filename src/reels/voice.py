@@ -1,4 +1,4 @@
-"""Voice synthesis engine for Zentora Digital Reels.
+"""Voice synthesis engine for NCode Technologies Reels.
 
 Supports:
 1. Gemini TTS with the 'Charon' prebuilt voice (or configured GEMINI_VOICE).
@@ -226,7 +226,7 @@ def synthesize_scene_audio(
        - 'en-US-ChristopherNeural' for English
     3. Offline tone fallback if network is unavailable.
     """
-    cleaned_caption = clean_for_tts(text) or "Zentora Digital"
+    cleaned_caption = clean_for_tts(text) or "NCode Technologies"
     # Use speech_text (mixed Devanagari Hindi + English) if provided, else roman caption
     spoken_text = clean_for_tts(speech_text) if speech_text else cleaned_caption
 

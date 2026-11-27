@@ -9,10 +9,13 @@ import logging
 import os
 import time
 from typing import Any, Optional
+from pathlib import Path
 
-from pydantic import BaseModel, Field, ValidationError, field_validator
+from pydantic import BaseModel, Field, ValidationError, field_validator, model_validator
 
 logger = logging.getLogger(__name__)
+
+ROOT = Path(__file__).resolve().parent.parent
 
 
 # ---------------------------------------------------------------------------
@@ -28,18 +31,80 @@ class PostContent(BaseModel):
     hook_line: str = Field(..., max_length=125)
     caption: str = Field(..., max_length=2200)
     cta: str
-    hashtags: list[str] = Field(..., min_length=5, max_length=8)
+    hashtags: list[str] = Field(..., min_length=1, max_length=30)
     alt_text: str = Field(..., max_length=500)
-    image_headline: str = Field(..., max_length=80)
-    image_subtext: str = Field(..., max_length=120)
+    image_headline: str = Field(default="", max_length=120)
+    image_subtext: str = Field(default="", max_length=200)
     slides: list[SlideContent] = Field(default_factory=list)
-    topic: str
-    content_pillar: str
+    topic: str = Field(default="")
+    content_pillar: str = Field(default="")
     hook_style: str = Field(
         default="how_to",
         description="One of: question, stat, myth_buster, how_to, bold_claim"
     )
     first_comment: str = Field(default="")
+
+    # Creative Director fields
+    concept: str = Field(default="")
+    visual_metaphor: str = Field(default="")
+    layout: str = Field(default="portrait_hero")
+    palette: str = Field(default="A")
+    kicker: str = Field(default="")
+    hook_text: str = Field(default="")
+    headline: str = Field(default="")
+    highlight_word: str = Field(default="")
+    supporting_line: str = Field(default="")
+    supporting_points: list[str] = Field(default_factory=list)
+    cta_text: str = Field(default="ncodetechnologies.com")
+    photo_plan: dict = Field(default_factory=dict)
+    background_prompt: str = Field(default="")
+    decor: list[str] = Field(default_factory=list)
+    formats: dict = Field(default_factory=dict)
+    design_rationale: str = Field(default="")
+    qa: dict = Field(default_factory=dict)
+
+    @model_validator(mode="before")
+    @classmethod
+    def populate_aliases(cls, data: Any) -> Any:
+        if isinstance(data, dict):
+            # Synchronize headline <-> image_headline
+            if data.get("headline") and not data.get("image_headline"):
+                data["image_headline"] = data["headline"]
+            elif data.get("image_headline") and not data.get("headline"):
+                data["headline"] = data["image_headline"]
+
+            # Synchronize supporting_line <-> image_subtext
+            if data.get("supporting_line") and not data.get("image_subtext"):
+                data["image_subtext"] = data["supporting_line"]
+            elif data.get("image_subtext") and not data.get("supporting_line"):
+                data["supporting_line"] = data["image_subtext"]
+
+            # Synchronize concept <-> topic
+            if data.get("concept") and not data.get("topic"):
+                data["topic"] = data["concept"]
+            elif data.get("topic") and not data.get("concept"):
+                data["concept"] = data["topic"]
+
+            # Synchronize kicker <-> content_pillar
+            if data.get("kicker") and not data.get("content_pillar"):
+                data["content_pillar"] = data["kicker"]
+            elif data.get("content_pillar") and not data.get("kicker"):
+                data["kicker"] = data["content_pillar"]
+
+            # Ensure cta fallback from cta_text
+            if not data.get("cta"):
+                data["cta"] = data.get("cta_text", "ncodetechnologies.com")
+
+            # Ensure hook_line has fallback if missing
+            if not data.get("hook_line"):
+                data["hook_line"] = data.get("hook_text") or data.get("headline") or "NCode Technologies"
+            if len(data["hook_line"]) > 125:
+                data["hook_line"] = data["hook_line"][:122] + "..."
+
+            # Ensure alt_text has fallback
+            if not data.get("alt_text"):
+                data["alt_text"] = f"{data.get('headline', '')} - {data.get('supporting_line', '')}".strip(" -") or "NCode Technologies post"
+        return data
 
     @field_validator("hashtags")
     @classmethod
@@ -63,24 +128,39 @@ class PostContent(BaseModel):
 # Prompt builder
 # ---------------------------------------------------------------------------
 
+def _load_master_prompt() -> str:
+    """Load Master Creative Director prompt from config/master_prompt.md if available."""
+    prompt_path = ROOT / "config" / "master_prompt.md"
+    if prompt_path.exists():
+        try:
+            return prompt_path.read_text(encoding="utf-8").strip()
+        except Exception as e:
+            logger.warning("Failed to read master_prompt.md: %s", e)
+    return ""
+
+
 def _build_system_prompt(brand: dict) -> str:
+    master = _load_master_prompt()
+    if master:
+        return master
+
     company = brand.get("company", {})
     stats = brand.get("stats", {})
     cta_lines = brand.get("cta_lines", [])
     banned = brand.get("banned_words", [])
     banned_topics = brand.get("banned_topics", [])
-    return f"""You are a social media content writer for {company.get('name', 'Zentora Digital')}.
+    return f"""You are a social media content writer for {company.get('name', 'NCode Technologies')}.
 
 BRAND FACTS (use ONLY these — never invent numbers or claims):
-- Company: {company.get('name', 'Zentora Digital')}
-- Tagline: "{company.get('tagline', 'Innovate. Automate. Elevate.')}"
-- Slogan: "{company.get('slogan', 'Build Smarter. Scale Faster. Grow Bigger.')}"
-- Mission: "{company.get('headline', 'Digital Solutions That Drive Real Growth.')}"
-- Core Services: Web Development, App Development, Automation Solutions, Digital Marketing
-- Why Choose Us: Reliable & Secure Solutions, Result-Oriented Approach, Innovative & Creative, Client-Centric Support, On-Time Delivery, Scalable for Growth
-- Website: {company.get('website', 'https://www.zentoradigital.com')}
-- Instagram: {company.get('instagram_handle', '@zentoradigital')}
-- Contact: {company.get('email', 'nayenpranav727@gmail.com')} | WhatsApp {company.get('whatsapp', '+91-8780664338')}
+- Company: {company.get('name', 'NCode Technologies')}
+- Tagline: "{company.get('tagline', 'Transforming Ideas into Digital Realities')}"
+- Slogan: "{company.get('slogan', 'Innovate. Transform. Scale.')}"
+- Mission: "{company.get('headline', 'Enterprise Web, Mobile, AI & Cloud Engineering.')}"
+- Core Services: Web Development, Mobile App Development, eCommerce Solutions, AI & Automation, Digital Marketing, Dedicated Developer Hiring
+- Why Choose Us: ISO 9001:2015 Certified, 20+ Years in IT, 1000+ Projects Delivered, 98% Client Satisfaction, 70+ In-House Engineers, 24/7 Global Support
+- Website: {company.get('website', 'https://www.ncodetechnologies.com')}
+- Instagram: {company.get('instagram_handle', '@ncodetechnologiesinc')}
+- Contact: {company.get('email', 'sales@ncodetechnologies.com')} | WhatsApp {company.get('whatsapp', '+91 973 737 6131')}
 
 VOICE: Innovative, ambitious, professional, friendly, confident, simple English. Max 3 emojis total.
 Focus on tangible client outcomes: how smart automation, custom software, and modern apps save time and drive revenue.
@@ -101,7 +181,7 @@ OUTPUT FORMAT: Return ONLY valid JSON matching this schema exactly:
   "hook_line": "...",          // scroll-stopping first line, under 125 chars
   "caption": "...",            // full caption, max 2200 chars, starts with hook_line
   "cta": "...",                // one clear call-to-action
-  "hashtags": ["#tag1",...],   // 5-8 tags, mix niche + mid-size + #ZentoraDigital
+  "hashtags": ["#tag1",...],   // 5-8 tags, mix niche + mid-size + #NCodeTechnologies
   "alt_text": "...",           // image description for accessibility, max 500 chars
   "image_headline": "...",     // main text on image, max 80 chars
   "image_subtext": "...",      // secondary text on image, max 120 chars
@@ -119,6 +199,50 @@ def _build_user_prompt(
     brand: dict,
     hook_style_weights: dict[str, float],
 ) -> str:
+    # If master prompt is active, format user prompt according to Creative Director specification
+    if _load_master_prompt():
+        try:
+            from src.calendar_manager import get_available_assets
+            assets = get_available_assets()
+        except Exception:
+            assets = []
+
+        cal_data = plan_dict.get("calendar_entry") or plan_dict.get("topic_data") or {}
+        target_date = plan_dict.get("target_date") or cal_data.get("date") or "2026-11-27"
+        if hasattr(target_date, "strftime"):
+            dt_str = target_date.strftime("%Y-%m-%d")
+            weekday_str = target_date.strftime("%A")
+        else:
+            dt_str = str(target_date)
+            weekday_str = "Friday"
+
+        platforms = cal_data.get("platforms") or ["Instagram", "LinkedIn", "Facebook"]
+        if isinstance(platforms, list):
+            plat_str = " · ".join([str(p).capitalize() for p in platforms])
+        else:
+            plat_str = str(platforms)
+
+        time_str = cal_data.get("time") or "9:00 AM"
+        category_str = cal_data.get("kicker") or plan_dict.get("pillar") or "Thoughtful"
+        hook_str = cal_data.get("topic") or plan_dict.get("topic_title") or "Everyone is shouting this week. Try speaking clearly."
+        graphic_idea_str = cal_data.get("notes") or cal_data.get("graphic_idea") or cal_data.get("layout") or "Minimal card: 'Clarity beats volume.' on calm background."
+        recent_layouts = plan_dict.get("recent_layouts") or ["executive_quote", "bento_grid", "stat_spotlight"]
+        formats_needed = plan_dict.get("formats_needed") or ["portrait_1080x1350", "story_1080x1920"]
+
+        return f"""CALENDAR ROW INPUT FOR CREATIVE DIRECTOR:
+- date: {dt_str}
+- weekday: {weekday_str}
+- platforms: {plat_str}
+- time: {time_str}
+- category: {category_str}
+- hook: {hook_str}
+- graphic_idea: {graphic_idea_str}
+- assets: {json.dumps(assets, indent=2)}
+- recent_layouts: {json.dumps(recent_layouts)}
+- formats_needed: {json.dumps(formats_needed)}
+
+Analyze this input and return ONLY the complete creative brief JSON as specified in your system prompt."""
+
     # Bias hook style toward best-performing
     best_hook = max(hook_style_weights, key=hook_style_weights.get) if hook_style_weights else "how_to"
 
@@ -142,11 +266,11 @@ This should be a CAROUSEL post. Create 4-6 slides.
 Each slide: short punchy headline + 1-3 line body.
 Slide 1: strong hook/problem statement.
 Slides 2-N: one tip or point each.
-Last slide: CTA + @zentoradigital.
+Last slide: CTA + @ncodetechnologiesinc.
 Populate the "slides" array accordingly.
 """
 
-    return f"""Create an Instagram post for Zentora Digital.
+    return f"""Create an Instagram post for NCode Technologies.
 
 Topic: {plan_dict.get('topic_title', '')}
 Topic ID: {plan_dict.get('topic_id', '')}
@@ -156,7 +280,7 @@ Preferred hook style: {best_hook}
 
 {festival_info}{carousel_note}
 
-Write a compelling post that serves Zentora Digital's audience of founders, startups, and SMBs.
+Write a compelling post that serves NCode Technologies' audience of founders, startups, and SMBs.
 Remember: max 3 emojis, no banned words, no fabricated stats."""
 
 
@@ -192,7 +316,7 @@ def _call_gemini(system: str, user: str, api_key: str, model: str = "", max_toke
         ],
         "generationConfig": {
             "maxOutputTokens": max_tokens,
-            "temperature": 0.7,
+            "temperature": 0.8,
             "responseMimeType": "application/json",
         },
     }
@@ -389,22 +513,22 @@ def _template_fallback(plan_dict: dict, brand: dict) -> PostContent:
     festival = plan_dict.get("festival")
     if festival:
         name = festival.get("name", "this special day")
-        hook = f"Warm wishes from Zentora Digital on {name}! 🎉"
+        hook = f"Warm wishes from NCode Technologies on {name}! 🎉"
         caption = (
             f"{hook}\n\n"
             f"On behalf of our entire team, we wish you joy, innovation, and continuous growth.\n\n"
-            f"Zentora Digital — Innovate. Automate. Elevate.\n"
-            f"Transforming ideas into powerful digital solutions for businesses worldwide.\n\n"
-            f"💬 DM us or WhatsApp +91 8780664338 to connect."
+            f"NCode Technologies — Transforming Ideas into Digital Realities.\n"
+            f"Enterprise Web, Mobile, AI & Cloud Engineering for businesses worldwide.\n\n"
+            f"💬 DM us or contact sales@ncodetechnologies.com to connect."
         )
         return PostContent(
             hook_line=hook,
             caption=caption,
-            cta="DM us or WhatsApp +91 8780664338",
-            hashtags=["#ZentoraDigital", "#FestivalGreetings", "#HappyFestival", "#ITCompany", "#DigitalGrowth"],
-            alt_text=f"Zentora Digital wishes you a Happy {name}",
+            cta="DM us or contact sales@ncodetechnologies.com",
+            hashtags=["#NCodeTechnologies", "#FestivalGreetings", "#HappyFestival", "#ITCompany", "#DigitalGrowth"],
+            alt_text=f"NCode Technologies wishes you a Happy {name}",
             image_headline=f"Happy {name}!",
-            image_subtext="From the Zentora Digital Family",
+            image_subtext="From the NCode Technologies Family",
             slides=[],
             topic=plan_dict.get("topic_id", "festival"),
             content_pillar="festival",
@@ -412,22 +536,22 @@ def _template_fallback(plan_dict: dict, brand: dict) -> PostContent:
             first_comment="",
         )
 
-    hook = "Build Smarter. Scale Faster. Grow Bigger. Ready to elevate your digital presence?"
+    hook = "Transforming Ideas into Digital Realities. Ready to elevate your enterprise tech?"
     caption = (
         f"{hook}\n\n"
         f"{title}\n\n"
-        f"At Zentora Digital, we help businesses transform ideas into powerful digital solutions that deliver real results.\n\n"
-        f"From responsive Web Development and custom App Development to workflow Automation and result-driven Digital Marketing — we build technology that drives measurable growth.\n\n"
-        f"💬 DM us or WhatsApp +91 8780664338 for a free technical consultation."
+        f"At NCode Technologies, we help businesses transform vision into high-impact digital solutions that deliver real results.\n\n"
+        f"From enterprise Web Development and scalable Mobile Apps to custom AI Automation and dedicated developer teams — we build technology that drives measurable growth.\n\n"
+        f"💬 DM us or email sales@ncodetechnologies.com for a free consultation."
     )
     return PostContent(
         hook_line=hook[:125],
         caption=caption,
-        cta="DM us or WhatsApp +91 8780664338",
-        hashtags=["#ZentoraDigital", "#WebDevelopment", "#AppDevelopment", "#AutomationSolutions", "#DigitalMarketing"],
-        alt_text=f"Zentora Digital: {title}",
+        cta="DM us or email sales@ncodetechnologies.com",
+        hashtags=["#NCodeTechnologies", "#WebDevelopment", "#AppDevelopment", "#AutomationSolutions", "#DigitalMarketing"],
+        alt_text=f"NCode Technologies: {title}",
         image_headline=title[:80],
-        image_subtext="Innovate. Automate. Elevate.",
+        image_subtext="Transforming Ideas into Digital Realities",
         slides=[],
         topic=plan_dict.get("topic_id", "fallback"),
         content_pillar=pillar,

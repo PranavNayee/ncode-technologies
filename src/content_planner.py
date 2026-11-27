@@ -31,13 +31,14 @@ class ContentPlan:
 
     def __init__(
         self,
-        content_type: str,       # "festival", "tip_carousel", "single_image"
+        content_type: str,       # "festival", "tip_carousel", "single_image", "carousel", "reel"
         pillar: str,
         topic_id: str,
         topic_title: str,
         topic_data: dict,
         festival: Optional[FestivalEntry] = None,
         is_carousel: bool = False,
+        calendar_entry: Optional[Any] = None,
     ) -> None:
         self.content_type = content_type
         self.pillar = pillar
@@ -46,6 +47,7 @@ class ContentPlan:
         self.topic_data = topic_data
         self.festival = festival
         self.is_carousel = is_carousel
+        self.calendar_entry = calendar_entry
 
     def to_dict(self) -> dict:
         d: dict[str, Any] = {
@@ -58,6 +60,8 @@ class ContentPlan:
         }
         if self.festival:
             d["festival"] = self.festival.to_dict()
+        if self.calendar_entry and hasattr(self.calendar_entry, "to_dict"):
+            d["calendar_entry"] = self.calendar_entry.to_dict()
         return d
 
     def __repr__(self) -> str:
@@ -88,6 +92,7 @@ def plan_content(
     target: date,
     force_topic: Optional[str] = None,
     advance_days: int = 1,
+    sheet_path: Optional[str] = None,
 ) -> ContentPlan:
     """Return the ContentPlan for target date.
 
@@ -95,7 +100,53 @@ def plan_content(
         target: Date to plan for.
         force_topic: If set, override the automatic selection with this topic ID.
         advance_days: Lookahead window for major festival advance wishes.
+        sheet_path: Optional explicit path to Excel or CSV content calendar.
     """
+    # -------------------------------------------------------------------
+    # -2. Festival check (Major holidays take precedence over normal scheduled posts)
+    # -------------------------------------------------------------------
+    festival = get_top_festival(target, advance_days=advance_days)
+    if festival and not force_topic:
+        return ContentPlan(
+            content_type="single_image",
+            pillar="festival",
+            topic_id=f"festival_{festival.id}",
+            topic_title=festival.name,
+            topic_data=festival.to_dict(),
+            festival=festival,
+            is_carousel=False,
+        )
+
+    # -------------------------------------------------------------------
+    # -1. Manual Excel / CSV Content Calendar check (High Priority)
+    # -------------------------------------------------------------------
+    if not force_topic:
+        try:
+            from src.calendar_manager import get_entry_for_date
+            cal_entry = get_entry_for_date(target, custom_path=sheet_path)
+            if cal_entry and not cal_entry.is_posted():
+                logger.info(
+                    "📅 Prioritizing Content Calendar entry for %s: %r [Type: %s, Status: %s]",
+                    target, cal_entry.topic, cal_entry.post_type, cal_entry.status,
+                )
+                is_carousel = cal_entry.post_type in ("carousel", "tip_carousel")
+                pillar = cal_entry.post_type
+                if cal_entry.post_type in ("single_image", "carousel", "reel", "story"):
+                    pillar = "calendar_scheduled"
+
+                return ContentPlan(
+                    content_type=cal_entry.post_type,
+                    pillar=pillar,
+                    topic_id=f"calendar_{target.strftime('%Y%m%d')}",
+                    topic_title=cal_entry.topic,
+                    topic_data=cal_entry.to_dict(),
+                    festival=None,
+                    is_carousel=is_carousel,
+                    calendar_entry=cal_entry,
+                )
+        except Exception as e:
+            logger.warning("Error checking calendar entry for %s: %s", target, e)
+
     plan_cfg = load_content_plan()
     recent_topics = get_recent_topics(days=30, reference_date=target)
 
@@ -113,21 +164,6 @@ def plan_content(
             topic_title=trend.title,
             topic_data=trend.to_dict(),
             festival=None,
-            is_carousel=False,
-        )
-
-    # -------------------------------------------------------------------
-    # 1. Festival check
-    # -------------------------------------------------------------------
-    festival = get_top_festival(target, advance_days=advance_days)
-    if festival and not force_topic:
-        return ContentPlan(
-            content_type="single_image",
-            pillar="festival",
-            topic_id=f"festival_{festival.id}",
-            topic_title=festival.name,
-            topic_data=festival.to_dict(),
-            festival=festival,
             is_carousel=False,
         )
 

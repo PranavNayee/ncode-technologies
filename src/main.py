@@ -1,4 +1,4 @@
-"""Zentora Digital Instagram Auto-Posting Bot — Main Orchestrator.
+"""NCode Technologies Instagram Auto-Posting Bot — Main Orchestrator.
 
 Usage:
     python -m src.main                          # normal run (uses today's date)
@@ -48,7 +48,7 @@ logger = logging.getLogger(__name__)
 # ---------------------------------------------------------------------------
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Zentora Digital Instagram Bot")
+    parser = argparse.ArgumentParser(description="NCode Technologies Social Media Manager & Automation Bot")
     parser.add_argument("--dry-run", action="store_true", help="Generate without posting")
     parser.add_argument("--reel", action="store_true", help="Generate & post vertical AI Instagram Reel")
     parser.add_argument("--voice", type=str, default=None, help="TTS voice (e.g. Charon, hi-IN-MadhurNeural, en-US-ChristopherNeural)")
@@ -57,6 +57,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--force-topic", type=str, default=None, help="Force a specific topic ID")
     parser.add_argument("--approve", action="store_true", help="Publish the pending post (approval mode)")
     parser.add_argument("--ai-image", action="store_true", help="Generate AI 3D hero artwork for image posts")
+    parser.add_argument("--sheet", type=str, default=None, help="Path to Excel (.xlsx) or CSV content calendar")
+    parser.add_argument("--calendar-mode", type=str, choices=["auto", "strict"], default="auto",
+                        help="Calendar mode: 'auto' falls back to weekly calendar if date is missing; 'strict' only posts scheduled entries")
+    parser.add_argument("--platforms", type=str, default=None, help="Comma-separated target platforms (e.g. instagram,facebook,youtube)")
+    parser.add_argument("--list-calendar", action="store_true", help="Print upcoming schedule from Excel/CSV calendar")
+    parser.add_argument("--create-sample-calendar", action="store_true", help="Generate sample content_calendar.xlsx and .csv in data/")
+    parser.add_argument("--listen-telegram", action="store_true", help="Listen for Telegram bot commands (/post, /postnow, /skip, /schedule)")
     parser.add_argument("--log-level", type=str, default="INFO", help="Logging level")
     return parser.parse_args()
 
@@ -118,21 +125,12 @@ def run(
     voice: Optional[str] = None,
     lang: str = "hinglish",
     ai_image: bool = False,
+    sheet_path: Optional[str] = None,
+    calendar_mode: str = "auto",
+    platforms_override: Optional[list[str]] = None,
+    cal_entry: Optional[Any] = None,
 ) -> int:
     """Execute one full posting run. Returns exit code (0=success, 1=fail)."""
-    if is_reel:
-        return run_reel(
-            dry_run=dry_run,
-            target_date=target_date,
-            force_topic=force_topic,
-            voice=voice,
-            language=lang,
-        )
-
-    brand = load_brand()
-    schedule = load_schedule()
-    approval_mode: bool = bool(schedule.get("approval_mode", schedule.get("content", {}).get("approval_mode", False)))
-
     # 1. Determine target date
     if target_date is None:
         target_date = today_ist()
@@ -141,6 +139,39 @@ def run(
     # Proactive token health check (alerts Telegram if expiring within 10 days)
     if not dry_run and os.environ.get("IG_ACCESS_TOKEN"):
         check_token_health()
+
+    # 1b. Content Calendar check (Highest priority: manual schedule from Excel/CSV)
+    if cal_entry is None:
+        try:
+            from src.calendar_manager import get_entry_for_date
+            cal_entry = get_entry_for_date(target_date, custom_path=sheet_path)
+        except Exception as e:
+            logger.warning("Calendar lookup failed: %s", e)
+
+    if calendar_mode == "strict" and not cal_entry and not force_topic:
+        logger.info("Strict calendar mode active: No post scheduled for %s in calendar. Exiting.", target_date)
+        return 0
+
+    if cal_entry and cal_entry.is_posted() and not dry_run:
+        logger.info("Calendar entry for %s is already marked as POSTED. Exiting.", target_date)
+        return 0
+
+    # User instructed to focus strictly on photo posts & captions for now (skip reels)
+    if is_reel:
+        return run_reel(
+            dry_run=dry_run,
+            target_date=target_date,
+            force_topic=force_topic or (cal_entry.topic if cal_entry else None),
+            voice=voice,
+            language=lang,
+            cal_entry=cal_entry,
+            sheet_path=sheet_path,
+            platforms_override=platforms_override,
+        )
+
+    brand = load_brand()
+    schedule = load_schedule()
+    approval_mode: bool = bool(schedule.get("approval_mode", schedule.get("content", {}).get("approval_mode", False)))
 
     # 2. Idempotency guard
     if not dry_run and already_posted_today(target_date):
@@ -151,34 +182,93 @@ def run(
         ])
         return 0
 
-    # 3. Plan content
+    # 3. Plan content (checks calendar sheet first, then festivals, then weekly rotation)
     logger.info("Planning content…")
     advance_days = schedule.get("content", {}).get("festival_advance_days", 1)
-    plan = plan_content(target_date, force_topic=force_topic, advance_days=advance_days)
+    plan = plan_content(target_date, force_topic=force_topic, advance_days=advance_days, sheet_path=sheet_path)
     logger.info("Content plan: %s", plan)
 
-    # 4. Generate LLM content
-    logger.info("Generating post content via LLM…")
-    insights = load_insights()
-    hook_weights = insights.get("hook_style_weights", {})
-    llm_retries = schedule.get("content", {}).get("llm_max_retries", 3)
+    # 4. Resolve Content & Captions
+    if plan.calendar_entry and plan.calendar_entry.caption.strip():
+        logger.info("Using exact manual caption from content calendar (no LLM modification).")
+        from src.llm import PostContent
+        cal = plan.calendar_entry
+        tagline_text = getattr(cal, "tagline", "") or ""
+        
+        cal_tags = list(cal.hashtags or [])
+        if not cal_tags:
+            cal_tags = pick_hashtags(plan.pillar, n_total=7)
+        if len(cal_tags) < 5:
+            cal_tags = list(dict.fromkeys(cal_tags + ["#NCodeTechnologies", "#TechLeadership", "#SoftwareEngineering"]))[:8]
 
-    content = generate_post_content(
-        plan_dict=plan.to_dict(),
-        brand=brand,
-        hook_style_weights=hook_weights,
-        max_retries=llm_retries,
-    )
+        # For portrait_hero or when tagline is a short title (e.g. "Clarity beats volume.")
+        if getattr(cal, "layout", "") == "portrait_hero" and tagline_text:
+            headline_text = tagline_text
+            hook_text = cal.topic
+            supp_line = ""
+            for l in cal.caption.splitlines():
+                ls = l.strip()
+                if not ls:
+                    continue
+                if ls.startswith(("#", "http", "Say", "•", "-", "*", "1.", "2.", "3.", "4.", "5.")):
+                    continue
+                if ls.lower() in cal.topic.lower() or cal.topic.lower() in ls.lower():
+                    continue
+                if ls == tagline_text or "sale. offer" in ls.lower() or "happy friday" in ls.lower():
+                    continue
+                if len(ls) < 100:
+                    supp_line = ls
+                    break
+            if not supp_line and "clarity beats volume" in tagline_text.lower():
+                supp_line = "When every voice is loud, the clear one stands out."
+        else:
+            headline_text = cal.topic[:80]
+            hook_text = cal.topic[:125]
+            supp_line = tagline_text[:120]
 
-    # 5. Validate & finalize caption
-    try:
-        caption = validate_caption(
-            content.caption,
-            banned_words=brand.get("banned_words", []),
+        content = PostContent(
+            hook_line=hook_text,
+            caption=cal.caption.strip(),
+            cta=cal.first_comment or "Let us know your thoughts in the comments!",
+            hashtags=cal_tags,
+            alt_text=f"{cal.topic} - {tagline_text}".strip(" -")[:500],
+            headline=headline_text,
+            image_headline=headline_text,
+            image_subtext=supp_line,
+            supporting_line=supp_line,
+            supporting_points=list(getattr(cal, "points", []) or []),
+            highlight_word=getattr(cal, "highlight", "") or "",
+            kicker=getattr(cal, "kicker", "") or "💡 Thoughtful",
+            layout=getattr(cal, "layout", "portrait_hero") or "portrait_hero",
+            palette=getattr(cal, "palette", "A") or "A",
+            slides=[],
+            topic=cal.topic,
+            content_pillar=plan.pillar,
+            hook_style="manual_calendar",
         )
-    except ValueError as e:
-        logger.warning("Caption validation warning: %s", e)
-        caption = content.caption[:2200]
+        caption = content.caption
+    else:
+        logger.info("Generating post content via LLM…")
+        insights = load_insights()
+        hook_weights = insights.get("hook_style_weights", {})
+        llm_retries = schedule.get("content", {}).get("llm_max_retries", 3)
+
+        content = generate_post_content(
+            plan_dict=plan.to_dict(),
+            brand=brand,
+            hook_style_weights=hook_weights,
+            max_retries=llm_retries,
+        )
+
+        # 5. Validate & finalize caption
+        try:
+            caption = validate_caption(
+                content.caption,
+                banned_words=brand.get("banned_words", []),
+            )
+        except ValueError as e:
+            logger.warning("Caption validation warning: %s", e)
+            caption = content.caption[:2200]
 
     # 6. Finalise hashtags
     schedule_cfg = schedule.get("content", {})
@@ -208,9 +298,19 @@ def run(
     # Build first comment
     first_comment = build_first_comment(content, plan.pillar)
 
-    # 7. Generate images
-    logger.info("Generating images…")
-    image_paths = generate_images(plan, content, target_date, use_ai_image=ai_image)
+    # 7. Generate images (or use custom images from calendar entry if specified)
+    logger.info("Resolving images…")
+    if plan.calendar_entry and plan.calendar_entry.image_paths:
+        valid_custom = [p for p in plan.calendar_entry.image_paths if p.exists()]
+        if valid_custom:
+            logger.info("Using %d custom images provided in calendar entry.", len(valid_custom))
+            image_paths = valid_custom
+        else:
+            logger.info("Generating images via templates/AI…")
+            image_paths = generate_images(plan, content, target_date, use_ai_image=ai_image)
+    else:
+        logger.info("Generating images via templates/AI…")
+        image_paths = generate_images(plan, content, target_date, use_ai_image=ai_image)
 
     if not image_paths:
         logger.error("No images generated — aborting.")
@@ -234,12 +334,21 @@ def run(
             notify_failure("; ".join(errors), plan.topic_id)
             return 1
 
+    # Determine target platforms
+    if platforms_override:
+        target_platforms = [p.strip().lower() for p in platforms_override]
+    elif plan.calendar_entry and plan.calendar_entry.platforms:
+        target_platforms = [p.strip().lower() for p in plan.calendar_entry.platforms]
+    else:
+        target_platforms = ["instagram"]
+
     # 9. Dry-run mode
     if dry_run:
         logger.info("=" * 60)
         logger.info("[DRY RUN] PREVIEW")
         logger.info("Topic: %s", plan.topic_id)
         logger.info("Pillar: %s", plan.pillar)
+        logger.info("Platforms: %s", ", ".join(target_platforms).title())
         logger.info("Hook style: %s", content.hook_style)
         logger.info("Caption:\n%s", caption)
         logger.info("Hashtags: %s", " ".join(hashtags))
@@ -253,6 +362,7 @@ def run(
             "## 🧪 Dry Run Preview",
             f"**Topic:** {plan.topic_id}",
             f"**Pillar:** {plan.pillar}",
+            f"**Platforms:** {', '.join(target_platforms).title()}",
             f"**Hook style:** {content.hook_style}",
             "",
             "### Caption",
@@ -294,6 +404,7 @@ def run(
             "story_path": str(story_path) if story_path else "",
             "story_path_rel": story_rel,
             "hook_style": content.hook_style,
+            "platforms": target_platforms,
         }
         pending_file = ROOT / "data" / "pending_post.json"
         pending_file.parent.mkdir(parents=True, exist_ok=True)
@@ -307,8 +418,8 @@ def run(
         )
         return 0
 
-    # 11. Publish (images must be on GitHub first so Instagram can fetch them)
-    logger.info("Publishing to Instagram…")
+    # 11. Publish across channels
+    logger.info("Publishing across platforms: %s", ", ".join(target_platforms).title())
     full_caption = caption + "\n\n" + " ".join(hashtags)
     rel_images = [str(p.relative_to(ROOT)) for p in image_paths]
     if not commit_and_push(rel_images, f"bot: images {target_date.isoformat()} [skip ci]"):
@@ -326,6 +437,35 @@ def run(
         logger.error("Publishing failed: %s", e, exc_info=True)
         notify_failure(str(e), plan.topic_id)
         return 1
+
+    # Cross-post to Facebook Page if requested
+    if "facebook" in target_platforms:
+        try:
+            from src.multi_publisher import is_facebook_enabled, publish_facebook_photo
+            if is_facebook_enabled() and rel_images:
+                repo = os.environ.get("GITHUB_REPOSITORY", "")
+                if not repo:
+                    logger.info("Facebook photo upload requires public image URL (set GITHUB_REPOSITORY or public host)")
+                    return
+                raw_url = f"https://raw.githubusercontent.com/{repo}/main/{rel_images[0]}"
+                fb_id = publish_facebook_photo(raw_url, full_caption)
+                logger.info("Facebook photo published: %s", fb_id)
+        except Exception as e:
+            logger.warning("Facebook photo publish skipped/failed: %s", e)
+
+    # Sync status back to Excel / CSV Content Calendar
+    if plan.calendar_entry:
+        try:
+            from src.calendar_manager import update_calendar_status
+            update_calendar_status(
+                target_date=target_date,
+                status="POSTED",
+                post_id=result.get("media_id", "") or result.get("permalink", ""),
+                custom_path=sheet_path,
+            )
+            logger.info("Updated Content Calendar status to POSTED for %s", target_date)
+        except Exception as e:
+            logger.warning("Failed to update status in calendar sheet: %s", e)
 
     # 12. Save to log
     now_ist_str = now_ist().isoformat()
@@ -373,6 +513,9 @@ def run_reel(
     force_topic: Optional[str] = None,
     voice: Optional[str] = None,
     language: str = "hinglish",
+    cal_entry: Optional[Any] = None,
+    sheet_path: Optional[str] = None,
+    platforms_override: Optional[list[str]] = None,
 ) -> int:
     """Execute one full vertical video Reel generation/publishing run."""
     schedule = load_schedule()
@@ -385,12 +528,21 @@ def run_reel(
     if not dry_run and os.environ.get("IG_ACCESS_TOKEN"):
         check_token_health()
 
+    # Determine target platforms
+    if platforms_override:
+        target_platforms = [p.strip().lower() for p in platforms_override]
+    elif cal_entry and cal_entry.platforms:
+        target_platforms = [p.strip().lower() for p in cal_entry.platforms]
+    else:
+        target_platforms = ["instagram"]
+
     tag = f"{target_date.isoformat()}_reel"
     out_dir = ROOT / "assets" / "generated"
 
     pillar = None
-    if force_topic:
-        ft_low = force_topic.lower()
+    chosen_topic = force_topic or (cal_entry.topic if cal_entry else None)
+    if chosen_topic:
+        ft_low = chosen_topic.lower()
         if any(p in ft_low for p in ("auto", "ai")):
             pillar = "automation"
         elif any(p in ft_low for p in ("web", "speed", "next")):
@@ -400,10 +552,10 @@ def run_reel(
         elif any(p in ft_low for p in ("market", "growth", "seo")):
             pillar = "marketing"
 
-    logger.info("Generating Zentora Digital Reel (%s, voice=%s, lang=%s)…", pillar or "curated", voice or "default", language)
+    logger.info("Generating NCode Technologies Reel (%s, voice=%s, lang=%s)…", pillar or "curated", voice or "default", language)
     reel_data = generate_full_reel(
         pillar=pillar,
-        topic=force_topic,
+        topic=chosen_topic,
         out_dir=out_dir,
         tag=tag,
         voice=voice,
@@ -413,7 +565,13 @@ def run_reel(
     script = reel_data["script"]
     video_path: Path = reel_data["video_path"]
     cover_path: Path = reel_data["cover_path"]
-    caption = f"{script.headline}\n\n{script.caption}\n\n{' '.join(script.hashtags)}"
+
+    # If calendar entry has manual caption, prioritize it
+    if cal_entry and cal_entry.caption.strip():
+        caption = f"{cal_entry.caption.strip()}\n\n{' '.join(script.hashtags)}"
+    else:
+        caption = f"{script.headline}\n\n{script.caption}\n\n{' '.join(script.hashtags)}"
+
     first_comment = "What is your biggest business bottleneck in 2026? Drop a comment or DM us 'AUTOMATE' to scale faster! 🚀"
 
     if dry_run:
@@ -421,6 +579,7 @@ def run_reel(
         logger.info("[DRY RUN] REEL PREVIEW")
         logger.info("Title: %s", script.title)
         logger.info("Pillar: %s", script.pillar)
+        logger.info("Platforms: %s", ", ".join(target_platforms).title())
         logger.info("Scenes: %d scenes (%.1fs duration)", len(script.scenes), reel_data["duration"])
         logger.info("Video file: %s", video_path)
         logger.info("Cover frame: %s", cover_path)
@@ -431,6 +590,7 @@ def run_reel(
             "## 🎬 Dry Run Reel Preview",
             f"**Title:** {script.title}",
             f"**Pillar:** {script.pillar}",
+            f"**Platforms:** {', '.join(target_platforms).title()}",
             f"**Duration:** {reel_data['duration']:.1f}s",
             f"**Scenes:** {len(script.scenes)}",
             f"**Video:** `{video_path.name}`",
@@ -449,15 +609,17 @@ def run_reel(
             "topic_id": script.topic_id,
             "pillar": script.pillar,
             "title": script.title,
-            "caption": f"{script.headline}\n\n{script.caption}",
+            "caption": caption,
             "hashtags": script.hashtags,
             "video_path": str(video_path),
             "video_path_rel": str(video_path.relative_to(ROOT)),
             "cover_path": str(cover_path) if cover_path.exists() else None,
             "cover_path_rel": str(cover_path.relative_to(ROOT)) if cover_path.exists() else None,
             "first_comment": first_comment,
+            "platforms": target_platforms,
         }
         pending_file = ROOT / "data" / "pending_post.json"
+        pending_file.parent.mkdir(parents=True, exist_ok=True)
         pending_file.write_text(json.dumps(pending, indent=2), encoding="utf-8")
         notify_approval_pending(script.topic_id, script.pillar, [cover_path] if cover_path.exists() else [])
         return 0
@@ -469,7 +631,7 @@ def run_reel(
         commit_msg=f"chore(reels): add reel for {target_date} [skip ci]",
     )
 
-    logger.info("Publishing Reel to Instagram…")
+    logger.info("Publishing Reel across platforms: %s", ", ".join(target_platforms).title())
     try:
         result = publish_reel(
             video_path=video_path,
@@ -483,6 +645,51 @@ def run_reel(
         logger.error("Reel publishing failed: %s", e, exc_info=True)
         notify_failure(str(e), script.topic_id)
         return 1
+
+    # Cross-post to Facebook Reel if requested
+    if "facebook" in target_platforms:
+        try:
+            from src.multi_publisher import is_facebook_enabled, publish_facebook_reel
+            if is_facebook_enabled():
+                repo = os.environ.get("GITHUB_REPOSITORY", "")
+                if not repo:
+                    logger.info("Facebook reel upload requires public video URL (set GITHUB_REPOSITORY or public host)")
+                    return
+                rel_vid = str(video_path.relative_to(ROOT))
+                raw_vid_url = f"https://raw.githubusercontent.com/{repo}/main/{rel_vid}"
+                fb_id = publish_facebook_reel(raw_vid_url, caption)
+                logger.info("Facebook Reel published: %s", fb_id)
+        except Exception as e:
+            logger.warning("Facebook reel cross-post failed: %s", e)
+
+    # Cross-post to YouTube Shorts if requested
+    if "youtube" in target_platforms:
+        try:
+            from src.multi_publisher import is_youtube_enabled, publish_youtube_short
+            if is_youtube_enabled():
+                yt_id = publish_youtube_short(
+                    video_url_or_path=video_path,
+                    title=script.title,
+                    description=caption,
+                    tags=script.hashtags,
+                )
+                logger.info("YouTube Short published: %s", yt_id)
+        except Exception as e:
+            logger.warning("YouTube Short cross-post failed: %s", e)
+
+    # Sync back to Excel/CSV calendar
+    if cal_entry:
+        try:
+            from src.calendar_manager import update_calendar_status
+            update_calendar_status(
+                target_date=target_date,
+                status="POSTED",
+                post_id=result.get("media_id", "") or result.get("permalink", ""),
+                custom_path=sheet_path,
+            )
+            logger.info("Updated Content Calendar status to POSTED for %s", target_date)
+        except Exception as e:
+            logger.warning("Failed to update status in calendar sheet: %s", e)
 
     # Save to log
     log_entry = {
@@ -609,6 +816,73 @@ def main() -> None:
     args = parse_args()
     configure_logging(args.log_level)
 
+    # 1. Quick helper actions
+    if args.create_sample_calendar:
+        from src.calendar_manager import create_sample_calendar
+        p_xlsx = create_sample_calendar(target_path=args.sheet, format="xlsx")
+        p_csv = create_sample_calendar(format="csv")
+        print("\n" + "=" * 65)
+        print("✅ Social Media Content Calendar Generated:")
+        print(f"  • Excel Workbook: {p_xlsx}")
+        print(f"  • CSV Fallback:   {p_csv}")
+        print("=" * 65 + "\n")
+        sys.exit(0)
+
+    if args.list_calendar:
+        from src.calendar_manager import get_upcoming_entries
+        entries = get_upcoming_entries(limit=14, custom_path=args.sheet)
+        if not entries:
+            print("\n❌ No content calendar entries found. Run with --create-sample-calendar to generate one.\n")
+        else:
+            print("\n" + "=" * 80)
+            print("📅 UPCOMING SOCIAL MEDIA CONTENT CALENDAR")
+            print("=" * 80)
+            for e in entries:
+                icon = "🟢" if e.is_posted() else ("🟡" if e.is_pending() else "⚪")
+                print(f"{icon} {e.date.strftime('%Y-%m-%d (%a)')} | [{e.post_type.upper():<12}] | {e.topic}")
+                print(f"   Platforms: {', '.join(e.platforms)} | Status: {e.status}")
+                if e.caption:
+                    first_line = e.caption.strip().splitlines()[0][:70]
+                    print(f"   Caption: \"{first_line}...\"")
+                print("-" * 80)
+            print()
+        sys.exit(0)
+
+    if args.listen_telegram:
+        import time
+        from src.telegram_manager import (
+            send_message,
+            get_latest_telegram_command,
+            send_schedule_summary,
+            is_telegram_enabled,
+        )
+        if not is_telegram_enabled():
+            logger.error("Telegram credentials (TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID) missing.")
+            sys.exit(1)
+
+        print("\n🤖 Telegram Command Center listening... (Press Ctrl+C to stop)")
+        send_message("🤖 <b>Social Media Manager Bot is online.</b>\nType <code>/schedule</code>, <code>/status</code>, <code>/postnow</code>, or <code>/skip</code>.")
+        last_ts = int(time.time())
+        try:
+            while True:
+                cmd = get_latest_telegram_command(since_ts=last_ts)
+                if cmd:
+                    last_ts = int(time.time())
+                    logger.info("Received Telegram command: %s", cmd)
+                    if cmd == "schedule":
+                        send_schedule_summary(limit=7)
+                    elif cmd == "status":
+                        send_message(f"🟢 <b>Status:</b> Healthy\n📅 <b>Today:</b> {today_ist().isoformat()} IST")
+                    elif cmd == "post_now":
+                        send_message("⚡ <b>Publishing post now...</b>")
+                        run(dry_run=False, sheet_path=args.sheet)
+                    elif cmd == "skip":
+                        send_message(f"⏭️ <b>Post for {today_ist().isoformat()} skipped.</b>")
+                time.sleep(10)
+        except KeyboardInterrupt:
+            print("\nStopped.")
+            sys.exit(0)
+
     target_date: Optional[date] = None
     if args.date:
         try:
@@ -620,6 +894,8 @@ def main() -> None:
     if args.approve:
         sys.exit(approve_pending())
 
+    platforms_override = [p.strip() for p in args.platforms.split(",")] if args.platforms else None
+
     exit_code = run(
         dry_run=args.dry_run,
         target_date=target_date,
@@ -628,6 +904,9 @@ def main() -> None:
         voice=args.voice,
         lang=args.lang,
         ai_image=args.ai_image,
+        sheet_path=args.sheet,
+        calendar_mode=args.calendar_mode,
+        platforms_override=platforms_override,
     )
     sys.exit(exit_code)
 

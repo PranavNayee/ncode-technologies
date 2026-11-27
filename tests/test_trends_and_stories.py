@@ -60,7 +60,7 @@ def test_generate_story_image_creates_valid_file(tmp_path, monkeypatch):
         hook_line="How do you architect scalable cloud systems in 2026?",
         caption="Full caption for the post...",
         cta="DM us to get started.",
-        hashtags=["#Tech", "#Cloud", "#Software", "#ZentoraDigital", "#AWS"],
+        hashtags=["#Tech", "#Cloud", "#Software", "#NCodeTechnologies", "#AWS"],
         alt_text="A high tech story card",
         image_headline="Modern Cloud Architecture",
         image_subtext="Built for scale and security",

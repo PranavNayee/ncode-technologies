@@ -242,7 +242,7 @@ def render(
     draw = ImageDraw.Draw(canvas)
 
     cta_font = _load_font_ss("Poppins-SemiBold.ttf", 23)
-    btn_text = "Partner With Zentora Digital"
+    btn_text = "Partner With NCode Technologies"
     tw = draw.textlength(btn_text, font=cta_font)
     tot_w = tw + _s(28)
     st_x = (sw - tot_w) // 2
@@ -271,7 +271,7 @@ def render(
         draw,
         _s(W // 2),
         _s(H - 28),
-        "INNOVATE. AUTOMATE. ELEVATE.   •   @zentoradigital",
+        "INNOVATE. TRANSFORM. SCALE.   •   @ncodetechnologiesinc",
         foot_font,
         "#FFFFFF",
         tracking=_s(2.4),

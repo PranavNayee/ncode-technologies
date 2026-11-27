@@ -33,7 +33,7 @@ def pick_hashtags(
 ) -> list[str]:
     """Pick n_total hashtags using the Triple-Tier Reach Engine (Niche + Mid + Broad + Branded)."""
     pool = _load_hashtags()
-    branded = pool.get("branded", ["#ZentoraDigital"])
+    branded = pool.get("branded", ["#NCodeTechnologies"])
     target_pool = "festival" if festival else pillar
     pillar_pool = pool.get(target_pool, pool.get("education", {}))
 

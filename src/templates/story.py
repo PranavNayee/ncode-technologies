@@ -296,7 +296,7 @@ def render_story(
         draw = ImageDraw.Draw(canvas)
 
     foot_font = _load_font_ss("Poppins-SemiBold.ttf", 20)
-    foot_str = "INNOVATE. AUTOMATE. ELEVATE.   •   @zentoradigital"
+    foot_str = "INNOVATE. TRANSFORM. SCALE.   •   @ncodetechnologiesinc"
     draw_tracked_text(
         draw,
         _s(SW // 2),

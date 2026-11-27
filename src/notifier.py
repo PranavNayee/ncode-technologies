@@ -112,7 +112,7 @@ def notify_success(
     safe_pillar = html.escape(pillar or "unknown")
     if is_dry_run:
         msg = (
-            f"🧪 <b>[DRY RUN] Zentora Digital Marketing Agent</b>\n"
+            f"🧪 <b>[DRY RUN] NCode Technologies Social Media Agent</b>\n"
             f"Topic: {safe_topic}\n"
             f"Pillar: {safe_pillar}\n"
             f"No post was published."
@@ -120,7 +120,7 @@ def notify_success(
     else:
         link_text = f'\n<a href="{permalink}">View post</a>' if permalink else ""
         msg = (
-            f"✅ <b>Zentora Bot — Post Published</b>\n"
+            f"✅ <b>NCode Technologies Bot — Post Published</b>\n"
             f"Topic: {safe_topic}\n"
             f"Pillar: {safe_pillar}{link_text}"
         )
@@ -131,7 +131,7 @@ def notify_failure(error: str, topic: str = "") -> None:
     safe_topic = html.escape(topic or "unknown")
     safe_error = html.escape(str(error)[:400])
     msg = (
-        f"❌ <b>Zentora Digital Marketing Agent — Post FAILED</b>\n"
+        f"❌ <b>NCode Technologies Social Media Agent — Post FAILED</b>\n"
         f"Topic: {safe_topic}\n"
         f"Error: {safe_error}"
     )
@@ -150,7 +150,7 @@ def notify_approval_pending(
 
     # Photo caption format (concise, high-impact)
     photo_caption = (
-        f"🔔 <b>Zentora Post Approval Needed</b>\n\n"
+        f"🔔 <b>NCode Technologies Post Approval Needed</b>\n\n"
         f"<b>Topic:</b> {safe_topic}\n"
         f"<b>Preview:</b>\n{safe_caption}…\n\n"
         f"👉 Run 'approve' workflow to publish to Instagram."
@@ -163,7 +163,7 @@ def notify_approval_pending(
 
     # Text fallback
     msg = (
-        f"🔔 <b>Zentora Digital Marketing Agent — Approval Needed</b>\n"
+        f"🔔 <b>NCode Technologies Social Media Agent — Approval Needed</b>\n"
         f"Topic: {safe_topic}\n"
         f"Image: <code>{image_name}</code>\n\n"
         f"Caption preview:\n{safe_caption}…\n\n"
@@ -175,7 +175,7 @@ def notify_approval_pending(
 def notify_token_expiry_warning(days_left: int) -> None:
     """Send an alert when Instagram Access Token is nearing expiration."""
     msg = (
-        f"⚠️ <b>Zentora Instagram Token Alert</b>\n\n"
+        f"⚠️ <b>NCode Technologies Instagram Token Alert</b>\n\n"
         f"Your Instagram Graph API Access Token will expire in <b>{days_left} days</b>.\n"
         f"Please regenerate a 60-day Long-Lived Token at developers.facebook.com to avoid auto-posting interruptions."
     )
@@ -186,7 +186,7 @@ def notify_weekly_growth(report_summary: str) -> None:
     """Send weekly performance insights and reach summary."""
     safe_summary = html.escape(report_summary[:900])
     msg = (
-        f"📈 <b>Zentora Digital Marketing Agent — Weekly Reach Report</b>\n\n"
+        f"📈 <b>NCode Technologies Social Media Agent — Weekly Reach Report</b>\n\n"
         f"{safe_summary}\n\n"
         f"Algorithms and hook styles adjusted for maximum reach."
     )

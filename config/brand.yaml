@@ -1,122 +1,145 @@
 company:
-  name: "Zentora Digital"
-  legal_name: "Zentora Digital"
-  tagline: "Innovate. Automate. Elevate."
-  slogan: "Build Smarter. Scale Faster. Grow Bigger."
-  headline: "Digital Solutions That Drive Real Growth."
-  website: "https://www.zentoradigital.com"
-  instagram_handle: "@zentoradigital"
-  email: "nayenpranav727@gmail.com"
-  whatsapp: "+91-8780664338"
-  phone: "+91 8780664338"
-  mission: "We help businesses transform ideas into powerful digital solutions that deliver real results."
-  partner_statement: "Zentora Digital is your trusted partner for IT solutions, automation, development, and digital marketing that help your business grow smarter and faster."
+  name: "NCode Technologies"
+  legal_name: "NCode Technologies, Inc."
+  tagline: "Transforming Ideas into Digital Realities"
+  slogan: "Innovate. Transform. Scale."
+  headline: "Enterprise Web, Mobile, AI & Cloud Engineering."
+  website: "https://www.ncodetechnologies.com"
+  instagram_handle: "@ncodetechnologiesinc"
+  email: "sales@ncodetechnologies.com"
+  phone: "+91 973 737 6131"
+  whatsapp: "+91 973 737 6131"
+  careers_url: "https://www.ncodetechnologies.com/careers"
+  careers_email: "careers@ncodetechnologies.com"
+  mission: "We empower global enterprises, startups, and SMBs through cutting-edge custom software development, mobile solutions, AI automation, and dedicated engineering teams."
+  partner_statement: "NCode Technologies is an ISO 9001:2015 certified IT company delivering enterprise web development, mobile apps, AI solutions, and dedicated engineering teams worldwide."
+  certification: "ISO 9001:2015"
   locations:
     - city: "Ahmedabad"
       country: "India"
     - city: "Global"
       country: "Worldwide"
 
-# Brand stats & value markers
+# Brand stats & verified facts
 stats:
-  client_satisfaction: "100%"
-  support: "24/7"
-  delivery: "On-Time"
-  quality: "Enterprise-Grade"
+  experience: "20+ Years in IT"
+  projects: "1000+ Projects Delivered"
+  client_satisfaction: "98%"
+  team_size: "70+ In-House Engineers"
+  support: "24/7 Global Support"
+  quality: "ISO 9001:2015 Certified"
   growth_focus: "Result-Driven"
-  security: "Reliable & Secure"
+  delivery: "On-Time & Scalable"
 
-# Brand colors (extracted directly from Zentora Digital logo and branding materials)
+# Brand colors (Aligned with NCode Technologies brand identity)
 colors:
-  primary: "#060B18"           # Zentora signature deep space obsidian navy
-  secondary: "#00E5FF"         # Vibrant electric neon cyan
-  accent: "#E024C3"            # Signature glowing neon magenta / pink
-  accent_blue: "#3B82F6"       # Electric royal blue
-  accent_purple: "#9D00FF"     # Deep violet / purple
-  accent_gold: "#FFB901"       # Warm glowing amber
-  background_light: "#F0F4FF"  # Clean high-contrast light background
-  background_dark: "#060B18"   # Deep dark space background for cards & story
-  text_dark: "#0A0E27"         # High-contrast dark text
+  primary: "#0A0F1F"           # NCode deep space obsidian navy
+  secondary: "#00E5FF"         # Vibrant electric cyan / sky blue
+  accent: "#FF5440"            # Signature NCode coral red
+  accent_gold: "#FFB020"       # NCode warm glowing amber
+  accent_blue: "#2B6CB0"       # NCode royal brand blue
+  accent_purple: "#8B5CF6"     # Modern tech violet
+  background_light: "#F8FAFC"  # Clean high-contrast light background
+  background_dark: "#0A0F1F"   # Deep dark space background for cards & story
+  text_dark: "#0A0F1F"         # High-contrast dark text
   text_light: "#FFFFFF"        # Pure crisp white text
-  text_muted: "#94A3B8"        # Modern secondary silver text
-  gradient_start: "#00E5FF"    # Cyan to Magenta brand gradient
-  gradient_end: "#E024C3"
+  text_muted: "#94A3B8"        # Slate silver secondary text
+  gradient_start: "#FF5440"    # Coral Red to Amber Gold gradient
+  gradient_end: "#FFB020"
   success: "#10B981"           # Emerald green
-  card_bg: "#0C142A"           # Translucent dark glassmorphism
-  card_border: "#1E3A8A"
+  card_bg: "#0E152B"           # Translucent dark glassmorphism
+  card_border: "#1E2B4D"
 
 # Typography
 fonts:
+  heading_serif: "DMSerifDisplay-Regular"
+  heading_serif_italic: "DMSerifDisplay-Italic"
+  sans: "DMSans-Variable"
   heading: "Poppins-Bold"
   subheading: "Poppins-SemiBold"
   body: "Poppins-Regular"
   caption: "Poppins-Light"
   accent: "Poppins-Medium"
+  tech: "Inter-Variable"
 
 # Asset paths
 assets:
   logo: "assets/logo.png"
+  logo_horizontal: "assets/NCode-logo.png"
+  logo_horizontal_dark: "assets/NCode-logo-dark.png"
+  logo_emblem: "assets/logo.png"
+  logo_emblem_jpeg: "assets/ncode_technologies_inc_logo.jpeg"
   fonts_dir: "assets/fonts"
   generated_dir: "assets/generated"
 
 # Voice and tone
 voice:
-  tone: "innovative, ambitious, professional, result-driven"
+  tone: "innovative, authoritative, professional, result-driven"
   language: "simple English"
   emoji_max_per_caption: 3
   style_notes:
-    - "Focus on growth, efficiency, automation, and modern tech"
-    - "No hype or false claims"
-    - "Speak directly to founders, startups, SMBs, and business leaders"
-    - "Highlight tangible business impact: smarter workflows, faster scaling, bigger growth"
-    - "Include clear call to action: DM us, WhatsApp, or email"
+    - "Focus on engineering excellence, reliability, scalability, and business impact"
+    - "No hype or unverified claims"
+    - "Speak directly to CTOs, founders, product managers, and enterprise leaders"
+    - "Highlight tangible business impact: faster time-to-market, robust architecture, scalable code"
+    - "Include clear call to action: DM us, WhatsApp +91 973 737 6131, or visit ncodetechnologies.com"
 
-# Services list (4 core pillars from official Zentora Digital company portfolio)
+# Services list (6 core pillars from official NCode Technologies portfolio)
 services:
   - name: "Web Development"
     slug: "web-development"
-    description: "Modern, responsive & high-performance websites."
-    tags: ["web", "development", "react", "nextjs", "frontend", "fullstack"]
-    technologies: ["React", "Next.js", "Node.js", "Tailwind CSS", "TypeScript"]
-  - name: "App Development"
-    slug: "app-development"
-    description: "Custom mobile apps for Android & iOS."
-    tags: ["mobile", "apps", "flutter", "react-native", "ios", "android"]
-    technologies: ["Flutter", "React Native", "iOS", "Android", "Firebase"]
-  - name: "Automation Solutions"
-    slug: "automation-solutions"
-    description: "Streamline workflows and boost productivity."
-    tags: ["automation", "ai-agents", "workflow", "productivity", "cloud", "integration"]
-    technologies: ["Python", "AI Agents", "Zapier", "Cloud APIs", "Workflow Automation"]
+    description: "Modern, responsive & high-performance enterprise web apps and portals."
+    tags: ["web", "development", "react", "nextjs", "node", "python", "php", "laravel"]
+    technologies: ["React", "Next.js", "Node.js", "Python", "PHP", "Laravel", "Tailwind CSS"]
+  - name: "Mobile App Development"
+    slug: "mobile-app-development"
+    description: "Custom native & cross-platform mobile apps for iOS and Android."
+    tags: ["mobile", "apps", "flutter", "react-native", "ios", "android", "swift", "kotlin"]
+    technologies: ["Flutter", "React Native", "iOS (Swift)", "Android (Kotlin)", "Firebase"]
+  - name: "eCommerce Solutions"
+    slug: "ecommerce-solutions"
+    description: "High-converting, scalable online stores with seamless payment integration."
+    tags: ["ecommerce", "shopify", "magento", "woocommerce", "headless", "payments"]
+    technologies: ["Shopify", "Magento", "WooCommerce", "Headless Commerce", "Stripe API"]
+  - name: "AI & Automation"
+    slug: "ai-automation"
+    description: "Streamline workflows, automate back-office operations, and integrate intelligent AI agents."
+    tags: ["ai", "automation", "ai-agents", "llm", "workflow", "machine-learning", "cloud"]
+    technologies: ["Python", "OpenAI / Claude APIs", "AI Agents", "LangChain", "Cloud Automation"]
   - name: "Digital Marketing"
     slug: "digital-marketing"
-    description: "Result-driven strategies to grow your brand online."
+    description: "Data-driven SEO, performance marketing, and social media growth strategies."
     tags: ["marketing", "seo", "growth", "performance", "social-media", "conversion"]
-    technologies: ["SEO", "Performance Marketing", "Content Strategy", "Social Media Growth"]
+    technologies: ["SEO", "Performance Marketing", "Social Media Management", "Content Strategy"]
+  - name: "Dedicated Developer Hiring"
+    slug: "dedicated-developer-hiring"
+    description: "Hire pre-vetted full-stack developers, mobile engineers, and agile dedicated teams."
+    tags: ["hiring", "staff-augmentation", "dedicated-team", "developers", "engineers"]
+    technologies: ["Full-Stack", "Frontend", "Backend", "Mobile", "DevOps", "QA Engineers"]
 
-# Why Choose Zentora Digital
+# Why Choose NCode Technologies
 why_choose_us:
-  - title: "Reliable & Secure Solutions"
-    desc: "We prioritize quality, data security, and long-term architectural stability."
-  - title: "Result-Oriented Approach"
-    desc: "We focus on strategies that bring measurable real growth to your business."
-  - title: "Innovative & Creative"
-    desc: "Fresh ideas and smart, modern tech solutions engineered for every business."
-  - title: "Client-Centric Support"
-    desc: "Your success is our top priority with dedicated communication and care."
-  - title: "On-Time Delivery"
-    desc: "We deliver projects on time, every time, with rigorous quality standards."
-  - title: "Scalable for Growth"
-    desc: "Built to scale smoothly as your customer base and operations expand."
+  - title: "20+ Years of IT Excellence"
+    desc: "Proven track record delivering mission-critical software solutions globally."
+  - title: "ISO 9001:2015 Certified"
+    desc: "Standardized development lifecycle with enterprise-grade quality assurance."
+  - title: "1000+ Completed Projects"
+    desc: "Deep domain experience across healthcare, eCommerce, fintech, logistics, and SaaS."
+  - title: "Dedicated In-House Talent"
+    desc: "70+ passionate full-time software architects, developers, and UI/UX designers."
+  - title: "Transparent Agile Delivery"
+    desc: "Direct communication, weekly sprint demos, on-time milestones, and IP security."
+  - title: "End-to-End Capability"
+    desc: "From initial product discovery to cloud deployment, maintenance, and marketing."
 
 # Target audience segments
 audience_segments:
+  - "Enterprises"
   - "Startups"
   - "SMBs"
-  - "Founders"
+  - "Product Leaders"
+  - "Founders & CTOs"
   - "E-commerce Brands"
-  - "Agencies"
-  - "Growing Enterprises"
 
 audience_regions:
   - "India"
@@ -125,17 +148,16 @@ audience_regions:
   - "UAE"
   - "Australia"
   - "Canada"
+  - "Europe"
 
 # CTA rotation pool
 cta_lines:
-  - "Let's Build Something Amazing Together!"
-  - "Get a Free Consultation — DM us or WhatsApp +91 8780664338"
-  - "Email us: nayenpranav727@gmail.com"
-  - "Let's Build the Future Together!"
-  - "DM 'GROWTH' to elevate your digital presence"
-  - "Drop a 💬 below — what's your biggest digital challenge right now?"
-  - "Save this for your next project 🔖"
-  - "Share this with a founder who needs to scale faster 🚀"
+  - "Ready to build your next digital product? DM us or contact sales@ncodetechnologies.com"
+  - "Talk to our software architects today — Call/WhatsApp +91 973 737 6131"
+  - "Explore our work & case studies at https://www.ncodetechnologies.com"
+  - "Looking to scale your engineering team? Hire dedicated developers with NCode."
+  - "Save this post for your next tech stack evaluation 🔖"
+  - "Share this with a founder or CTO looking to scale faster 🚀"
 
 # Content safety
 banned_words:
@@ -158,8 +180,3 @@ banned_topics:
   - "medical claims"
   - "financial advice"
   - "legal advice"
-  - "sensitive religious disputes"
-  - "mourning/tragedy events"
-
-# Hashtag branded tag
-branded_hashtag: "#ZentoraDigital"

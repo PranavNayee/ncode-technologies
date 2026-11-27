@@ -19,7 +19,7 @@ logger = logging.getLogger(__name__)
 HN_TOP_URL = "https://hacker-news.firebaseio.com/v0/topstories.json"
 HN_ITEM_URL = "https://hacker-news.firebaseio.com/v0/item/{}.json"
 
-# Keywords matching Zentora Digital capabilities
+# Keywords matching NCode Technologies capabilities
 TECH_KEYWORD_MAP = {
     "ai": [
         "ai", "llm", "agent", "gpt", "model", "neural", "machine learning",

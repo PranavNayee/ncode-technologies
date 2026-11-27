@@ -34,7 +34,7 @@ def test_too_few_hashtags_rejected():
 @pytest.mark.parametrize("pillar", ["education", "service_spotlight", "portfolio", "trust", "culture", "engagement"])
 def test_pick_hashtags_has_brand_tag_and_count(pillar):
     tags = pick_hashtags(pillar, n_total=7)
-    assert "#ZentoraDigital" in tags and 5 <= len(tags) <= 8
+    assert "#NCodeTechnologies" in tags and 5 <= len(tags) <= 8
 
 
 def test_pick_hashtags_festival_pool():
@@ -43,6 +43,6 @@ def test_pick_hashtags_festival_pool():
 
 def test_festival_specific_tags_used_and_no_cross_festival_tags():
     tags = pick_hashtags("festival", n_total=7, festival=True, festival_id="festival_diwali")
-    assert "#HappyDiwali" in tags and "#ZentoraDigital" in tags
+    assert "#HappyDiwali" in tags and "#NCodeTechnologies" in tags
     assert "#HappyHoli" not in tags and "#ProgrammersDay" not in tags
     assert len(tags) <= 7

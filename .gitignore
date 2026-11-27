@@ -39,11 +39,21 @@ Thumbs.db
 # Pending approval post state
 data/pending_post.json
 
-# Reference materials and screenshots
+# Reference materials, archives and screenshots
 WhatsApp Image*
 aiverse-bot-main*
+final_aiverse*
+*.zip
+urgent4.png
+CEO_November2026_Calendar*
+demo/
 
 # Large generated audio and video files
 assets/generated/*_reel_audio/
 assets/generated/*.mp4
+assets/generated/*try*.jpg
+assets/generated/3rd.jpg
+assets/generated/4th.jpg
+assets/generated/5th.jpg
+assets/generated/5th1.jpg
 

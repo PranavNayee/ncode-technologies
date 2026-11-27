@@ -1,4 +1,4 @@
-"""Zentora Digital Instagram Reels — High-Retention Motion Video Renderer.
+"""NCode Technologies Instagram Reels — High-Retention Motion Video Renderer.
 
 Draws vertical (1080x1920) 30 FPS video frames using Pillow + numpy and streams them
 directly into an ffmpeg subprocess pipe with synchronized voiceover and karaoke subtitles.
@@ -23,7 +23,7 @@ logger = logging.getLogger(__name__)
 W, H, FPS = 1080, 1920, 30
 TAU = 2 * math.pi
 
-# Zentora Digital Color Palette
+# NCode Technologies Color Palette
 CYAN = (0, 229, 255)        # Electric Neon Cyan (#00E5FF)
 MAGENTA = (224, 36, 195)    # Neon Magenta (#E024C3)
 BLUE = (59, 130, 246)       # Royal Blue (#3B82F6)
@@ -292,7 +292,7 @@ def get_base_bg() -> Image.Image:
 
         # Tech Telemetry Markers in the 4 corners
         f_tele = get_font(18, bold=True, mono=True)
-        d.text((54, 52), "// SYS.2026 // ZENTORA DIGITAL", font=f_tele, fill=rgba(MUTED, 0.45))
+        d.text((54, 52), "// SYS.2026 // NCODE TECHNOLOGIES", font=f_tele, fill=rgba(MUTED, 0.45))
         d.text((W - 54, 52), "[ AUTOPILOT ACTIVE 🟢 ]", font=f_tele, fill=rgba(CYAN, 0.65), anchor="rt")
         d.text((54, H - 42), "LATENCY: 12ms // UPTIME: 99.9%", font=f_tele, fill=rgba(MUTED, 0.35))
         d.text((W - 54, H - 42), "CORE: AI-AGENT v3.2", font=f_tele, fill=rgba(MUTED, 0.35), anchor="rt")
@@ -329,13 +329,13 @@ def draw_chrome(frame: Image.Image, t: float, total_dur: float, label: str) -> N
 
     d = ImageDraw.Draw(frame, "RGBA")
 
-    # Top Brand Pill (left): "ZENTORA DIGITAL" with pulsating neon cyan dot
+    # Top Brand Pill (left): "NCODE TECHNOLOGIES" with pulsating neon cyan dot
     pulse_dot = 1.0 + 0.25 * math.sin(TAU * 1.5 * t)
-    glass_card(d, (54, 88, 410, 164), 38, fill=rgba(CARD_BG, 0.92), outline=rgba(CYAN, 0.9), width=2)
+    glass_card(d, (54, 88, 440, 164), 38, fill=rgba(CARD_BG, 0.92), outline=rgba(CYAN, 0.9), width=2)
     # Glowing dot halo
     d.ellipse((73, 111, 105, 143), fill=rgba(CYAN, 0.25 * pulse_dot))
     d.ellipse((78, 116, 100, 138), fill=rgba(CYAN, 1.0))
-    d.text((118, 126), "ZENTORA DIGITAL", font=get_font(26, bold=True), fill=rgba(TEXT, 1.0), anchor="lm")
+    d.text((118, 126), "NCODE TECHNOLOGIES", font=get_font(24, bold=True), fill=rgba(TEXT, 1.0), anchor="lm")
 
     # Top Pillar Badge (right): e.g. "AI AUTOMATION" + live audio spectrum bars
     badge_text = (label or "SOLUTIONS").upper()
@@ -431,7 +431,7 @@ def draw_hook(frame: Image.Image, d: ImageDraw.ImageDraw, v: Dict[str, Any], t: 
 
 def draw_compare(frame: Image.Image, d: ImageDraw.ImageDraw, v: Dict[str, Any], t: float, dur: float) -> None:
     left_title = v.get("left_title", "Old Manual Way")
-    right_title = v.get("right_title", "Zentora Autopilot")
+    right_title = v.get("right_title", "NCode Autopilot")
     left_items = v.get("left", ["Slow copy-paste", "Human mistakes", "High payroll burn"])
     right_items = v.get("right", ["0.4s Execution", "Zero errors", "100% Autopilot"])
 
@@ -451,7 +451,7 @@ def draw_compare(frame: Image.Image, d: ImageDraw.ImageDraw, v: Dict[str, Any], 
             for k, line in enumerate(l_it):
                 d.text((144, cy + (k - (len(l_it) - 1) / 2) * s_it * 1.15), line, font=f_it, fill=rgba(MUTED, pj), anchor="lm")
 
-    # Right Column (Electric Cyan / Zentora Way)
+    # Right Column (Electric Cyan / NCode Way)
     p_right = ease_out(prog(t, 0.4, 0.5))
     if p_right > 0:
         glass_card(d, (570, 420, 1026, 1260), 32, fill=rgba(CARD_BG, 0.95), outline=rgba(CYAN, 0.95 * p_right), width=3)
@@ -546,7 +546,7 @@ def draw_chat(frame: Image.Image, d: ImageDraw.ImageDraw, v: Dict[str, Any], t: 
     e_bot = get_emoji_sprite("🤖", 32)
     if e_bot:
         put_sprite(frame, e_bot, 210, 430, scale=p_box)
-    d.text((235, 430), "Zentora AI Autopilot • Active 🟢", font=get_font(26, bold=True), fill=rgba(CYAN, p_box), anchor="lm")
+    d.text((235, 430), "NCode AI Autopilot • Active 🟢", font=get_font(26, bold=True), fill=rgba(CYAN, p_box), anchor="lm")
 
     # User message (right bubble in Royal Blue Glass)
     p_user = prog(t, 0.22, dur * 0.3)
@@ -570,7 +570,7 @@ def draw_chat(frame: Image.Image, d: ImageDraw.ImageDraw, v: Dict[str, Any], t: 
         e_zap = get_emoji_sprite("⚡", 30)
         if e_zap:
             put_sprite(frame, e_zap, 135, 815)
-        d.text((160, 815), "Zentora Autopilot:", font=get_font(26, bold=True), fill=rgba(CYAN), anchor="lm")
+        d.text((160, 815), "NCode Autopilot:", font=get_font(26, bold=True), fill=rgba(CYAN), anchor="lm")
         f_ai, lines_ai, sz_ai = fit_text(d, cur_ai_text, 720, 160, start_size=36, min_size=26, bold=True)
         for i, ln in enumerate(lines_ai):
             d.text((125, 880 + i * sz_ai * 1.25), ln, font=f_ai, fill=rgba(TEXT), anchor="lm")
@@ -634,7 +634,7 @@ def draw_flow(frame: Image.Image, d: ImageDraw.ImageDraw, v: Dict[str, Any], t: 
 
 
 def draw_code(frame: Image.Image, d: ImageDraw.ImageDraw, v: Dict[str, Any], t: float, dur: float) -> None:
-    heading = v.get("heading", "Zentora Code")
+    heading = v.get("heading", "NCode Architecture")
     lines = v.get("lines", [])
     clean_heading = EMOJI_REGEX.sub("", heading).strip()
 
@@ -687,11 +687,11 @@ def draw_takeaway(frame: Image.Image, d: ImageDraw.ImageDraw, v: Dict[str, Any],
 
 def draw_cta(frame: Image.Image, d: ImageDraw.ImageDraw, v: Dict[str, Any], t: float, dur: float) -> None:
     text = v.get("text", "DM 'AUTOMATE' to Transform Your Business")
-    brand = v.get("brand", "ZENTORA DIGITAL")
+    brand = v.get("brand", "NCODE TECHNOLOGIES")
 
     # Logo or Brand Tagline
-    ctext(d, 540, 440, "INNOVATE. AUTOMATE. ELEVATE.", get_font(32, bold=True), rgba(MUTED, 0.95))
-    ctext(d, 540, 510, brand, get_font(68, bold=True), rgba(CYAN, 1.0))
+    ctext(d, 540, 440, "INNOVATE. TRANSFORM. SCALE.", get_font(32, bold=True), rgba(MUTED, 0.95))
+    ctext(d, 540, 510, brand, get_font(60, bold=True), rgba(CYAN, 1.0))
 
     # CTA Action Headline
     clean_text = EMOJI_REGEX.sub("", text).strip()
@@ -711,7 +711,7 @@ def draw_cta(frame: Image.Image, d: ImageDraw.ImageDraw, v: Dict[str, Any], t: f
         # Glow halo behind button
         d.rounded_rectangle((540 - bw / 2 - 8, 1030 - bh / 2 - 8, 540 + bw / 2 + 8, 1030 + bh / 2 + 8), radius=48, fill=rgba(CYAN, 0.25 * pulse))
         card(d, (540 - bw / 2, 1030 - bh / 2, 540 + bw / 2, 1030 + bh / 2), 44, fill=rgba(CYAN, 1.0))
-        ctext(d, 565, 1030, "FOLLOW @zentoradigital", get_font(int(36 * p_btn), bold=True), rgba(DARK, 1.0))
+        ctext(d, 565, 1030, "FOLLOW @ncodetechnologiesinc", get_font(int(32 * p_btn), bold=True), rgba(DARK, 1.0))
         e_bell = get_emoji_sprite("🔔", max(24, int(48 * p_btn)))
         if e_bell:
             put_sprite(frame, e_bell, 540 - bw / 2 + 60, 1030, scale=pulse)

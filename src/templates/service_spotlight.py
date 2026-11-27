@@ -200,7 +200,7 @@ def render(
     draw = ImageDraw.Draw(canvas)
 
     # Subtext hook: Bold, high-contrast, perfectly legible
-    clean_sub = subtext.replace("At Zentora Digital,", "").replace("At NCode Technologies,", "").strip()
+    clean_sub = subtext.replace("At NCode Technologies,", "").strip()
     if not clean_sub or len(clean_sub) < 30:
         clean_sub = "We build modern web applications, high-performance mobile apps, and automated workflows engineered to grow your business."
 
@@ -377,7 +377,7 @@ def render(
 
     # High-Contrast Tracked Tagline (Pure White with subtle shadow)
     foot_font = _load_font_ss("Poppins-SemiBold.ttf", 19)
-    foot_str = "INNOVATE. AUTOMATE. ELEVATE.   •   @zentoradigital"
+    foot_str = "INNOVATE. TRANSFORM. SCALE.   •   @ncodetechnologiesinc"
     draw_tracked_text(
         draw,
         _s(W // 2) + _s(1),

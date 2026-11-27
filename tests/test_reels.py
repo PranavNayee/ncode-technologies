@@ -1,4 +1,4 @@
-"""Unit tests for Zentora Digital Instagram Reels Module."""
+"""Unit tests for NCode Technologies Instagram Reels Module."""
 import os
 import tempfile
 from pathlib import Path
@@ -70,11 +70,11 @@ def test_generate_reel_script_with_mock_llm():
         "title": "Next.js Speed Secrets",
         "headline": "Why Next.js 15 is Unstoppable ⚡",
         "caption": "Test caption value proposition.",
-        "hashtags": ["#zentoradigital", "#webdev"],
+        "hashtags": ["#ncodetechnologies", "#webdev"],
         "scenes": [
             {"kind": "hook", "narration": "Why is Next.js 15 so fast?", "visual": {"text": "Speed Secrets", "emoji": "⚡"}},
             {"kind": "stat", "narration": "It delivers sub-second load times.", "visual": {"big": "0.4s", "caption": "Global Latency"}},
-            {"kind": "cta", "narration": "Follow Zentora Digital for more.", "visual": {"text": "Follow Zentora"}}
+            {"kind": "cta", "narration": "Follow NCode Technologies for more.", "visual": {"text": "Follow NCode"}}
         ]
     }"""
     with patch("src.reels.script.call_llm", return_value=mock_json):
@@ -98,7 +98,7 @@ def test_clean_for_tts():
 
 
 def test_estimate_words():
-    text = "Zentora Digital builds smarter and scales faster"
+    text = "NCode Technologies builds smarter and scales faster"
     dur = 3.0
     words = estimate_words(text, dur)
     assert len(words) == len(text.split())
@@ -114,7 +114,7 @@ def test_synthesize_scene_audio_offline():
     with tempfile.TemporaryDirectory() as td:
         out_wav = Path(td) / "test_scene.wav"
         dur, words = synthesize_scene_audio(
-            text="Welcome to Zentora Digital automation solutions.",
+            text="Welcome to NCode Technologies automation solutions.",
             out_path=out_wav,
             offline_fallback=True,
         )
@@ -152,7 +152,7 @@ def test_drawers_render_without_error():
     draw_flow(frame, d, {"heading": "Pipeline", "steps": [{"label": "A", "emoji": "1"}, {"label": "B", "emoji": "2"}]}, t=0.5, dur=3.0)
     draw_code(frame, d, {"heading": "Code", "lines": ["const app = express();", "app.listen(3000);"]}, t=0.5, dur=3.0)
     draw_takeaway(frame, d, {"text": "Scale faster", "terms": ["AI", "Web", "Cloud"]}, t=0.5, dur=3.0)
-    draw_cta(frame, d, {"text": "DM us AUTOMATE", "brand": "ZENTORA DIGITAL"}, t=0.5, dur=3.0)
+    draw_cta(frame, d, {"text": "DM us AUTOMATE", "brand": "NCODE TECHNOLOGIES"}, t=0.5, dur=3.0)
 
     assert frame.size == (W, H)
 
@@ -179,7 +179,7 @@ def test_publish_reel_dry_run(monkeypatch):
 
     res = publish_reel(
         video_path=Path("dummy_reel.mp4"),
-        caption="Zentora Reel Caption",
+        caption="NCode Reel Caption",
         dry_run=True,
     )
     assert res["media_id"] == "DRY_RUN_REEL"
@@ -193,9 +193,9 @@ def test_create_reel_container(monkeypatch):
     with patch("src.instagram_api._api_post", mock_post):
         cid = _create_reel_container(
             user_id="user_123",
-            video_url="https://github.com/zentora/reel.mp4",
+            video_url="https://example.com/ncode/reel.mp4",
             caption="Test Caption",
-            cover_url="https://github.com/zentora/cover.jpg",
+            cover_url="https://example.com/ncode/cover.jpg",
             share_to_feed=True,
         )
         assert cid == "container_reel_999"
@@ -205,4 +205,4 @@ def test_create_reel_container(monkeypatch):
         params = args[1]
         assert params["media_type"] == "REELS"
         assert params["share_to_feed"] == "true"
-        assert params["video_url"] == "https://github.com/zentora/reel.mp4"
+        assert params["video_url"] == "https://example.com/ncode/reel.mp4"

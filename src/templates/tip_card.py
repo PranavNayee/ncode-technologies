@@ -137,7 +137,7 @@ def render(
 
     # Center brand label
     brand_font = _load_font_ss("Poppins-SemiBold.ttf", 19)
-    _draw_tracked_text(draw, _s(W // 2), _s(68), "ZENTORA DIGITAL", brand_font, "#060B18", tracking_1x=2.4, anchor="mm")
+    _draw_tracked_text(draw, _s(W // 2), _s(68), "NCODE TECHNOLOGIES", brand_font, "#060B18", tracking_1x=2.4, anchor="mm")
     draw.rectangle([_s(W // 2 - 50), _s(86), _s(W // 2 + 50), _s(90)], fill="#00E5FF")
 
     # 5. Main Headline
@@ -250,7 +250,7 @@ def render(
         draw,
         _s(W // 2),
         _s(H - 26),
-        "INNOVATE. AUTOMATE. ELEVATE.   •   @zentoradigital",
+        "INNOVATE. TRANSFORM. SCALE.   •   @ncodetechnologiesinc",
         foot_font,
         "#0C1962",
         tracking=_s(2.2),

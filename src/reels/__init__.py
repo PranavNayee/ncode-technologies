@@ -1,4 +1,4 @@
-"""Zentora Digital Instagram Reels Module.
+"""NCode Technologies Instagram Reels Module.
 
 Provides end-to-end AI script generation, voiceover audio synthesis,
 and motion-graphic video rendering for vertical Instagram Reels.

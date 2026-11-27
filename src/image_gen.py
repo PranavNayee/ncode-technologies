@@ -49,6 +49,50 @@ def _render_single(plan: ContentPlan, content: PostContent, force_ai_image: bool
     pillar = plan.pillar
     import os
 
+    # 0. Calendar Scheduled Entry (Uses Topic & Tagline directly from Excel sheet / Creative Brief)
+    if plan.calendar_entry:
+        from src.templates.social_photo_card import render as render_photo_card
+        cal = plan.calendar_entry
+        layout_val = getattr(cal, "layout", None) or getattr(content, "layout", None)
+        palette_val = getattr(cal, "palette", None) or getattr(content, "palette", "A") or "A"
+        badge_val = getattr(cal, "kicker", "") or getattr(content, "kicker", "") or (getattr(cal, "post_type", "POST") or "TECH INSIGHTS").upper().replace("_", " ")
+
+        if layout_val == "portrait_hero" and (getattr(cal, "tagline", "") or getattr(content, "headline", "")):
+            headline_val = getattr(content, "headline", "") or getattr(cal, "tagline", "")
+            topic_val = getattr(content, "hook_line", "") or getattr(content, "topic", "") or cal.topic
+            tagline_val = getattr(content, "supporting_line", "") or getattr(cal, "tagline", "")
+        else:
+            headline_val = getattr(content, "headline", "") or getattr(content, "image_headline", "") or cal.topic
+            topic_val = cal.topic or plan.topic_title
+            tagline_val = getattr(cal, "tagline", "") or getattr(content, "supporting_line", "") or content.image_subtext or ""
+
+        highlight_val = getattr(content, "highlight_word", "") or getattr(cal, "highlight", "")
+
+        logger.info(
+            "Rendering Social Photo Card with Topic: %r | Headline: %r | Layout: %r | Palette: %r",
+            topic_val, headline_val, layout_val, palette_val,
+        )
+        return render_photo_card(
+            topic=topic_val,
+            tagline=tagline_val,
+            badge=badge_val,
+            category="NCODE TECHNOLOGIES",
+            layout=layout_val,
+            target_date=getattr(plan, "date", None),
+            highlight=highlight_val,
+            points=getattr(cal, "points", []) or getattr(content, "supporting_points", []),
+            author=getattr(cal, "author", "") or "Ashish Shah",
+            author_role=getattr(cal, "author_role", "") or "Managing Director · NCode Technologies",
+            photo=getattr(cal, "photo", ""),
+            post_type=getattr(cal, "post_type", "single_image"),
+            headline=headline_val,
+            supporting_line=getattr(content, "supporting_line", "") or tagline_val,
+            palette=palette_val,
+            photo_plan=getattr(content, "photo_plan", None),
+            cta_text=getattr(content, "cta_text", "ncodetechnologies.com"),
+            kicker=badge_val,
+        )
+
     # Check if AI image generation should be attempted (Cloudflare -> HF -> Pollinations -> Template fallback)
     enable_ai = force_ai_image or os.environ.get("ENABLE_AI_IMAGE_GEN", "").lower() in ("true", "1", "yes")
     has_keys = bool(os.environ.get("CLOUDFLARE_API_TOKEN") or os.environ.get("HF_TOKEN") or os.environ.get("HUGGINGFACE_API_TOKEN"))
@@ -145,7 +189,44 @@ def _render_single(plan: ContentPlan, content: PostContent, force_ai_image: bool
 
 
 def _render_carousel(plan: ContentPlan, content: PostContent) -> list[Image.Image]:
-    """Render all carousel slides."""
+    """Render all carousel slides using the creative engine or tip cards."""
+    # Calendar scheduled carousel with custom points
+    if plan.calendar_entry and (getattr(plan.calendar_entry, "points", []) or getattr(plan.calendar_entry, "layout", "") == "carousel"):
+        from src.templates.creative_engine import render_creative_carousel_slide
+        cal = plan.calendar_entry
+        pts = cal.points or [content.image_headline, content.image_subtext]
+        topic_title = cal.topic or plan.topic_title
+        category = getattr(cal, "kicker", "") or "FULL-STACK ARCHITECTURE"
+        total = len(pts) + 1  # 1 cover slide + N points slides
+        images: list[Image.Image] = []
+
+        # Slide 1: Cover slide
+        cover_img = render_creative_carousel_slide(
+            topic=topic_title,
+            slide_headline=topic_title,
+            slide_body=cal.tagline or "Swipe across for the complete architectural breakdown.",
+            slide_idx=0,
+            total_slides=total,
+            category=category,
+        )
+        images.append(cover_img)
+
+        # Slides 2..N: Individual point slides
+        for idx, pt in enumerate(pts):
+            pt_parts = pt.split(":", 1) if ":" in pt else (pt.split("-", 1) if "-" in pt else [f"Pillar #{idx+1}", pt])
+            head = pt_parts[0].strip()
+            body = pt_parts[1].strip() if len(pt_parts) > 1 else pt
+            img = render_creative_carousel_slide(
+                topic=topic_title,
+                slide_headline=head,
+                slide_body=body,
+                slide_idx=idx + 1,
+                total_slides=total,
+                category=category,
+            )
+            images.append(img)
+        return images
+
     from src.templates.tip_card import render
 
     slides = content.slides
@@ -220,7 +301,7 @@ def _evergreen_fallback(prefix: str) -> list[Path]:
         from src.templates.stat_card import render
         img = render(
             headline="You Think, We Build",
-            subtext="Modern IT and digital solutions from Zentora Digital.",
+            subtext="Enterprise software and digital solutions from NCode Technologies.",
             show_stats=True,
         )
         path = _make_filename(f"{prefix}_fallback")
@@ -255,18 +336,24 @@ def generate_story_image(
 ) -> Path:
     """Generate and save a 9:16 vertical Instagram Story companion card. Returns JPEG path."""
     _ensure_gen_dir()
-    from src.templates.story import render_story
+    from src.templates.creative_engine import render_creative_story
 
     safe_topic = re.sub(r"[^a-zA-Z0-9_\-]", "_", plan.topic_id).strip("_")[:28] or "story"
     path = GEN_DIR / f"{target_date.isoformat()}_{safe_topic}_story_{uuid.uuid4().hex[:8]}.jpg"
 
     headline = content.image_headline or plan.topic_title
     subtext = content.image_subtext or content.hook_line
+    cal = plan.calendar_entry
+    cat_str = getattr(cal, "kicker", "") or plan.pillar.replace("_", " ").upper()
 
-    img = render_story(
-        headline=headline,
-        subtext=subtext,
-        category_label=plan.pillar.replace("_", " ").upper(),
+    img = render_creative_story(
+        topic=headline,
+        tagline=subtext,
+        badge="NEW POST ON FEED",
+        category=cat_str,
+        layout=getattr(cal, "layout", None) if cal else None,
+        target_date=target_date,
+        author=getattr(cal, "author", "") if cal else "",
     )
     _save_jpeg(img, path)
     logger.info("Saved Story companion card: %s", path.name)

@@ -659,6 +659,6 @@ def render(
     draw = ImageDraw.Draw(img)
     foot_font = load_font("Poppins-Medium.ttf", 21)
     muted = _mix(theme["ring"], theme["bg"][1], 0.30)
-    _draw_tracked(draw, CX, FOOT_LINE_Y, "INNOVATE. AUTOMATE. ELEVATE.   \u2022   @zentoradigital",
+    _draw_tracked(draw, CX, FOOT_LINE_Y, "INNOVATE. TRANSFORM. SCALE.   \u2022   @ncodetechnologiesinc",
                   foot_font, muted, 2.0)
     return img

@@ -113,9 +113,9 @@ def render_infographic(output_path: Path):
         text_x = hdr_x1 + 24
 
     # Header Titles
-    draw.text((text_x, hdr_y1 + 18), "AUTONOMOUS SOCIAL MEDIA MARKETING AGENT • ZENTORA DIGITAL", font=f_kicker, fill=CYAN)
-    draw.text((text_x, hdr_y1 + 40), "End-to-End Instagram Growth & Reach Engine", font=f_title, fill=WHITE)
-    draw.text((text_x, hdr_y1 + 80), "Real-Time Dev Signals • Dual-LLM Reasoning • 2x Supersampled Visuals • 9:16 Story Loop • Safety Guardian", font=f_sub, fill=SILVER)
+    draw.text((text_x, hdr_y1 + 18), "AUTONOMOUS SOCIAL MEDIA AGENT • NCODE TECHNOLOGIES", font=f_kicker, fill=CYAN)
+    draw.text((text_x, hdr_y1 + 40), "End-to-End Multi-Channel Social & Creative Engine", font=f_title, fill=WHITE)
+    draw.text((text_x, hdr_y1 + 80), "18-Column Excel Plan • 6 Creative Layouts • Dual-LLM • 9:16 Story Loop • Multi-Platform Dispatch", font=f_sub, fill=SILVER)
 
     # Top-right Trust & Authority Badges
     badge_x = hdr_x2 - 530
@@ -163,7 +163,7 @@ def render_infographic(output_path: Path):
                 ("Gemini 2.5 Flash", "Primary structured JSON engine"),
                 ("Groq 120B Fallback", "Sub-second failover redundancy"),
                 ("Curiosity Hooks", "Question, stat, how-to, quote"),
-                ("3-Tier Hashtags", "Niche, mid-tier & #ZentoraDigital"),
+                ("3-Tier Hashtags", "Niche, mid-tier & #NCodeTechnologies"),
             ],
             "footer": "Native JSON (4096 tok)",
         },
@@ -173,9 +173,9 @@ def render_infographic(output_path: Path):
             "title": "Visual Design Engine",
             "accent": CYAN,
             "items": [
-                ("Feed Post (4:5)", "1080 × 1350 High-res portrait JPEG"),
+                ("Feed Post (4:5)", "6 Brand Layouts (Executive, Bento, etc.)"),
                 ("Story Companion (9:16)", "1080 × 1920 Vertical interactive card"),
-                ("2x Supersampling", "Rendered at 2160 × 2700 for crispness"),
+                ("Multi-Slide Carousel", "Numbered slides with seamless branding"),
                 ("Safe Zone Guard", "Top 220px & bottom 200px clearance"),
             ],
             "footer": "Multi-Format Output",
@@ -263,13 +263,13 @@ def render_infographic(output_path: Path):
 
     # Graph Header
     draw.text((start_x + 32, bottom_y + 26), "ORGANIC EXPLORE REACH TRAJECTORY (30-DAY IMPACT)", font=f_graph_title, fill=WHITE)
-    draw.text((start_x + 32, bottom_y + 58), "Comparing Traditional Static Posts vs. Zentora Trend-Jacking + 9:16 Story Loop Engine", font=f_graph_sub, fill=SILVER)
+    draw.text((start_x + 32, bottom_y + 58), "Comparing Traditional Static Posts vs. NCode Creative Engine + 9:16 Story Loop", font=f_graph_sub, fill=SILVER)
 
     # Graph Legend
     leg_x = start_x + panel_left_w - 530
     draw.rounded_rectangle([leg_x, bottom_y + 32, leg_x + 26, bottom_y + 36], radius=2, fill=CYAN)
     draw.ellipse([leg_x + 9, bottom_y + 30, leg_x + 17, bottom_y + 38], fill=WHITE)
-    draw.text((leg_x + 34, bottom_y + 25), "Zentora AI Agent (4.8x Reach)", font=f_pill, fill=WHITE)
+    draw.text((leg_x + 34, bottom_y + 25), "NCode AI Agent (4.8x Reach)", font=f_pill, fill=WHITE)
 
     leg2_x = leg_x + 260
     draw.line([(leg2_x, bottom_y + 34), (leg2_x + 26, bottom_y + 34)], fill=RED, width=3)
@@ -389,26 +389,27 @@ def render_infographic(output_path: Path):
 
     # Pillars
     pillars = [
-        ("Web Development (Modern Full-Stack)", 30, CYAN, "Modern Responsive & High-Performance Websites"),
-        ("Custom Mobile Apps (Flutter / iOS / Android)", 25, BLUE, "Intuitive UI/UX & High User Engagement"),
-        ("Automation Solutions (Workflows & AI)", 25, EMERALD, "Streamlined Workflows & Productivity Boost"),
-        ("Digital Marketing & Brand Growth", 20, AMBER, "Result-Driven Strategies to Scale Online"),
+        ("Web & Cloud Engineering (Enterprise Stack)", 25, CYAN, "Scalable, Resilient & Modern Web Applications"),
+        ("Custom Mobile Apps (Flutter / iOS / Android)", 20, BLUE, "60 FPS Cross-Platform & Native Mobile Apps"),
+        ("AI & Automation Solutions (Autonomous Agents)", 20, EMERALD, "Enterprise Workflows, LLM Agents & RPA"),
+        ("eCommerce & Dedicated Developers", 20, AMBER, "High-Converting Stores & Vetted Global Engineers"),
+        ("Digital Marketing & Performance Growth", 15, PURPLE, "Data-Driven SEO, Funnels & Brand Authority"),
     ]
 
-    cur_py = meter_y + 45
+    cur_py = meter_y + 38
     bar_w = panel_right_w - 64
     for name, pct, col, impact in pillars:
-        draw.text((panel_right_x + 32, cur_py), name, font=get_font("Poppins-SemiBold.ttf", 15), fill=WHITE)
-        draw.text((panel_right_x + panel_right_w - 80, cur_py), f"{pct}%", font=get_font("Poppins-Bold.ttf", 15), fill=col)
+        draw.text((panel_right_x + 32, cur_py), name, font=get_font("Poppins-SemiBold.ttf", 14), fill=WHITE)
+        draw.text((panel_right_x + panel_right_w - 80, cur_py), f"{pct}%", font=get_font("Poppins-Bold.ttf", 14), fill=col)
 
-        cur_py += 24
-        draw.rounded_rectangle([panel_right_x + 32, cur_py, panel_right_x + 32 + bar_w, cur_py + 10], radius=5, fill=(22, 35, 68))
+        cur_py += 20
+        draw.rounded_rectangle([panel_right_x + 32, cur_py, panel_right_x + 32 + bar_w, cur_py + 8], radius=4, fill=(22, 35, 68))
         fill_w = int(bar_w * (pct / 100.0))
-        draw.rounded_rectangle([panel_right_x + 32, cur_py, panel_right_x + 32 + fill_w, cur_py + 10], radius=5, fill=col)
+        draw.rounded_rectangle([panel_right_x + 32, cur_py, panel_right_x + 32 + fill_w, cur_py + 8], radius=4, fill=col)
 
-        cur_py += 16
-        draw.text((panel_right_x + 32, cur_py), f"Service Focus: {impact}", font=get_font("Poppins-Regular.ttf", 12), fill=SILVER)
-        cur_py += 34
+        cur_py += 14
+        draw.text((panel_right_x + 32, cur_py), f"Service Focus: {impact}", font=get_font("Poppins-Regular.ttf", 11), fill=SILVER)
+        cur_py += 26
 
     # ==========================================
     # FOOTER BAR
@@ -417,7 +418,7 @@ def render_infographic(output_path: Path):
     draw.line([(80, footer_y), (W - 80, footer_y)], fill=MUTED_LINE, width=1)
 
     f_foot = get_font("Poppins-Regular.ttf", 14)
-    draw.text((80, footer_y + 14), "Zentora Digital • 'Innovate. Automate. Elevate.' • nayenpranav727@gmail.com • +91 8780664338 • @zentoradigital", font=f_foot, fill=SILVER)
+    draw.text((80, footer_y + 14), "NCode Technologies • 'Innovate. Transform. Scale.' • sales@ncodetechnologies.com • +91 973 737 6131 • @ncodetechnologiesinc", font=f_foot, fill=SILVER)
     draw.text((1570, footer_y + 14), "Feed: 1080×1350 (4:5) • Story: 1080×1920 (9:16) • Models: Gemini 2.5 Flash + Groq 120B • Python 3.12", font=f_foot, fill=CYAN)
 
     # Save

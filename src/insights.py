@@ -194,7 +194,7 @@ def _write_report(
     top_hours: list[int],
 ) -> None:
     lines = [
-        "# Zentora Digital — Weekly Instagram Insights",
+        "# NCode Technologies — Weekly Instagram Insights",
         f"Generated: {insights.get('last_updated', 'N/A')[:19]}",
         f"Posts analyzed: {insights.get('posts_analyzed', 0)}",
         "",

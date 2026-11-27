@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 # Canvas size (Instagram 4:5)
 W, H = 1080, 1350
 
-# Brand colours matching Zentora Digital brand identity
+# Brand colours matching NCode Technologies brand identity
 COLOR = {
     "primary":     "#060B18",  # Deep Space Obsidian Navy
     "secondary":   "#00E5FF",  # Vibrant Electric Neon Cyan

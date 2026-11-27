@@ -81,14 +81,14 @@ def render(
     # CTA arrow strip
     draw.rectangle([0, 1060, W, 1140], fill=COLOR["accent"])
     cta_font = load_font("Poppins-SemiBold.ttf", 32)
-    draw.text((W // 2, 1100), "See more at zentoradigital.com",
+    draw.text((W // 2, 1100), "See more at ncodetechnologies.com",
               font=cta_font, fill=COLOR["text_light"], anchor="mm")
 
     # Logo
     paste_logo(img, LOGO, position="bottom_center", max_width=180, padding=105)
 
     # Handle
-    draw_instagram_handle(draw, "@zentoradigital", W, H,
+    draw_instagram_handle(draw, "@ncodetechnologiesinc", W, H,
                           color="#FFFFFF", font_size=24)
 
     return img.convert("RGB")
