@@ -242,9 +242,9 @@
         </div>
 
         <!-- About Page Link -->
-        <a href="about.html" class="px-3 py-2 rounded-xl text-xs font-mono font-bold flex items-center space-x-1.5 bg-cyberPanel hover:bg-slate-800 text-slate-200 hover:text-white border border-cyberBorder hover:border-cyan-500/40 transition shadow-lg active:scale-95" title="About NCode Technologies & Leadership">
-          <i class="fa-solid fa-circle-info text-neonCyan text-xs"></i>
-          <span class="hidden sm:inline">About</span>
+        <a href="about.html" class="px-3 py-2 rounded-xl text-xs font-mono font-bold flex items-center space-x-1.5 bg-cyberPanel hover:bg-slate-800 text-slate-200 hover:text-white border border-cyberBorder hover:border-cyan-500/40 transition shadow-lg active:scale-95" title="About NCode Technologies, System Architecture & Integrations">
+          <i class="fa-solid fa-microchip text-neonCyan text-xs"></i>
+          <span class="hidden sm:inline">About & Blueprint</span>
         </a>
 
         <!-- Connection Test Button -->
@@ -545,6 +545,10 @@
           <button onclick="simulateDispatchStream()" class="px-2.5 py-1.5 rounded-xl bg-cyberPanel hover:bg-slate-800 text-neonOrange border border-neonOrange/30 text-xs font-mono transition" title="Simulate 8-Stage Pipeline Run in Terminal">
             <i class="fa-solid fa-play mr-1 text-[10px]"></i> Simulate
           </button>
+          <a href="about.html#architecture" class="px-2.5 py-1.5 rounded-xl bg-cyberPanel hover:bg-slate-800 text-slate-300 hover:text-neonCyan border border-cyberBorder text-xs font-mono transition flex items-center space-x-1" title="View Full System Architecture & Integrations Blueprint">
+            <i class="fa-solid fa-diagram-project text-[10px] text-neonCyan"></i>
+            <span class="hidden sm:inline">Blueprint</span>
+          </a>
           <button onclick="copyTerminalLogs()" class="p-1.5 px-2.5 rounded-xl bg-cyberPanel hover:bg-slate-800 text-slate-300 text-xs font-mono border border-cyberBorder transition" title="Copy Terminal Output">
             <i class="fa-regular fa-copy"></i>
           </button>
@@ -956,6 +960,34 @@
       </form>
     </div>
   </div>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-cyberBorder/60 bg-cyberDark/90 py-6 px-4 font-mono text-xs text-slate-400 mt-12">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+      <div>
+        <span class="text-white font-bold">&copy; 2026 NCode Technologies, Inc.</span>
+        <span class="mx-2">&middot;</span>
+        <span>Quantum OS &middot; ISO 9001:2015</span>
+        <span class="mx-2 hidden sm:inline">&middot;</span>
+        <span class="hidden sm:inline">Transforming Ideas into Digital Realities</span>
+      </div>
+      <div class="flex items-center space-x-4">
+        <a href="about.html" class="text-neonCyan hover:underline flex items-center space-x-1">
+          <i class="fa-solid fa-circle-info text-xs"></i>
+          <span>About Company</span>
+        </a>
+        <a href="about.html#architecture" class="text-neonEmerald hover:underline flex items-center space-x-1">
+          <i class="fa-solid fa-microchip text-xs"></i>
+          <span>System Architecture</span>
+        </a>
+        <a href="about.html#integrations" class="text-neonOrange hover:underline flex items-center space-x-1">
+          <i class="fa-solid fa-puzzle-piece text-xs"></i>
+          <span>Integrations</span>
+        </a>
+        <a href="https://www.ncodetechnologies.com" target="_blank" class="text-slate-300 hover:text-white">ncodetechnologies.com</a>
+      </div>
+    </div>
+  </footer>
 
   <!-- JAVASCRIPT QUANTUM ENGINE -->
   <script>
