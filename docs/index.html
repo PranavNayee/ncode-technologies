@@ -791,8 +791,17 @@
       </div>
 
       <p class="text-xs text-slate-300 mt-3 leading-relaxed">
-        To trigger social posts and dry-run previews directly from your phone with <strong class="text-ncodeOrange">zero redirection</strong>, paste your GitHub PAT token once:
+        To trigger live social posts and dry-run previews directly from your phone with <strong class="text-ncodeOrange">zero redirection</strong>, paste your GitHub Personal Access Token once:
       </p>
+
+      <div class="mt-3 p-3 rounded-xl bg-cyan-950/40 border border-cyan-500/30 text-xs">
+        <p class="text-cyan-200 font-medium">Need a token?</p>
+        <a href="https://github.com/settings/tokens/new?scopes=repo,workflow&description=NCode%20Dashboard%20Trigger" target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex items-center space-x-1.5 text-cyan-400 hover:text-cyan-300 font-mono text-[11px] underline">
+          <span>Click here to generate token (pre-configured)</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+        </a>
+        <p class="text-[10px] text-slate-400 mt-1">Requires <code class="text-ncodeOrange">workflow</code> and <code class="text-ncodeOrange">repo</code> scopes.</p>
+      </div>
 
       <div class="mt-4">
         <div class="flex items-center justify-between mb-1">
@@ -1641,11 +1650,21 @@
       } catch (err) {}
 
       // Fallback to GitHub dispatch if on GitHub Pages
-      const pat = localStorage.getItem('gh_pat');
+      const pat = (localStorage.getItem('gh_pat') || '').trim();
       if (!pat) {
         openTokenModal();
         return;
       }
+
+      // Map payload into exact workflow_dispatch inputs recognized by post.yml
+      const cleanInputs = {
+        dry_run: actionName === 'dry_run' || payload.dry_run === true || payload.dry_run === 'true',
+        reel: actionName === 'reel' || payload.reel === true || payload.reel === 'true',
+        ai_image: payload.ai_image === true || payload.ai_image === 'true',
+        approve: payload.approve === true || payload.approve === 'true',
+        date_override: String(payload.date || payload.date_override || '').trim(),
+        force_topic: String(payload.force_topic || '').trim()
+      };
 
       try {
         const res = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/post.yml/dispatches`, {
@@ -1655,17 +1674,27 @@
             'Accept': 'application/vnd.github.v3+json',
             'Content-Type': 'application/json'
           },
-          body: JSON.stringify({ ref: 'main', inputs: payload })
+          body: JSON.stringify({ ref: 'main', inputs: cleanInputs })
         });
 
         if (res.ok || res.status === 204) {
           showToast("GitHub Actions pipeline triggered successfully!");
           setTimeout(loadLiveRuns, 3000);
         } else {
-          showToast("Failed to dispatch workflow. Verify your GitHub Token.", true);
+          const errData = await res.json().catch(() => ({}));
+          let errMsg = errData.message;
+          if (res.status === 401) errMsg = "Invalid or expired GitHub Token";
+          else if (res.status === 403) errMsg = "Token missing 'workflow' scope";
+          else if (res.status === 404) errMsg = "Repository or workflow not found";
+          else if (!errMsg) errMsg = `HTTP ${res.status}`;
+
+          showToast(`Dispatch failed: ${errMsg}`, true);
+          if (res.status === 401 || res.status === 403) {
+            setTimeout(openTokenModal, 1500);
+          }
         }
       } catch (e) {
-        showToast("Network error triggering workflow.", true);
+        showToast("Network error connecting to GitHub API.", true);
       }
     }
 

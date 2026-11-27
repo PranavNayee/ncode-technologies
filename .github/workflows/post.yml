@@ -30,6 +30,14 @@ on:
         description: "Publish the pending post (approval_mode only)"
         type: boolean
         default: false
+      post_now:
+        description: "Trigger immediate post"
+        type: boolean
+        default: false
+      force_new:
+        description: "Force generate new"
+        type: boolean
+        default: false
 
 concurrency:
   group: instagram-post
