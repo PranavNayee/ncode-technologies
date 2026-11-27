@@ -13,23 +13,12 @@ if csv_path.exists():
         reader = csv.DictReader(f)
         for r in reader:
             d_str = r.get("Date", "").strip()
-            # Map generated visual if available
-            img_url = ""
-            slug_candidates = {
-                "2026-11-09": "assets/generated/nov_09_to_19/2026-11-09_saal_mubarak_fresh_set_of_books.jpg",
-                "2026-11-10": "assets/generated/nov_09_to_19/2026-11-10_your_app_doesnt_need_50_features.jpg",
-                "2026-11-11": "assets/generated/nov_09_to_19/2026-11-11_the_plan_was_perfect_project_struggled.jpg",
-                "2026-11-12": "assets/generated/nov_09_to_19/2026-11-12_a_website_shows_a_web_app_does.jpg",
-                "2026-11-13": "assets/generated/nov_09_to_19/2026-11-13_smaller_first_step_not_more_motivation.jpg",
-                "2026-11-14": "assets/generated/nov_09_to_19/2026-11-14_let_ai_draft_let_humans_decide.jpg",
-                "2026-11-15": "assets/generated/nov_09_to_19/2026-11-15_sunday_question_what_did_you_finish.jpg",
-                "2026-11-16": "assets/generated/nov_09_to_19/2026-11-16_product_page_5_seconds_3_questions.jpg",
-                "2026-11-17": "assets/generated/nov_09_to_19/2026-11-17_first_30_seconds_decide_app_deleted.jpg",
-                "2026-11-18": "assets/generated/nov_09_to_19/2026-11-18_three_tasks_ai_can_take_off_plate.jpg",
-                "2026-11-19": "assets/generated/nov_09_to_19/2026-11-19_five_words_before_project_delays.jpg",
-            }
-            if d_str in slug_candidates:
-                img_url = slug_candidates[d_str]
+            # Map generated visual directly from calendar Image_Paths
+            img_url = r.get("Image_Paths", "").strip()
+            if not img_url:
+                cands = list((ROOT / "docs" / "assets" / "generated" / "nov_all").glob(f"{d_str}_*.jpg"))
+                if cands:
+                    img_url = f"assets/generated/nov_all/{cands[0].name}"
 
             clean_entry = {
                 "date": d_str,
@@ -271,6 +260,13 @@ html_content = f"""<!DOCTYPE html>
       <!-- Center / Right Telemetry Strip & Quick Controls -->
       <div class="flex items-center space-x-2.5 sm:space-x-3.5">
         
+        <!-- Live System Date Pill -->
+        <div class="hidden sm:flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-cyberPanel/90 border border-cyberBorder text-xs font-mono">
+          <i class="fa-regular fa-calendar-days text-neonCyan"></i>
+          <span class="text-slate-400">DATE:</span>
+          <span id="headerLiveDate" class="font-bold text-white tracking-wide">Friday, 27 Nov 2026</span>
+        </div>
+
         <!-- Live Audio-Visualizer Pulsing EQ & Telemetry Clock -->
         <div class="hidden lg:flex items-center space-x-3 px-3.5 py-1.5 rounded-xl bg-cyberPanel/90 border border-cyberBorder text-xs font-mono">
           <!-- Audio visualizer bars -->
@@ -408,9 +404,19 @@ html_content = f"""<!DOCTYPE html>
             <!-- Optional Scanlines Filter -->
             <div id="scanlineFilter" class="absolute inset-0 scanlines-overlay z-20 pointer-events-none opacity-40"></div>
 
+            <!-- Phone Top Status Bar (Lockscreen Date & Network) -->
+            <div class="absolute top-2.5 left-0 right-0 px-6 flex justify-between items-center text-[9px] font-mono font-bold text-slate-300 z-30 pointer-events-none">
+              <span class="text-white">09:30 AM</span>
+              <span class="text-neonCyan flex items-center space-x-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-neonEmerald mr-1"></span>
+                <span>Fri, Nov 27, 2026</span>
+              </span>
+              <span class="text-slate-400"><i class="fa-solid fa-wifi mr-1"></i><i class="fa-solid fa-battery-full"></i></span>
+            </div>
+
             <!-- Media Preview Layer -->
             <div class="w-full h-full rounded-[2.1rem] overflow-hidden bg-black relative flex items-center justify-center cursor-pointer" onclick="openHeroModal()">
-              <img id="heroImagePlayer" src="assets/generated/nov_09_to_19/2026-11-09_saal_mubarak_fresh_set_of_books.jpg" alt="Active Creative Post" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+              <img id="heroImagePlayer" src="assets/generated/nov_all/2026-11-27_clarity_beats_volume.jpg" alt="Active Creative Post" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
               
               <!-- Hover Overlay with Expand & Zoom -->
               <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20">
@@ -419,10 +425,10 @@ html_content = f"""<!DOCTYPE html>
                 </div>
               </div>
 
-              <!-- Top Left Floating HUD Tag -->
-              <div class="absolute top-6 left-3 bg-black/80 backdrop-blur-md text-neonCyan text-[9px] font-mono font-bold px-2.5 py-0.5 rounded-full flex items-center space-x-1 border border-cyan-500/40 z-20">
-                <span class="w-1.5 h-1.5 rounded-full bg-neonCyan animate-ping"></span>
-                <span id="heroBadgeLayout">EDITORIAL MANIFESTO</span>
+              <!-- Top Left Floating HUD Tag with Live Date -->
+              <div class="absolute top-7 left-3 bg-black/85 backdrop-blur-md text-neonEmerald text-[9px] font-mono font-bold px-2.5 py-0.5 rounded-full flex items-center space-x-1 border border-emerald-500/40 z-20 shadow-lg">
+                <span class="w-1.5 h-1.5 rounded-full bg-neonEmerald animate-ping"></span>
+                <span id="heroBadgeLayout">LATEST POSTED &middot; NOV 27, 2026</span>
               </div>
             </div>
           </div>
@@ -438,41 +444,58 @@ html_content = f"""<!DOCTYPE html>
               <span class="text-neonCyan">100% Vector 2x Supersampled</span>
             </div>
             <div class="flex flex-wrap gap-1.5 text-xs font-mono">
-              <button onclick="loadArchetype('editorial_bold')" class="px-2.5 py-1 rounded-lg bg-neonOrange/20 text-neonOrange border border-neonOrange/40 font-bold transition hover:scale-105 active:scale-95 archetype-btn" data-archetype="editorial_bold">
-                Editorial Bold (Nov 09)
+              <button onclick="loadArchetype('nov27_clarity')" class="px-2.5 py-1 rounded-lg bg-neonEmerald/20 text-neonEmerald border border-neonEmerald/40 font-bold transition hover:scale-105 active:scale-95 archetype-btn" data-archetype="nov27_clarity">
+                ● Today (Nov 27)
               </button>
-              <button onclick="loadArchetype('minimal_luxury')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-bold transition hover:scale-105 active:scale-95 archetype-btn" data-archetype="minimal_luxury">
-                Minimal Luxury (Nov 10)
+              <button onclick="loadArchetype('nov25_blackfriday')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-bold transition hover:scale-105 active:scale-95 archetype-btn" data-archetype="nov25_blackfriday">
+                eCommerce (Nov 25)
               </button>
-              <button onclick="loadArchetype('bento_grid')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-bold transition hover:scale-105 active:scale-95 archetype-btn" data-archetype="bento_grid">
-                Bento Grid (Nov 12)
+              <button onclick="loadArchetype('nov14_ai_draft')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-bold transition hover:scale-105 active:scale-95 archetype-btn" data-archetype="nov14_ai_draft">
+                AI & SaaS (Nov 14)
               </button>
-              <button onclick="loadArchetype('stat_spotlight')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-bold transition hover:scale-105 active:scale-95 archetype-btn" data-archetype="stat_spotlight">
-                Stat Spotlight (Nov 14)
+              <button onclick="loadArchetype('nov12_webapp')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-bold transition hover:scale-105 active:scale-95 archetype-btn" data-archetype="nov12_webapp">
+                Web App (Nov 12)
               </button>
-              <button onclick="loadArchetype('tech_blueprint')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-bold transition hover:scale-105 active:scale-95 archetype-btn" data-archetype="tech_blueprint">
-                Tech Blueprint (Nov 16)
+              <button onclick="loadArchetype('nov10_mobile')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-bold transition hover:scale-105 active:scale-95 archetype-btn" data-archetype="nov10_mobile">
+                Mobile (Nov 10)
+              </button>
+              <button onclick="loadArchetype('nov09_saal')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-bold transition hover:scale-105 active:scale-95 archetype-btn" data-archetype="nov09_saal">
+                Leadership (Nov 09)
               </button>
             </div>
           </div>
 
-          <!-- Post Header -->
-          <div class="pt-2">
+          <!-- Post Header with Prominent Date Badge -->
+          <div class="pt-1 space-y-2.5">
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-neonEmerald/10 border border-neonEmerald/30 text-xs font-mono">
+              <div class="flex items-center space-x-2">
+                <i class="fa-regular fa-calendar-check text-neonEmerald text-sm"></i>
+                <div>
+                  <span class="text-[10px] text-slate-400 uppercase tracking-wider block">Post Schedule Date:</span>
+                  <span id="heroPostDate" class="font-bold text-neonEmerald">Friday, November 27, 2026 &middot; 09:30 AM IST</span>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-mono">
+                ● TODAY (LATEST)
+              </span>
+            </div>
+
             <div class="flex items-center space-x-2">
               <span id="heroKicker" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-neonOrange/15 text-neonOrange border border-neonOrange/30">
-                LEADERSHIP SERIES
+                💡 THOUGHTFUL &middot; LEADERSHIP
               </span>
-              <span id="heroPostDate" class="text-xs font-mono text-slate-400">Scheduled: Nov 09, 2026</span>
+              <span class="text-xs font-mono text-slate-400">Published to Instagram Feed</span>
             </div>
-            <h2 id="heroPostTitle" class="text-xl sm:text-2xl font-black text-white tracking-tight mt-1.5 leading-snug">
-              Saal Mubarak: A fresh set of books, a clean slate.
+
+            <h2 id="heroPostTitle" class="text-xl sm:text-2xl font-black text-white tracking-tight leading-snug">
+              Everyone is shouting this week. Try speaking clearly.
             </h2>
           </div>
 
           <!-- Caption Box -->
           <div class="relative p-3.5 sm:p-4 rounded-2xl bg-cyberDark/90 border border-white/10 font-sans text-xs text-slate-300 leading-relaxed group">
             <p id="heroPostCaption" class="line-clamp-3 sm:line-clamp-4">
-              Saal Mubarak! 🙏 In Gujarat, the new year begins with fresh account books. The old ones are closed. A clean page is opened. Leaders can borrow this: Open one fresh page for your team this week — one thing we'll stop, one thing we'll start, one thing we'll keep.
+              Everyone is shouting this week. Sale. Offer. Last chance. Final hours. When every voice is loud, the clear one stands out. Say what you do. Say who it's for. Say it simply. Clarity beats volume. In marketing, in leadership, in life. Happy Friday. 🙏
             </p>
             <button onclick="copyHeroCaption()" class="absolute top-2.5 right-2.5 px-2 py-1 rounded-lg bg-cyberPanel hover:bg-slate-800 text-[10px] font-mono text-neonCyan border border-cyan-500/30 transition flex items-center space-x-1 shadow">
               <i class="fa-regular fa-copy text-[10px]"></i>
@@ -510,7 +533,7 @@ html_content = f"""<!DOCTYPE html>
               <i class="fa-brands fa-instagram text-sm"></i>
               <span>Open on Instagram</span>
             </a>
-            <a id="heroDownloadLink" href="assets/generated/nov_09_to_19/2026-11-09_saal_mubarak_fresh_set_of_books.jpg" download="2026-11-09_saal_mubarak_fresh_set_of_books.jpg" target="_blank" class="px-4 py-2.5 rounded-xl font-mono font-bold text-xs bg-cyberPanel hover:bg-slate-800 text-slate-200 border border-cyberBorder transition flex items-center space-x-2 active:scale-95">
+            <a id="heroDownloadLink" href="assets/generated/nov_all/2026-11-27_clarity_beats_volume.jpg" download="2026-11-27_clarity_beats_volume.jpg" target="_blank" class="px-4 py-2.5 rounded-xl font-mono font-bold text-xs bg-cyberPanel hover:bg-slate-800 text-slate-200 border border-cyberBorder transition flex items-center space-x-2 active:scale-95">
               <i class="fa-solid fa-download text-sm text-neonCyan"></i>
               <span>Download High-Res</span>
             </a>
@@ -983,50 +1006,59 @@ html_content = f"""<!DOCTYPE html>
 
     // Archetype Image Mapping
     const ARCHETYPE_MAP = {{
-      'editorial_bold': {{
-        date: '2026-11-09',
-        title: 'Saal Mubarak: A fresh set of books, a clean slate.',
-        img: 'assets/generated/nov_09_to_19/2026-11-09_saal_mubarak_fresh_set_of_books.jpg',
-        kicker: 'LEADERSHIP SERIES',
-        archetype: 'Editorial Bold',
-        badge: 'EDITORIAL MANIFESTO',
-        caption: "Saal Mubarak! 🙏 In Gujarat, the new year begins with fresh account books. The old ones are closed. A clean page is opened. Leaders can borrow this: Open one fresh page for your team this week — one thing we'll stop, one thing we'll start, one thing we'll keep."
+      'nov27_clarity': {{
+        date: '2026-11-27',
+        title: 'Everyone is shouting this week. Try speaking clearly.',
+        img: 'assets/generated/nov_all/2026-11-27_clarity_beats_volume.jpg',
+        kicker: '💡 THOUGHTFUL &middot; LEADERSHIP',
+        archetype: 'Corporate White Hero',
+        badge: 'LATEST POSTED &middot; NOV 27, 2026',
+        caption: "Everyone is shouting this week. Sale. Offer. Last chance. Final hours. When every voice is loud, the clear one stands out. Say what you do. Say who it's for. Say it simply. Clarity beats volume. In marketing, in leadership, in life. Happy Friday. 🙏"
       }},
-      'minimal_luxury': {{
-        date: '2026-11-10',
-        title: "Your app doesn't need 50 features. It needs 5 that never break.",
-        img: 'assets/generated/nov_09_to_19/2026-11-10_your_app_doesnt_need_50_features.jpg',
-        kicker: 'APP ARCHITECTURE',
-        archetype: 'Minimal Luxury',
-        badge: 'MINIMAL LUXURY',
-        caption: "A client came to us with an 80-page PRD. By week 4, user interviews showed 60% of those features would never be touched. Cut the bloat early. Ship the core with excellence, then listen."
+      'nov25_blackfriday': {{
+        date: '2026-11-25',
+        title: 'Black Friday: The 5-minute checklist before launch.',
+        img: 'assets/generated/nov_all/2026-11-25_black_friday_the_5_minute_checklist.jpg',
+        kicker: '🛒 ECOMMERCE &middot; RELIABILITY',
+        archetype: 'Corporate White Hero',
+        badge: 'CHECKLIST MATRIX',
+        caption: "Black Friday is two days away. Audit mobile checkout, verify server and DB caching, and test real payment gateway fallbacks before peak festive traffic."
       }},
-      'bento_grid': {{
-        date: '2026-11-12',
-        title: 'A website shows. A web app does.',
-        img: 'assets/generated/nov_09_to_19/2026-11-12_a_website_shows_a_web_app_does.jpg',
-        kicker: 'ENGINEERING',
-        archetype: 'Bento Grid',
-        badge: 'BENTO MATRIX GRID',
-        caption: "A website is a digital brochure. A web application is an engine that runs your business while you sleep. Knowing the difference saves months and millions. At NCode Technologies, we engineer both with purpose."
-      }},
-      'stat_spotlight': {{
+      'nov14_ai_draft': {{
         date: '2026-11-14',
         title: 'Let AI draft. Let humans decide.',
-        img: 'assets/generated/nov_09_to_19/2026-11-14_let_ai_draft_let_humans_decide.jpg',
-        kicker: 'AI TRANSFORMATION',
-        archetype: 'Stat Spotlight',
-        badge: 'METRIC SPOTLIGHT',
-        caption: "AI doesn't replace software engineers; it supercharges them. Our teams leverage generative code synthesis for boilerplate scaffolding, while human architects govern system topology, security boundaries, and edge cases."
+        img: 'assets/generated/nov_all/2026-11-14_let_ai_draft_let_humans_decide.jpg',
+        kicker: '🤖 SAAS & AI &middot; GOVERNANCE',
+        archetype: 'Corporate White Hero',
+        badge: 'AI GOVERNANCE',
+        caption: "Computational speed without human judgment is unmanaged enterprise liability. Combine generative AI speed with senior human accountability."
       }},
-      'tech_blueprint': {{
-        date: '2026-11-16',
-        title: 'A product page has 5 seconds. 3 questions it must answer.',
-        img: 'assets/generated/nov_09_to_19/2026-11-16_product_page_5_seconds_3_questions.jpg',
-        kicker: 'CONVERSION UX',
-        archetype: 'Tech Blueprint',
-        badge: 'TECH BLUEPRINT HUD',
-        caption: "1. What is this? 2. Why should I care? 3. What do I do next? If your hero section requires scrolling to answer any of these three, 68% of visitors leave. High conversion is engineering clarity, not visual noise."
+      'nov12_webapp': {{
+        date: '2026-11-12',
+        title: 'A website shows. A web app does.',
+        img: 'assets/generated/nov_all/2026-11-12_a_website_shows_a_web_app_does.jpg',
+        kicker: '🌐 CUSTOM WEB APP &middot; STRATEGY',
+        archetype: 'Corporate White Hero',
+        badge: 'SYSTEM COMPARISON',
+        caption: "A website is a digital brochure. A web application is an engine that executes business value while you sleep. Know the difference before building."
+      }},
+      'nov10_mobile': {{
+        date: '2026-11-10',
+        title: "Your app doesn't need 50 features. It needs one reason to open.",
+        img: 'assets/generated/nov_all/2026-11-10_your_app_doesn_t_need_50_features.jpg',
+        kicker: '📱 MOBILE APP &middot; ARCHITECTURE',
+        archetype: 'Corporate White Hero',
+        badge: 'APP ARCHITECTURE',
+        caption: "Solve one problem with excellence. Extra screens dilute the core workflow and create customer support friction. Value beats feature bloat."
+      }},
+      'nov09_saal': {{
+        date: '2026-11-09',
+        title: 'Saal Mubarak: A fresh set of books, a clean slate.',
+        img: 'assets/generated/nov_all/2026-11-09_saal_mubarak_a_fresh_set_of_books.jpg',
+        kicker: '🏆 LEADERSHIP &middot; NEW YEAR',
+        archetype: 'Corporate White Hero',
+        badge: 'LEADERSHIP MANIFESTO',
+        caption: "Saal Mubarak! In Gujarat, the new year starts by closing old accounts and opening a clean page. Close the old loops. Open a clean page. Deliver excellence."
       }}
     }};
 
@@ -1544,8 +1576,12 @@ html_content = f"""<!DOCTYPE html>
         const imgThumb = hasImg ? p.image_url : (window.location.origin.includes('localhost') ? `/api/preview_creative?date=${{p.date}}` : 'assets/logo.png');
         const kickerText = (p.kicker || 'TECH INSIGHTS').toUpperCase();
 
+        const isToday = (p.date === '2026-11-27');
+        const cardRing = isToday ? 'ring-2 ring-neonEmerald shadow-2xl shadow-emerald-950/70 border-neonEmerald/80' : '';
+        const todayTag = isToday ? '<div class="absolute top-2.5 right-2.5 bg-neonEmerald text-black font-extrabold text-[9px] font-mono px-2.5 py-0.5 rounded-full shadow-lg shadow-emerald-500/50 flex items-center space-x-1 animate-pulse"><span class="w-1.5 h-1.5 rounded-full bg-black"></span><span>TODAY</span></div>' : `<div class="absolute top-2.5 right-2.5 bg-black/80 backdrop-blur-md text-slate-300 text-[9px] font-mono px-2 py-0.5 rounded-full border border-white/10">${{p.date}}</div>`;
+
         return `
-          <div class="cyber-card rounded-2xl overflow-hidden flex flex-col group shadow-lg">
+          <div class="cyber-card rounded-2xl overflow-hidden flex flex-col group shadow-lg ${{cardRing}}">
             
             <div class="relative aspect-[1080/1350] bg-black overflow-hidden cursor-pointer" onclick="openMediaModal(${{globalIdx}})">
               <img src="${{imgThumb}}" alt="${{p.topic}}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" onerror="this.src='assets/logo.png'">
@@ -1555,9 +1591,7 @@ html_content = f"""<!DOCTYPE html>
                 ${{p.layout || 'PORTRAIT'}}
               </div>
 
-              <div class="absolute top-2.5 right-2.5 bg-black/80 backdrop-blur-md text-slate-300 text-[9px] font-mono px-2 py-0.5 rounded-full border border-white/10">
-                ${{p.date}}
-              </div>
+              ${{todayTag}}
 
               <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40 backdrop-blur-[1px]">
                 <div class="w-12 h-12 rounded-full bg-neonCyan text-black flex items-center justify-center text-lg shadow-2xl transform scale-90 group-hover:scale-105 transition duration-300 font-bold">
@@ -1621,7 +1655,8 @@ html_content = f"""<!DOCTYPE html>
     }}
 
     function openHeroModal() {{
-      openMediaModal(8); // Nov 09 post
+      const nov27Idx = allCalendarData.findIndex(p => p.date === '2026-11-27');
+      openMediaModal(nov27Idx >= 0 ? nov27Idx : 26);
     }}
 
     function copyHeroCaption() {{

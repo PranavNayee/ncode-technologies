@@ -275,7 +275,7 @@ def _render_executive_quote(
     optional speaker photo, and circular NCode emblem.
     """
     sw, sh = W * SS, H * SS
-    canvas = Image.new("RGBA", (sw, sh), (10, 15, 31, 255))  # Deep NCode Obsidian #0A0F1F
+    canvas = Image.new("RGBA", (sw, sh), (255, 255, 255, 255))  # Corporate White
 
     draw = ImageDraw.Draw(canvas)
     margin_x = _s(64)
@@ -315,9 +315,9 @@ def _render_executive_quote(
 
     if not photo_placed:
         # Subtle ambient spotlight for text readability
-        glow = _glow_disc(_s(1100), "#FF5440", alpha=35, power=2.4)
+        glow = _glow_disc(_s(1100), "#FF5440", alpha=14, power=2.8)
         canvas.alpha_composite(glow, (sw - _s(800), _s(-200)))
-        glow_blue = _glow_disc(_s(1000), "#2B6CB0", alpha=30, power=2.2)
+        glow_blue = _glow_disc(_s(1000), "#0084FF", alpha=12, power=2.6)
         canvas.alpha_composite(glow_blue, (_s(-300), _s(300)))
 
     # Re-obtain draw after compositing
@@ -335,12 +335,15 @@ def _render_executive_quote(
     # Kicker text
     f_kicker = _load_font_ss("DMSans-Variable.ttf", 15)
     kicker_str = (kicker or "INDUSTRY EXPERIENCE · 20+ YEARS IN IT").upper()
-    draw_tracked_text(draw, dot_cx + _s(18), dot_cy, kicker_str, f_kicker, "#CBD5E1", tracking=_s(2.5), anchor="lm")
+    draw_tracked_text(draw, dot_cx + _s(18), dot_cy, kicker_str, f_kicker, "#475569", tracking=_s(2.5), anchor="lm")
+
+    # Top Right: Official NCode Logo
+    _paste_logo(canvas, sw - margin_x - _s(220), top_y - _s(4), _s(220), max_h=_s(54), light_bg=True)
 
     # 3. Golden Amber Quotation Mark
     quote_y = int(sh * 0.54) if photo_placed else _s(340)
     f_quote = _load_font_ss("DMSerifDisplay-Regular.ttf", 76)
-    draw.text((margin_x, quote_y), "“", font=f_quote, fill="#FFB020", anchor="lt")
+    draw.text((margin_x, quote_y), "“", font=f_quote, fill="#EA4235", anchor="lt")
 
     # 4. Main Headline in DM Serif Display
     hl_y = quote_y + _s(70)
@@ -362,7 +365,7 @@ def _render_executive_quote(
     for w_item in words:
         is_hl = bool(highlight_word and (highlight_word.lower() in w_item.lower()))
         f_use = f_serif_it if is_hl else f_serif_reg
-        col_use = "#FF5440" if is_hl else "#FFFFFF"
+        col_use = "#EA4235" if is_hl else "#0C1962"
 
         w_len = draw.textlength(w_item + " ", font=f_use)
         if cur_x + w_len > margin_x + content_w and cur_x > margin_x:
@@ -386,7 +389,7 @@ def _render_executive_quote(
         f_tag = _load_font_ss("DMSans-Variable.ttf", 22)
         tag_lines = _wrap_text(draw, tagline.strip(), f_tag, content_w)
         for t_ln in tag_lines[:3]:
-            draw.text((margin_x, hl_y), t_ln, font=f_tag, fill="#E2E8F0")
+            draw.text((margin_x, hl_y), t_ln, font=f_tag, fill="#475569")
             hl_y += _s(34)
 
     # If no photo was placed, render structured executive reflections to fill canvas beautifully
@@ -408,16 +411,16 @@ def _render_executive_quote(
         for p_idx, pt in enumerate(raw_pts[:3], start=1):
             t_str, _ = _parse_point_item(pt)
             p_box_h = _s(62)
-            draw.rounded_rectangle([margin_x, hl_y, margin_x + content_w, hl_y + p_box_h], radius=_s(12), fill=_rgba("#0E1A34", 190), outline=_rgba("#FFB020", 90), width=_s(1))
-            draw.text((margin_x + _s(24), hl_y + p_box_h // 2), f"0{p_idx}", font=f_pt_num, fill="#FFB020", anchor="lm")
+            draw.rounded_rectangle([margin_x, hl_y, margin_x + content_w, hl_y + p_box_h], radius=_s(14), fill=(248, 250, 252, 255), outline=(226, 232, 240, 255), width=_s(1.5))
+            draw.text((margin_x + _s(24), hl_y + p_box_h // 2), f"0{p_idx}", font=f_pt_num, fill="#EA4235", anchor="lm")
             p_lines = _wrap_text(draw, t_str, f_pt_txt, content_w - _s(70))
-            draw.text((margin_x + _s(60), hl_y + p_box_h // 2), p_lines[0] if p_lines else t_str, font=f_pt_txt, fill="#FFFFFF", anchor="lm")
+            draw.text((margin_x + _s(64), hl_y + p_box_h // 2), p_lines[0] if p_lines else t_str, font=f_pt_txt, fill="#1E293B", anchor="lm")
             hl_y += p_box_h + _s(12)
 
     # 6. Bottom Author & Logo Section
     bot_y = sh - _s(160)
     # Hairline divider
-    draw.line([(margin_x, bot_y - _s(24)), (sw - margin_x, bot_y - _s(24))], fill=_rgba("#1E293B", 180), width=_s(1.5))
+    draw.line([(margin_x, bot_y - _s(24)), (sw - margin_x, bot_y - _s(24))], fill=(226, 232, 240, 255), width=_s(1.5))
 
     # Author Name & Role
     author_name = author or "Ashish Shah"
@@ -425,14 +428,22 @@ def _render_executive_quote(
 
     f_auth = _load_font_ss("DMSans-Variable.ttf", 24)
     f_role = _load_font_ss("DMSans-Variable.ttf", 16)
-    draw.text((margin_x, bot_y + _s(6)), author_name, font=f_auth, fill="#FFFFFF")
-    draw.text((margin_x, bot_y + _s(42)), author_title, font=f_role, fill="#94A3B8")
+    draw.text((margin_x, bot_y + _s(6)), author_name, font=f_auth, fill="#0C1962")
+    draw.text((margin_x, bot_y + _s(42)), author_title, font=f_role, fill="#64748B")
 
-    # Right: Circular NCode Emblem Logo
-    logo_w = _s(96)
-    logo_x = sw - margin_x - logo_w
-    logo_y = bot_y - _s(4)
-    _paste_logo(canvas, logo_x, logo_y, logo_w)
+    # Right: Circular NCode Emblem Logo or Verified Badge
+    emblem_path = ROOT / "assets" / "ncode_emblem.png"
+    if not emblem_path.exists():
+        emblem_path = ROOT / "assets" / "logo.png"
+    if emblem_path.exists():
+        try:
+            with Image.open(emblem_path) as eimg:
+                e_res = eimg.convert("RGBA").resize((_s(64), _s(64)), Image.Resampling.LANCZOS)
+                canvas.alpha_composite(e_res, (sw - margin_x - _s(64), bot_y - _s(4)))
+        except Exception:
+            _paste_logo(canvas, sw - margin_x - _s(120), bot_y - _s(4), _s(120))
+    else:
+        _paste_logo(canvas, sw - margin_x - _s(140), bot_y - _s(4), _s(140))
 
     return canvas.resize((W, H), Image.Resampling.LANCZOS).convert("RGB")
 
@@ -477,13 +488,13 @@ def _render_bento_grid(
 ) -> Image.Image:
     """Layout 2: Glassmorphism Bento Architecture Card with Cyber Glows & Multi-Tile Stack."""
     sw, sh = W * SS, H * SS
-    canvas = _vgrad(sw, sh, ["#0A0F1F", "#0E152D", "#070B18"]).convert("RGBA")
+    canvas = _vgrad(sw, sh, ["#FFFFFF", "#F8FAFC", "#F1F5F9"]).convert("RGBA")
 
     # Ambient Ethereal Glow Blooms
-    glow_cyan = _glow_disc(_s(850), "#00E5FF", alpha=55)
+    glow_cyan = _glow_disc(_s(850), "#00E5FF", alpha=18)
     canvas.alpha_composite(glow_cyan, (_s(-200), _s(-200)))
 
-    glow_coral = _glow_disc(_s(950), "#FF5440", alpha=45)
+    glow_coral = _glow_disc(_s(950), "#FF5440", alpha=14)
     canvas.alpha_composite(glow_coral, (sw - _s(750), sh - _s(800)))
 
     glow_blue = _glow_disc(_s(650), "#2B6CB0", alpha=35)
@@ -497,7 +508,7 @@ def _render_bento_grid(
 
     # 1. Real NCode Logo
     logo_w = _s(200)
-    if not _paste_logo(canvas, margin_x, top_y, logo_w, max_h=_s(54), light_bg=False):
+    if not _paste_logo(canvas, margin_x, top_y, logo_w, max_h=_s(54), light_bg=True):
         f_brand = _load_font_ss("Poppins-Bold.ttf", 26)
         draw.text((margin_x, top_y + _s(6)), "NCODE", font=f_brand, fill="#00E5FF")
 
@@ -510,9 +521,9 @@ def _render_bento_grid(
     bx = sw - margin_x - b_w
     by = top_y + _s(8)
 
-    draw.rounded_rectangle([bx, by, bx + b_w, by + b_h], radius=_s(17), fill=_rgba("#0E1A38", 220), outline=_rgba("#00E5FF", 130), width=_s(1.5))
-    draw.ellipse([bx + _s(12), by + b_h // 2 - _s(3), bx + _s(18), by + b_h // 2 + _s(3)], fill="#00E5FF")
-    draw.text((bx + _s(24), by + b_h // 2), clean_kicker, font=f_badge, fill="#00E5FF", anchor="lm")
+    draw.rounded_rectangle([bx, by, bx + b_w, by + b_h], radius=_s(17), fill=(239, 246, 255, 255), outline=(186, 230, 253, 255), width=_s(1.5))
+    draw.ellipse([bx + _s(12), by + b_h // 2 - _s(3), bx + _s(18), by + b_h // 2 + _s(3)], fill="#0284C7")
+    draw.text((bx + _s(24), by + b_h // 2), clean_kicker, font=f_badge, fill="#0C1962", anchor="lm")
 
     # 3. Commanding Headline
     headline_text = headline.strip() if headline else topic.strip()
@@ -529,7 +540,7 @@ def _render_bento_grid(
     for idx_w, w_item in enumerate(words):
         clean_w = w_item.lower().strip(".,!?")
         is_hl = any(hw == clean_w or (len(hw) > 2 and hw in clean_w) for hw in hl_words if hw)
-        col_use = "#00E5FF" if is_hl else "#FFFFFF"
+        col_use = "#EA4235" if is_hl else "#0C1962"
         w_len = draw.textlength(w_item + " ", font=f_headline)
         if cur_x + w_len > sw - margin_x and cur_x > margin_x:
             cur_x = margin_x
@@ -543,9 +554,9 @@ def _render_bento_grid(
     if sub_text:
         f_sub = _load_font_ss("Poppins-Medium.ttf", 20)
         sub_lines = _wrap_text(draw, sub_text, f_sub, sw - margin_x * 2 - _s(32))
-        draw.rectangle([margin_x, cy + _s(2), margin_x + _s(4), cy + len(sub_lines[:2]) * _s(30)], fill="#FF5B2E")
+        draw.rectangle([margin_x, cy + _s(2), margin_x + _s(4), cy + len(sub_lines[:2]) * _s(30)], fill="#EA4235")
         for sln in sub_lines[:2]:
-            draw.text((margin_x + _s(16), cy), sln, font=f_sub, fill="#CBD5E1")
+            draw.text((margin_x + _s(16), cy), sln, font=f_sub, fill="#475569")
             cy += _s(30)
     cy += _s(28)
 
@@ -564,19 +575,19 @@ def _render_bento_grid(
     b1_h = _s(175)
     b1_card = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
     b1_draw = ImageDraw.Draw(b1_card)
-    b1_draw.rounded_rectangle([margin_x, cy, sw - margin_x, cy + b1_h], radius=_s(22), fill=_rgba("#0B142A", 240), outline=_rgba("#00E5FF", 120), width=_s(1.6))
+    b1_draw.rounded_rectangle([margin_x, cy, sw - margin_x, cy + b1_h], radius=_s(22), fill=(240, 247, 255, 255), outline=(186, 230, 253, 255), width=_s(1.6))
     
     # Left accent badge
-    b1_draw.rounded_rectangle([margin_x + _s(22), cy + _s(20), margin_x + _s(136), cy + _s(52)], radius=_s(8), fill=_rgba("#061A28", 255), outline=_rgba("#00E5FF", 160), width=_s(1))
+    b1_draw.rounded_rectangle([margin_x + _s(22), cy + _s(20), margin_x + _s(136), cy + _s(52)], radius=_s(8), fill=(224, 242, 254, 255), outline=(186, 230, 253, 255), width=_s(1))
     canvas.alpha_composite(b1_card)
 
     draw = ImageDraw.Draw(canvas)
-    draw.text((margin_x + _s(79), cy + _s(36)), "01 // CORE JOB", font=_load_font_ss("Poppins-Bold.ttf", 11.5), fill="#00E5FF", anchor="mm")
+    draw.text((margin_x + _s(79), cy + _s(36)), "01 // CORE JOB", font=_load_font_ss("Poppins-Bold.ttf", 11.5), fill="#0284C7", anchor="mm")
 
     t1, d1 = parsed_pts[0]
-    draw.text((margin_x + _s(24), cy + _s(76)), t1, font=_load_font_ss("Poppins-Bold.ttf", 22), fill="#FFFFFF")
-    draw.text((margin_x + _s(24), cy + _s(120)), d1, font=_load_font_ss("Poppins-Regular.ttf", 15), fill="#94A3B8")
-    _draw_vector_check(draw, sw - margin_x - _s(44), cy + b1_h // 2, size=_s(13), color="#00E5FF", width=_s(3))
+    draw.text((margin_x + _s(24), cy + _s(76)), t1, font=_load_font_ss("Poppins-Bold.ttf", 22), fill="#0C1962")
+    draw.text((margin_x + _s(24), cy + _s(120)), d1, font=_load_font_ss("Poppins-Regular.ttf", 15), fill="#475569")
+    _draw_vector_check(draw, sw - margin_x - _s(44), cy + b1_h // 2, size=_s(13), color="#0284C7", width=_s(3))
 
     cy += b1_h + _s(22)
 
@@ -592,23 +603,23 @@ def _render_bento_grid(
 
     card_l = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
     cdl = ImageDraw.Draw(card_l)
-    cdl.rounded_rectangle([t2_x1, cy, t2_x2, cy + b_split_h], radius=_s(22), fill=_rgba("#10172E", 240), outline=_rgba("#FF5440", 110), width=_s(1.6))
-    cdl.rounded_rectangle([t2_x1 + _s(20), cy + _s(18), t2_x1 + _s(140), cy + _s(48)], radius=_s(8), fill=_rgba("#220A10", 255), outline=_rgba("#FF5440", 160), width=_s(1))
+    cdl.rounded_rectangle([t2_x1, cy, t2_x2, cy + b_split_h], radius=_s(22), fill=(255, 241, 242, 255), outline=(254, 205, 211, 255), width=_s(1.6))
+    cdl.rounded_rectangle([t2_x1 + _s(20), cy + _s(18), t2_x1 + _s(140), cy + _s(48)], radius=_s(8), fill=(255, 228, 230, 255), outline=(254, 205, 211, 255), width=_s(1))
     canvas.alpha_composite(card_l)
 
     draw = ImageDraw.Draw(canvas)
-    draw.text((t2_x1 + _s(80), cy + _s(33)), "02 // ELIMINATE", font=_load_font_ss("Poppins-Bold.ttf", 11), fill="#FF5440", anchor="mm")
+    draw.text((t2_x1 + _s(80), cy + _s(33)), "02 // ELIMINATE", font=_load_font_ss("Poppins-Bold.ttf", 11), fill="#BE123C", anchor="mm")
     
     t2_lines = _wrap_text(draw, t2, _load_font_ss("Poppins-Bold.ttf", 19), tile_w - _s(40))
     t2_y = cy + _s(70)
     for l in t2_lines[:2]:
-        draw.text((t2_x1 + _s(20), t2_y), l, font=_load_font_ss("Poppins-Bold.ttf", 19), fill="#FFFFFF")
+        draw.text((t2_x1 + _s(20), t2_y), l, font=_load_font_ss("Poppins-Bold.ttf", 19), fill="#0F172A")
         t2_y += _s(26)
     
     d2_lines = _wrap_text(draw, d2, _load_font_ss("Poppins-Regular.ttf", 14), tile_w - _s(40))
     d2_y = t2_y + _s(12)
     for l in d2_lines[:3]:
-        draw.text((t2_x1 + _s(20), d2_y), l, font=_load_font_ss("Poppins-Regular.ttf", 14), fill="#94A3B8")
+        draw.text((t2_x1 + _s(20), d2_y), l, font=_load_font_ss("Poppins-Regular.ttf", 14), fill="#475569")
         d2_y += _s(22)
 
     # Right Tile (03 // LEVERAGE)
@@ -618,12 +629,12 @@ def _render_bento_grid(
 
     card_r = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
     cdr = ImageDraw.Draw(card_r)
-    cdr.rounded_rectangle([t3_x1, cy, t3_x2, cy + b_split_h], radius=_s(22), fill=_rgba("#0B182E", 240), outline=_rgba("#10B981", 110), width=_s(1.6))
-    cdr.rounded_rectangle([t3_x1 + _s(20), cy + _s(18), t3_x1 + _s(148), cy + _s(48)], radius=_s(8), fill=_rgba("#051B18", 255), outline=_rgba("#10B981", 160), width=_s(1))
+    cdr.rounded_rectangle([t3_x1, cy, t3_x2, cy + b_split_h], radius=_s(22), fill=(240, 253, 244, 255), outline=(187, 247, 208, 255), width=_s(1.6))
+    cdr.rounded_rectangle([t3_x1 + _s(20), cy + _s(18), t3_x1 + _s(148), cy + _s(48)], radius=_s(8), fill=(220, 252, 231, 255), outline=(187, 247, 208, 255), width=_s(1))
     canvas.alpha_composite(card_r)
 
     draw = ImageDraw.Draw(canvas)
-    draw.text((t3_x1 + _s(84), cy + _s(33)), "03 // ACCELERATE", font=_load_font_ss("Poppins-Bold.ttf", 11), fill="#10B981", anchor="mm")
+    draw.text((t3_x1 + _s(84), cy + _s(33)), "03 // ACCELERATE", font=_load_font_ss("Poppins-Bold.ttf", 11), fill="#15803D", anchor="mm")
 
     t3_lines = _wrap_text(draw, t3, _load_font_ss("Poppins-Bold.ttf", 19), tile_w - _s(40))
     t3_y = cy + _s(70)
@@ -641,9 +652,9 @@ def _render_bento_grid(
 
     # 6. Dynamic Takeaway Banner
     takeaway_h = _s(68)
-    draw.rounded_rectangle([margin_x, cy, sw - margin_x, cy + takeaway_h], radius=_s(16), fill=_rgba("#061022", 240), outline=_rgba("#00E5FF", 90), width=_s(1.5))
-    draw.rounded_rectangle([margin_x + _s(16), cy + _s(15), margin_x + _s(124), cy + _s(53)], radius=_s(8), fill=_rgba("#061A28", 255), outline=_rgba("#00E5FF", 160), width=_s(1))
-    draw.text((margin_x + _s(70), cy + _s(34)), "TAKEAWAY", font=_load_font_ss("Poppins-Bold.ttf", 11), fill="#00E5FF", anchor="mm")
+    draw.rounded_rectangle([margin_x, cy, sw - margin_x, cy + takeaway_h], radius=_s(16), fill=(12, 25, 98, 255), outline=(226, 232, 240, 255), width=_s(1.5))
+    draw.rounded_rectangle([margin_x + _s(16), cy + _s(15), margin_x + _s(124), cy + _s(53)], radius=_s(8), fill=(234, 66, 53, 255), outline=(234, 66, 53, 255), width=_s(1))
+    draw.text((margin_x + _s(70), cy + _s(34)), "TAKEAWAY", font=_load_font_ss("Poppins-Bold.ttf", 11), fill="#FFFFFF", anchor="mm")
     punchline_text = sub_text or "Solve one problem with excellence. Value beats feature bloat."
     p_lines = _wrap_text(draw, punchline_text, _load_font_ss("Poppins-SemiBold.ttf", 16), sw - margin_x * 2 - _s(150))
     draw.text((margin_x + _s(138), cy + takeaway_h // 2), p_lines[0] if p_lines else punchline_text, font=_load_font_ss("Poppins-SemiBold.ttf", 16), fill="#FFFFFF", anchor="lm")
@@ -691,7 +702,7 @@ def _render_tech_blueprint(
     with latency tags, status beacons, and engineering action bar.
     """
     sw, sh = W * SS, H * SS
-    canvas = _vgrad(sw, sh, ["#040816", "#071028", "#02040E"]).convert("RGBA")
+    canvas = _vgrad(sw, sh, ["#FFFFFF", "#F8FAFC", "#F4F6F9"]).convert("RGBA")
 
     # Ambient deep tech glows
     glow_blue = _glow_disc(_s(950), "#1E40AF", alpha=45)
@@ -727,7 +738,7 @@ def _render_tech_blueprint(
 
     # Logo
     logo_w = _s(170)
-    if not _paste_logo(canvas, margin_x, top_y + _s(12), logo_w, max_h=_s(46), light_bg=False):
+    if not _paste_logo(canvas, margin_x, top_y + _s(12), logo_w, max_h=_s(54), light_bg=True):
         f_brand = _load_font_ss("Poppins-Bold.ttf", 26)
         draw.text((margin_x, top_y + _s(12)), "NCODE", font=f_brand, fill="#00E5FF")
 
@@ -747,11 +758,11 @@ def _render_tech_blueprint(
 
     card = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
     cdraw = ImageDraw.Draw(card)
-    cdraw.rounded_rectangle([card_x1, card_y1, card_x2, card_y2], radius=_s(22), fill=_rgba("#060D1E", 240), outline=_rgba("#00E5FF", 120), width=_s(2))
+    cdraw.rounded_rectangle([card_x1, card_y1, card_x2, card_y2], radius=_s(22), fill=(255, 255, 255, 255), outline=(226, 232, 240, 255), width=_s(2))
     canvas.alpha_composite(card)
     draw = ImageDraw.Draw(canvas)
 
-    _draw_hud_brackets(draw, card_x1 + _s(12), card_y1 + _s(12), card_x2 - _s(12), card_y2 - _s(12), _s(18), "#00E5FF", width=_s(1.5))
+    _draw_hud_brackets(draw, card_x1 + _s(12), card_y1 + _s(12), card_x2 - _s(12), card_y2 - _s(12), _s(18), "#0284C7", width=_s(1.5))
 
     cx = card_x1 + _s(48)
     content_w = card_w - _s(96)
@@ -760,7 +771,7 @@ def _render_tech_blueprint(
     # Technical Category Kicker
     cat_text = kicker or badge or category or "CLOUD & DEVOPS ARCHITECTURE"
     clean_cat = re.sub(r"[^\w\s·•\-—/&,]", "", cat_text).strip().upper()
-    draw.text((cx, cy), f"/// ARCHITECTURAL BRIEF: {clean_cat}", font=_load_font_ss("Inter-Variable.ttf", 13.5), fill="#00E5FF")
+    draw.text((cx, cy), f"/// ARCHITECTURAL BRIEF: {clean_cat}", font=_load_font_ss("Inter-Variable.ttf", 13.5), fill="#0284C7")
     cy += _s(38)
 
     # Bold Headline
@@ -769,7 +780,7 @@ def _render_tech_blueprint(
     f_headline = _load_font_ss("Poppins-Bold.ttf", f_size)
     lines = _wrap_text(draw, headline_text, f_headline, content_w)
     for line in lines[:3]:
-        draw.text((cx, cy), line, font=f_headline, fill="#FFFFFF")
+        draw.text((cx, cy), line, font=f_headline, fill="#0C1962")
         cy += _s(f_size * 1.25)
 
     cy += _s(18)
@@ -782,9 +793,9 @@ def _render_tech_blueprint(
         tag_line_h = _s(27)
         total_tag_h = len(t_lines[:2]) * tag_line_h
 
-        draw.rectangle([cx, cy + _s(2), cx + _s(4), cy + total_tag_h + _s(2)], fill="#00E5FF")
+        draw.rectangle([cx, cy + _s(2), cx + _s(4), cy + total_tag_h + _s(2)], fill="#EA4235")
         for line in t_lines[:2]:
-            draw.text((cx + _s(20), cy), line, font=f_tagline, fill="#CBD5E1")
+            draw.text((cx + _s(20), cy), line, font=f_tagline, fill="#475569")
             cy += tag_line_h
         cy += _s(24)
     else:
@@ -912,10 +923,10 @@ def _render_editorial_bold(
     3 numbered strategic principles, and founder verification seal.
     """
     sw, sh = W * SS, H * SS
-    canvas = _vgrad(sw, sh, ["#050811", "#091224", "#030610"]).convert("RGBA")
+    canvas = Image.new("RGBA", (sw, sh), (255, 255, 255, 255))
 
     # Focus glow behind headline & manifesto
-    glow_center = _glow_disc(_s(1100), "#FF5440", alpha=32, power=2.4)
+    glow_center = _glow_disc(_s(1100), "#FF5440", alpha=12, power=2.8)
     canvas.alpha_composite(glow_center, ((sw - _s(1100)) // 2, _s(280)))
     glow_cyan = _glow_disc(_s(850), "#00E5FF", alpha=28, power=2.2)
     canvas.alpha_composite(glow_cyan, (sw - _s(700), sh - _s(750)))
@@ -928,7 +939,7 @@ def _render_editorial_bold(
 
     # 1. Logo
     logo_w = _s(170)
-    if not _paste_logo(canvas, margin_x, top_y, logo_w, max_h=_s(46), light_bg=False):
+    if not _paste_logo(canvas, margin_x, top_y, logo_w, max_h=_s(54), light_bg=True):
         f_brand = _load_font_ss("Poppins-Bold.ttf", 26)
         draw.text((margin_x, top_y + _s(6)), "NCODE", font=f_brand, fill="#00E5FF")
 
@@ -1099,7 +1110,7 @@ def _render_stat_spotlight(
     benchmark diagnostic card stack and verification badge.
     """
     sw, sh = W * SS, H * SS
-    canvas = _vgrad(sw, sh, ["#040918", "#08132C", "#030612"]).convert("RGBA")
+    canvas = _vgrad(sw, sh, ["#FFFFFF", "#F8FAFC", "#F4F6F9"]).convert("RGBA")
 
     # Metric extraction
     metric_val = highlight.strip() if highlight else ""
@@ -1121,7 +1132,7 @@ def _render_stat_spotlight(
 
     # 1. Logo
     logo_w = _s(170)
-    if not _paste_logo(canvas, margin_x, top_y, logo_w, max_h=_s(46), light_bg=False):
+    if not _paste_logo(canvas, margin_x, top_y, logo_w, max_h=_s(54), light_bg=True):
         f_brand = _load_font_ss("Poppins-Bold.ttf", 26)
         draw.text((margin_x, top_y + _s(6)), "NCODE", font=f_brand, fill="#00E5FF")
 
@@ -1144,7 +1155,7 @@ def _render_stat_spotlight(
 
     card = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
     cdraw = ImageDraw.Draw(card)
-    cdraw.rounded_rectangle([margin_x, stat_y1, margin_x + card_w, stat_y2], radius=_s(24), fill=_rgba("#091530", 242), outline=_rgba("#00E5FF", 120), width=_s(2))
+    cdraw.rounded_rectangle([margin_x, stat_y1, margin_x + card_w, stat_y2], radius=_s(24), fill=(255, 255, 255, 255), outline=(226, 232, 240, 255), width=_s(2))
     # Subtle inner top border
     cdraw.rounded_rectangle([margin_x + _s(20), stat_y1 + _s(14), margin_x + card_w - _s(20), stat_y1 + _s(16)], radius=_s(1), fill=_rgba("#00E5FF", 80))
     canvas.alpha_composite(card)
@@ -1153,25 +1164,25 @@ def _render_stat_spotlight(
     # Large Stat Number
     stat_font_size = 96 if len(metric_val) <= 5 else (78 if len(metric_val) <= 8 else 58)
     f_stat = _load_font_ss("Poppins-Bold.ttf", stat_font_size)
-    draw.text((margin_x + _s(48), stat_y1 + _s(34)), metric_val, font=f_stat, fill="#00E5FF")
+    draw.text((margin_x + _s(48), stat_y1 + _s(34)), metric_val, font=f_stat, fill="#0C1962")
 
     # Stat Label & Delta pill
     f_lbl = _load_font_ss("Poppins-Bold.ttf", 18)
-    draw.text((margin_x + _s(48), stat_y2 - _s(80)), metric_label.upper(), font=f_lbl, fill="#FFFFFF")
+    draw.text((margin_x + _s(48), stat_y2 - _s(80)), metric_label.upper(), font=f_lbl, fill="#0C1962")
 
     # Delta badge in top right of stat card
     draw.rounded_rectangle([margin_x + card_w - _s(220), stat_y1 + _s(36), margin_x + card_w - _s(40), stat_y1 + _s(74)], radius=_s(19), fill=_rgba("#0E2A2A", 240), outline=_rgba("#10B981", 140), width=_s(1.5))
     draw.text((margin_x + card_w - _s(130), stat_y1 + _s(55)), "VERIFIED AUDIT", font=_load_font_ss("Poppins-Bold.ttf", 12), fill="#10B981", anchor="mm")
 
     f_substat = _load_font_ss("DMSans-Variable.ttf", 15)
-    draw.text((margin_x + _s(48), stat_y2 - _s(44)), "Measured across production deployments & active enterprise SLAs.", font=f_substat, fill="#94A3B8")
+    draw.text((margin_x + _s(48), stat_y2 - _s(44)), "Measured across production deployments & active enterprise SLAs.", font=f_substat, fill="#64748B")
 
     # 4. Lower Benchmark Diagnostic Container (Bottom Half)
     bot_y1 = _s(506)
     bot_y2 = sh - _s(150)
     bcard = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
     bcdraw = ImageDraw.Draw(bcard)
-    bcdraw.rounded_rectangle([margin_x, bot_y1, margin_x + card_w, bot_y2], radius=_s(24), fill=_rgba("#0B142E", 242), outline=_rgba("#1E2D54", 180), width=_s(2))
+    bcdraw.rounded_rectangle([margin_x, bot_y1, margin_x + card_w, bot_y2], radius=_s(24), fill=(255, 255, 255, 255), outline=(226, 232, 240, 255), width=_s(2))
     canvas.alpha_composite(bcard)
     draw = ImageDraw.Draw(canvas)
 
@@ -1191,7 +1202,7 @@ def _render_stat_spotlight(
     f_headline = _load_font_ss("Poppins-Bold.ttf", f_size)
     lines = _wrap_text(draw, headline_text, f_headline, content_w)
     for line in lines[:2]:
-        draw.text((cx, cy), line, font=f_headline, fill="#FFFFFF")
+        draw.text((cx, cy), line, font=f_headline, fill="#0C1962")
         cy += _s(f_size * 1.25)
 
     cy += _s(12)
@@ -1302,7 +1313,7 @@ def _render_minimal_luxury(
 ) -> Image.Image:
     """Layout 6: Midnight Dark Luxury with Amber/Cyan Diffusion."""
     sw, sh = W * SS, H * SS
-    canvas = _vgrad(sw, sh, ["#030611", "#060E22", "#02040A"]).convert("RGBA")
+    canvas = Image.new("RGBA", (sw, sh), (255, 255, 255, 255))
 
     glow_amber = _glow_disc(_s(950), "#FFB020", alpha=42, power=2.4)
     canvas.alpha_composite(glow_amber, (sw - _s(700), _s(-150)))
@@ -1331,7 +1342,7 @@ def _render_minimal_luxury(
     card_y2 = sh - _s(150)
     card_w = card_x2 - card_x1
 
-    draw.rounded_rectangle([card_x1, card_y1, card_x2, card_y2], radius=_s(28), fill=_rgba("#081024", 235), outline=_rgba("#FFB020", 95), width=_s(1.5))
+    draw.rounded_rectangle([card_x1, card_y1, card_x2, card_y2], radius=_s(28), fill=(255, 255, 255, 255), outline=(226, 232, 240, 255), width=_s(1.8))
 
     cx = card_x1 + _s(64)
     cy = card_y1 + _s(64)
@@ -1339,7 +1350,7 @@ def _render_minimal_luxury(
 
     raw_cat = category or "LEADERSHIP & CULTURE"
     cat_str = re.sub(r"[^\w\s·•\-—/&,]", "", raw_cat).strip().upper() or "LEADERSHIP & CULTURE"
-    draw_tracked_text(draw, cx, cy, cat_str, _load_font_ss("Poppins-SemiBold.ttf", 14), "#FFB020", tracking=_s(2.5), anchor="lm")
+    draw_tracked_text(draw, cx, cy, cat_str, _load_font_ss("Poppins-SemiBold.ttf", 14), "#0C1962", tracking=_s(2.5), anchor="lm")
     cy += _s(54)
 
     words = topic.strip().split()
@@ -1348,13 +1359,13 @@ def _render_minimal_luxury(
     f_headline = _load_font_ss("DMSerifDisplay-Regular.ttf", f_size)
     lines = _wrap_text(draw, headline_text, f_headline, content_w)
     for line in lines[:3]:
-        draw.text((cx, cy), line, font=f_headline, fill="#FFFFFF")
+        draw.text((cx, cy), line, font=f_headline, fill="#0C1962")
         cy += _s(f_size * 1.28)
 
     cy += _s(20)
 
     # Amber Accent Line
-    draw.rectangle([cx, cy, cx + _s(140), cy + _s(5)], fill="#FFB020")
+    draw.rectangle([cx, cy, cx + _s(140), cy + _s(5)], fill="#EA4235")
     cy += _s(44)
 
     # Hero Tagline Quote in frosted callout container
@@ -1367,10 +1378,10 @@ def _render_minimal_luxury(
         box_y1 = cy
         box_y2 = box_y1 + tag_h
 
-        draw.rounded_rectangle([cx, box_y1, cx + content_w, box_y2], radius=_s(16), fill=_rgba("#0D1A38", 210), outline=_rgba("#FFB020", 110), width=_s(1.5))
+        draw.rounded_rectangle([cx, box_y1, cx + content_w, box_y2], radius=_s(16), fill=(254, 243, 199, 255), outline=(253, 230, 138, 255), width=_s(1.5))
         ty = box_y1 + _s(20)
         for tln in tag_lines:
-            draw.text((cx + _s(32), ty), tln, font=f_tag, fill="#FFB020")
+            draw.text((cx + _s(32), ty), tln, font=f_tag, fill="#B45309")
             ty += _s(50)
         cy = box_y2 + _s(44)
 
@@ -1386,29 +1397,29 @@ def _render_minimal_luxury(
         for pt in raw_pts:
             t_str, d_str = _parse_point_item(pt)
             pill_h = _s(96) if d_str else _s(68)
-            draw.rounded_rectangle([cx, cy, cx + content_w, cy + pill_h], radius=_s(14), fill=_rgba("#0A142C", 200), outline=_rgba("#FFB020", 90), width=_s(1.2))
+            draw.rounded_rectangle([cx, cy, cx + content_w, cy + pill_h], radius=_s(14), fill=(248, 250, 252, 255), outline=(226, 232, 240, 255), width=_s(1.2))
             dot_cx = cx + _s(24)
             dot_cy = cy + _s(32) if d_str else cy + pill_h // 2
-            draw.ellipse([dot_cx - _s(5), dot_cy - _s(5), dot_cx + _s(5), dot_cy + _s(5)], fill="#FFB020")
+            draw.ellipse([dot_cx - _s(5), dot_cy - _s(5), dot_cx + _s(5), dot_cy + _s(5)], fill="#EA4235")
             t_lines = _wrap_text(draw, t_str, f_pt_t, content_w - _s(56))
-            draw.text((cx + _s(44), dot_cy), t_lines[0] if t_lines else t_str, font=f_pt_t, fill="#FFFFFF", anchor="lm")
+            draw.text((cx + _s(44), dot_cy), t_lines[0] if t_lines else t_str, font=f_pt_t, fill="#1E293B", anchor="lm")
             if d_str:
                 d_lines = _wrap_text(draw, d_str, f_pt_d, content_w - _s(56))
-                draw.text((cx + _s(44), cy + _s(62)), d_lines[0] if d_lines else d_str, font=f_pt_d, fill="#94A3B8")
+                draw.text((cx + _s(44), cy + _s(62)), d_lines[0] if d_lines else d_str, font=f_pt_d, fill="#64748B")
             cy += pill_h + _s(16)
 
         # Reflection Essence Callout
         ess_h = _s(56)
-        draw.rounded_rectangle([cx, cy + _s(4), cx + content_w, cy + _s(4) + ess_h], radius=_s(12), fill=_rgba("#0B152E", 220), outline=_rgba("#FFB020", 80), width=_s(1))
-        draw.rounded_rectangle([cx + _s(12), cy + _s(14), cx + _s(104), cy + _s(46)], radius=_s(6), fill=_rgba("#201605", 255), outline=_rgba("#FFB020", 140), width=_s(1))
-        draw.text((cx + _s(58), cy + _s(30)), "ESSENCE", font=_load_font_ss("Poppins-Bold.ttf", 10.5), fill="#FFB020", anchor="mm")
+        draw.rounded_rectangle([cx, cy + _s(4), cx + content_w, cy + _s(4) + ess_h], radius=_s(12), fill=(12, 25, 98, 255), outline=(226, 232, 240, 255), width=_s(1))
+        draw.rounded_rectangle([cx + _s(12), cy + _s(14), cx + _s(104), cy + _s(46)], radius=_s(6), fill=(234, 66, 53, 255), outline=(234, 66, 53, 255), width=_s(1))
+        draw.text((cx + _s(58), cy + _s(30)), "ESSENCE", font=_load_font_ss("Poppins-Bold.ttf", 10.5), fill="#FFFFFF", anchor="mm")
         ess_text = tagline.strip() if tagline else "Build with clarity, focus, and quiet confidence."
         ess_lines = _wrap_text(draw, ess_text, _load_font_ss("DMSans-Variable.ttf", 15), content_w - _s(130))
-        draw.text((cx + _s(118), cy + _s(4) + ess_h // 2), ess_lines[0] if ess_lines else ess_text, font=_load_font_ss("DMSans-Variable.ttf", 15), fill="#F8FAFC", anchor="lm")
+        draw.text((cx + _s(118), cy + _s(4) + ess_h // 2), ess_lines[0] if ess_lines else ess_text, font=_load_font_ss("DMSans-Variable.ttf", 15), fill="#FFFFFF", anchor="lm")
 
     # Bottom Signature Block
     sig_y = card_y2 - _s(104)
-    draw.line([(cx, sig_y), (card_x2 - _s(64), sig_y)], fill=_rgba("#1E293B", 180), width=_s(1.5))
+    draw.line([(cx, sig_y), (card_x2 - _s(64), sig_y)], fill=(226, 232, 240, 255), width=_s(1.5))
 
     author_name = author.strip() if author else "Ashish Shah"
     author_title = author_role.strip() if author_role else "Managing Director · NCode Technologies"
@@ -1485,6 +1496,7 @@ def _render_portrait_hero(
     cta_text: str = "ncodetechnologies.com",
     badge: str = "",
     category: str = "",
+    takeaway: str = "",
 ) -> Image.Image:
     """Layout: Portrait Hero (Palette A - Website Light).
     Big two-line headline on top, uncropped photo in rounded frame at lower right,
@@ -1699,7 +1711,25 @@ def _render_portrait_hero(
         if len(q_lines) <= 1:
             q_y = cy + (card_h - _s(58)) // 2
             draw.text((q_text_x, q_y), q_lines[0] if q_lines else quote_main, font=f_quote, fill="#0C1962")
-            draw.text((q_text_x, q_y + _s(40)), "The executive rule for durable software and market authority.", font=_load_font_ss("Poppins-Medium.ttf", 15), fill="#64748B")
+            
+            # Dynamic contextual subtitle for the thesis card
+            t_low = (headline_text + " " + topic + " " + (kicker or "")).lower()
+            if "spreadsheet" in t_low or "web app" in t_low or "custom" in t_low:
+                q_sub = "Turning fragile internal workflows into scalable enterprise software."
+            elif "let ai" in t_low or "we need ai" in t_low or "tasks ai" in t_low:
+                q_sub = "Balancing computational velocity with disciplined human oversight."
+            elif "50 features" in t_low or "mobile" in t_low or "30 seconds" in t_low:
+                q_sub = "Designing intuitive digital experiences users return to daily."
+            elif "product page" in t_low or "black friday" in t_low or "store" in t_low or "sale" in t_low:
+                q_sub = "Optimizing conversion velocity and post-purchase customer retention."
+            elif "plan" in t_low or "five words" in t_low or "urgent" in t_low or "bug" in t_low:
+                q_sub = "Engineering discipline protects the delivery deadline and client trust."
+            elif "diwali" in t_low or "saal mubarak" in t_low or "culture" in t_low:
+                q_sub = "Reflecting on 24+ years of enduring engineering craftsmanship."
+            else:
+                q_sub = "The executive rule for durable software and market authority."
+
+            draw.text((q_text_x, q_y + _s(40)), q_sub, font=_load_font_ss("Poppins-Medium.ttf", 15), fill="#64748B")
         else:
             q_line_h = _s(40)
             q_y = cy + (card_h - len(q_lines[:2]) * q_line_h) // 2
@@ -1810,24 +1840,27 @@ def _render_portrait_hero(
         cy += _s(16)
 
         # 3. Dynamic Takeaway Highlight Bar
-        takeaway_text = "Clarity beats volume. In marketing, in leadership, in life."
-        t_low = (headline_text + " " + topic).lower()
-        if "motivation" in t_low or "step" in t_low or "smaller" in t_low:
-            takeaway_text = "Start small. Build momentum. Ship with relentless consistency."
-        elif "50 features" in t_low or "30 seconds" in t_low or "mobile app" in t_low:
-            takeaway_text = "Solve one problem with excellence. Value beats feature bloat."
-        elif "let ai" in t_low or "ai can take" in t_low:
-            takeaway_text = "Combine computational AI speed with senior human judgment."
-        elif "website" in t_low or "web application" in t_low:
-            takeaway_text = "Websites explain capability. Web applications execute business value."
-        elif "five words" in t_low or "struggled" in t_low or "delays" in t_low:
-            takeaway_text = "Discipline in small details protects the final delivery deadline."
-        elif "saal mubarak" in t_low or "fresh" in t_low:
-            takeaway_text = "New beginnings. Disciplined engineering. Enduring growth."
-        elif "finish" in t_low or "sunday" in t_low:
-            takeaway_text = "Execution and completion separate ideas from enterprise value."
-        elif "product page" in t_low or "5 seconds" in t_low:
-            takeaway_text = "Immediate clarity converts browsers into lifelong customers."
+        if takeaway and str(takeaway).strip():
+            takeaway_text = str(takeaway).strip()
+        else:
+            takeaway_text = "Clarity beats volume. In marketing, in leadership, in life."
+            t_low = (headline_text + " " + topic).lower()
+            if "motivation" in t_low or "step" in t_low or "smaller" in t_low:
+                takeaway_text = "Start small. Build momentum. Ship with relentless consistency."
+            elif "50 features" in t_low or "30 seconds" in t_low or "mobile app" in t_low:
+                takeaway_text = "Solve one problem with excellence. Value beats feature bloat."
+            elif "let ai" in t_low or "ai can take" in t_low:
+                takeaway_text = "Combine computational AI speed with senior human judgment."
+            elif "website" in t_low or "web application" in t_low:
+                takeaway_text = "Websites explain capability. Web applications execute business value."
+            elif "five words" in t_low or "struggled" in t_low or "delays" in t_low:
+                takeaway_text = "Discipline in small details protects the final delivery deadline."
+            elif "saal mubarak" in t_low or "fresh" in t_low:
+                takeaway_text = "New beginnings. Disciplined engineering. Enduring growth."
+            elif "finish" in t_low or "sunday" in t_low:
+                takeaway_text = "Execution and completion separate ideas from enterprise value."
+            elif "product page" in t_low or "5 seconds" in t_low:
+                takeaway_text = "Immediate clarity converts browsers into lifelong customers."
 
         takeaway_h = _s(74)
         t_bar = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
@@ -2133,6 +2166,7 @@ def render_creative_post(
     palette: str = "A",
     photo_plan: Optional[dict] = None,
     cta_text: str = "ncodetechnologies.com",
+    takeaway: str = "",
 ) -> Image.Image:
     """Render a godmode creative Instagram feed card (1080x1350)."""
     # Accept kicker as alias for badge
@@ -2170,6 +2204,7 @@ def render_creative_post(
             cta_text=cta_text,
             badge=badge,
             category=category,
+            takeaway=takeaway,
         )
     elif use_layout == Layout.SPLIT_BANNER:
         return _render_split_banner(
@@ -2378,7 +2413,7 @@ def render_creative_story(
     f_headline = _load_font_ss("DMSerifDisplay-Regular.ttf", f_size)
     lines = _wrap_text(draw, headline_text, f_headline, content_w)
     for line in lines[:4]:
-        draw.text((cx, cy), line, font=f_headline, fill="#FFFFFF")
+        draw.text((cx, cy), line, font=f_headline, fill="#0C1962")
         cy += _s(f_size * 1.28)
 
     cy += _s(24)

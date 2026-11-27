@@ -219,6 +219,13 @@
       <!-- Center / Right Telemetry Strip & Quick Controls -->
       <div class="flex items-center space-x-2.5 sm:space-x-3.5">
         
+        <!-- Live System Date Pill -->
+        <div class="hidden sm:flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-cyberPanel/90 border border-cyberBorder text-xs font-mono">
+          <i class="fa-regular fa-calendar-days text-neonCyan"></i>
+          <span class="text-slate-400">DATE:</span>
+          <span id="headerLiveDate" class="font-bold text-white tracking-wide">Friday, 27 Nov 2026</span>
+        </div>
+
         <!-- Live Audio-Visualizer Pulsing EQ & Telemetry Clock -->
         <div class="hidden lg:flex items-center space-x-3 px-3.5 py-1.5 rounded-xl bg-cyberPanel/90 border border-cyberBorder text-xs font-mono">
           <!-- Audio visualizer bars -->
@@ -356,9 +363,19 @@
             <!-- Optional Scanlines Filter -->
             <div id="scanlineFilter" class="absolute inset-0 scanlines-overlay z-20 pointer-events-none opacity-40"></div>
 
+            <!-- Phone Top Status Bar (Lockscreen Date & Network) -->
+            <div class="absolute top-2.5 left-0 right-0 px-6 flex justify-between items-center text-[9px] font-mono font-bold text-slate-300 z-30 pointer-events-none">
+              <span class="text-white">09:30 AM</span>
+              <span class="text-neonCyan flex items-center space-x-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-neonEmerald mr-1"></span>
+                <span>Fri, Nov 27, 2026</span>
+              </span>
+              <span class="text-slate-400"><i class="fa-solid fa-wifi mr-1"></i><i class="fa-solid fa-battery-full"></i></span>
+            </div>
+
             <!-- Media Preview Layer -->
             <div class="w-full h-full rounded-[2.1rem] overflow-hidden bg-black relative flex items-center justify-center cursor-pointer" onclick="openHeroModal()">
-              <img id="heroImagePlayer" src="assets/generated/nov_09_to_19/2026-11-09_saal_mubarak_fresh_set_of_books.jpg" alt="Active Creative Post" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+              <img id="heroImagePlayer" src="assets/generated/nov_all/2026-11-27_clarity_beats_volume.jpg" alt="Active Creative Post" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
               
               <!-- Hover Overlay with Expand & Zoom -->
               <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20">
@@ -367,10 +384,10 @@
                 </div>
               </div>
 
-              <!-- Top Left Floating HUD Tag -->
-              <div class="absolute top-6 left-3 bg-black/80 backdrop-blur-md text-neonCyan text-[9px] font-mono font-bold px-2.5 py-0.5 rounded-full flex items-center space-x-1 border border-cyan-500/40 z-20">
-                <span class="w-1.5 h-1.5 rounded-full bg-neonCyan animate-ping"></span>
-                <span id="heroBadgeLayout">EDITORIAL MANIFESTO</span>
+              <!-- Top Left Floating HUD Tag with Live Date -->
+              <div class="absolute top-7 left-3 bg-black/85 backdrop-blur-md text-neonEmerald text-[9px] font-mono font-bold px-2.5 py-0.5 rounded-full flex items-center space-x-1 border border-emerald-500/40 z-20 shadow-lg">
+                <span class="w-1.5 h-1.5 rounded-full bg-neonEmerald animate-ping"></span>
+                <span id="heroBadgeLayout">LATEST POSTED &middot; NOV 27, 2026</span>
               </div>
             </div>
           </div>
@@ -386,41 +403,58 @@
               <span class="text-neonCyan">100% Vector 2x Supersampled</span>
             </div>
             <div class="flex flex-wrap gap-1.5 text-xs font-mono">
-              <button onclick="loadArchetype('editorial_bold')" class="px-2.5 py-1 rounded-lg bg-neonOrange/20 text-neonOrange border border-neonOrange/40 font-bold transition hover:scale-105 active:scale-95 archetype-btn" data-archetype="editorial_bold">
-                Editorial Bold (Nov 09)
+              <button onclick="loadArchetype('nov27_clarity')" class="px-2.5 py-1 rounded-lg bg-neonEmerald/20 text-neonEmerald border border-neonEmerald/40 font-bold transition hover:scale-105 active:scale-95 archetype-btn" data-archetype="nov27_clarity">
+                ● Today (Nov 27)
               </button>
-              <button onclick="loadArchetype('minimal_luxury')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-bold transition hover:scale-105 active:scale-95 archetype-btn" data-archetype="minimal_luxury">
-                Minimal Luxury (Nov 10)
+              <button onclick="loadArchetype('nov25_blackfriday')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-bold transition hover:scale-105 active:scale-95 archetype-btn" data-archetype="nov25_blackfriday">
+                eCommerce (Nov 25)
               </button>
-              <button onclick="loadArchetype('bento_grid')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-bold transition hover:scale-105 active:scale-95 archetype-btn" data-archetype="bento_grid">
-                Bento Grid (Nov 12)
+              <button onclick="loadArchetype('nov14_ai_draft')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-bold transition hover:scale-105 active:scale-95 archetype-btn" data-archetype="nov14_ai_draft">
+                AI & SaaS (Nov 14)
               </button>
-              <button onclick="loadArchetype('stat_spotlight')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-bold transition hover:scale-105 active:scale-95 archetype-btn" data-archetype="stat_spotlight">
-                Stat Spotlight (Nov 14)
+              <button onclick="loadArchetype('nov12_webapp')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-bold transition hover:scale-105 active:scale-95 archetype-btn" data-archetype="nov12_webapp">
+                Web App (Nov 12)
               </button>
-              <button onclick="loadArchetype('tech_blueprint')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-bold transition hover:scale-105 active:scale-95 archetype-btn" data-archetype="tech_blueprint">
-                Tech Blueprint (Nov 16)
+              <button onclick="loadArchetype('nov10_mobile')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-bold transition hover:scale-105 active:scale-95 archetype-btn" data-archetype="nov10_mobile">
+                Mobile (Nov 10)
+              </button>
+              <button onclick="loadArchetype('nov09_saal')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-bold transition hover:scale-105 active:scale-95 archetype-btn" data-archetype="nov09_saal">
+                Leadership (Nov 09)
               </button>
             </div>
           </div>
 
-          <!-- Post Header -->
-          <div class="pt-2">
+          <!-- Post Header with Prominent Date Badge -->
+          <div class="pt-1 space-y-2.5">
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-neonEmerald/10 border border-neonEmerald/30 text-xs font-mono">
+              <div class="flex items-center space-x-2">
+                <i class="fa-regular fa-calendar-check text-neonEmerald text-sm"></i>
+                <div>
+                  <span class="text-[10px] text-slate-400 uppercase tracking-wider block">Post Schedule Date:</span>
+                  <span id="heroPostDate" class="font-bold text-neonEmerald">Friday, November 27, 2026 &middot; 09:30 AM IST</span>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-mono">
+                ● TODAY (LATEST)
+              </span>
+            </div>
+
             <div class="flex items-center space-x-2">
               <span id="heroKicker" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-neonOrange/15 text-neonOrange border border-neonOrange/30">
-                LEADERSHIP SERIES
+                💡 THOUGHTFUL &middot; LEADERSHIP
               </span>
-              <span id="heroPostDate" class="text-xs font-mono text-slate-400">Scheduled: Nov 09, 2026</span>
+              <span class="text-xs font-mono text-slate-400">Published to Instagram Feed</span>
             </div>
-            <h2 id="heroPostTitle" class="text-xl sm:text-2xl font-black text-white tracking-tight mt-1.5 leading-snug">
-              Saal Mubarak: A fresh set of books, a clean slate.
+
+            <h2 id="heroPostTitle" class="text-xl sm:text-2xl font-black text-white tracking-tight leading-snug">
+              Everyone is shouting this week. Try speaking clearly.
             </h2>
           </div>
 
           <!-- Caption Box -->
           <div class="relative p-3.5 sm:p-4 rounded-2xl bg-cyberDark/90 border border-white/10 font-sans text-xs text-slate-300 leading-relaxed group">
             <p id="heroPostCaption" class="line-clamp-3 sm:line-clamp-4">
-              Saal Mubarak! 🙏 In Gujarat, the new year begins with fresh account books. The old ones are closed. A clean page is opened. Leaders can borrow this: Open one fresh page for your team this week — one thing we'll stop, one thing we'll start, one thing we'll keep.
+              Everyone is shouting this week. Sale. Offer. Last chance. Final hours. When every voice is loud, the clear one stands out. Say what you do. Say who it's for. Say it simply. Clarity beats volume. In marketing, in leadership, in life. Happy Friday. 🙏
             </p>
             <button onclick="copyHeroCaption()" class="absolute top-2.5 right-2.5 px-2 py-1 rounded-lg bg-cyberPanel hover:bg-slate-800 text-[10px] font-mono text-neonCyan border border-cyan-500/30 transition flex items-center space-x-1 shadow">
               <i class="fa-regular fa-copy text-[10px]"></i>
@@ -458,7 +492,7 @@
               <i class="fa-brands fa-instagram text-sm"></i>
               <span>Open on Instagram</span>
             </a>
-            <a id="heroDownloadLink" href="assets/generated/nov_09_to_19/2026-11-09_saal_mubarak_fresh_set_of_books.jpg" download="2026-11-09_saal_mubarak_fresh_set_of_books.jpg" target="_blank" class="px-4 py-2.5 rounded-xl font-mono font-bold text-xs bg-cyberPanel hover:bg-slate-800 text-slate-200 border border-cyberBorder transition flex items-center space-x-2 active:scale-95">
+            <a id="heroDownloadLink" href="assets/generated/nov_all/2026-11-27_clarity_beats_volume.jpg" download="2026-11-27_clarity_beats_volume.jpg" target="_blank" class="px-4 py-2.5 rounded-xl font-mono font-bold text-xs bg-cyberPanel hover:bg-slate-800 text-slate-200 border border-cyberBorder transition flex items-center space-x-2 active:scale-95">
               <i class="fa-solid fa-download text-sm text-neonCyan"></i>
               <span>Download High-Res</span>
             </a>
@@ -926,433 +960,433 @@
     "topic": "November. Two months left.",
     "tagline": "Not enough time for everything. Plenty for the one thing that matters.",
     "caption": "[X-only day. Post the tweet from the 'X \u2014 Daily Tweets' tab.]",
-    "kicker": "\ud83d\udca1 Thoughtful",
-    "highlight": "Not enough time for everything. Plenty for the one thing that matters.",
-    "points": "",
-    "layout": "executive_quote",
+    "kicker": "\ud83d\udca1 THOUGHTFUL \u00b7 STRATEGY",
+    "highlight": "left.",
+    "points": "Pick the single priority. : Decide the one feature or delivery milestone that justifies Q4. | Say no to late scope. : Every mid-project addition pushes delivery past New Year's. | Ship with relentless focus. : A completed product in production always beats three in progress.",
+    "layout": "portrait_hero",
     "platforms": "twitter",
-    "status": "PENDING",
-    "image_url": "",
+    "status": "READY",
+    "image_url": "assets/generated/nov_all/2026-11-01_november_two_months_left.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies"
   },
   {
     "date": "2026-11-02",
     "topic": "Your team has a spreadsheet nobody is allowed to touch.",
-    "tagline": "!",
+    "tagline": "One person understands it. Everyone depends on it. It breaks on leave.",
     "caption": "Your team has a spreadsheet nobody is allowed to touch.\n\nYou know the one.\nOne person understands it.\nEveryone depends on it.\nIt breaks the week they're on leave.\n\nThat's not a tool. That's a risk.\n\nA web application turns that file into a system:\n\u2192 Everyone sees the same data\n\u2192 Access is controlled, not guessed\n\u2192 Nothing breaks when one person is away\n\nWhich spreadsheet is your business quietly running on?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#CustomWebApp #WebDevelopment #NCodeTechnologies #SoftwareDevelopment #BusinessGrowth #DigitalTransformation #SME #WebApp #CEOMindset",
-    "kicker": "\ud83c\udf10 Custom Web App",
-    "highlight": "!",
-    "points": "",
-    "layout": "executive_quote",
+    "kicker": "\ud83c\udf10 CUSTOM WEB APP \u00b7 SYSTEMS",
+    "highlight": "risk.",
+    "points": "One single source of truth. : Replace fragile formula links with robust database relationships. | Strict role-based access. : Keep critical business formulas secure from accidental edits. | Automated audit history. : Track every transaction, approval, and record change in real time.",
+    "layout": "portrait_hero",
     "platforms": "instagram, facebook, linkedin, twitter",
-    "status": "PENDING",
-    "image_url": "",
+    "status": "READY",
+    "image_url": "assets/generated/nov_all/2026-11-02_your_spreadsheet_is_not_a_tool_it_s_a_ri.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies"
   },
   {
     "date": "2026-11-03",
     "topic": "The most useful question I ask my team costs nothing.",
-    "tagline": "What",
+    "tagline": "What is slowing you down this week? That question uncovers real operational truth.",
     "caption": "The most useful question I ask my team costs nothing.\n\n\"What's slowing you down this week?\"\n\nNot \"how's the project?\" That gets \"fine.\"\nThis one gets real answers:\n\u2192 a tool that keeps crashing\n\u2192 a decision stuck waiting for me\n\u2192 a client who hasn't replied\n\nHalf of leadership is removing friction people are too polite to mention.\n\nAsk it every Monday. Fix one thing by Friday.\n\nThat second part is what makes them answer honestly next week. \ud83d\ude4f\n\n#Leadership #CEOMindset #TeamManagement #NCodeTechnologies #Entrepreneurship #PeopleFirst #GrowthMindset #Management #Founder",
-    "kicker": "\ud83c\udfc6 Leadership",
-    "highlight": "What",
-    "points": "",
-    "layout": "executive_quote",
+    "kicker": "\ud83c\udfc6 LEADERSHIP \u00b7 CULTURE",
+    "highlight": "nothing.",
+    "points": "Uncover developer bottlenecks. : Fix broken staging environments and slow CI pipelines. | Unblock executive decisions. : Never let senior engineering wait days on managerial signoff. | Remove client friction. : Clear ambiguities in scope before teams write a single line of code.",
+    "layout": "portrait_hero",
     "platforms": "instagram, facebook, linkedin, twitter",
-    "status": "PENDING",
-    "image_url": "",
+    "status": "READY",
+    "image_url": "assets/generated/nov_all/2026-11-03_the_most_useful_question_costs_nothing.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies"
   },
   {
     "date": "2026-11-04",
     "topic": "Diwali shoppers are buying right now. Is your store keeping up?",
-    "tagline": "",
+    "tagline": "Before the holiday rush peaks, audit your store on a real mobile device.",
     "caption": "Diwali is four days away. Shoppers are buying right now.\n\nBefore the weekend rush, test your store on a real phone:\n\u2192 Does it load in under 3 seconds?\n\u2192 Can someone buy without creating an account?\n\u2192 Do UPI, cards and wallets all work?\n\u2192 Is the delivery date before Diwali clearly shown?\n\nA confusing checkout won't send you a complaint.\nIt will quietly lose the order.\n\nTake ten minutes today. Place a test order yourself.\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#eCommerce #ShopifyDevelopment #WooCommerce #NCodeTechnologies #OnlineStore #ConversionOptimization #eCommerceDevelopment #D2C #BusinessGrowth",
-    "kicker": "\ud83d\uded2 eCommerce",
-    "highlight": "",
-    "points": "",
-    "layout": "editorial_bold",
+    "kicker": "\ud83d\uded2 ECOMMERCE \u00b7 PERFORMANCE",
+    "highlight": "now.",
+    "points": "Sub-3 second mobile speed. : Over 60% of festive mobile shoppers bounce after 3 seconds of lag. | Frictionless guest checkout. : Never force account creation at the payment checkout screen. | 100% reliable UPI & cards. : Test payment gateway fallbacks before peak festive traffic.",
+    "layout": "portrait_hero",
     "platforms": "instagram, facebook, linkedin, twitter",
-    "status": "PENDING",
-    "image_url": "",
+    "status": "READY",
+    "image_url": "assets/generated/nov_all/2026-11-04_diwali_shoppers_are_buying_right_now.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies"
   },
   {
     "date": "2026-11-05",
     "topic": "'We need AI' is not a requirement. It's a mood.",
-    "tagline": "MOOD: We need AI",
+    "tagline": "Name the painful operational bottleneck before evaluating the technology.",
     "caption": "\"We need AI\" is not a requirement.\n\nIt's a mood.\n\nA real requirement sounds like:\n\u2192 \"Our team spends hours sorting support emails.\"\n\u2192 \"We re-type the same data into three systems.\"\n\u2192 \"Quotes take two days because nobody finds the old file.\"\n\nAI is a good answer to problems like these.\nBut you have to find the problem first.\n\nBefore any AI project, I ask one question:\n\"Which task do you wish you never had to do again?\"\n\nStart there. Not with the tool.\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#AIConsulting #SaaS #ArtificialIntelligence #NCodeTechnologies #BusinessAutomation #DigitalTransformation #AI #TechLeadership #CEOMindset",
-    "kicker": "\ud83e\udd16 SaaS & AI",
-    "highlight": "MOOD: We need AI",
-    "points": "",
-    "layout": "bento_grid",
+    "kicker": "\ud83e\udd16 SAAS & AI \u00b7 ARCHITECTURE",
+    "highlight": "requirement.",
+    "points": "Target repetitive triage. : Automate first-pass sorting for high-volume support queues. | Eliminate double data entry. : Connect siloed databases through intelligent API pipelines. | Accelerate quote synthesis. : Retrieve historical pricing in seconds instead of hours.",
+    "layout": "portrait_hero",
     "platforms": "instagram, facebook, linkedin, twitter",
-    "status": "POSTED",
-    "image_url": "",
+    "status": "READY",
+    "image_url": "assets/generated/nov_all/2026-11-05_we_need_ai_is_a_mood_not_a_requirement.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies"
   },
   {
     "date": "2026-11-06",
     "topic": "Before you switch off for Diwali, close three loops.",
-    "tagline": "Close 3 loops before you rest.",
+    "tagline": "Unfinished work follows you into the holiday. Close one loop today.",
     "caption": "Before you switch off for the festival break, close three loops:\n\n1. The reply you've been meaning to send\n2. The decision your team is waiting on\n3. The thank-you you haven't said yet\n\nOpen loops follow you on holiday.\nClosed ones let you actually rest.\n\nTen minutes today. Then switch off properly. \ud83d\ude4f\n\n#CEOMindset #NCodeTechnologies #Mindset #Entrepreneurship #GrowthMindset #Gratitude #Reflection #Leadership #ThoughtfulThoughts",
-    "kicker": "\ud83d\udca1 Thoughtful",
-    "highlight": "Close 3 loops before you rest.",
-    "points": "The reply you've been meaning to send | The decision your team is waiting on | The thank-you you haven't said yet",
-    "layout": "editorial_bold",
+    "kicker": "\ud83d\udca1 THOUGHTFUL \u00b7 EXECUTION",
+    "highlight": "Diwali.",
+    "points": "Merge the working pull request. : Get working code into main so staging is clean. | Send the pending client update. : Relieve client anxiety with a proactive status note. | Document the next Monday task. : Write three lines so you don't spend Sunday stressing.",
+    "layout": "portrait_hero",
     "platforms": "instagram, facebook, linkedin, twitter",
-    "status": "PENDING",
-    "image_url": "",
+    "status": "READY",
+    "image_url": "assets/generated/nov_all/2026-11-06_close_one_open_loop_before_diwali.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies"
   },
   {
     "date": "2026-11-07",
     "topic": "Clients rarely leave because of a bug.",
-    "tagline": "A bug with an update is forgiven. Silence is not.",
+    "tagline": "Software breaks. Bugs get resolved. Silence is what destroys partnership.",
     "caption": "[X-only day. Post the tweet from the 'X \u2014 Daily Tweets' tab.]",
-    "kicker": "\u2699\ufe0f Industry Experience",
-    "highlight": "A bug with an update is forgiven. Silence is not.",
-    "points": "",
-    "layout": "executive_quote",
+    "kicker": "\u2699\ufe0f INDUSTRY EXPERIENCE \u00b7 TRUST",
+    "highlight": "bug.",
+    "points": "Bugs are engineering facts. : Clients expect software to have edge-case issues occasionally. | Silence breeds panic. : Leaving a client wondering is 10x worse than the glitch itself. | Proactive communication wins. : Report the issue with the exact recovery timeframe before they ask.",
+    "layout": "portrait_hero",
     "platforms": "twitter",
-    "status": "PENDING",
-    "image_url": "",
+    "status": "READY",
+    "image_url": "assets/generated/nov_all/2026-11-07_clients_rarely_leave_because_of_a_bug.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies"
   },
   {
     "date": "2026-11-08",
     "topic": "Happy Diwali \ud83e\ude94",
-    "tagline": "Culture & Leadership at NCode Technologies",
+    "tagline": "Wishing our clients, partners, and engineering team a joyful Diwali.",
     "caption": "Happy Diwali \ud83e\ude94\n\nTo every client who trusted us.\nTo every team member who showed up.\nTo every partner who made this year better.\n\nMay the year ahead bring clarity where things felt uncertain, and growth where you've been patient.\n\nWishing you and your family light, health and prosperity.\n\n\u2014 Ashish & the NCode Technologies family\n\n#HappyDiwali #Diwali2026 #ShubhDeepavali #CEOMindset #NCodeTechnologies #Mindset #Entrepreneurship #GrowthMindset #Gratitude #Reflection #Leadership #ThoughtfulThoughts",
-    "kicker": "\ud83d\udca1 Thoughtful",
-    "highlight": "",
-    "points": "",
-    "layout": "minimal_luxury",
+    "kicker": "\ud83d\udca1 THOUGHTFUL \u00b7 DIWALI",
+    "highlight": "growth.",
+    "points": "Clarity over uncertainty. : Illuminating the strategic product vision for the year ahead. | Patience into endurance. : Building reliable, scalable software that stands the test of time. | Gratitude for the journey. : Transforming ambitious digital ideas into real business value.",
+    "layout": "portrait_hero",
     "platforms": "instagram, facebook, linkedin, twitter",
-    "status": "PENDING",
-    "image_url": "",
+    "status": "READY",
+    "image_url": "assets/generated/nov_all/2026-11-08_light_clarity_and_enduring_growth.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies"
   },
   {
     "date": "2026-11-09",
     "topic": "Saal Mubarak! In Gujarat, the year starts with a fresh set of books.",
-    "tagline": "Fresh Books. Fresh Year.",
+    "tagline": "In Gujarat, the new year starts by closing old accounts and opening a clean page.",
     "caption": "Saal Mubarak! \ud83d\ude4f\n\nIn Gujarat, the new year begins with fresh account books. The old ones are closed. A clean page is opened.\n\nLeaders can borrow this.\n\nOpen one fresh page for your team this week:\n\u2192 One thing we'll stop doing\n\u2192 One thing we'll start\n\u2192 One thing we'll keep, because it works\n\nThree lines. Written down. Shared with the team.\n\nA new year doesn't need a big plan. It needs a clean page.\n\n#SaalMubarak #BestuVaras #HappyNewYear #Leadership #CEOMindset #TeamManagement #NCodeTechnologies #Entrepreneurship #PeopleFirst #GrowthMindset #Management #Founder",
-    "kicker": "\ud83c\udfc6 Leadership",
-    "highlight": "Fresh Year.",
-    "points": "Close the old loops. | Open a clean page. | Build with clarity and discipline.",
+    "kicker": "\ud83c\udfc6 LEADERSHIP \u00b7 NEW YEAR",
+    "highlight": "books.",
+    "points": "Close the old loops. : Stop carrying stalled backlog items that provide zero value. | Open a clean page. : Commit to one primary technical initiative that matters. | Define what to stop. : Enterprise growth requires subtraction as much as addition.",
     "layout": "portrait_hero",
     "platforms": "instagram, facebook, linkedin, twitter",
     "status": "READY",
-    "image_url": "assets/generated/nov_09_to_19/2026-11-09_saal_mubarak_fresh_set_of_books.jpg",
+    "image_url": "assets/generated/nov_all/2026-11-09_saal_mubarak_a_fresh_set_of_books.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies"
   },
   {
     "date": "2026-11-10",
     "topic": "Your app doesn't need 50 features.",
-    "tagline": "One reason to open.",
+    "tagline": "Solve one problem with excellence. Value beats feature bloat.",
     "caption": "Your app doesn't need 50 features.\n\nIt needs one reason to be opened every week.\n\nThe apps people keep aren't the biggest. They're tied to a habit:\n\u2192 check an order\n\u2192 book a slot\n\u2192 reorder in one tap\n\u2192 get a reminder that actually helps\n\nBefore building, finish this sentence:\n\"My customer opens the app when ______.\"\n\nCan't finish it? Don't add features. Find the sentence first.\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#MobileAppDevelopment #AppDevelopment #NCodeTechnologies #FlutterDev #ReactNative #UXDesign #StartupApp #MobileApp #CEOMindset",
-    "kicker": "\ud83d\udcf1 Mobile App",
-    "highlight": "One reason.",
-    "points": "Solve the primary trigger first. | Kill the secondary feature bloat. | Measure weekly active retention.",
-    "layout": "bento_grid",
+    "kicker": "\ud83d\udcf1 MOBILE APP \u00b7 ARCHITECTURE",
+    "highlight": "features.",
+    "points": "Solve the primary trigger first. : The single core utility that brings the user back daily. | Kill the nice-to-haves. : Extra screens dilute the core workflow and create support load. | Speed beats breadth. : A fast, intuitive tool always beats a cluttered swiss army knife.",
+    "layout": "portrait_hero",
     "platforms": "instagram, facebook, linkedin, twitter",
     "status": "READY",
-    "image_url": "assets/generated/nov_09_to_19/2026-11-10_your_app_doesnt_need_50_features.jpg",
+    "image_url": "assets/generated/nov_all/2026-11-10_your_app_doesn_t_need_50_features.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies"
   },
   {
     "date": "2026-11-11",
     "topic": "The plan was perfect. The project still struggled.",
-    "tagline": "Talk to the daily user.",
+    "tagline": "Planning assumes certainty. Engineering delivery requires rapid adaptability.",
     "caption": "The plan was perfect. The project still struggled.\n\nWhat was missing? The person who would use the software every day was never in the room.\n\nManagers made the decisions.\nSomeone else had to live with them.\n\nThe gap showed up at launch: \"This isn't how we actually do it.\"\n\nA simple fix: before design starts, ask the daily user, not the decision-maker, to walk you through their day.\n\nThirty minutes. It can save months.\n\nWho is missing from your project room?\n\n#ITBusiness #NCodeTechnologies #SoftwareDevelopment #ClientRelationships #BusinessLessons #CEOMindset #TechLeadership #ProjectManagement #Entrepreneurship",
-    "kicker": "\u2699\ufe0f Industry Experience",
-    "highlight": "daily user.",
-    "points": "Involve real operators early. | Clean specs do not equal real workflow. | Test with daily reality, not assumptions.",
-    "layout": "editorial_bold",
+    "kicker": "\u2699\ufe0f INDUSTRY EXPERIENCE \u00b7 DELIVERY",
+    "highlight": "struggled.",
+    "points": "Feedback beats documentation. : Real user testing reveals truths no spec sheet can predict. | Shorten the delivery cycle. : Deploy small functional increments every single week. | Adapt to technical reality. : Never let adherence to an outdated plan delay project success.",
+    "layout": "portrait_hero",
     "platforms": "instagram, facebook, linkedin, twitter",
     "status": "READY",
-    "image_url": "assets/generated/nov_09_to_19/2026-11-11_the_plan_was_perfect_project_struggled.jpg",
+    "image_url": "assets/generated/nov_all/2026-11-11_the_plan_was_perfect_the_project_struggl.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies"
   },
   {
     "date": "2026-11-12",
     "topic": "A website shows. A web application does.",
-    "tagline": "Shows vs. Does.",
+    "tagline": "Websites explain capability. Web applications execute business value.",
     "caption": "A website shows information.\nA web application does work.\n\nWebsite: \"Here's what we offer.\"\nWeb app: \"Log in, check your order, approve the quote, download the invoice.\"\n\nIf your team answers the same question ten times a day (\"Where's my order?\", \"Can you resend that?\"), a web application can answer it before the customer asks.\n\nFewer calls. Happier customers. Less manual follow-up.\n\nWhat question does your team answer over and over?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#CustomWebApp #WebDevelopment #NCodeTechnologies #SoftwareDevelopment #BusinessGrowth #DigitalTransformation #SME #WebApp #CEOMindset",
-    "kicker": "\ud83c\udf10 Custom Web App",
-    "highlight": "Does.",
-    "points": "Websites showcase your capability. | Web apps automate business workflows. | Invest in tools that multiply team output.",
-    "layout": "tech_blueprint",
+    "kicker": "\ud83c\udf10 CUSTOM WEB APP \u00b7 STRATEGY",
+    "highlight": "does.",
+    "points": "Static vs Dynamic. : A website informs visitors; a web app manages users, state, and transactions. | Passive vs Interactive. : Brochures get read once; software workflows get used daily. | Information vs Revenue. : Move from marketing claims to automated digital operations.",
+    "layout": "portrait_hero",
     "platforms": "instagram, facebook, linkedin, twitter",
     "status": "READY",
-    "image_url": "assets/generated/nov_09_to_19/2026-11-12_a_website_shows_a_web_app_does.jpg",
+    "image_url": "assets/generated/nov_all/2026-11-12_a_website_shows_a_web_app_does.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies"
   },
   {
     "date": "2026-11-13",
     "topic": "You don't need more motivation. You need a smaller first step.",
-    "tagline": "A smaller first step.",
+    "tagline": "Big goals paralyze teams. Micro-deliverables create unstoppable momentum.",
     "caption": "You don't need more motivation.\n\nYou need a smaller first step.\n\nNot \"build the app.\" Try \"write what the app should do in one sentence.\"\nNot \"fix the website.\" Try \"open it on your phone and note three things that annoy you.\"\nNot \"start the habit.\" Try \"do two minutes.\"\n\nBig goals scare us. Small steps move us.\n\nWhat's your two-minute first step for this weekend?\n\n#CEOMindset #NCodeTechnologies #Mindset #Entrepreneurship #GrowthMindset #Gratitude #Reflection #Leadership #ThoughtfulThoughts",
-    "kicker": "\ud83d\udca1 Thoughtful",
-    "highlight": "first step.",
-    "points": "Don't build the whole platform today. | Define the single smallest MVP scope. | Momentum creates motivation, not vice versa.",
-    "layout": "minimal_luxury",
+    "kicker": "\ud83d\udca1 THOUGHTFUL \u00b7 MOMENTUM",
+    "highlight": "step.",
+    "points": "Break the monolith down. : Turn overwhelming 3-month initiatives into 2-day micro-releases. | Ship the smallest slice. : Deliver working code to staging today rather than next month. | Celebrate completion over intent. : Momentum builds from finished loops, not ambitious planning.",
+    "layout": "portrait_hero",
     "platforms": "instagram, facebook, linkedin, twitter",
     "status": "READY",
-    "image_url": "assets/generated/nov_09_to_19/2026-11-13_smaller_first_step_not_more_motivation.jpg",
+    "image_url": "assets/generated/nov_all/2026-11-13_you_need_a_smaller_first_step.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies"
   },
   {
     "date": "2026-11-14",
     "topic": "Let AI draft. Let humans decide.",
-    "tagline": "Draft vs. Decide.",
+    "tagline": "Computational speed without human judgment is unmanaged enterprise liability.",
     "caption": "[X-only day. Post the tweet from the 'X \u2014 Daily Tweets' tab.]",
-    "kicker": "\ud83e\udd16 SaaS & AI",
-    "highlight": "80% DRAFT",
-    "points": "Automate the first repetitive draft. | Keep human accountability on the final call. | Ship faster without risking brand trust.",
-    "layout": "stat_spotlight",
+    "kicker": "\ud83e\udd16 SAAS & AI \u00b7 GOVERNANCE",
+    "highlight": "decide.",
+    "points": "Automate initial synthesis. : Let AI analyze logs, compile reports, and draft baseline code. | Keep human oversight on risk. : Humans verify edge cases, security postures, and client promises. | Design responsible AI guardrails. : ISO 9001 quality means deterministic human accountability.",
+    "layout": "portrait_hero",
     "platforms": "twitter",
     "status": "READY",
-    "image_url": "assets/generated/nov_09_to_19/2026-11-14_let_ai_draft_let_humans_decide.jpg",
+    "image_url": "assets/generated/nov_all/2026-11-14_let_ai_draft_let_humans_decide.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies"
   },
   {
     "date": "2026-11-15",
     "topic": "Sunday question: what did you finish this week?",
-    "tagline": "What did you finish?",
+    "tagline": "Busy is easy. Finishing is rare. Measure your output by what crossed the line.",
     "caption": "[X-only day. Post the tweet from the 'X \u2014 Daily Tweets' tab.]",
-    "kicker": "\ud83d\udca1 Thoughtful",
-    "highlight": "finish?",
-    "points": "Starting is cheap and exciting. | Finishing creates tangible enterprise value. | Close open loops before opening new ones.",
+    "kicker": "\ud83d\udca1 THOUGHTFUL \u00b7 REFLECTION",
+    "highlight": "finish",
+    "points": "Count finished deliverables. : Not meetings attended or emails sent; count what shipped. | Audit lingering work in progress. : If three projects are 90% done, zero are generating value. | Set one clear Monday target. : Name the single thing that must cross the finish line next week.",
     "layout": "portrait_hero",
     "platforms": "twitter",
     "status": "READY",
-    "image_url": "assets/generated/nov_09_to_19/2026-11-15_sunday_question_what_did_you_finish.jpg",
+    "image_url": "assets/generated/nov_all/2026-11-15_what_did_you_finish_this_week.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies"
   },
   {
     "date": "2026-11-16",
     "topic": "Your product page has 5 seconds to answer 3 questions.",
-    "tagline": "5 seconds. 3 questions.",
+    "tagline": "If a first-time mobile visitor cannot answer these in 5 seconds, they bounce.",
     "caption": "Your product page has about five seconds to answer three questions:\n\n1. What is this?\n2. Can I trust it?\n3. What happens if I don't like it?\n\nMost pages answer the first and hope for the rest.\n\nQuick fixes:\n\u2192 Real photos from more than one angle\n\u2192 Reviews near the Buy button\n\u2192 Return policy in plain words, close to the price\n\nShoppers who feel safe buy. Shoppers who feel unsure leave.\n\nCheck your top three product pages today.\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#eCommerce #ShopifyDevelopment #WooCommerce #NCodeTechnologies #OnlineStore #ConversionOptimization #eCommerceDevelopment #D2C #BusinessGrowth",
-    "kicker": "\ud83d\uded2 eCommerce",
-    "highlight": "5 SECONDS",
-    "points": "What is this? Immediate utility. | Can I trust it? Social proof & credibility. | What happens if I don't like it? Zero risk.",
-    "layout": "stat_spotlight",
+    "kicker": "\ud83d\uded2 ECOMMERCE \u00b7 CONVERSION",
+    "highlight": "questions.",
+    "points": "What is this product? : Plain language headline before clever marketing copywriting. | Is it right for me? : Visible sizing, specs, and compatibility without extra clicks. | When will it arrive? : Clear estimated delivery date and guaranteed return policy.",
+    "layout": "portrait_hero",
     "platforms": "instagram, facebook, linkedin, twitter",
     "status": "READY",
-    "image_url": "assets/generated/nov_09_to_19/2026-11-16_product_page_5_seconds_3_questions.jpg",
+    "image_url": "assets/generated/nov_all/2026-11-16_5_seconds_3_crucial_questions.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies"
   },
   {
     "date": "2026-11-17",
     "topic": "The first 30 seconds decide whether your app gets deleted.",
-    "tagline": "The first 30 seconds.",
+    "tagline": "Over 70% of apps are uninstalled on day one. Onboarding velocity is survival.",
     "caption": "The first 30 seconds decide whether your app gets deleted.\n\nWhat kills it:\n\u274c Five permission pop-ups before anything works\n\u274c A long signup form before any value\nWhat keeps it:\n\u2705 Show the value first\n\u2705 Ask for signup when the user has a reason\n\nShow first. Ask later.\n\nTry this today: open your own app like a stranger.\nHow long until you feel the value?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#MobileAppDevelopment #AppDevelopment #NCodeTechnologies #FlutterDev #ReactNative #UXDesign #StartupApp #MobileApp #CEOMindset",
-    "kicker": "\ud83d\udcf1 Mobile App",
-    "highlight": "30 seconds.",
-    "points": "Zero permission barriers on initial launch. | Deliver core value in under three taps. | Earn user credentials after showing utility.",
-    "layout": "bento_grid",
+    "kicker": "\ud83d\udcf1 MOBILE APP \u00b7 ONBOARDING",
+    "highlight": "everything.",
+    "points": "Deliver value before signup. : Show the product's magic before demanding account creation. | Zero lag on first interaction. : Optimize bundle size and cold boot time for instant response. | Single-tap social auth. : Minimize form inputs to eliminate first-session drop-off.",
+    "layout": "portrait_hero",
     "platforms": "instagram, facebook, linkedin, twitter",
     "status": "READY",
-    "image_url": "assets/generated/nov_09_to_19/2026-11-17_first_30_seconds_decide_app_deleted.jpg",
+    "image_url": "assets/generated/nov_all/2026-11-17_the_first_30_seconds_decide_everything.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies"
   },
   {
     "date": "2026-11-18",
     "topic": "Three tasks AI can take off your team's plate this month.",
-    "tagline": "Start small with AI.",
+    "tagline": "Free senior engineers from repetitive boilerplate so they focus on core architecture.",
     "caption": "You don't need an \"AI transformation\" to get value from AI.\n\nThree small tasks to start with:\n1. Draft first replies to common customer questions (a human reviews and sends)\n2. Summarise long meeting notes into five lines\n3. Sort incoming enquiries by type and urgency\n\nSmall. Boring. Measurable.\n\nPick one. Run it for two weeks. Count the hours saved.\n\nIf it works, expand. If not, you lost two weeks, not a budget.\n\nWhich one would help your team most?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#AIConsulting #SaaS #ArtificialIntelligence #NCodeTechnologies #BusinessAutomation #DigitalTransformation #AI #TechLeadership #CEOMindset",
-    "kicker": "\ud83e\udd16 SaaS & AI",
-    "highlight": "3 TASKS",
-    "points": "Draft first replies to recurring customer questions. | Summarise long meeting transcripts into five lines. | Auto-triage and route incoming sales leads.",
-    "layout": "tech_blueprint",
+    "kicker": "\ud83e\udd16 SAAS & AI \u00b7 PRODUCTIVITY",
+    "highlight": "plate.",
+    "points": "Automated regression test drafting. : Generate unit test fixtures for edge-case coverage. | API documentation syncing. : Keep developer documentation updated with schema changes. | First-pass bug report triage. : Extract error logs and stack traces into structured Jira tickets.",
+    "layout": "portrait_hero",
     "platforms": "instagram, facebook, linkedin, twitter",
     "status": "READY",
-    "image_url": "assets/generated/nov_09_to_19/2026-11-18_three_tasks_ai_can_take_off_plate.jpg",
+    "image_url": "assets/generated/nov_all/2026-11-18_three_tasks_ai_can_take_off_your_plate.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies"
   },
   {
     "date": "2026-11-19",
     "topic": "Five words I hear before most project delays.",
-    "tagline": "It's just a small change.",
+    "tagline": "'While you're in there, can you...' is the quiet killer of delivery schedules.",
     "caption": "The five words I hear most before a project gets delayed:\n\n\"It's just a small change.\"\n\nSometimes it is.\nOften it touches the database, the design, the testing and the deadline.\n\nNot because anyone is wrong. Software is connected, so a small change in one place moves five others.\n\nWhat works: \"Let us check what it touches, then come back with the effect on time and cost.\"\n\nAn honest answer in one day beats a surprise in week ten.\n\n#ITBusiness #NCodeTechnologies #SoftwareDevelopment #ClientRelationships #BusinessLessons #CEOMindset #TechLeadership #ProjectManagement #Entrepreneurship",
-    "kicker": "\u2699\ufe0f Industry Experience",
-    "highlight": "small change.",
-    "points": "Scope creep hides in innocent phrasing. | Every change ripples into tests and data models. | Protect the delivery milestone ruthlessly.",
-    "layout": "editorial_bold",
+    "kicker": "\u2699\ufe0f INDUSTRY EXPERIENCE \u00b7 SCOPE",
+    "highlight": "delays.",
+    "points": "Scope creep masquerades as small favors. : Every minor tweak requires testing and verification. | Protect the launch date first. : Put secondary enhancement ideas into Version 1.1. | Deliver value on schedule. : A product in market teaches you 10x more than extra dev time.",
+    "layout": "portrait_hero",
     "platforms": "instagram, facebook, linkedin, twitter",
     "status": "READY",
-    "image_url": "assets/generated/nov_09_to_19/2026-11-19_five_words_before_project_delays.jpg",
+    "image_url": "assets/generated/nov_all/2026-11-19_five_words_before_most_project_delays.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies"
   },
   {
     "date": "2026-11-20",
     "topic": "Your team is watching what you do when things go wrong.",
-    "tagline": "Your first sentence under pressure matters more than any policy.",
+    "tagline": "Culture isn't written in company handbooks. It is revealed when production breaks.",
     "caption": "Your team is watching what you do when things go wrong.\n\nNot the speech. The reaction.\n\n\u2192 Do you ask \"who did this?\" or \"what can we learn?\"\n\u2192 Do you protect the person or look for someone to blame?\n\u2192 Do you stay calm when the client is upset?\n\nYou can't fake this part. Teams copy what the leader does under pressure.\n\nNext time something breaks, your first sentence matters more than any policy.\n\nTry: \"OK, what do we know, and what do we do next?\" \n\n#Leadership #CEOMindset #TeamManagement #NCodeTechnologies #Entrepreneurship #PeopleFirst #GrowthMindset #Management #Founder",
-    "kicker": "\ud83c\udfc6 Leadership",
-    "highlight": "Your first sentence under pressure matters more than any policy.",
-    "points": "",
-    "layout": "executive_quote",
+    "kicker": "\ud83c\udfc6 LEADERSHIP \u00b7 CULTURE",
+    "highlight": "crisis.",
+    "points": "Ask what can we learn? : Replace finger-pointing with blameless post-mortem analysis. | Protect the team under pressure. : Take executive responsibility before addressing internal fixes. | Maintain composure on client calls. : Calm leadership reassures stakeholders and unblocks engineers.",
+    "layout": "portrait_hero",
     "platforms": "instagram, facebook, linkedin, twitter",
-    "status": "PENDING",
-    "image_url": "",
+    "status": "READY",
+    "image_url": "assets/generated/nov_all/2026-11-20_teams_watch_what_you_do_in_a_crisis.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies"
   },
   {
     "date": "2026-11-21",
     "topic": "Push notifications are a promise.",
-    "tagline": "",
+    "tagline": "Every alert interrupts a human life. Make sure the message is worth the disturbance.",
     "caption": "[X-only day. Post the tweet from the 'X \u2014 Daily Tweets' tab.]",
-    "kicker": "\ud83d\udcf1 Mobile App",
-    "highlight": "",
-    "points": "",
-    "layout": "executive_quote",
+    "kicker": "\ud83d\udcf1 MOBILE APP \u00b7 RETENTION",
+    "highlight": "promise.",
+    "points": "Earn lockscreen privilege. : Send real transactional value, not promotional marketing noise. | Context and timing matter. : Tailor alerts to user timezone, activity, and preferences. | Respect user attention. : One annoying notification leads to immediate permission revocation.",
+    "layout": "portrait_hero",
     "platforms": "twitter",
-    "status": "PENDING",
-    "image_url": "",
+    "status": "READY",
+    "image_url": "assets/generated/nov_all/2026-11-21_push_notifications_are_a_promise.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies"
   },
   {
     "date": "2026-11-22",
     "topic": "You don't need a perfect week.",
-    "tagline": "Culture & Leadership at NCode Technologies",
+    "tagline": "Perfectionism delays launches. Consistent steady progress compounds into authority.",
     "caption": "[X-only day. Post the tweet from the 'X \u2014 Daily Tweets' tab.]",
-    "kicker": "\ud83d\udca1 Thoughtful",
-    "highlight": "",
-    "points": "",
-    "layout": "minimal_luxury",
+    "kicker": "\ud83d\udca1 THOUGHTFUL \u00b7 PERSISTENCE",
+    "highlight": "week.",
+    "points": "Finish the primary task. : Closing one critical milestone beats starting five new ones. | Momentum beats flawless plans. : Shipping software separates real builders from theorists. | Protect team energy. : Sustainable sprint pacing prevents end-of-quarter engineering burnout.",
+    "layout": "portrait_hero",
     "platforms": "twitter",
-    "status": "PENDING",
-    "image_url": "",
+    "status": "READY",
+    "image_url": "assets/generated/nov_all/2026-11-22_you_don_t_need_a_perfect_week.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies"
   },
   {
     "date": "2026-11-23",
     "topic": "Before you build custom software, do this 10-minute test.",
-    "tagline": "Tool fixes all 3?",
+    "tagline": "Build software to create a proprietary moat. Buy tools for standard commodity jobs.",
     "caption": "Before you build custom software, try this 10-minute test.\n\nWrite down the three steps in your process that people complain about most.\n\nThen check:\n\u2192 Can an existing tool fix all three? Buy it. Don't build.\n\u2192 Does it fix one or two, and you'd need workarounds for the rest? That's when custom starts to make sense.\n\nWe'd rather tell you not to build than build the wrong thing.\n\nWant a second opinion on your three? Send them over.\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#CustomWebApp #WebDevelopment #NCodeTechnologies #SoftwareDevelopment #BusinessGrowth #DigitalTransformation #SME #WebApp #CEOMindset",
-    "kicker": "\ud83c\udf10 Custom Web App",
-    "highlight": "Tool fixes all 3?",
-    "points": "",
-    "layout": "executive_quote",
+    "kicker": "\ud83c\udf10 CUSTOM WEB APP \u00b7 STRATEGY",
+    "highlight": "test.",
+    "points": "List the 3 biggest complaints. : Identify the painful bottlenecks in your current workflow. | Can off-the-shelf fix all 3? : If standard SaaS solves the issue, buy it immediately. | Build where workflows are unique. : Custom engineering is for processes that define your advantage.",
+    "layout": "portrait_hero",
     "platforms": "instagram, facebook, linkedin, twitter",
-    "status": "PENDING",
-    "image_url": "",
+    "status": "READY",
+    "image_url": "assets/generated/nov_all/2026-11-23_try_this_10_minute_software_test.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies"
   },
   {
     "date": "2026-11-24",
     "topic": "iOS, Android, or both? One question decides it.",
-    "tagline": "your analytics",
+    "tagline": "The decision isn't technical framework religion. It is where your target buyer lives.",
     "caption": "iOS, Android, or both?\n\nThe question that decides it isn't technology.\n\nIt's: \"Where are my customers right now?\"\n\n\u2192 Mostly India and price-sensitive? Android has the larger share here.\n\u2192 Premium audience, or markets with high iPhone share like the US? iOS often matters more.\n\u2192 Not sure? Start with one, learn, then expand. Or build cross-platform and cover both.\n\nYour website analytics already show the device split.\n\nDon't guess. Look.\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#MobileAppDevelopment #AppDevelopment #NCodeTechnologies #FlutterDev #ReactNative #UXDesign #StartupApp #MobileApp #CEOMindset",
-    "kicker": "\ud83d\udcf1 Mobile App",
-    "highlight": "your analytics",
-    "points": "",
-    "layout": "executive_quote",
+    "kicker": "\ud83d\udcf1 MOBILE APP \u00b7 STRATEGY",
+    "highlight": "both?",
+    "points": "Analyze customer demographics. : Understand device market share in your primary sales territory. | Cross-platform reduces risk. : Flutter and React Native provide 90%+ code sharing across platforms. | Validate before doubling budget. : Launching on one platform first cuts initial development spend in half.",
+    "layout": "portrait_hero",
     "platforms": "instagram, facebook, linkedin, twitter",
-    "status": "PENDING",
-    "image_url": "",
+    "status": "READY",
+    "image_url": "assets/generated/nov_all/2026-11-24_ios_android_or_both.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies"
   },
   {
     "date": "2026-11-25",
     "topic": "Black Friday is 2 days away. The 5-minute checklist.",
-    "tagline": "",
+    "tagline": "Before peak holiday traffic hits, verify your digital storefront's resilience.",
     "caption": "Black Friday is two days away.\n\nA 5-minute checklist before you launch your sale:\n\n\u2610 Store tested on a real phone, not just desktop\n\u2610 A real small order placed through your payment gateway\n\u2610 Stock counts correct, so you never sell what you don't have\n\u2610 Offer clearly shown on the homepage and product pages\n\u2610 Someone ready to answer WhatsApp and email\n\nNothing kills a sale faster than a broken checkout or an oversold item.\n\nRun the checklist today. Not Friday morning.\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#BlackFriday #eCommerce #ShopifyDevelopment #WooCommerce #NCodeTechnologies #OnlineStore #ConversionOptimization #eCommerceDevelopment #D2C #BusinessGrowth",
-    "kicker": "\ud83d\uded2 eCommerce",
-    "highlight": "",
-    "points": "",
-    "layout": "editorial_bold",
+    "kicker": "\ud83d\uded2 ECOMMERCE \u00b7 RELIABILITY",
+    "highlight": "checklist.",
+    "points": "Test mobile checkout flow. : Place a real purchase transaction through your phone on cellular data. | Verify server and DB caching. : High concurrency surges crash un-cached shopping carts. | Ensure exact inventory sync. : Real-time stock counting prevents selling out-of-stock items.",
+    "layout": "portrait_hero",
     "platforms": "instagram, facebook, linkedin, twitter",
-    "status": "PENDING",
-    "image_url": "",
+    "status": "READY",
+    "image_url": "assets/generated/nov_all/2026-11-25_black_friday_the_5_minute_checklist.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies"
   },
   {
     "date": "2026-11-26",
     "topic": "What years in IT taught me about 'urgent'.",
-    "tagline": "Urgent usually means worried.",
+    "tagline": "Most urgent requests aren't important. Most important requests rarely scream.",
     "caption": "After years in IT, here's what I've learned about \"urgent\":\n\nMost urgent requests aren't important.\nMost important requests aren't urgent.\n\nThe client who says \"need it today\" often means \"I'm worried.\"\nA clear update often solves the worry faster than rushed work does.\n\nSo when something is marked urgent, I ask:\n\"What happens if this is done tomorrow instead?\"\n\nOften the answer is \"nothing.\" And a calmer team does better work.\n\n#ITBusiness #NCodeTechnologies #SoftwareDevelopment #ClientRelationships #BusinessLessons #CEOMindset #TechLeadership #ProjectManagement #Entrepreneurship",
-    "kicker": "\u2699\ufe0f Industry Experience",
-    "highlight": "Urgent usually means worried.",
-    "points": "",
-    "layout": "executive_quote",
+    "kicker": "\u2699\ufe0f INDUSTRY EXPERIENCE \u00b7 MATURITY",
+    "highlight": "urgent.",
+    "points": "Urgent usually means worried. : A clear, calm update resolves stakeholder anxiety faster than rushed work. | Important rarely makes noise. : Scalable architecture and test coverage protect future delivery. | Clarify before rushing code. : Rushing hasty hotfixes without root-cause analysis causes outages.",
+    "layout": "portrait_hero",
     "platforms": "instagram, facebook, linkedin, twitter",
-    "status": "PENDING",
-    "image_url": "",
+    "status": "READY",
+    "image_url": "assets/generated/nov_all/2026-11-26_what_years_in_it_taught_me_about_urgent.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies"
   },
   {
     "date": "2026-11-27",
     "topic": "Everyone is shouting this week. Try speaking clearly.",
-    "tagline": "Clarity beats volume.",
+    "tagline": "When every voice is loud, the clear one stands out.",
     "caption": "Everyone is shouting this week.\n\nSale. Offer. Last chance. Final hours.\n\nWhen every voice is loud, the clear one stands out.\n\nSay what you do.\nSay who it's for.\nSay it simply.\n\nClarity beats volume. In marketing, in leadership, in life.\n\nHappy Friday. \ud83d\ude4f\n\n#CEOMindset #NCodeTechnologies #Mindset #Entrepreneurship #GrowthMindset #Gratitude #Reflection #Leadership #ThoughtfulThoughts",
-    "kicker": "\ud83d\udca1 Thoughtful",
+    "kicker": "\ud83d\udca1 THOUGHTFUL \u00b7 LEADERSHIP",
     "highlight": "volume.",
-    "points": "Say what you do. | Say who it's for. | Say it simply.",
+    "points": "Say what you do. : Direct capability over marketing buzzwords. No ambiguity. | Say who it's for. : Specific resonance beats broad indifference. Speak to the buyer. | Say it simply. : If your team cannot repeat the message, you lost them.",
     "layout": "portrait_hero",
     "platforms": "instagram, facebook, linkedin, twitter",
-    "status": "PENDING",
-    "image_url": "",
+    "status": "READY",
+    "image_url": "assets/generated/nov_all/2026-11-27_clarity_beats_volume.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies"
   },
   {
     "date": "2026-11-28",
     "topic": "A sale doesn't create customers.",
-    "tagline": "Build for the second purchase.",
+    "tagline": "Discounts buy temporary transactions. Exceptional products build enduring brands.",
     "caption": "[X-only day. Post the tweet from the 'X \u2014 Daily Tweets' tab.]",
-    "kicker": "\ud83d\uded2 eCommerce",
-    "highlight": "Build for the second purchase.",
-    "points": "",
-    "layout": "executive_quote",
+    "kicker": "\ud83d\uded2 ECOMMERCE \u00b7 RETENTION",
+    "highlight": "customers.",
+    "points": "Discounts attract price shoppers. : They leave the moment a competitor offers 10% cheaper. | Optimize post-purchase experience. : Transparent order tracking and stellar support drive retention. | Build for the second order. : Sustainable eCommerce profitability depends on Customer Lifetime Value.",
+    "layout": "portrait_hero",
     "platforms": "twitter",
-    "status": "PENDING",
-    "image_url": "",
+    "status": "READY",
+    "image_url": "assets/generated/nov_all/2026-11-28_a_sale_does_not_create_customers.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies"
   },
   {
     "date": "2026-11-29",
     "topic": "One month left in 2026.",
-    "tagline": "What do I want to say on Dec 31?",
+    "tagline": "What do you want to say on December 31? The next four weeks decide it.",
     "caption": "[X-only day. Post the tweet from the 'X \u2014 Daily Tweets' tab.]",
-    "kicker": "\ud83d\udca1 Thoughtful",
-    "highlight": "What do I want to say on Dec 31?",
-    "points": "",
-    "layout": "minimal_luxury",
+    "kicker": "\ud83d\udca1 THOUGHTFUL \u00b7 REFLECTION",
+    "highlight": "2026.",
+    "points": "Close lingering technical loops. : Ship the features and refactors currently waiting in staging. | Set foundational bets for 2027. : Decide which modern technologies will drive company growth. | Celebrate team craftsmanship. : Recognize 24+ years of enduring digital transformation.",
+    "layout": "portrait_hero",
     "platforms": "twitter",
-    "status": "PENDING",
-    "image_url": "",
+    "status": "READY",
+    "image_url": "assets/generated/nov_all/2026-11-29_one_month_left_in_2026.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies"
   }
@@ -1367,50 +1401,59 @@
 
     // Archetype Image Mapping
     const ARCHETYPE_MAP = {
-      'editorial_bold': {
-        date: '2026-11-09',
-        title: 'Saal Mubarak: A fresh set of books, a clean slate.',
-        img: 'assets/generated/nov_09_to_19/2026-11-09_saal_mubarak_fresh_set_of_books.jpg',
-        kicker: 'LEADERSHIP SERIES',
-        archetype: 'Editorial Bold',
-        badge: 'EDITORIAL MANIFESTO',
-        caption: "Saal Mubarak! 🙏 In Gujarat, the new year begins with fresh account books. The old ones are closed. A clean page is opened. Leaders can borrow this: Open one fresh page for your team this week — one thing we'll stop, one thing we'll start, one thing we'll keep."
+      'nov27_clarity': {
+        date: '2026-11-27',
+        title: 'Everyone is shouting this week. Try speaking clearly.',
+        img: 'assets/generated/nov_all/2026-11-27_clarity_beats_volume.jpg',
+        kicker: '💡 THOUGHTFUL &middot; LEADERSHIP',
+        archetype: 'Corporate White Hero',
+        badge: 'LATEST POSTED &middot; NOV 27, 2026',
+        caption: "Everyone is shouting this week. Sale. Offer. Last chance. Final hours. When every voice is loud, the clear one stands out. Say what you do. Say who it's for. Say it simply. Clarity beats volume. In marketing, in leadership, in life. Happy Friday. 🙏"
       },
-      'minimal_luxury': {
-        date: '2026-11-10',
-        title: "Your app doesn't need 50 features. It needs 5 that never break.",
-        img: 'assets/generated/nov_09_to_19/2026-11-10_your_app_doesnt_need_50_features.jpg',
-        kicker: 'APP ARCHITECTURE',
-        archetype: 'Minimal Luxury',
-        badge: 'MINIMAL LUXURY',
-        caption: "A client came to us with an 80-page PRD. By week 4, user interviews showed 60% of those features would never be touched. Cut the bloat early. Ship the core with excellence, then listen."
+      'nov25_blackfriday': {
+        date: '2026-11-25',
+        title: 'Black Friday: The 5-minute checklist before launch.',
+        img: 'assets/generated/nov_all/2026-11-25_black_friday_the_5_minute_checklist.jpg',
+        kicker: '🛒 ECOMMERCE &middot; RELIABILITY',
+        archetype: 'Corporate White Hero',
+        badge: 'CHECKLIST MATRIX',
+        caption: "Black Friday is two days away. Audit mobile checkout, verify server and DB caching, and test real payment gateway fallbacks before peak festive traffic."
       },
-      'bento_grid': {
-        date: '2026-11-12',
-        title: 'A website shows. A web app does.',
-        img: 'assets/generated/nov_09_to_19/2026-11-12_a_website_shows_a_web_app_does.jpg',
-        kicker: 'ENGINEERING',
-        archetype: 'Bento Grid',
-        badge: 'BENTO MATRIX GRID',
-        caption: "A website is a digital brochure. A web application is an engine that runs your business while you sleep. Knowing the difference saves months and millions. At NCode Technologies, we engineer both with purpose."
-      },
-      'stat_spotlight': {
+      'nov14_ai_draft': {
         date: '2026-11-14',
         title: 'Let AI draft. Let humans decide.',
-        img: 'assets/generated/nov_09_to_19/2026-11-14_let_ai_draft_let_humans_decide.jpg',
-        kicker: 'AI TRANSFORMATION',
-        archetype: 'Stat Spotlight',
-        badge: 'METRIC SPOTLIGHT',
-        caption: "AI doesn't replace software engineers; it supercharges them. Our teams leverage generative code synthesis for boilerplate scaffolding, while human architects govern system topology, security boundaries, and edge cases."
+        img: 'assets/generated/nov_all/2026-11-14_let_ai_draft_let_humans_decide.jpg',
+        kicker: '🤖 SAAS & AI &middot; GOVERNANCE',
+        archetype: 'Corporate White Hero',
+        badge: 'AI GOVERNANCE',
+        caption: "Computational speed without human judgment is unmanaged enterprise liability. Combine generative AI speed with senior human accountability."
       },
-      'tech_blueprint': {
-        date: '2026-11-16',
-        title: 'A product page has 5 seconds. 3 questions it must answer.',
-        img: 'assets/generated/nov_09_to_19/2026-11-16_product_page_5_seconds_3_questions.jpg',
-        kicker: 'CONVERSION UX',
-        archetype: 'Tech Blueprint',
-        badge: 'TECH BLUEPRINT HUD',
-        caption: "1. What is this? 2. Why should I care? 3. What do I do next? If your hero section requires scrolling to answer any of these three, 68% of visitors leave. High conversion is engineering clarity, not visual noise."
+      'nov12_webapp': {
+        date: '2026-11-12',
+        title: 'A website shows. A web app does.',
+        img: 'assets/generated/nov_all/2026-11-12_a_website_shows_a_web_app_does.jpg',
+        kicker: '🌐 CUSTOM WEB APP &middot; STRATEGY',
+        archetype: 'Corporate White Hero',
+        badge: 'SYSTEM COMPARISON',
+        caption: "A website is a digital brochure. A web application is an engine that executes business value while you sleep. Know the difference before building."
+      },
+      'nov10_mobile': {
+        date: '2026-11-10',
+        title: "Your app doesn't need 50 features. It needs one reason to open.",
+        img: 'assets/generated/nov_all/2026-11-10_your_app_doesn_t_need_50_features.jpg',
+        kicker: '📱 MOBILE APP &middot; ARCHITECTURE',
+        archetype: 'Corporate White Hero',
+        badge: 'APP ARCHITECTURE',
+        caption: "Solve one problem with excellence. Extra screens dilute the core workflow and create customer support friction. Value beats feature bloat."
+      },
+      'nov09_saal': {
+        date: '2026-11-09',
+        title: 'Saal Mubarak: A fresh set of books, a clean slate.',
+        img: 'assets/generated/nov_all/2026-11-09_saal_mubarak_a_fresh_set_of_books.jpg',
+        kicker: '🏆 LEADERSHIP &middot; NEW YEAR',
+        archetype: 'Corporate White Hero',
+        badge: 'LEADERSHIP MANIFESTO',
+        caption: "Saal Mubarak! In Gujarat, the new year starts by closing old accounts and opening a clean page. Close the old loops. Open a clean page. Deliver excellence."
       }
     };
 
@@ -1928,8 +1971,12 @@
         const imgThumb = hasImg ? p.image_url : (window.location.origin.includes('localhost') ? `/api/preview_creative?date=${p.date}` : 'assets/logo.png');
         const kickerText = (p.kicker || 'TECH INSIGHTS').toUpperCase();
 
+        const isToday = (p.date === '2026-11-27');
+        const cardRing = isToday ? 'ring-2 ring-neonEmerald shadow-2xl shadow-emerald-950/70 border-neonEmerald/80' : '';
+        const todayTag = isToday ? '<div class="absolute top-2.5 right-2.5 bg-neonEmerald text-black font-extrabold text-[9px] font-mono px-2.5 py-0.5 rounded-full shadow-lg shadow-emerald-500/50 flex items-center space-x-1 animate-pulse"><span class="w-1.5 h-1.5 rounded-full bg-black"></span><span>TODAY</span></div>' : `<div class="absolute top-2.5 right-2.5 bg-black/80 backdrop-blur-md text-slate-300 text-[9px] font-mono px-2 py-0.5 rounded-full border border-white/10">${p.date}</div>`;
+
         return `
-          <div class="cyber-card rounded-2xl overflow-hidden flex flex-col group shadow-lg">
+          <div class="cyber-card rounded-2xl overflow-hidden flex flex-col group shadow-lg ${cardRing}">
             
             <div class="relative aspect-[1080/1350] bg-black overflow-hidden cursor-pointer" onclick="openMediaModal(${globalIdx})">
               <img src="${imgThumb}" alt="${p.topic}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" onerror="this.src='assets/logo.png'">
@@ -1939,9 +1986,7 @@
                 ${p.layout || 'PORTRAIT'}
               </div>
 
-              <div class="absolute top-2.5 right-2.5 bg-black/80 backdrop-blur-md text-slate-300 text-[9px] font-mono px-2 py-0.5 rounded-full border border-white/10">
-                ${p.date}
-              </div>
+              ${todayTag}
 
               <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40 backdrop-blur-[1px]">
                 <div class="w-12 h-12 rounded-full bg-neonCyan text-black flex items-center justify-center text-lg shadow-2xl transform scale-90 group-hover:scale-105 transition duration-300 font-bold">
@@ -2005,7 +2050,8 @@
     }
 
     function openHeroModal() {
-      openMediaModal(8); // Nov 09 post
+      const nov27Idx = allCalendarData.findIndex(p => p.date === '2026-11-27');
+      openMediaModal(nov27Idx >= 0 ? nov27Idx : 26);
     }
 
     function copyHeroCaption() {

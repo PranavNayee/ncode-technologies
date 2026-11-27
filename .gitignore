@@ -47,6 +47,8 @@ final_aiverse*
 urgent4.png
 CEO_November2026_Calendar*
 demo/
+scratch/
+test_*.jpg
 
 # Large generated audio and video files
 assets/generated/*_reel_audio/
