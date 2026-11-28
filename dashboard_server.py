@@ -555,12 +555,24 @@ class DashboardServerHandler(http.server.BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(html_to_serve.encode("utf-8"))
 
-        elif parsed.path.startswith("/assets/"):
+        elif parsed.path == "/about.html":
+            docs_about = ROOT / "docs" / "about.html"
+            if docs_about.exists():
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(docs_about.read_text(encoding="utf-8").encode("utf-8"))
+            else:
+                self.send_error(404, "About Page Not Found")
+
+        elif parsed.path.startswith(("/assets/", "/outputs/")):
             rel_path = parsed.path.lstrip("/")
             file_path = ROOT / rel_path
+            if not file_path.exists() and (ROOT / "docs" / rel_path).exists():
+                file_path = ROOT / "docs" / rel_path
             if file_path.exists() and file_path.is_file():
                 ext = file_path.suffix.lower()
-                mime = "image/jpeg" if ext in (".jpg", ".jpeg") else ("image/png" if ext == ".png" else "application/octet-stream")
+                mime = "image/jpeg" if ext in (".jpg", ".jpeg") else ("image/png" if ext == ".png" else ("image/svg+xml" if ext == ".svg" else "application/octet-stream"))
                 data = file_path.read_bytes()
                 self.send_response(200)
                 self.send_header("Content-Type", mime)

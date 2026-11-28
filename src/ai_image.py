@@ -292,16 +292,26 @@ def _generate_gemini(
         logger.debug("[AI Image] GEMINI_API_KEY not configured. Skipping Gemini.")
         return None
 
-    # Enforce Daily Cost Guard Cap
-    if not _check_daily_cap():
-        return None
-
     # Models to try (configurable via GEMINI_IMAGE_MODEL)
     raw_models = model or os.environ.get("GEMINI_IMAGE_MODEL", "")
     if raw_models:
         models_to_try = [m.strip() for m in raw_models.split(",") if m.strip()]
     else:
         models_to_try = DEFAULT_GEMINI_IMAGE_MODELS
+
+    # Check local cache first across candidate models (cache hits cost 0 quota)
+    for m in models_to_try:
+        cache_p = _get_cache_path(prompt, m, aspect_ratio, mode)
+        if cache_p.exists():
+            try:
+                logger.info("[AI Image] Cache hit for Gemini image (%s)", cache_p.name)
+                return Image.open(cache_p).convert("RGB")
+            except Exception:
+                pass
+
+    # Enforce Daily Cost Guard Cap for fresh network generation
+    if not _check_daily_cap():
+        return None
 
     # Aspect ratio mapping for Google APIs
     api_ratio_map = {
@@ -313,14 +323,6 @@ def _generate_gemini(
     api_aspect = api_ratio_map.get(aspect_ratio, "3:4")
 
     for m in models_to_try:
-        cache_p = _get_cache_path(prompt, m, aspect_ratio, mode)
-        if cache_p.exists():
-            try:
-                logger.info("[AI Image] Cache hit for Gemini image (%s)", cache_p.name)
-                return Image.open(cache_p).convert("RGB")
-            except Exception:
-                pass
-
         is_imagen = m.lower().startswith("imagen")
         if is_imagen:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:predict"
