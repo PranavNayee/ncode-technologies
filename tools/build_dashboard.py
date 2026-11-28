@@ -392,13 +392,13 @@ Build for the second purchase.
             <div class="sm:col-span-7 flex flex-col justify-between">
               <div>
                 <span class="text-[10px] font-mono font-bold text-brandOrange uppercase tracking-wider block mb-1">
-                  ✦ ANNUAL CLOSE
+                  ✦ LEADERSHIP &middot; YEAR-END MOMENTUM
                 </span>
                 <h3 id="upcomingPostHeadline" class="text-base sm:text-lg font-extrabold text-white leading-snug">
-                  One month left in 2026.
+                  What do you want to say on Dec 31?
                 </h3>
                 <p id="upcomingPostTakeaway" class="text-xs font-bold text-neonCyan mt-1 font-mono">
-                  “What do I want to say on Dec 31?”
+                  “Pick one critical milestone and close it completely.”
                 </p>
 
                 <!-- Platform Caption Tabs -->

@@ -2812,6 +2812,7 @@ def _render_agency_retention_flywheel(
     kicker: str = "✦ ECOMMERCE · RETENTION",
     hook: str = "A sale doesn't create customers.",
     headline_1: str = "Build for the",
+    headline_pre: str = "",
     headline_orange: str = "second",
     headline_2: str = "purchase.",
     step1_num: str = "1",
@@ -2823,25 +2824,28 @@ def _render_agency_retention_flywheel(
         "Discounts buy one order.",
         "Trust, tracking and support earn the next."
     ),
-    button_text: str = "ncodetechnologies.com  →",
+    button_text: str = "ncodetechnologies.com",
     handle: str = "@ncodetechnologiesinc",
-    footer_text: str = "ISO 9001:2015 Certified · Transforming Ideas into Digital Realities"
+    footer_text: str = "ISO 9001:2015 Certified · Transforming Ideas into Digital Realities",
+    allow_example_override: bool = False
 ) -> Image.Image:
-    """Render the bespoke E-Commerce Retention Flywheel quote card standard."""
+    """Render the bespoke E-Commerce Retention & Momentum Flywheel quote card standard."""
     import math
+    from PIL import ImageFilter
 
-    example_p = ROOT / "assets" / "example.png"
-    if example_p.exists():
-        try:
-            with Image.open(example_p) as ex_im:
-                return ex_im.convert("RGB")
-        except Exception:
-            pass
+    if allow_example_override:
+        example_p = ROOT / "assets" / "example.png"
+        if example_p.exists():
+            try:
+                with Image.open(example_p) as ex_im:
+                    return ex_im.convert("RGB")
+            except Exception:
+                pass
 
     sw, sh = W * SS, H * SS
-    canvas = _vgrad(sw, sh, ["#FFE8DE", "#FFF6F1", "#FFFFFF"]).convert("RGBA")
-    glow_disc = _glow_disc(_s(700), "#FFE8DE", alpha=80, power=2.0)
-    canvas.alpha_composite(glow_disc, (sw - _s(500), _s(-150)))
+    canvas = _vgrad(sw, sh, ["#FFE8DE", "#FFF7F2", "#FFFFFF"]).convert("RGBA")
+    glow_disc = _glow_disc(_s(750), "#FFE8DE", alpha=90, power=2.0)
+    canvas.alpha_composite(glow_disc, (sw - _s(500), _s(-160)))
 
     draw = ImageDraw.Draw(canvas)
     margin_x = _s(68)
@@ -2852,91 +2856,112 @@ def _render_agency_retention_flywheel(
     _paste_logo(canvas, margin_x, top_y, _s(250), max_h=_s(65), light_bg=True)
 
     # 2. Category Kicker Pill at top right
-    f_kicker = _load_font_ss("Poppins-Bold.ttf", 10.5)
+    f_kicker = _load_font_ss("Poppins-SemiBold.ttf", 11)
     k_text = re.sub(r"[^\w\s·•\-—/&,]", "", kicker).strip().upper() or "ECOMMERCE · RETENTION"
     k_tw = draw.textlength(k_text, font=f_kicker)
-    k_w = int(k_tw + _s(46))
-    k_h = _s(34)
+    k_w = int(k_tw + _s(50))
+    k_h = _s(36)
     k_x = margin_x + content_w - k_w
-    draw.rounded_rectangle([k_x, top_y + _s(10), k_x + k_w, top_y + _s(10) + k_h], radius=_s(17), fill=(255, 255, 255, 0), outline=(252, 91, 49, 200), width=_s(1.6))
-    draw.ellipse([k_x + _s(14), top_y + _s(23), k_x + _s(22), top_y + _s(31)], fill="#FC5B31")
-    draw.text((k_x + _s(30), top_y + _s(10) + k_h // 2), k_text, font=f_kicker, fill="#FC5B31", anchor="lm")
+    draw.rounded_rectangle([k_x, top_y + _s(10), k_x + k_w, top_y + _s(10) + k_h], radius=_s(18), fill=(255, 255, 255, 255), outline=(252, 91, 49, 220), width=_s(1.8))
+    draw.ellipse([k_x + _s(16), top_y + _s(23), k_x + _s(24), top_y + _s(31)], fill="#FC5B31")
+    draw.text((k_x + _s(32), top_y + _s(10) + k_h // 2), k_text, font=f_kicker, fill="#FC5B31", anchor="lm")
 
     # 3. Hook with orange dot
-    cy = top_y + _s(130)
-    draw.ellipse([margin_x, cy + _s(5), margin_x + _s(15), cy + _s(20)], fill="#FC5B31")
-    f_hook = _load_font_ss("Poppins-Medium.ttf", 18)
-    draw.text((margin_x + _s(32), cy + _s(12)), hook, font=f_hook, fill="#1E293B", anchor="lm")
+    cy = top_y + _s(132)
+    draw.ellipse([margin_x, cy + _s(6), margin_x + _s(15), cy + _s(21)], fill="#FC5B31")
+    f_hook = _load_font_ss("Poppins-Medium.ttf", 18.5)
+    draw.text((margin_x + _s(32), cy + _s(13)), hook, font=f_hook, fill="#1E293B", anchor="lm")
 
-    # 4. Giant Headline: "Build for the" / "second purchase."
-    cy += _s(52)
+    # 4. Giant Headline
+    cy += _s(54)
     f_hl = _load_font_ss("Poppins-Bold.ttf", 52)
     draw.text((margin_x, cy), headline_1, font=f_hl, fill="#0C1862")
     cy += _s(80)
 
-    w_second = draw.textlength(headline_orange, font=f_hl)
-    draw.text((margin_x, cy), headline_orange, font=f_hl, fill="#FC5B31")
-    draw.rounded_rectangle([margin_x, cy + _s(70), margin_x + w_second, cy + _s(79)], radius=_s(4), fill="#FC5B31")
-    draw.text((margin_x + w_second + _s(16), cy), headline_2, font=f_hl, fill="#0C1862")
+    cur_x = margin_x
+    if headline_pre:
+        draw.text((cur_x, cy), headline_pre, font=f_hl, fill="#0C1862")
+        cur_x += draw.textlength(headline_pre, font=f_hl)
 
-    # 5. Floating White Card with Retention Flywheel
-    cy += _s(130)
+    w_orange = draw.textlength(headline_orange, font=f_hl)
+    draw.text((cur_x, cy), headline_orange, font=f_hl, fill="#FC5B31")
+    draw.rounded_rectangle([cur_x, cy + _s(70), cur_x + w_orange, cy + _s(79)], radius=_s(4), fill="#FC5B31")
+    cur_x += w_orange + _s(16)
+
+    if headline_2:
+        draw.text((cur_x, cy), headline_2, font=f_hl, fill="#0C1862")
+
+    # 5. Floating White Card with Soft Blur Shadow
+    cy += _s(132)
     card_h = _s(430)
-    draw.rounded_rectangle([margin_x + _s(8), cy + _s(8), margin_x + content_w + _s(8), cy + card_h + _s(8)], radius=_s(34), fill=(0, 0, 0, 12))
-    draw.rounded_rectangle([margin_x, cy, margin_x + content_w, cy + card_h], radius=_s(32), fill=(255, 255, 255, 255), outline=(255, 237, 230, 255), width=_s(2))
 
-    c_mid_y = cy + card_h // 2 - _s(15)
-    c1_x = margin_x + _s(160)
-    c2_x = margin_x + content_w - _s(160)
+    shadow_layer = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
+    sdraw = ImageDraw.Draw(shadow_layer)
+    sdraw.rounded_rectangle([margin_x + _s(4), cy + _s(8), margin_x + content_w + _s(4), cy + card_h + _s(8)], radius=_s(32), fill=(12, 24, 98, 18))
+    shadow_layer = shadow_layer.filter(ImageFilter.GaussianBlur(radius=_s(8)))
+    canvas.alpha_composite(shadow_layer)
 
-    # Circle 1: SALE
-    draw.ellipse([c1_x - _s(62), c_mid_y - _s(62), c1_x + _s(62), c_mid_y + _s(62)], fill=(255, 237, 230, 180))
+    draw = ImageDraw.Draw(canvas)
+    draw.rounded_rectangle([margin_x, cy, margin_x + content_w, cy + card_h], radius=_s(32), fill=(255, 255, 255, 255), outline=(241, 245, 249, 255), width=_s(2))
+
+    c_mid_y = cy + card_h // 2 - _s(12)
+    c1_x = margin_x + _s(165)
+    c2_x = margin_x + content_w - _s(165)
+
+    # Circle 1
+    draw.ellipse([c1_x - _s(62), c_mid_y - _s(62), c1_x + _s(62), c_mid_y + _s(62)], fill=(255, 237, 230, 200))
     draw.ellipse([c1_x - _s(48), c_mid_y - _s(48), c1_x + _s(48), c_mid_y + _s(48)], fill="#FC5B31")
-    draw.text((c1_x, c_mid_y), step1_num, font=_load_font_ss("Poppins-Bold.ttf", 30), fill="#FFFFFF", anchor="mm")
+    draw.text((c1_x, c_mid_y), step1_num, font=_load_font_ss("Poppins-Bold.ttf", 29), fill="#FFFFFF", anchor="mm")
     draw.text((c1_x, c_mid_y + _s(84)), step1_label, font=_load_font_ss("Poppins-Bold.ttf", 15), fill="#FC5B31", anchor="mm")
 
-    # Circle 2: CUSTOMER
+    # Circle 2
     draw.ellipse([c2_x - _s(66), c_mid_y - _s(66), c2_x + _s(66), c_mid_y + _s(66)], outline="#FC5B31", width=_s(2.5))
     draw.ellipse([c2_x - _s(50), c_mid_y - _s(50), c2_x + _s(50), c_mid_y + _s(50)], fill="#0C1862")
-    draw.text((c2_x, c_mid_y), step2_num, font=_load_font_ss("Poppins-Bold.ttf", 30), fill="#FFFFFF", anchor="mm")
+    draw.text((c2_x, c_mid_y), step2_num, font=_load_font_ss("Poppins-Bold.ttf", 29), fill="#FFFFFF", anchor="mm")
     draw.text((c2_x, c_mid_y + _s(84)), step2_label, font=_load_font_ss("Poppins-Bold.ttf", 15), fill="#0C1862", anchor="mm")
 
     # Top curved navy arrow from 1 to 2
     arc_top_box = [c1_x + _s(35), c_mid_y - _s(105), c2_x - _s(35), c_mid_y + _s(50)]
-    draw.arc(arc_top_box, start=195, end=345, fill="#0C1862", width=_s(5))
-    arr_x, arr_y = c2_x - _s(50), c_mid_y - _s(50)
-    draw.polygon([(arr_x, arr_y), (arr_x - _s(24), arr_y - _s(16)), (arr_x - _s(14), arr_y + _s(14))], fill="#0C1862")
+    draw.arc(arc_top_box, start=195, end=342, fill="#0C1862", width=_s(5))
+    arr_x, arr_y = c2_x - _s(56), c_mid_y - _s(48)
+    draw.polygon([(arr_x, arr_y), (arr_x - _s(22), arr_y - _s(15)), (arr_x - _s(12), arr_y + _s(14))], fill="#0C1862")
 
-    # Center label "repeat"
+    # Center label
     draw.text(((c1_x + c2_x) // 2, c_mid_y), loop_label, font=_load_font_ss("Poppins-Medium.ttf", 18), fill="#475569", anchor="mm")
 
     # Bottom curved dotted orange arc looping back
     for angle_deg in range(25, 155, 6):
         rad = math.radians(angle_deg)
         rx = (c2_x - c1_x - _s(70)) / 2
-        ry = _s(60)
+        ry = _s(58)
         cx = (c1_x + c2_x) // 2
         cy_arc = c_mid_y + _s(42)
         px = cx + rx * math.cos(rad)
         py = cy_arc + ry * math.sin(rad)
         draw.ellipse([px - _s(3), py - _s(3), px + _s(3), py + _s(3)], fill="#FC5B31")
 
-    arr1_x, arr1_y = c1_x + _s(46), c_mid_y + _s(52)
-    draw.polygon([(arr1_x, arr1_y), (arr1_x + _s(24), arr1_y - _s(12)), (arr1_x + _s(18), arr1_y + _s(16))], fill="#FC5B31")
+    arr1_x, arr1_y = c1_x + _s(48), c_mid_y + _s(52)
+    draw.polygon([(arr1_x, arr1_y), (arr1_x + _s(22), arr1_y - _s(12)), (arr1_x + _s(16), arr1_y + _s(15))], fill="#FC5B31")
 
     # 6. Supporting text
     cy += card_h + _s(48)
-    f_sup = _load_font_ss("Poppins-Regular.ttf", 18)
+    f_sup = _load_font_ss("Poppins-Regular.ttf", 18.5)
     for sln in supporting_lines[:2]:
         draw.text((margin_x, cy), sln, font=f_sup, fill="#334155")
-        cy += _s(32)
+        cy += _s(34)
 
-    # 7. Bottom Action Bar
+    # 7. Bottom Action Bar with Vector Arrow Button
     bot_y = sh - _s(160)
-    btn_w = _s(310)
-    btn_h = _s(62)
-    draw.rounded_rectangle([margin_x, bot_y, margin_x + btn_w, bot_y + btn_h], radius=_s(31), fill=(12, 24, 98, 255))
-    draw.text((margin_x + btn_w // 2, bot_y + btn_h // 2), button_text, font=_load_font_ss("Poppins-SemiBold.ttf", 15), fill="#FFFFFF", anchor="mm")
+    btn_w = _s(320)
+    btn_h = _s(64)
+    draw.rounded_rectangle([margin_x, bot_y, margin_x + btn_w, bot_y + btn_h], radius=_s(32), fill=(12, 24, 98, 255))
+    f_btn = _load_font_ss("Poppins-SemiBold.ttf", 15)
+    draw.text((margin_x + _s(28), bot_y + btn_h // 2), button_text, font=f_btn, fill="#FFFFFF", anchor="lm")
+    arr_bx = margin_x + btn_w - _s(36)
+    arr_by = bot_y + btn_h // 2
+    draw.line([(arr_bx - _s(14), arr_by), (arr_bx, arr_by)], fill="#FFFFFF", width=_s(2.5))
+    draw.polygon([(arr_bx, arr_by), (arr_bx - _s(7), arr_by - _s(5)), (arr_bx - _s(7), arr_by + _s(5))], fill="#FFFFFF")
+
     draw.text((margin_x + content_w, bot_y + btn_h // 2), handle, font=_load_font_ss("Poppins-Medium.ttf", 15), fill="#64748B", anchor="rm")
 
     # 8. ISO Footer
@@ -2966,24 +2991,50 @@ def render_from_graphic_idea(
     q_match = re.search(r"['\"]([^'\"]{4,80})['\"]", graphic_idea)
     quote_text = q_match.group(1).strip() if q_match else ""
 
-    # 0. Check for E-Commerce Retention Flywheel Archetype (Gold Standard)
+    # 0. Check for E-Commerce Retention & Year-End Momentum Flywheel Archetype (Gold Standard)
     if "second purchase" in text_corpus or d_str == "2026-11-28":
         img = _render_agency_retention_flywheel(
             kicker="✦ ECOMMERCE · RETENTION",
             hook="A sale doesn't create customers.",
             headline_1="Build for the",
+            headline_pre="",
             headline_orange="second",
             headline_2="purchase.",
+            step1_num="1",
             step1_label="SALE",
+            step2_num="2",
             step2_label="CUSTOMER",
             loop_label="repeat",
             supporting_lines=[
                 "Discounts buy one order.",
                 "Trust, tracking and support earn the next."
             ],
-            button_text="ncodetechnologies.com  →",
+            button_text="ncodetechnologies.com",
             handle="@ncodetechnologiesinc",
-            footer_text="ISO 9001:2015 Certified · Transforming Ideas into Digital Realities"
+            footer_text="ISO 9001:2015 Certified · Transforming Ideas into Digital Realities",
+            allow_example_override=True
+        )
+    elif "one month left" in text_corpus or "dec 31" in text_corpus or d_str == "2026-11-29":
+        img = _render_agency_retention_flywheel(
+            kicker="✦ LEADERSHIP · YEAR-END",
+            hook="One month left in 2026.",
+            headline_1="What do you want to",
+            headline_pre="say on ",
+            headline_orange="Dec 31?",
+            headline_2="",
+            step1_num="29",
+            step1_label="NOV 29",
+            step2_num="31",
+            step2_label="DEC 31",
+            loop_label="daily focus",
+            supporting_lines=[
+                "Most teams start planning next year too late.",
+                "Pick one critical milestone and close it completely."
+            ],
+            button_text="ncodetechnologies.com",
+            handle="@ncodetechnologiesinc",
+            footer_text="ISO 9001:2015 Certified · Transforming Ideas into Digital Realities",
+            allow_example_override=False
         )
 
     # 1. Check for Festive Archetype
