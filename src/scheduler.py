@@ -1,0 +1,248 @@
+"""Autonomous 15-Minute Scheduler and Non-Destructive Excel Sync for NCode Social Autopilot.
+
+Features:
+- Per-row scheduled time evaluation in Asia/Kolkata (IST).
+- Dual-tier idempotency check: data/posted_log.json + Master Calendar Status.
+- Non-destructive atomic Excel write-back using openpyxl (preserves cell styles and all sheets).
+- Human-in-the-loop gate: posts with ✏️ or 📅 in Needs your input require Telegram approval.
+- Dry-run and test clock simulation support.
+"""
+from __future__ import annotations
+
+import json
+import logging
+import os
+import re
+import shutil
+import tempfile
+from datetime import date, datetime, time, timezone
+from pathlib import Path
+from typing import Any, Optional, Union
+from zoneinfo import ZoneInfo
+
+from src.calendar_loader import CalendarLoader, DayPlan
+from src.multi_publisher import publish_day_plan
+from src.qa_gate import QAGate
+from src.renderer import render_day_package
+
+logger = logging.getLogger(__name__)
+
+ROOT = Path(__file__).resolve().parent.parent
+IST = ZoneInfo("Asia/Kolkata")
+POSTED_LOG_PATH = ROOT / "data" / "posted_log.json"
+
+
+def get_current_ist_datetime(mock_now: Optional[datetime] = None) -> datetime:
+    """Return the current datetime in Asia/Kolkata timezone."""
+    if mock_now:
+        if mock_now.tzinfo is None:
+            return mock_now.replace(tzinfo=IST)
+        return mock_now.astimezone(IST)
+    return datetime.now(IST)
+
+
+def parse_time_ist(time_str: str) -> time:
+    """Parse string like '9:00 AM', '10:30 AM', '12:00 PM' to time object."""
+    clean = str(time_str or "").strip().upper()
+    for fmt in ("%I:%M %p", "%I:%M%p", "%H:%M"):
+        try:
+            return datetime.strptime(clean, fmt).time()
+        except ValueError:
+            pass
+    return time(9, 0)
+
+
+def load_posted_log() -> list[dict[str, Any]]:
+    if not POSTED_LOG_PATH.exists():
+        return []
+    try:
+        return json.loads(POSTED_LOG_PATH.read_text(encoding="utf-8"))
+    except Exception:
+        return []
+
+
+def is_already_posted(date_str: str, platform: str) -> bool:
+    """Check if a date+platform has already been published in posted_log.json."""
+    logs = load_posted_log()
+    key = f"{date_str}:{platform.lower()}"
+    return any(item.get("idempotency_key") == key and item.get("status") in ("POSTED", "SUCCESS") for item in logs)
+
+
+def record_posted(date_str: str, platform: str, post_id: str, layout: str = ""):
+    """Record successful publication in posted_log.json."""
+    logs = load_posted_log()
+    key = f"{date_str}:{platform.lower()}"
+    logs.append({
+        "idempotency_key": key,
+        "date": date_str,
+        "platform": platform.lower(),
+        "post_id": post_id,
+        "layout": layout,
+        "timestamp_ist": datetime.now(IST).isoformat(),
+        "status": "POSTED",
+    })
+    POSTED_LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+    POSTED_LOG_PATH.write_text(json.dumps(logs, indent=2), encoding="utf-8")
+
+
+def update_master_excel_status(
+    workbook_path: Path,
+    target_date: date,
+    new_status: str = "✅ Posted",
+    published_timestamp: Optional[str] = None
+) -> bool:
+    """Non-destructively update the Status cell in Master Calendar sheet.
+    
+    Uses atomic file replacement to guarantee file integrity.
+    """
+    try:
+        import openpyxl  # type: ignore
+    except ImportError:
+        logger.error("openpyxl required for Excel status update.")
+        return False
+
+    if not workbook_path.exists():
+        return False
+
+    ts = published_timestamp or datetime.now(IST).strftime("%d %b %Y %I:%M %p IST")
+    full_status_text = f"{new_status} ({ts})"
+
+    # Atomic update via temporary file
+    temp_fd, temp_file = tempfile.mkstemp(suffix=".xlsx", prefix="cal_update_")
+    os.close(temp_fd)
+
+    try:
+        wb = openpyxl.load_workbook(workbook_path)
+        ws_m = None
+        for s in wb.sheetnames:
+            if "master" in s.lower() or "calendar" in s.lower():
+                ws_m = wb[s]
+                break
+        if not ws_m:
+            ws_m = wb.active
+
+        # Scan rows to find target date
+        status_updated = False
+        for r in range(2, ws_m.max_row + 1):
+            date_val = ws_m.cell(r, 2).value  # Column B = Date
+            if not date_val:
+                continue
+            d_str = str(date_val).splitlines()[0]
+            # Match date
+            if target_date.strftime("%d %b %Y").lower() in d_str.lower() or target_date.strftime("%Y-%m-%d") in d_str:
+                # Column J is Status (col index 10)
+                ws_m.cell(r, 10).value = full_status_text
+                status_updated = True
+                logger.info("Updated Status in Excel row %d to '%s'", r, full_status_text)
+                break
+
+        if status_updated:
+            wb.save(temp_file)
+            shutil.move(temp_file, workbook_path)
+            # Sync to known replica paths
+            for copy_p in (ROOT / "data" / workbook_path.name, ROOT / workbook_path.name):
+                if copy_p.resolve() != workbook_path.resolve():
+                    try:
+                        shutil.copyfile(workbook_path, copy_p)
+                    except Exception:
+                        pass
+            return True
+    except Exception as e:
+        logger.error("Atomic Excel write-back failed: %s", e)
+        if os.path.exists(temp_file):
+            os.remove(temp_file)
+    return False
+
+
+class AutopilotScheduler:
+    """15-minute cron runner that evaluates due posts, runs QA, and dispatches."""
+
+    def __init__(self, workbook_path: Optional[Path] = None):
+        self.loader = CalendarLoader(workbook_path)
+        self.qa = QAGate()
+
+    def run_cycle(
+        self,
+        target_date: Optional[date] = None,
+        mock_now: Optional[datetime] = None,
+        dry_run: bool = True,
+    ) -> dict[str, Any]:
+        """Run a single 15-minute scheduling evaluation cycle."""
+        now_ist = get_current_ist_datetime(mock_now)
+        today = target_date or now_ist.date()
+
+        plan = self.loader.get_day_plan(today)
+        if not plan:
+            return {"status": "NO_POST_SCHEDULED", "date": today.isoformat()}
+
+        # Skip checks (unless target_date was explicitly passed for inspection/override)
+        if target_date is None and any(w in plan.status.lower() for w in ("past", "⏮️", "hold", "⏸")):
+            return {"status": "SKIPPED", "reason": f"Status is {plan.status}", "date": today.isoformat()}
+
+        # Check due time
+        slot_time = parse_time_ist(plan.time_ist)
+        is_due = (now_ist.time() >= slot_time) or (target_date is not None)
+
+        if not is_due:
+            return {
+                "status": "WAITING_FOR_SLOT",
+                "date": today.isoformat(),
+                "slot_time_ist": plan.time_ist,
+                "now_ist": now_ist.strftime("%I:%M %p"),
+            }
+
+        # Human-in-the-loop Gate: Check if approval is required
+        if plan.requires_approval and not os.environ.get("FORCE_PUBLISH"):
+            # Check if Telegram / manual approval was recorded
+            if "approved" not in plan.status.lower():
+                logger.info("Post for %s requires approval ('%s'). Halting auto-dispatch.", today, plan.needs_input)
+                # Render preview package for Telegram review
+                packages = render_day_package(plan)
+                return {
+                    "status": "NEEDS_APPROVAL",
+                    "reason": plan.needs_input,
+                    "date": today.isoformat(),
+                    "packages": {k: str(v) for k, v in packages.items()},
+                }
+
+        # Check platforms that have not been posted yet
+        due_platforms = [p for p in plan.platforms if not is_already_posted(today.isoformat(), p)]
+        if not due_platforms and plan.is_posted():
+            return {"status": "ALREADY_POSTED", "date": today.isoformat()}
+
+        # Render assets
+        packages = render_day_package(plan)
+
+        # Run QA Gate on portrait
+        p_img = packages.get("portrait")
+        if p_img:
+            from src.creative_director import CreativeDirector
+            brief = CreativeDirector().create_brief(plan)
+            qa_rep = self.qa.evaluate(p_img, brief, plan)
+            if not qa_rep.passed and not dry_run:
+                logger.error("QA Gate failed for %s. Halting publish. Violations: %s", today, qa_rep.violations)
+                return {
+                    "status": "QA_GATE_FAILED",
+                    "date": today.isoformat(),
+                    "violations": qa_rep.violations,
+                    "qa_report": qa_rep.to_dict(),
+                }
+
+        # Publish
+        publish_enabled = os.environ.get("PUBLISH_ENABLED", "false").lower() == "true"
+        effective_dry_run = dry_run or not publish_enabled
+
+        pub_res = publish_day_plan(plan, packages, dry_run=effective_dry_run)
+
+        # Record idempotency and update Excel on live success
+        if not effective_dry_run and pub_res.get("success"):
+            for plat in due_platforms:
+                record_posted(today.isoformat(), plat, post_id="pub_" + plat)
+            update_master_excel_status(self.loader.workbook_path, today, "✅ Posted")
+
+        return {
+            "status": "DISPATCH_COMPLETE" if not effective_dry_run else "DRY_RUN_COMPLETE",
+            "date": today.isoformat(),
+            "platforms": due_platforms or plan.platforms,
+            "results": pub_res,
+        }

@@ -1,0 +1,9 @@
+{
+  "platform": "x",
+  "date": "2026-11-02",
+  "format": "banner_1600x900",
+  "has_image": true,
+  "is_thread": true,
+  "thread_length": 5,
+  "instructions": "1. Upload x_banner_1600x900.jpg to X. 2. Post tweet_1.txt. 3. Post thread_chain.txt sequentially as replies."
+}

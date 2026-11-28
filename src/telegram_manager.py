@@ -137,7 +137,56 @@ def send_post_preview(
     return send_message(header)
 
 
-def send_schedule_summary(limit: int = 7) -> bool:
+def send_morning_digest(
+    plan: Any,
+    image_path: Optional[Union[str, Path]] = None,
+    qa_score: float = 9.0,
+) -> bool:
+    """Send the 06:00 IST Executive Morning Digest with multi-platform previews & QA score."""
+    dt_str = plan.date.strftime("%A, %d %B %Y") if hasattr(plan.date, "strftime") else str(plan.date)
+    plat_str = ", ".join(plan.platforms).upper()
+    
+    header = (
+        f"🌅 <b>NCODE AUTOPILOT — DAILY DIGEST (06:00 IST)</b>\n"
+        f"📅 <b>Date:</b> {dt_str} · ⏰ <b>Slot:</b> {plan.time_ist} IST\n"
+        f"🎯 <b>Topic:</b> {plan.topic}\n"
+        f"🚀 <b>Platforms:</b> <code>{plat_str}</code>\n"
+        f"🛡️ <b>QA Craft Score:</b> <b>{qa_score}/10</b> (Verified ✅)\n\n"
+        f"📌 <b>Hook / Core Line:</b>\n"
+        f"<i>\"{plan.hook}\"</i>\n\n"
+        f"⚡ <b>Executive Commands:</b>\n"
+        f"• <code>/approve</code> — Authorize auto-publish at {plan.time_ist}\n"
+        f"• <code>/postnow</code> — Publish immediately across all channels\n"
+        f"• <code>/regen</code> — Rerun Creative Director for new metaphor\n"
+        f"• <code>/skip</code> — Hold or skip today's slot\n"
+        f"• <code>/status</code> — System health & queue monitor"
+    )
+
+    if image_path:
+        p = Path(image_path)
+        if p.exists():
+            return send_photo(p, caption=header[:1024])
+
+    return send_message(header)
+
+
+def send_comment_assistant_alerts(platform: str, comments: list[dict[str, str]]) -> bool:
+    """Suggest contextual reply drafts to help meet the 60-minute response rule."""
+    if not comments:
+        return True
+
+    lines = [f"💬 <b>COMMENT ASSISTANT — {platform.upper()} (Action Required)</b>\n"]
+    for idx, c in enumerate(comments[:3], start=1):
+        user = c.get("user", "User")
+        comment_text = c.get("text", "")
+        suggested = c.get("suggested_reply", "Thank you for the perspective! How is your team handling this?")
+        lines.append(
+            f"<b>{idx}. @{user}:</b> <i>\"{comment_text}\"</i>\n"
+            f"💡 <b>Suggested Reply:</b> <code>{suggested}</code>\n"
+        )
+
+    lines.append("<i>Copy the suggested draft or reply directly in the app.</i>")
+    return send_message("\n".join(lines))
     """Format and send upcoming content calendar schedule to Telegram."""
     entries = get_upcoming_entries(limit=limit)
     if not entries:

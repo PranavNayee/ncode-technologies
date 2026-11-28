@@ -208,13 +208,18 @@ def _build_user_prompt(
             assets = []
 
         cal_data = plan_dict.get("calendar_entry") or plan_dict.get("topic_data") or {}
-        target_date = plan_dict.get("target_date") or cal_data.get("date") or "2026-11-27"
+        from datetime import date as dt_date
+        target_date = plan_dict.get("target_date") or cal_data.get("date") or dt_date.today()
         if hasattr(target_date, "strftime"):
             dt_str = target_date.strftime("%Y-%m-%d")
             weekday_str = target_date.strftime("%A")
         else:
             dt_str = str(target_date)
-            weekday_str = "Friday"
+            try:
+                from datetime import datetime as dt_datetime
+                weekday_str = dt_datetime.strptime(dt_str, "%Y-%m-%d").strftime("%A")
+            except Exception:
+                weekday_str = "Scheduled Day"
 
         platforms = cal_data.get("platforms") or ["Instagram", "LinkedIn", "Facebook"]
         if isinstance(platforms, list):
@@ -223,9 +228,9 @@ def _build_user_prompt(
             plat_str = str(platforms)
 
         time_str = cal_data.get("time") or "9:00 AM"
-        category_str = cal_data.get("kicker") or plan_dict.get("pillar") or "Thoughtful"
-        hook_str = cal_data.get("topic") or plan_dict.get("topic_title") or "Everyone is shouting this week. Try speaking clearly."
-        graphic_idea_str = cal_data.get("notes") or cal_data.get("graphic_idea") or cal_data.get("layout") or "Minimal card: 'Clarity beats volume.' on calm background."
+        category_str = cal_data.get("kicker") or plan_dict.get("pillar") or "Leadership"
+        hook_str = cal_data.get("topic") or plan_dict.get("topic_title") or "Build with clarity and focus."
+        graphic_idea_str = cal_data.get("notes") or cal_data.get("graphic_idea") or cal_data.get("layout") or "Clean editorial card with vector storytelling."
         recent_layouts = plan_dict.get("recent_layouts") or ["executive_quote", "bento_grid", "stat_spotlight"]
         formats_needed = plan_dict.get("formats_needed") or ["portrait_1080x1350", "story_1080x1920"]
 

@@ -1,0 +1,86 @@
+# NCode Technologies, Inc. — Verified Brand Facts & Guardrails
+# Single Source of Truth for Autonomous Social Publishing
+
+company:
+  name: "NCode Technologies, Inc."
+  short_name: "NCode"
+  domain: "ncodetechnologies.com"
+  url: "https://www.ncodetechnologies.com"
+  phone: "+91-9825752757"
+  certifications:
+    - name: "ISO 9001:2015"
+      verified: true
+      source: "Live Website & Certificate"
+  headquarters: "Ahmedabad, Gujarat, India"
+  social_handles:
+    linkedin: "ncodetechnologies"
+    instagram: "ncodetechnologiesinc"
+    facebook: "ncodetechnologies"
+    x: "ncodetech"
+
+# All statistics used in copy, headline cards or stat callouts MUST have verified: true
+metrics:
+  projects_delivered:
+    value: 1048
+    display: "1048+"
+    verified: true
+    source: "ncodetechnologies.com (Verified Nov 2026)"
+  team_size:
+    value: 55
+    display: "55+"
+    verified: true
+    source: "ncodetechnologies.com (Verified Nov 2026)"
+  clients_served:
+    value: 600
+    display: "600+"
+    verified: true
+    source: "ncodetechnologies.com (Verified Nov 2026)"
+  years_in_business:
+    value: 10
+    display: "10+"
+    verified: true
+    source: "ncodetechnologies.com (Verified Nov 2026)"
+
+# Discrepancies and unverified claims (FLAGGED: Do NOT use on graphics or in captions)
+conflicts_and_unverified:
+  - claim: "20+ years of experience"
+    status: "unverified"
+    notes: "Live site says 10+ years; legacy brand.yaml claimed 20+. Use 10+ years."
+  - claim: "70+ in-house engineers"
+    status: "unverified"
+    notes: "Live site says 55+ engineers. Use 55+ engineers."
+  - claim: "98% client satisfaction"
+    status: "unverified"
+    notes: "No public methodology audited. Avoid specific percentage claim."
+  - claim: "90%+ code sharing"
+    status: "unverified"
+    notes: "Framework marketing claim. Use qualitative description."
+  - claim: "Cuts initial development spend in half"
+    status: "unverified"
+    notes: "Subjective cost claim. Banned."
+
+core_services:
+  - "Custom Web Application Development (Python, React, Node.js, PHP, Laravel)"
+  - "eCommerce Solutions (Shopify, WooCommerce, Magento, Headless)"
+  - "Mobile App Development (iOS, Android, Flutter, React Native)"
+  - "Cloud & DevOps Architecture (AWS, Azure, Google Cloud)"
+  - "Enterprise Software Consulting & System Modernization"
+  - "AI & Automation Integrations"
+
+guardrails:
+  banned_words:
+    - "guaranteed"
+    - "best in the world"
+    - "100%"
+    - "revolutionary"
+    - "game-changer"
+    - "10x engineer"
+    - "magic"
+    - "overnight success"
+    - "rockstar"
+    - "unhackable"
+    - "foolproof"
+  tone_guidelines:
+    - "Senior, measured, founder-friendly, calm engineering leadership."
+    - "Zero hype, zero clickbait, zero fluff."
+    - "Concrete takeaways: explain the system, the friction, and the fix."

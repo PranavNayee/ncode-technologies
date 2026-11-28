@@ -568,3 +568,106 @@ def publish_calendar_entry(
         hashtags=hashtags,
         dry_run=dry_run,
     )
+
+
+def publish_day_plan(
+    plan: Any,
+    image_paths: dict[str, Path],
+    dry_run: bool = False,
+) -> dict[str, Any]:
+    """Publish a DayPlan across all specified platforms with Ready-to-Post Pack support."""
+    from src.publishers.linkedin import publish_linkedin
+    from src.publishers.x_twitter import publish_x
+
+    date_str = plan.date.isoformat() if hasattr(plan.date, "isoformat") else str(plan.date)
+    results: dict[str, Any] = {}
+    overall_success = True
+
+    # 1. LinkedIn
+    if "linkedin" in plan.platforms:
+        li_caption = plan.captions.get("linkedin", "")
+        if li_caption:
+            try:
+                res = publish_linkedin(
+                    caption=li_caption,
+                    image_path=image_paths.get("portrait"),
+                    first_comment=getattr(plan, "linkedin_first_comment", ""),
+                    date_str=date_str,
+                    dry_run=dry_run,
+                )
+                results["linkedin"] = res
+            except Exception as e:
+                logger.error("LinkedIn publish failed: %s", e)
+                results["linkedin"] = {"success": False, "error": str(e)}
+                overall_success = False
+
+    # 2. Instagram
+    if "instagram" in plan.platforms:
+        ig_caption = plan.captions.get("instagram", "")
+        if ig_caption:
+            if dry_run or not is_instagram_enabled():
+                # Generate pack / simulated success
+                results["instagram"] = {
+                    "success": True,
+                    "mode": "dry_run" if dry_run else "pack",
+                    "status": "SIMULATED_POST",
+                    "image": str(image_paths.get("portrait", "")),
+                }
+            else:
+                try:
+                    p_id = publish_post(
+                        image_url=str(image_paths.get("portrait")),
+                        caption=ig_caption,
+                    )
+                    results["instagram"] = {"success": True, "mode": "api", "post_id": p_id, "status": "POSTED"}
+                except Exception as e:
+                    logger.error("Instagram publish failed: %s", e)
+                    results["instagram"] = {"success": False, "error": str(e)}
+                    overall_success = False
+
+    # 3. Facebook
+    if "facebook" in plan.platforms:
+        fb_caption = plan.captions.get("facebook", "")
+        if fb_caption:
+            if dry_run or not is_facebook_enabled():
+                results["facebook"] = {
+                    "success": True,
+                    "mode": "dry_run" if dry_run else "pack",
+                    "status": "SIMULATED_POST",
+                    "image": str(image_paths.get("portrait", "")),
+                }
+            else:
+                try:
+                    p_id = publish_facebook_photo(
+                        image_url=str(image_paths.get("portrait")),
+                        caption=fb_caption,
+                    )
+                    results["facebook"] = {"success": True, "mode": "api", "post_id": p_id, "status": "POSTED"}
+                except Exception as e:
+                    logger.error("Facebook publish failed: %s", e)
+                    results["facebook"] = {"success": False, "error": str(e)}
+                    overall_success = False
+
+    # 4. X (Twitter)
+    if "x" in plan.platforms:
+        x_tweet = getattr(plan, "tweet", "") or plan.captions.get("x", "")
+        if x_tweet:
+            try:
+                res = publish_x(
+                    tweet_text=x_tweet,
+                    image_path=image_paths.get("banner"),
+                    thread_tweets=getattr(plan, "thread", []),
+                    date_str=date_str,
+                    dry_run=dry_run,
+                )
+                results["x"] = res
+            except Exception as e:
+                logger.error("X publish failed: %s", e)
+                results["x"] = {"success": False, "error": str(e)}
+                overall_success = False
+
+    return {
+        "success": overall_success,
+        "date": date_str,
+        "results": results,
+    }

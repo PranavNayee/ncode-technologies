@@ -1,9 +1,8 @@
-name: Instagram Auto-Post
+name: NCode Social Autopilot
 
 on:
   schedule:
-    - cron: "30 5 * * *"   # 11:00 AM IST (primary)
-    - cron: "30 6 * * *"   # 12:00 PM IST (backup; exits at once if already posted)
+    - cron: "*/15 * * * *"   # Evaluates every 15 minutes UTC for per-row IST slot times
   workflow_dispatch:
     inputs:
       dry_run:
@@ -83,6 +82,12 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          LINKEDIN_ORGANIZATION_URN: ${{ secrets.LINKEDIN_ORGANIZATION_URN }}
+          LINKEDIN_MODE: ${{ secrets.LINKEDIN_MODE || 'auto' }}
+          TWITTER_BEARER_TOKEN: ${{ secrets.TWITTER_BEARER_TOKEN }}
+          X_MODE: ${{ secrets.X_MODE || 'auto' }}
+          PUBLISH_ENABLED: ${{ secrets.PUBLISH_ENABLED || 'false' }}
           ENABLE_AI_IMAGE_GEN: "true"
           # Inputs go through env vars (never interpolated into the shell script).
           IN_DRY_RUN: ${{ inputs.dry_run }}
@@ -102,16 +107,16 @@ jobs:
           [ -n "$IN_DATE" ] && args+=(--date "$IN_DATE")
           python -m src.main "${args[@]}"
 
-      - name: Commit post log
+      - name: Commit post log & calendar status
         if: ${{ always() && inputs.dry_run != true }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A data/posted_log.json data/pending_post.json assets/generated || true
+          git add -A data/posted_log.json data/pending_post.json assets/generated outputs/ "CEO_November2026_Calendar (1).xlsx" "data/CEO_November2026_Calendar (1).xlsx" || true
           if git diff --cached --quiet; then
             echo "Nothing to commit."
           else
-            git commit -m "bot: log $(date -u +%Y-%m-%d) [skip ci]"
+            git commit -m "autopilot: publish log $(date -u +%Y-%m-%d) [skip ci]"
             git pull --rebase
             git push
           fi

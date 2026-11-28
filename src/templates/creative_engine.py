@@ -1843,7 +1843,7 @@ def _render_portrait_hero(
         if takeaway and str(takeaway).strip():
             takeaway_text = str(takeaway).strip()
         else:
-            takeaway_text = "Clarity beats volume. In marketing, in leadership, in life."
+            takeaway_text = "Build with clarity. Ship with relentless consistency."
             t_low = (headline_text + " " + topic).lower()
             if "motivation" in t_low or "step" in t_low or "smaller" in t_low:
                 takeaway_text = "Start small. Build momentum. Ship with relentless consistency."
@@ -3258,48 +3258,48 @@ def render_from_graphic_idea(
 
     # 5. Default Archetype: Commanding Leadership Manifesto & Pull-Quote
     else:
-        # Determine quote and tenets
-        if "clarity beats volume" in text_corpus or d_str == "2026-11-27":
+        # Determine quote and tenets based on topic / graphic idea semantics (month-agnostic)
+        if "clarity beats volume" in text_corpus:
             quote_val = "Clarity beats volume."
             tenets_val = ["01 Say what you do.", "02 Say who it's for.", "03 Say it simply."]
             kicker_val = "✦ LEADERSHIP MANIFESTO"
-        elif "second purchase" in text_corpus or d_str == "2026-11-28":
+        elif "second purchase" in text_corpus:
             quote_val = "Build for the second purchase."
             tenets_val = ["01 Frictionless onboarding.", "02 Proactive customer support.", "03 Deliver outcomes, not just code."]
             kicker_val = "✦ CUSTOMER RETENTION"
-        elif "urgent usually means" in text_corpus or d_str == "2026-11-26":
+        elif "urgent usually means" in text_corpus:
             quote_val = "Urgent usually means worried."
             tenets_val = ["01 Calm down the emotional temperature.", "02 Clarify what is broken vs feared.", "03 Share a predictable remediation plan."]
             kicker_val = "✦ CRISIS MANAGEMENT"
-        elif "first sentence under pressure" in text_corpus or d_str == "2026-11-20":
+        elif "first sentence under pressure" in text_corpus:
             quote_val = "Your first sentence sets the tone."
             tenets_val = ["01 Never look for blame in production.", "02 Focus 100% on recovery & fix.", "03 Conduct blameless post-mortems."]
             kicker_val = "✦ EXECUTIVE PRESENCE"
-        elif "small change" in text_corpus or d_str == "2026-11-19":
+        elif "small change" in text_corpus:
             quote_val = "'Just a small change.'"
             tenets_val = ["01 Every change introduces untested edge cases.", "02 Scope creep compounds geometrically.", "03 Protect the milestone. Log changes for V2."]
             kicker_val = "✦ SCOPE DISCIPLINE"
-        elif "what did you finish" in text_corpus or d_str == "2026-11-15":
+        elif "what did you finish" in text_corpus:
             quote_val = "What did you finish this week?"
             tenets_val = ["01 Finished work creates real user feedback.", "02 80% done provides 0% commercial value.", "03 Ship small, stable increments daily."]
             kicker_val = "✦ ENGINEERING VELOCITY"
-        elif "smaller first step" in text_corpus or d_str == "2026-11-13":
+        elif "smaller first step" in text_corpus:
             quote_val = "You need a smaller first step."
             tenets_val = ["01 Big goals cause executive paralysis.", "02 Reduce the initial task to something trivial.", "03 Momentum follows action, not motivation."]
             kicker_val = "✦ MENTAL MODELS"
-        elif "silence is not" in text_corpus or d_str == "2026-11-07":
+        elif "silence is not" in text_corpus:
             quote_val = "A bug with an update is forgiven. Silence is not."
             tenets_val = ["01 Acknowledge issues immediately without spin.", "02 Provide honest ETAs and status pings.", "03 Transparency builds enduring client trust."]
             kicker_val = "✦ CLIENT PARTNERSHIP"
-        elif "slowing you down" in text_corpus or d_str == "2026-11-03":
+        elif "slowing you down" in text_corpus:
             quote_val = "What's slowing you down this week?"
             tenets_val = ["01 Leaders exist to clear obstacles for their team.", "02 Unblock dependencies before they become blockers.", "03 Listen carefully to what engineers don't say."]
             kicker_val = "✦ TEAM ENABLEMENT"
-        elif "two months left" in text_corpus or d_str == "2026-11-01":
+        elif "two months left" in text_corpus:
             quote_val = "Plenty of time for the most important thing."
             tenets_val = ["01 Ruthlessly prioritize the top commercial goal.", "02 Drop vanity metrics that don't drive revenue.", "03 Execute with quiet, daily discipline."]
             kicker_val = "✦ YEAR-END MOMENTUM"
-        elif "one month left" in text_corpus or d_str == "2026-11-29":
+        elif "one month left" in text_corpus:
             quote_val = "What do I want to say on Dec 31?"
             tenets_val = ["01 Pick one open project and close it completely.", "02 Consistent daily commits compound over time.", "03 Enter 2027 from a position of strength."]
             kicker_val = "✦ ANNUAL CLOSE"

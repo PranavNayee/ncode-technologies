@@ -320,16 +320,15 @@ html_content = f"""<!DOCTYPE html>
                   </div>
                   <!-- Caption Box -->
                   <div id="latestCaptionBox" class="p-3 rounded-xl bg-black/50 border border-white/10 text-xs text-slate-300 font-sans leading-relaxed max-h-32 overflow-y-auto terminal-scroll whitespace-pre-line select-text">
-Black Friday reminder:
-
-A sale doesn't create customers.
-A good experience does.
-
-The shopper with a smooth first order comes back at full price.
-
-Build for the second purchase.
-
-#BlackFriday #eCommerce #NCodeTechnologies
+                  </div>
+                  <!-- Hashtags Box (Visible for LinkedIn) -->
+                  <div id="latestHashtagContainer" class="mt-2 p-2 rounded-lg bg-blue-950/30 border border-blue-500/20 text-[11px] font-mono text-blue-200 hidden">
+                    <div class="flex items-center justify-between mb-1 text-[9px] text-blue-300 uppercase font-bold">
+                      <span><i class="fa-solid fa-hashtag text-neonCyan mr-1"></i>Hashtags (1st Comment):</span>
+                      <button onclick="copyLatestHashtags()" class="text-neonCyan hover:underline">Copy</button>
+                    </div>
+                    <div id="latestHashtagText" class="text-[10px] text-slate-300 truncate">
+                    </div>
                   </div>
                 </div>
               </div>
@@ -416,15 +415,15 @@ Build for the second purchase.
                   </div>
                   <!-- Caption Box -->
                   <div id="upcomingCaptionBox" class="p-3 rounded-xl bg-black/50 border border-white/10 text-xs text-slate-300 font-sans leading-relaxed max-h-32 overflow-y-auto terminal-scroll whitespace-pre-line select-text">
-One month left in 2026.
-
-Ask yourself today:
-
-What do I want to be able to say on December 31?
-
-Then decide what this week must look like.
-
-#SundayThoughts #CEOMindset #NCodeTechnologies
+                  </div>
+                  <!-- Hashtags Box (Visible for LinkedIn) -->
+                  <div id="upcomingHashtagContainer" class="mt-2 p-2 rounded-lg bg-blue-950/30 border border-blue-500/20 text-[11px] font-mono text-blue-200 hidden">
+                    <div class="flex items-center justify-between mb-1 text-[9px] text-blue-300 uppercase font-bold">
+                      <span><i class="fa-solid fa-hashtag text-neonCyan mr-1"></i>Hashtags (1st Comment):</span>
+                      <button onclick="copyUpcomingHashtags()" class="text-neonCyan hover:underline">Copy</button>
+                    </div>
+                    <div id="upcomingHashtagText" class="text-[10px] text-slate-300 truncate">
+                    </div>
                   </div>
                 </div>
               </div>
@@ -801,6 +800,19 @@ Then decide what this week must look like.
       box.textContent = capText.trim() || 'No platform-specific caption provided.';
       label.textContent = `Copy ${{plat.charAt(0).toUpperCase() + plat.slice(1)}} Caption`;
 
+      // Hashtag container for LinkedIn
+      const tagsBox = document.getElementById('latestHashtagContainer');
+      const tagsText = document.getElementById('latestHashtagText');
+      const tags = (post.platform_hashtags || {{}})[plat] || '';
+      if (tagsBox && tagsText) {{
+        if (plat === 'linkedin' && tags) {{
+          tagsBox.classList.remove('hidden');
+          tagsText.textContent = tags;
+        }} else {{
+          tagsBox.classList.add('hidden');
+        }}
+      }}
+
       // Tab button active styling
       ['linkedin', 'instagram', 'facebook'].forEach(p => {{
         const btn = document.getElementById(`btnLatestPlat${{p.charAt(0).toUpperCase() + p.slice(1)}}`);
@@ -821,6 +833,16 @@ Then decide what this week must look like.
       }});
     }}
 
+    function copyLatestHashtags() {{
+      const post = getPost('2026-11-28') || allCalendarData[27] || allCalendarData[0];
+      const tags = (post.platform_hashtags || {{}})[activeLatestPlatform] || '';
+      if (tags) {{
+        navigator.clipboard.writeText(tags).then(() => {{
+          showToast(`Copied ${{activeLatestPlatform.toUpperCase()}} hashtags!`);
+        }});
+      }}
+    }}
+
     // Switch Upcoming Card Platform Caption
     function switchUpcomingPlatform(plat) {{
       activeUpcomingPlatform = plat;
@@ -830,6 +852,19 @@ Then decide what this week must look like.
       const caps = post.platform_captions || {{}};
       const capText = caps[plat] || post.caption || '';
       box.textContent = capText.trim() || 'No platform-specific caption provided.';
+
+      // Hashtag container for LinkedIn
+      const tagsBox = document.getElementById('upcomingHashtagContainer');
+      const tagsText = document.getElementById('upcomingHashtagText');
+      const tags = (post.platform_hashtags || {{}})[plat] || '';
+      if (tagsBox && tagsText) {{
+        if (plat === 'linkedin' && tags) {{
+          tagsBox.classList.remove('hidden');
+          tagsText.textContent = tags;
+        }} else {{
+          tagsBox.classList.add('hidden');
+        }}
+      }}
 
       ['linkedin', 'instagram', 'facebook'].forEach(p => {{
         const btn = document.getElementById(`btnUpcomingPlat${{p.charAt(0).toUpperCase() + p.slice(1)}}`);
@@ -848,6 +883,16 @@ Then decide what this week must look like.
       navigator.clipboard.writeText(box.innerText).then(() => {{
         showToast(`Copied ${{activeUpcomingPlatform.toUpperCase()}} caption for Nov 29!`);
       }});
+    }}
+
+    function copyUpcomingHashtags() {{
+      const post = getPost('2026-11-29') || allCalendarData[28] || allCalendarData[1];
+      const tags = (post.platform_hashtags || {{}})[activeUpcomingPlatform] || '';
+      if (tags) {{
+        navigator.clipboard.writeText(tags).then(() => {{
+          showToast(`Copied ${{activeUpcomingPlatform.toUpperCase()}} hashtags!`);
+        }});
+      }}
     }}
 
     function approveUpcomingPost() {{

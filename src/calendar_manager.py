@@ -656,11 +656,15 @@ def _find_header_row_index(rows: list[Any]) -> int:
         "date", "date_day_time", "posting_date", "post_date", "schedule_date",
         "day", "date_time", "publish_date", "target_date"
     }
+    content_syns = {"caption", "topic", "hook", "content", "post_on", "status", "hashtags"}
+
     for idx, r in enumerate(rows[:6]):
         if not r or not any(r):
             continue
-        norm_cells = [re.sub(r"[^\w]+", "_", str(c or "").strip().lower()).strip("_") for c in r]
-        if any(any(s == h or s in h for s in date_syns) for h in norm_cells):
+        norm_cells = [re.sub(r"[^\w]+", "_", str(c or "").strip().lower()).strip("_") for c in r if c is not None]
+        has_date = any(c in date_syns or "date_day_time" in c or c == "date" for c in norm_cells)
+        has_content = any(any(cs in c for cs in content_syns) for c in norm_cells)
+        if has_date and (has_content or len(norm_cells) >= 3):
             return idx
     return 0
 
@@ -786,15 +790,9 @@ def _read_ceo_workbook(wb: Any, file_path: Path) -> tuple[list[str], list[list[A
 
         g_low = graphic_val.lower()
         t_low = (final_topic + " " + topic_val).lower()
-        is_nov_27 = (d_obj.month == 11 and d_obj.day == 27) or ("clarity beats volume" in g_low or "clarity beats volume" in t_low)
         final_palette = "A"
 
-        if is_nov_27:
-            final_layout = "portrait_hero"
-            final_tagline = "Clarity beats volume."
-            quote_text = "volume."
-            final_palette = "A"
-        elif "portrait" in g_low or "cutout" in g_low or "photo" in g_low:
+        if "portrait" in g_low or "cutout" in g_low or "photo" in g_low:
             final_layout = "portrait_hero"
         elif "minimal" in g_low:
             final_layout = "minimal_luxury"
@@ -818,16 +816,16 @@ def _read_ceo_workbook(wb: Any, file_path: Path) -> tuple[list[str], list[list[A
         if "facebook" in p_low: plat_list.append("facebook")
         if "linkedin" in p_low or "linkdin" in p_low: plat_list.append("linkedin")
         if "x" in p_low or "twitter" in p_low: plat_list.append("twitter")
+        for p_cand in ("linkedin", "instagram", "facebook"):
+            if p_cand in p_caps and p_cand not in plat_list and p_caps[p_cand]:
+                plat_list.append(p_cand)
         if not plat_list: plat_list = ["instagram"]
         platforms_str = ", ".join(plat_list)
 
         tags_found = re.findall(r"#\w+", caption_text)
         hashtags_str = " ".join(tags_found) if tags_found else (li_tags or "#NCodeTechnologies")
 
-        if is_nov_27:
-            photo_cand = ""
-        else:
-            photo_cand = "assets/ashish_shah_portrait.png" if (ROOT / "assets" / "ashish_shah_portrait.png").exists() else "assets/logo.png"
+        photo_cand = "assets/ashish_shah_portrait.png" if final_layout == "portrait_hero" and (ROOT / "assets" / "ashish_shah_portrait.png").exists() else ""
 
         # Extract points/bullets
         pts_list = []

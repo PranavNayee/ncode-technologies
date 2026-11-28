@@ -1,0 +1,63 @@
+# Platform-specific posting rules, formatting constraints, and image dimensions
+
+platforms:
+  linkedin:
+    name: "LinkedIn"
+    max_body_chars: 3000
+    recommended_chars: [600, 1200]
+    hashtags_in_body: false
+    first_comment_hashtags: true
+    max_hashtags: 8
+    recommended_hashtags: [5, 8]
+    media_format: "portrait_1080x1350"
+    dimensions: [1080, 1350]
+    aspect_ratio: "4:5"
+    posting_days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+    exceptions: ["2026-11-08"] # Diwali Sunday exception
+
+  instagram:
+    name: "Instagram"
+    max_body_chars: 2200
+    recommended_chars: [400, 900]
+    hashtags_in_body: true
+    first_comment_hashtags: false
+    max_hashtags: 15
+    recommended_hashtags: [8, 12]
+    media_format: "portrait_1080x1350"
+    dimensions: [1080, 1350]
+    aspect_ratio: "4:5"
+    story_format: "story_1080x1920"
+    story_dimensions: [1080, 1920]
+    story_aspect_ratio: "9:16"
+    posting_days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+    exceptions: ["2026-11-08"]
+
+  facebook:
+    name: "Facebook"
+    max_body_chars: 5000
+    recommended_chars: [300, 700]
+    hashtags_in_body: true
+    first_comment_hashtags: false
+    max_hashtags: 5
+    recommended_hashtags: [3, 5]
+    media_format: "portrait_1080x1350"
+    dimensions: [1080, 1350]
+    aspect_ratio: "4:5"
+    posting_days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+    exceptions: ["2026-11-08"]
+
+  x:
+    name: "X (Twitter)"
+    max_body_chars: 280
+    link_reserved_chars: 23
+    hashtags_in_body: true
+    max_hashtags: 3
+    recommended_hashtags: [2, 3]
+    media_format: "banner_1600x900"
+    dimensions: [1600, 900]
+    aspect_ratio: "16:9"
+    posting_days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+    thread_days: ["2026-11-02", "2026-11-05", "2026-11-12", "2026-11-23", "2026-11-25"]
+
+time_zone: "Asia/Kolkata"
+default_dispatch_window_minutes: 15

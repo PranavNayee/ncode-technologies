@@ -1,0 +1,9 @@
+{
+  "platform": "linkedin",
+  "date": "2026-11-02",
+  "format": "portrait_1080x1350",
+  "has_image": true,
+  "has_first_comment": true,
+  "caption_length": 458,
+  "instructions": "1. Upload image to LinkedIn Company Page. 2. Paste caption from caption.txt. 3. Immediately post first_comment_hashtags.txt as first comment."
+}
