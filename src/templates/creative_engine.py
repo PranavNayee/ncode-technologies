@@ -2452,15 +2452,365 @@ def render_creative_story(
 
 
 # ---------------------------------------------------------------------------
-# Master Calendar & Graphic Idea Dispatcher
+# Master Calendar & Extreme Creativity Dispatcher
 # ---------------------------------------------------------------------------
+
+def _draw_agency_top_header(canvas: Image.Image, draw: ImageDraw.Draw, kicker_text: str, margin_x: int, top_y: int, content_w: int):
+    # 1. Official Logo at left
+    _paste_logo(canvas, margin_x, top_y, _s(200), max_h=_s(50), light_bg=True)
+
+    # 2. Category Kicker Pill at right
+    f_kicker = _load_font_ss("Poppins-Bold.ttf", 11)
+    k_text = re.sub(r"[^\w\s·•\-—/&,]", "", kicker_text).strip().upper() or "LEADERSHIP"
+    k_tw = draw.textlength(k_text, font=f_kicker)
+    k_w = int(k_tw + _s(32))
+    k_h = _s(32)
+    k_x = margin_x + content_w - k_w
+    draw.rounded_rectangle([k_x, top_y + _s(8), k_x + k_w, top_y + _s(8) + k_h], radius=_s(16), fill=(255, 237, 230, 255), outline=(252, 91, 49, 120), width=_s(1))
+    draw.text((k_x + k_w // 2, top_y + _s(8) + k_h // 2), k_text, font=f_kicker, fill="#FC5B31", anchor="mm")
+
+
+def _draw_agency_footer(draw: ImageDraw.Draw, margin_x: int, content_w: int, sh: int):
+    footer_y = sh - _s(90)
+    draw.line([(margin_x, footer_y - _s(20)), (margin_x + content_w, footer_y - _s(20))], fill=(226, 232, 240, 255), width=_s(1.5))
+    f_foot_bold = _load_font_ss("Poppins-SemiBold.ttf", 13)
+    f_foot_reg = _load_font_ss("DMSans-Variable.ttf", 13)
+    draw.text((margin_x, footer_y), "ISO 9001:2015 Certified · 20+ Years Excellence in Software", font=f_foot_reg, fill="#64748B", anchor="lm")
+    draw.text((margin_x + content_w, footer_y), "ncodetechnologies.com", font=f_foot_bold, fill="#0C1862", anchor="rm")
+
+
+def _draw_agency_author_block(draw: ImageDraw.Draw, cy: int, margin_x: int, content_w: int, author_name="Ashish Shah", author_role="Managing Director · NCode Technologies"):
+    f_name = _load_font_ss("Poppins-Bold.ttf", 18)
+    f_role = _load_font_ss("DMSans-Variable.ttf", 13.5)
+    avatar_r = _s(24)
+    avatar_cx = margin_x + avatar_r
+    avatar_cy = cy + avatar_r
+    draw.ellipse([avatar_cx - avatar_r, avatar_cy - avatar_r, avatar_cx + avatar_r, avatar_cy + avatar_r], fill=(12, 24, 98, 255))
+    draw.text((avatar_cx, avatar_cy), "AS", font=_load_font_ss("Poppins-Bold.ttf", 14), fill="#FFFFFF", anchor="mm")
+    text_x = avatar_cx + avatar_r + _s(16)
+    draw.text((text_x, cy + _s(10)), author_name, font=f_name, fill="#0C1862")
+    draw.text((text_x, cy + _s(34)), author_role, font=f_role, fill="#64748B")
+
+
+def _render_agency_quote_manifesto(headline: str, quote: str, tenets: Sequence[str], kicker: str = "✦ LEADERSHIP MANIFESTO") -> Image.Image:
+    sw, sh = W * SS, H * SS
+    canvas = _vgrad(sw, sh, ["#FFEFE8", "#FFFDFB", "#FFFFFF"]).convert("RGBA")
+    draw = ImageDraw.Draw(canvas)
+    margin_x = _s(64)
+    content_w = sw - margin_x * 2
+    top_y = _s(68)
+
+    _draw_agency_top_header(canvas, draw, kicker, margin_x, top_y, content_w)
+    cy = top_y + _s(80)
+
+    # 1. Headline
+    f_hl = _load_font_ss("Poppins-Bold.ttf", 34)
+    hl_lines = _wrap_text(draw, headline, f_hl, content_w)
+    for ln in hl_lines[:2]:
+        draw.text((margin_x, cy), ln, font=f_hl, fill="#0C1862")
+        cy += _s(46)
+
+    cy += _s(18)
+
+    # 2. Hero Quote Card
+    quote_text = quote or headline
+    f_quote = _load_font_ss("DMSerifDisplay-Regular.ttf", 44)
+    q_lines = _wrap_text(draw, quote_text, f_quote, content_w - _s(100))
+    q_card_h = _s(130 + len(q_lines) * 56)
+    
+    draw.rounded_rectangle([margin_x, cy, margin_x + content_w, cy + q_card_h], radius=_s(26), fill=(255, 255, 255, 255), outline=(226, 232, 240, 255), width=_s(2))
+    f_mark = _load_font_ss("DMSerifDisplay-Italic.ttf", 80)
+    draw.text((margin_x + content_w - _s(70), cy + _s(40)), "“", font=f_mark, fill=(252, 91, 49, 40), anchor="mm")
+    
+    f_pill = _load_font_ss("Poppins-Bold.ttf", 10)
+    draw.rounded_rectangle([margin_x + _s(40), cy + _s(32), margin_x + _s(170), cy + _s(62)], radius=_s(8), fill=(255, 237, 230, 255), outline=(252, 91, 49, 100), width=_s(1))
+    draw.text((margin_x + _s(105), cy + _s(47)), "CORE PRINCIPLE", font=f_pill, fill="#FC5B31", anchor="mm")
+
+    qy = cy + _s(82)
+    for qln in q_lines[:4]:
+        draw.text((margin_x + _s(40), qy), qln, font=f_quote, fill="#0C1862")
+        qy += _s(56)
+
+    cy += q_card_h + _s(34)
+
+    # 3. Core Tenets
+    if tenets:
+        draw.text((margin_x, cy), "TACTICAL EXECUTION RULES:", font=_load_font_ss("Poppins-Bold.ttf", 12), fill="#64748B")
+        cy += _s(24)
+        tenet_h = _s(66)
+        f_num = _load_font_ss("Poppins-Bold.ttf", 16)
+        f_txt = _load_font_ss("DMSans-Variable.ttf", 17.5)
+        for idx, t in enumerate(tenets[:3], start=1):
+            draw.rounded_rectangle([margin_x, cy, margin_x + content_w, cy + tenet_h], radius=_s(16), fill=(255, 255, 255, 255), outline=(226, 232, 240, 255), width=_s(1.5))
+            draw.rounded_rectangle([margin_x + _s(16), cy + _s(14), margin_x + _s(64), cy + _s(52)], radius=_s(10), fill=(12, 24, 98, 255))
+            draw.text((margin_x + _s(40), cy + _s(33)), f"0{idx}", font=f_num, fill="#FFFFFF", anchor="mm")
+            t_lines = _wrap_text(draw, t, f_txt, content_w - _s(100))
+            draw.text((margin_x + _s(80), cy + tenet_h // 2), t_lines[0] if t_lines else t, font=f_txt, fill="#1E293B", anchor="lm")
+            cy += tenet_h + _s(14)
+
+    auth_y = sh - _s(190)
+    _draw_agency_author_block(draw, auth_y, margin_x, content_w)
+    _draw_agency_footer(draw, margin_x, content_w, sh)
+    return canvas.resize((W, H), Image.Resampling.LANCZOS).convert("RGB")
+
+
+def _render_agency_comparison(headline: str, left_title: str, left_points: Sequence[str], right_title: str, right_points: Sequence[str], takeaway: str, kicker: str = "✦ SYSTEM ARCHITECTURE") -> Image.Image:
+    sw, sh = W * SS, H * SS
+    canvas = _vgrad(sw, sh, ["#FFEFE8", "#FFFDFB", "#FFFFFF"]).convert("RGBA")
+    draw = ImageDraw.Draw(canvas)
+    margin_x = _s(64)
+    content_w = sw - margin_x * 2
+    top_y = _s(68)
+
+    _draw_agency_top_header(canvas, draw, kicker, margin_x, top_y, content_w)
+    cy = top_y + _s(80)
+
+    f_hl = _load_font_ss("Poppins-Bold.ttf", 34)
+    hl_lines = _wrap_text(draw, headline, f_hl, content_w)
+    for ln in hl_lines[:2]:
+        draw.text((margin_x, cy), ln, font=f_hl, fill="#0C1862")
+        cy += _s(46)
+
+    cy += _s(22)
+
+    card_gap = _s(24)
+    col_w = (content_w - card_gap) // 2
+    comp_card_h = _s(470)
+
+    # Card Left (The Trap)
+    cx1 = margin_x
+    draw.rounded_rectangle([cx1, cy, cx1 + col_w, cy + comp_card_h], radius=_s(24), fill=(255, 245, 245, 255), outline=(254, 205, 211, 255), width=_s(2))
+    draw.rounded_rectangle([cx1 + _s(24), cy + _s(24), cx1 + _s(170), cy + _s(56)], radius=_s(8), fill=(254, 226, 226, 255), outline=(248, 113, 113, 100), width=_s(1))
+    draw.text((cx1 + _s(97), cy + _s(40)), "01 // THE TRAP", font=_load_font_ss("Poppins-Bold.ttf", 10.5), fill="#BE123C", anchor="mm")
+    draw.text((cx1 + _s(24), cy + _s(80)), left_title, font=_load_font_ss("Poppins-Bold.ttf", 21), fill="#0C1862")
+    
+    ly = cy + _s(130)
+    for pt in left_points[:4]:
+        draw.ellipse([cx1 + _s(24), ly + _s(6), cx1 + _s(34), ly + _s(16)], fill="#EA4235")
+        pt_lines = _wrap_text(draw, pt, _load_font_ss("DMSans-Variable.ttf", 15), col_w - _s(56))
+        for pln in pt_lines[:2]:
+            draw.text((cx1 + _s(46), ly), pln, font=_load_font_ss("DMSans-Variable.ttf", 15), fill="#475569")
+            ly += _s(23)
+        ly += _s(12)
+
+    # Card Right (Enterprise Reality)
+    cx2 = cx1 + col_w + card_gap
+    draw.rounded_rectangle([cx2, cy, cx2 + col_w, cy + comp_card_h], radius=_s(24), fill=(240, 253, 244, 255), outline=(187, 247, 208, 255), width=_s(2))
+    draw.rounded_rectangle([cx2 + _s(24), cy + _s(24), cx2 + _s(200), cy + _s(56)], radius=_s(8), fill=(220, 252, 231, 255), outline=(74, 222, 128, 100), width=_s(1))
+    draw.text((cx2 + _s(112), cy + _s(40)), "02 // ENTERPRISE REALITY", font=_load_font_ss("Poppins-Bold.ttf", 10.5), fill="#15803D", anchor="mm")
+    draw.text((cx2 + _s(24), cy + _s(80)), right_title, font=_load_font_ss("Poppins-Bold.ttf", 21), fill="#0C1862")
+
+    ry = cy + _s(130)
+    for pt in right_points[:4]:
+        draw.ellipse([cx2 + _s(24), ry + _s(6), cx2 + _s(34), ry + _s(16)], fill="#16A34A")
+        pt_lines = _wrap_text(draw, pt, _load_font_ss("DMSans-Variable.ttf", 15), col_w - _s(56))
+        for pln in pt_lines[:2]:
+            draw.text((cx2 + _s(46), ry), pln, font=_load_font_ss("DMSans-Variable.ttf", 15), fill="#1E293B")
+            ry += _s(23)
+        ry += _s(12)
+
+    cy += comp_card_h + _s(28)
+
+    # Takeaway Card
+    takeaway_h = _s(78)
+    draw.rounded_rectangle([margin_x, cy, margin_x + content_w, cy + takeaway_h], radius=_s(18), fill=(12, 24, 98, 255))
+    draw.rounded_rectangle([margin_x + _s(20), cy + _s(18), margin_x + _s(135), cy + _s(60)], radius=_s(8), fill=(252, 91, 49, 255))
+    draw.text((margin_x + _s(77), cy + _s(39)), "TAKEAWAY", font=_load_font_ss("Poppins-Bold.ttf", 11), fill="#FFFFFF", anchor="mm")
+    t_lines = _wrap_text(draw, takeaway, _load_font_ss("Poppins-SemiBold.ttf", 16), content_w - _s(170))
+    draw.text((margin_x + _s(155), cy + takeaway_h // 2), t_lines[0] if t_lines else takeaway, font=_load_font_ss("Poppins-SemiBold.ttf", 16), fill="#FFFFFF", anchor="lm")
+
+    auth_y = sh - _s(190)
+    _draw_agency_author_block(draw, auth_y, margin_x, content_w)
+    _draw_agency_footer(draw, margin_x, content_w, sh)
+    return canvas.resize((W, H), Image.Resampling.LANCZOS).convert("RGB")
+
+
+def _render_agency_checklist(headline: str, subtitle: str, items: Sequence[Any], kicker: str = "✦ TACTICAL AUDIT") -> Image.Image:
+    sw, sh = W * SS, H * SS
+    canvas = _vgrad(sw, sh, ["#FFEFE8", "#FFFDFB", "#FFFFFF"]).convert("RGBA")
+    draw = ImageDraw.Draw(canvas)
+    margin_x = _s(64)
+    content_w = sw - margin_x * 2
+    top_y = _s(68)
+
+    _draw_agency_top_header(canvas, draw, kicker, margin_x, top_y, content_w)
+    cy = top_y + _s(80)
+
+    f_hl = _load_font_ss("Poppins-Bold.ttf", 34)
+    hl_lines = _wrap_text(draw, headline, f_hl, content_w)
+    for ln in hl_lines[:2]:
+        draw.text((margin_x, cy), ln, font=f_hl, fill="#0C1862")
+        cy += _s(46)
+
+    if subtitle:
+        f_sub = _load_font_ss("DMSans-Variable.ttf", 18)
+        sub_lines = _wrap_text(draw, subtitle, f_sub, content_w)
+        for sln in sub_lines[:2]:
+            draw.text((margin_x, cy), sln, font=f_sub, fill="#64748B")
+            cy += _s(28)
+
+    cy += _s(18)
+
+    step_h = _s(84)
+    for idx, item in enumerate(items[:4], start=1):
+        if isinstance(item, tuple):
+            title, detail = item[0], item[1] if len(item) > 1 else ""
+        elif ":" in str(item):
+            parts = str(item).split(":", 1)
+            title, detail = parts[0].strip(), parts[1].strip()
+        else:
+            title, detail = str(item), ""
+
+        draw.rounded_rectangle([margin_x, cy, margin_x + content_w, cy + step_h], radius=_s(18), fill=(255, 255, 255, 255), outline=(226, 232, 240, 255), width=_s(1.6))
+        draw.rounded_rectangle([margin_x + _s(18), cy + _s(16), margin_x + _s(70), cy + _s(68)], radius=_s(12), fill=(252, 91, 49, 255))
+        draw.text((margin_x + _s(44), cy + _s(42)), f"0{idx}", font=_load_font_ss("Poppins-Bold.ttf", 16), fill="#FFFFFF", anchor="mm")
+
+        draw.text((margin_x + _s(88), cy + _s(22)), title, font=_load_font_ss("Poppins-Bold.ttf", 18), fill="#0C1862")
+        if detail:
+            d_lines = _wrap_text(draw, detail, _load_font_ss("DMSans-Variable.ttf", 14), content_w - _s(230))
+            draw.text((margin_x + _s(88), cy + _s(52)), d_lines[0] if d_lines else detail, font=_load_font_ss("DMSans-Variable.ttf", 14), fill="#64748B")
+
+        chk_w = _s(92)
+        chk_x = margin_x + content_w - chk_w - _s(18)
+        draw.rounded_rectangle([chk_x, cy + _s(25), chk_x + chk_w, cy + _s(59)], radius=_s(10), fill=(240, 253, 244, 255), outline=(187, 247, 208, 255), width=_s(1))
+        draw.text((chk_x + chk_w // 2, cy + _s(42)), "✓ AUDIT", font=_load_font_ss("Poppins-Bold.ttf", 11), fill="#16A34A", anchor="mm")
+        cy += step_h + _s(16)
+
+    auth_y = sh - _s(190)
+    _draw_agency_author_block(draw, auth_y, margin_x, content_w)
+    _draw_agency_footer(draw, margin_x, content_w, sh)
+    return canvas.resize((W, H), Image.Resampling.LANCZOS).convert("RGB")
+
+
+def _render_agency_festive(headline: str, subtext: str, greeting_lines: Sequence[str], kicker: str = "✦ FESTIVE GREETINGS") -> Image.Image:
+    sw, sh = W * SS, H * SS
+    canvas = _vgrad(sw, sh, ["#FFF8E7", "#FFFDF5", "#FFFFFF"]).convert("RGBA")
+    draw = ImageDraw.Draw(canvas)
+    margin_x = _s(64)
+    content_w = sw - margin_x * 2
+    top_y = _s(68)
+
+    _draw_agency_top_header(canvas, draw, kicker, margin_x, top_y, content_w)
+    cy = top_y + _s(80)
+
+    # Radiant Golden Diya Vector
+    diya_cx = sw // 2
+    diya_cy = cy + _s(80)
+    draw.ellipse([diya_cx - _s(85), diya_cy - _s(85), diya_cx + _s(85), diya_cy + _s(85)], fill=(254, 243, 199, 140))
+    draw.ellipse([diya_cx - _s(60), diya_cy - _s(60), diya_cx + _s(60), diya_cy + _s(60)], fill=(253, 230, 138, 180))
+    draw.chord([diya_cx - _s(46), diya_cy - _s(22), diya_cx + _s(46), diya_cy + _s(42)], 0, 180, fill=(217, 119, 6, 255), outline=(180, 83, 9, 255), width=_s(2))
+    draw.ellipse([diya_cx - _s(13), diya_cy - _s(50), diya_cx + _s(13), diya_cy - _s(10)], fill=(234, 66, 53, 255))
+    draw.ellipse([diya_cx - _s(7), diya_cy - _s(44), diya_cx + _s(7), diya_cy - _s(18)], fill=(255, 235, 59, 255))
+
+    cy = diya_cy + _s(110)
+
+    f_hl = _load_font_ss("DMSerifDisplay-Regular.ttf", 44)
+    hl_lines = _wrap_text(draw, headline, f_hl, content_w)
+    for ln in hl_lines[:2]:
+        draw.text((sw // 2, cy), ln, font=f_hl, fill="#0C1862", anchor="mt")
+        cy += _s(54)
+
+    if subtext:
+        f_sub = _load_font_ss("Poppins-SemiBold.ttf", 18)
+        s_lines = _wrap_text(draw, subtext, f_sub, content_w - _s(80))
+        for sln in s_lines[:2]:
+            draw.text((sw // 2, cy), sln, font=f_sub, fill="#D97706", anchor="mt")
+            cy += _s(28)
+
+    cy += _s(22)
+
+    card_h = _s(270)
+    draw.rounded_rectangle([margin_x, cy, margin_x + content_w, cy + card_h], radius=_s(24), fill=(255, 255, 255, 255), outline=(253, 230, 138, 255), width=_s(2))
+    
+    f_body = _load_font_ss("DMSans-Variable.ttf", 18)
+    by = cy + _s(40)
+    for msg in greeting_lines[:4]:
+        draw.text((sw // 2, by), msg, font=f_body, fill="#1E293B", anchor="mt")
+        by += _s(46)
+
+    auth_y = sh - _s(190)
+    _draw_agency_author_block(draw, auth_y, margin_x, content_w)
+    _draw_agency_footer(draw, margin_x, content_w, sh)
+    return canvas.resize((W, H), Image.Resampling.LANCZOS).convert("RGB")
+
+
+def _render_agency_product_ux(headline: str, subtitle: str, primary_action: str, avoided_bloat: Sequence[str], takeaway: str, kicker: str = "✦ PRODUCT ARCHITECTURE") -> Image.Image:
+    sw, sh = W * SS, H * SS
+    canvas = _vgrad(sw, sh, ["#FFEFE8", "#FFFDFB", "#FFFFFF"]).convert("RGBA")
+    draw = ImageDraw.Draw(canvas)
+    margin_x = _s(64)
+    content_w = sw - margin_x * 2
+    top_y = _s(68)
+
+    _draw_agency_top_header(canvas, draw, kicker, margin_x, top_y, content_w)
+    cy = top_y + _s(80)
+
+    f_hl = _load_font_ss("Poppins-Bold.ttf", 34)
+    hl_lines = _wrap_text(draw, headline, f_hl, content_w)
+    for ln in hl_lines[:2]:
+        draw.text((margin_x, cy), ln, font=f_hl, fill="#0C1862")
+        cy += _s(46)
+
+    if subtitle:
+        f_sub = _load_font_ss("DMSans-Variable.ttf", 18)
+        sub_lines = _wrap_text(draw, subtitle, f_sub, content_w)
+        for sln in sub_lines[:2]:
+            draw.text((margin_x, cy), sln, font=f_sub, fill="#64748B")
+            cy += _s(28)
+
+    cy += _s(18)
+
+    # UI Wireframe container
+    frame_h = _s(470)
+    draw.rounded_rectangle([margin_x, cy, margin_x + content_w, cy + frame_h], radius=_s(26), fill=(255, 255, 255, 255), outline=(226, 232, 240, 255), width=_s(2))
+    
+    draw.rounded_rectangle([margin_x, cy, margin_x + content_w, cy + _s(44)], radius=_s(26), fill=(248, 250, 252, 255))
+    draw.rectangle([margin_x, cy + _s(24), margin_x + content_w, cy + _s(44)], fill=(248, 250, 252, 255))
+    draw.ellipse([margin_x + _s(24), cy + _s(16), margin_x + _s(34), cy + _s(26)], fill="#EA4235")
+    draw.ellipse([margin_x + _s(42), cy + _s(16), margin_x + _s(52), cy + _s(26)], fill="#FBBC05")
+    draw.ellipse([margin_x + _s(60), cy + _s(16), margin_x + _s(70), cy + _s(26)], fill="#34A853")
+    draw.text((margin_x + content_w // 2, cy + _s(22)), "core_product_flow.tsx", font=_load_font_ss("Inter-Variable.ttf", 11), fill="#64748B", anchor="mm")
+
+    hero_box_y = cy + _s(68)
+    draw.rounded_rectangle([margin_x + _s(32), hero_box_y, margin_x + content_w - _s(32), hero_box_y + _s(140)], radius=_s(20), fill=(255, 245, 240, 255), outline=(252, 91, 49, 140), width=_s(2))
+    draw.text((margin_x + _s(56), hero_box_y + _s(26)), "★ THE ONE ACTION THAT MATTERS", font=_load_font_ss("Poppins-Bold.ttf", 12), fill="#FC5B31")
+    
+    p_lines = _wrap_text(draw, primary_action, _load_font_ss("Poppins-Bold.ttf", 21), content_w - _s(120))
+    py = hero_box_y + _s(58)
+    for pln in p_lines[:2]:
+        draw.text((margin_x + _s(56), py), pln, font=_load_font_ss("Poppins-Bold.ttf", 21), fill="#0C1862")
+        py += _s(30)
+
+    bloat_y = hero_box_y + _s(168)
+    draw.text((margin_x + _s(32), bloat_y), "ELIMINATE DILUTING FEATURE BLOAT:", font=_load_font_ss("Poppins-Bold.ttf", 11), fill="#94A3B8")
+    bloat_y += _s(24)
+    
+    f_b_item = _load_font_ss("DMSans-Variable.ttf", 15)
+    for b_item in avoided_bloat[:3]:
+        draw.rounded_rectangle([margin_x + _s(32), bloat_y, margin_x + content_w - _s(32), bloat_y + _s(52)], radius=_s(12), fill=(248, 250, 252, 255), outline=(226, 232, 240, 255), width=_s(1))
+        draw.text((margin_x + _s(56), bloat_y + _s(26)), f"✕  {b_item}", font=f_b_item, fill="#64748B", anchor="lm")
+        tw = draw.textlength(f"✕  {b_item}", font=f_b_item)
+        draw.line([(margin_x + _s(56), bloat_y + _s(26)), (margin_x + _s(56) + tw, bloat_y + _s(26))], fill="#94A3B8", width=_s(1))
+        bloat_y += _s(60)
+
+    cy += frame_h + _s(22)
+
+    draw.rounded_rectangle([margin_x, cy, margin_x + content_w, cy + _s(58)], radius=_s(14), fill=(12, 24, 98, 255))
+    draw.text((margin_x + _s(24), cy + _s(29)), "PRINCIPLE:", font=_load_font_ss("Poppins-Bold.ttf", 11), fill="#FC5B31", anchor="lm")
+    draw.text((margin_x + _s(115), cy + _s(29)), takeaway, font=_load_font_ss("Poppins-SemiBold.ttf", 14), fill="#FFFFFF", anchor="lm")
+
+    auth_y = sh - _s(190)
+    _draw_agency_author_block(draw, auth_y, margin_x, content_w)
+    _draw_agency_footer(draw, margin_x, content_w, sh)
+    return canvas.resize((W, H), Image.Resampling.LANCZOS).convert("RGB")
+
 
 def render_from_graphic_idea(
     entry: Any,
     use_ai_image: bool = False,
     output_path: Optional[Union[str, Path]] = None,
 ) -> tuple[Image.Image, Path]:
-    """Generate and save a 2x supersampled graphic based on a CalendarEntry's hook & graphic idea."""
+    """Generate an extreme creativity, perfectly composed, 100% postable graphic from a Master Calendar entry."""
     import shutil
 
     hook = getattr(entry, "hook", "") or getattr(entry, "topic", "")
@@ -2468,90 +2818,304 @@ def render_from_graphic_idea(
     topic = getattr(entry, "topic", "") or hook
     caption = getattr(entry, "caption", "")
     target_date = getattr(entry, "date", None)
+    d_str = target_date.isoformat() if target_date else "post"
 
-    # Extract quote from graphic_idea
-    q_match = re.search(r"['\"]([^'\"]+)['\"]", graphic_idea)
+    text_corpus = f"{topic} {hook} {graphic_idea} {caption}".lower()
+
+    # Extract quote if present in single or double quotes
+    q_match = re.search(r"['\"]([^'\"]{4,80})['\"]", graphic_idea)
     quote_text = q_match.group(1).strip() if q_match else ""
 
-    # Detect layout archetype
-    g_low = graphic_idea.lower()
-    if "portrait" in g_low or "cutout" in g_low or "photo" in g_low:
-        layout = Layout.PORTRAIT_HERO
-    elif "quote" in g_low or (quote_text and not ("checklist" in g_low or "steps" in g_low or "item" in g_low)):
-        layout = Layout.EXECUTIVE_QUOTE
-    elif "checklist" in g_low or "steps" in g_low or "item" in g_low:
-        layout = Layout.PORTRAIT_HERO
-    elif "stat" in g_low:
-        layout = Layout.STAT_SPOTLIGHT
-    elif "minimal" in g_low:
-        layout = Layout.MINIMAL_LUXURY
+    # 1. Check for Festive Archetype
+    if any(k in text_corpus for k in ("diwali", "saal mubarak", "happy diwali", "festive greeting")) or d_str in ("2026-11-04", "2026-11-08", "2026-11-09"):
+        if "saal mubarak" in text_corpus or d_str == "2026-11-09":
+            img = _render_agency_festive(
+                headline="Saal Mubarak: A Clean Slate.",
+                subtext="In Gujarat, the new year starts by closing old accounts.",
+                greeting_lines=[
+                    "Close the old loops. Finish the pending work.",
+                    "Open a clean ledger for the challenges ahead.",
+                    "Wishing your team high momentum and steady growth.",
+                    "Warmest New Year wishes from NCode Technologies."
+                ],
+                kicker="✦ NEW YEAR REFLECTION"
+            )
+        elif "diwali shoppers" in text_corpus or d_str == "2026-11-04":
+            img = _render_agency_festive(
+                headline="Diwali Shoppers Are Buying Right Now.",
+                subtext="Is your checkout infrastructure resilient under peak festive traffic?",
+                greeting_lines=[
+                    "Every 100ms of checkout latency costs cart conversion.",
+                    "Verify database connection pools and payment fallback gateways.",
+                    "Deliver uninterrupted festive shopping to your customers.",
+                    "NCode Technologies · Scalable E-Commerce Infrastructure"
+                ],
+                kicker="✦ RETAIL INFRASTRUCTURE"
+            )
+        else:
+            img = _render_agency_festive(
+                headline="Happy Diwali",
+                subtext="Light, Clarity, and Enduring Growth",
+                greeting_lines=[
+                    "One small light can brighten an entire room.",
+                    "May the year ahead bring your team fresh ideas,",
+                    "steady growth, and software you are proud of.",
+                    "Warmest festive wishes from all of us at NCode Technologies."
+                ],
+                kicker="✦ FESTIVE GREETINGS"
+            )
+
+    # 2. Check for Comparison / Split Matrix Archetype
+    elif any(k in text_corpus for k in ("split", "two-column", "website shows", "web app does", "let ai draft", "mood: we need ai", "buy / no: build", "ios, android")) or d_str in ("2026-11-05", "2026-11-12", "2026-11-14", "2026-11-21", "2026-11-23", "2026-11-24"):
+        if "website shows" in text_corpus or d_str == "2026-11-12":
+            img = _render_agency_comparison(
+                headline="A website shows. A web application does.",
+                left_title="BROCHURE WEBSITE",
+                left_points=["Static digital catalog & info pages", "Passive visitor reading", "Zero workflow transaction automation", "Requires manual email / phone follow-up"],
+                right_title="WEB APPLICATION",
+                right_points=["Dynamic engine executing workflows", "Automated customer self-service & billing", "Direct integrations with databases & APIs", "Generates enterprise value while you sleep"],
+                takeaway="Know the difference before you write a single line of code.",
+                kicker="✦ SYSTEM ARCHITECTURE"
+            )
+        elif "let ai draft" in text_corpus or d_str == "2026-11-14":
+            img = _render_agency_comparison(
+                headline="Let AI draft. Let humans decide.",
+                left_title="AI SPEED (80%)",
+                left_points=["Instant initial code and draft synthesis", "Scans thousands of patterns in seconds", "Uncovers links across historical data", "Zero blank-page friction for teams"],
+                right_title="HUMAN JUDGMENT (20%)",
+                right_points=["Final architectural sign-off & security audit", "Accountability for mission-critical edge cases", "Contextual empathy and brand integrity", "Speed without judgment is enterprise liability"],
+                takeaway="Computational speed paired with human accountability wins.",
+                kicker="✦ AI GOVERNANCE"
+            )
+        elif "we need ai" in text_corpus or d_str == "2026-11-05":
+            img = _render_agency_comparison(
+                headline="'We need AI' is a mood. Not a requirement.",
+                left_title="THE VAGUE MOOD",
+                left_points=["'We need AI somewhere in our product.'", "Generic chatbots with zero workflow context", "Adding AI solely for investor vanity metrics", "Unmeasured API costs with zero measurable ROI"],
+                right_title="THE REAL REQUIREMENT",
+                right_points=["'We need to automate invoice reconciliation.'", "10x faster customer ticket turnaround", "Verifiable domain accuracy with guardrails", "Measurable reduction in operational overhead"],
+                takeaway="AI is an accelerator, not a strategy. Solve the bottleneck.",
+                kicker="✦ PRODUCT STRATEGY"
+            )
+        elif "push notifications" in text_corpus or d_str == "2026-11-21":
+            img = _render_agency_comparison(
+                headline="Push notifications are a promise.",
+                left_title="THE SPAM MEGAPHONE",
+                left_points=["Broadcast promotional blasts with zero context", "Interrupting users during off-hours", "Artificial urgency: 'Last chance!' alerts", "Result: 42% of users turn notifications off"],
+                right_title="THE HIGH-SIGNAL PROMISE",
+                right_points=["Timely, relevant, and actionable updates", "Alerts that save the customer time or money", "Respects user attention and device quiet hours", "Result: Loyal retention and high daily active trust"],
+                takeaway="If the notification doesn't help the customer, it belongs in an email.",
+                kicker="✦ MOBILE ENGAGEMENT"
+            )
+        elif "custom software" in text_corpus or d_str == "2026-11-23":
+            img = _render_agency_comparison(
+                headline="Before you build custom software, do this.",
+                left_title="WHEN TO BUY (OFF-SHELF)",
+                left_points=["Commodity workflows (payroll, generic CRM)", "Off-the-shelf tool solves 90%+ of needs", "No unique competitive advantage created", "Lower upfront capital & immediate deployment"],
+                right_title="WHEN TO BUILD (CUSTOM IP)",
+                right_points=["Proprietary workflows and pricing engines", "Unique operational moats and user experience", "Off-the-shelf tools require ugly manual duct tape", "Full enterprise ownership of data and code"],
+                takeaway="Buy commodity tools. Build your competitive advantage.",
+                kicker="✦ BUILD VS BUY FRAMEWORK"
+            )
+        else:
+            img = _render_agency_comparison(
+                headline="iOS, Android, or both? One question decides.",
+                left_title="THE WRONG QUESTION",
+                left_points=["'What tech stack is trending on social media?'", "Building both simultaneously with zero user data", "Burning runway maintaining two codebases", "Diluted focus before finding product-market fit"],
+                right_title="THE STRATEGIC QUESTION",
+                right_points=["'Where does your target customer spend their day?'", "Focus where transaction willingness is highest", "Master one ecosystem before expanding reach", "Use cross-platform frameworks strategically"],
+                takeaway="Audience habits dictate architecture, not developer preference.",
+                kicker="✦ MOBILE STRATEGY"
+            )
+
+    # 3. Check for Tactical Checklist / Step Framework Archetype
+    elif any(k in text_corpus for k in ("checklist", "steps", "3-item", "3 tasks", "spreadsheet", "5-minute", "5 seconds", "close three loops", "business / people / yourself")) or d_str in ("2026-11-02", "2026-11-06", "2026-11-16", "2026-11-18", "2026-11-22", "2026-11-25"):
+        if "black friday" in text_corpus or d_str == "2026-11-25":
+            img = _render_agency_checklist(
+                headline="Black Friday: The 5-Minute Technical Audit.",
+                subtitle="Two days before peak festive traffic. Verify your critical systems now.",
+                items=[
+                    ("Mobile Checkout Flow", "Test full card authorization & 1-tap checkout on 4G."),
+                    ("Database & Redis Caching", "Verify query caching & connection pool headroom."),
+                    ("Payment Gateway Fallback", "Configure auto-retry logic for webhook timeouts."),
+                    ("Edge CDN & Asset Delivery", "Ensure CSS & JS assets are pre-warmed at the edge.")
+                ],
+                kicker="✦ ECOMMERCE RELIABILITY"
+            )
+        elif "close three loops" in text_corpus or d_str == "2026-11-06":
+            img = _render_agency_checklist(
+                headline="Before you switch off for Diwali, close 3 loops.",
+                subtitle="Peace of mind during the holidays requires disciplined closure.",
+                items=[
+                    ("Deploy Stable Production Build", "Freeze all new feature merges 48h before festivities."),
+                    ("Schedule Automated Health Pings", "Ensure alert webhooks route to on-call phone numbers."),
+                    ("Send Proactive Client Updates", "Notify key accounts of support hours and SLAs."),
+                    ("Clear Critical Code Reviews", "Leave zero open PRs blocking teammates.")
+                ],
+                kicker="✦ OPERATIONAL EXCELLENCE"
+            )
+        elif "spreadsheet" in text_corpus or d_str == "2026-11-02":
+            img = _render_agency_checklist(
+                headline="Your team has a critical spreadsheet.",
+                subtitle="If your business depends on a fragile file, it's time to build.",
+                items=[
+                    ("Single Point of Failure", "Only one person understands the complex macros."),
+                    ("Zero Audit Trails", "Anyone can accidentally overwrite cell formulas."),
+                    ("Manual Copy-Paste Errors", "Data re-entry causes billing and shipping leaks."),
+                    ("The Fix: An Internal Web App", "Convert the sheet into an automated database app.")
+                ],
+                kicker="✦ WORKFLOW MODERNIZATION"
+            )
+        elif "product page" in text_corpus or d_str == "2026-11-16":
+            img = _render_agency_checklist(
+                headline="Your product page has 5 seconds.",
+                subtitle="Visitors don't read every paragraph. Answer these 3 instantly:",
+                items=[
+                    ("01 // What Is It?", "Clear headline without jargon or ambiguous buzzwords."),
+                    ("02 // Who Is It Built For?", "Explicit target audience so the right buyer feels seen."),
+                    ("03 // What Is the Next Step?", "Single prominent, high-contrast action button."),
+                    ("The Rule: Clarity Beats Novelty", "Confused visitors never buy. Remove the friction.")
+                ],
+                kicker="✦ CONVERSION ARCHITECTURE"
+            )
+        elif "three tasks ai" in text_corpus or d_str == "2026-11-18":
+            img = _render_agency_checklist(
+                headline="Three tasks AI can take off your team.",
+                subtitle="Give AI the repetitive work. Give humans the creative decisions.",
+                items=[
+                    ("Auto-Draft Routine Replies", "Draft 80% of tier-1 support tickets for human review."),
+                    ("Summarise Long Call Logs", "Extract action items from hour-long client meetings."),
+                    ("Sort & Tag Incoming Leads", "Categorize inquiries by budget, intent, and timeline."),
+                    ("Save 10+ Hours Per Week", "Reinvest engineering focus into core product velocity.")
+                ],
+                kicker="✦ AUTOMATION & VELOCITY"
+            )
+        else:
+            img = _render_agency_checklist(
+                headline="You don't need a perfect week.",
+                subtitle="High-performing leaders close one meaningful loop in each:",
+                items=[
+                    ("01 // In Your Business", "Clear the single biggest bottleneck blocking revenue."),
+                    ("02 // In Your Team", "Acknowledge someone's effort and give direct feedback."),
+                    ("03 // For Yourself", "Unplug completely on Sunday with zero work notifications."),
+                    ("Enduring Consistency", "Progress compounds when you protect your clarity.")
+                ],
+                kicker="✦ LEADERSHIP HABITS"
+            )
+
+    # 4. Check for Product UX / Wireframe Archetype
+    elif any(k in text_corpus for k in ("app doesn't need 50", "phone mockup", "wireframe", "first 30 seconds", "who isn't in the room")) or d_str in ("2026-11-10", "2026-11-11", "2026-11-17"):
+        if "50 features" in text_corpus or d_str == "2026-11-10":
+            img = _render_agency_product_ux(
+                headline="Your app doesn't need 50 features.",
+                subtitle="It needs one compelling reason to open.",
+                primary_action="Complete the user's primary goal in under 3 taps with zero confusion.",
+                avoided_bloat=[
+                    "Complex 7-level nested navigation settings",
+                    "Unrequested social sharing overlays",
+                    "Disruptive in-app promotional popups"
+                ],
+                takeaway="Solve one real problem with excellence. Value beats feature bloat.",
+                kicker="✦ PRODUCT ARCHITECTURE"
+            )
+        elif "plan was perfect" in text_corpus or d_str == "2026-11-11":
+            img = _render_agency_product_ux(
+                headline="The plan was perfect. The project still struggled.",
+                subtitle="Who wasn't in the room when the requirements were written?",
+                primary_action="Bring the real daily user into sprint planning from day one.",
+                avoided_bloat=[
+                    "60-page theoretical PRDs nobody reads",
+                    "Features requested by people who never use the tool",
+                    "Endless status meetings without working software"
+                ],
+                takeaway="Listen to the person whose hands are on the keyboard.",
+                kicker="✦ PROJECT GOVERNANCE"
+            )
+        else:
+            img = _render_agency_product_ux(
+                headline="The first 30 seconds decide everything.",
+                subtitle="Your software has half a minute to prove its value.",
+                primary_action="Deliver immediate customer utility before asking for account setup.",
+                avoided_bloat=[
+                    "Forced 12-step onboarding tours",
+                    "Mandatory email verification before seeing the tool",
+                    "Cluttered dashboards with zero sample data"
+                ],
+                takeaway="Show value first. Time-to-value is your retention moat.",
+                kicker="✦ USER RETENTION"
+            )
+
+    # 5. Default Archetype: Commanding Leadership Manifesto & Pull-Quote
     else:
-        layout = Layout.PORTRAIT_HERO
+        # Determine quote and tenets
+        if "clarity beats volume" in text_corpus or d_str == "2026-11-27":
+            quote_val = "Clarity beats volume."
+            tenets_val = ["01 Say what you do.", "02 Say who it's for.", "03 Say it simply."]
+            kicker_val = "✦ LEADERSHIP MANIFESTO"
+        elif "second purchase" in text_corpus or d_str == "2026-11-28":
+            quote_val = "Build for the second purchase."
+            tenets_val = ["01 Frictionless onboarding.", "02 Proactive customer support.", "03 Deliver outcomes, not just code."]
+            kicker_val = "✦ CUSTOMER RETENTION"
+        elif "urgent usually means" in text_corpus or d_str == "2026-11-26":
+            quote_val = "Urgent usually means worried."
+            tenets_val = ["01 Calm down the emotional temperature.", "02 Clarify what is broken vs feared.", "03 Share a predictable remediation plan."]
+            kicker_val = "✦ CRISIS MANAGEMENT"
+        elif "first sentence under pressure" in text_corpus or d_str == "2026-11-20":
+            quote_val = "Your first sentence sets the tone."
+            tenets_val = ["01 Never look for blame in production.", "02 Focus 100% on recovery & fix.", "03 Conduct blameless post-mortems."]
+            kicker_val = "✦ EXECUTIVE PRESENCE"
+        elif "small change" in text_corpus or d_str == "2026-11-19":
+            quote_val = "'Just a small change.'"
+            tenets_val = ["01 Every change introduces untested edge cases.", "02 Scope creep compounds geometrically.", "03 Protect the milestone. Log changes for V2."]
+            kicker_val = "✦ SCOPE DISCIPLINE"
+        elif "what did you finish" in text_corpus or d_str == "2026-11-15":
+            quote_val = "What did you finish this week?"
+            tenets_val = ["01 Finished work creates real user feedback.", "02 80% done provides 0% commercial value.", "03 Ship small, stable increments daily."]
+            kicker_val = "✦ ENGINEERING VELOCITY"
+        elif "smaller first step" in text_corpus or d_str == "2026-11-13":
+            quote_val = "You need a smaller first step."
+            tenets_val = ["01 Big goals cause executive paralysis.", "02 Reduce the initial task to something trivial.", "03 Momentum follows action, not motivation."]
+            kicker_val = "✦ MENTAL MODELS"
+        elif "silence is not" in text_corpus or d_str == "2026-11-07":
+            quote_val = "A bug with an update is forgiven. Silence is not."
+            tenets_val = ["01 Acknowledge issues immediately without spin.", "02 Provide honest ETAs and status pings.", "03 Transparency builds enduring client trust."]
+            kicker_val = "✦ CLIENT PARTNERSHIP"
+        elif "slowing you down" in text_corpus or d_str == "2026-11-03":
+            quote_val = "What's slowing you down this week?"
+            tenets_val = ["01 Leaders exist to clear obstacles for their team.", "02 Unblock dependencies before they become blockers.", "03 Listen carefully to what engineers don't say."]
+            kicker_val = "✦ TEAM ENABLEMENT"
+        elif "two months left" in text_corpus or d_str == "2026-11-01":
+            quote_val = "Plenty of time for the most important thing."
+            tenets_val = ["01 Ruthlessly prioritize the top commercial goal.", "02 Drop vanity metrics that don't drive revenue.", "03 Execute with quiet, daily discipline."]
+            kicker_val = "✦ YEAR-END MOMENTUM"
+        elif "one month left" in text_corpus or d_str == "2026-11-29":
+            quote_val = "What do I want to say on Dec 31?"
+            tenets_val = ["01 Pick one open project and close it completely.", "02 Consistent daily commits compound over time.", "03 Enter 2027 from a position of strength."]
+            kicker_val = "✦ ANNUAL CLOSE"
+        else:
+            quote_val = quote_text or hook or topic
+            pts_list = []
+            for line in caption.splitlines():
+                line_s = line.strip()
+                if not line_s or line_s.startswith(("#", "http")):
+                    continue
+                if line_s.startswith(("•", "-", "*", "✓", "→", "1.", "2.", "3.", "4.", "5.")):
+                    clean_pt = re.sub(r"^[\s•\-*✓→\d.]+", "", line_s).strip()
+                    if clean_pt:
+                        pts_list.append(clean_pt)
+            tenets_val = pts_list[:3] or ["01 Build with architectural clarity.", "02 Prioritize user value over feature bloat.", "03 Ship reliable, verified software."]
+            kicker_val = "✦ LEADERSHIP INSIGHT"
 
-    # Extract points from caption/idea
-    pts_list = []
-    for line in caption.splitlines():
-        line_s = line.strip()
-        if not line_s or line_s.startswith(("#", "http")):
-            continue
-        if line_s.startswith(("•", "-", "*", "✓", "→", "1.", "2.", "3.", "4.", "5.")):
-            clean_pt = re.sub(r"^[\s•\-*✓→\d.]+", "", line_s).strip()
-            if clean_pt:
-                pts_list.append(clean_pt)
-        elif line_s.lower().startswith("say "):
-            pts_list.append(line_s)
-    points = pts_list[:3]
+        img = _render_agency_quote_manifesto(
+            headline=hook or topic,
+            quote=quote_val,
+            tenets=tenets_val,
+            kicker=kicker_val
+        )
 
-    # Headline and tagline
-    headline = hook
-    tagline = quote_text or hook
-
-    # Highlight word
-    highlight = ""
-    for candidate in (quote_text, hook):
-        if candidate:
-            words = candidate.split()
-            if len(words) >= 2:
-                highlight = " ".join(words[-3:])
-                break
-
-    # Clean kicker
-    kicker = re.sub(r"[^\w\s·•\-—/&,]", "", topic).strip() or "DIGITAL INNOVATION"
-
-    # Photo candidate
-    photo = "assets/ashish_shah_portrait.png" if (ROOT / "assets" / "ashish_shah_portrait.png").exists() else "assets/logo.png"
-
-    # AI hero image integration if requested / enabled
-    photo_plan = None
-    if use_ai_image:
-        try:
-            from src.ai_image import generate_ai_hero_image, build_image_prompt
-            prompt = build_image_prompt(topic=topic, alt_text=graphic_idea)
-            ai_img = generate_ai_hero_image(prompt)
-            if ai_img is not None:
-                photo_plan = {"ai_image": ai_img}
-        except Exception as e:
-            logger.warning("AI image generation skipped/failed: %s", e)
-
-    img = render_creative_post(
-        topic=topic,
-        headline=headline,
-        tagline=tagline,
-        kicker=kicker,
-        highlight=highlight,
-        points=points,
-        layout=layout,
-        author="Ashish Shah",
-        author_role="Managing Director · NCode Technologies",
-        photo=photo,
-        takeaway=quote_text or "Engineering durable software architectures.",
-        target_date=target_date,
-        photo_plan=photo_plan,
-    )
-
+    # Output path handling
     if output_path is None:
         safe_slug = re.sub(r"[^\w\-]", "_", hook.lower())[:30].strip("_")
-        d_str = target_date.isoformat() if target_date else "post"
         output_path = ROOT / "assets" / "generated" / f"{d_str}_{safe_slug}.jpg"
     else:
         output_path = Path(output_path)
@@ -2559,7 +3123,7 @@ def render_from_graphic_idea(
     output_path.parent.mkdir(parents=True, exist_ok=True)
     img.save(str(output_path), format="JPEG", quality=95, optimize=True)
 
-    # Sync to dashboard nov_all directory if applicable
+    # Sync to docs/assets/generated/nov_all/ for dashboard display
     dash_dir = ROOT / "docs" / "assets" / "generated" / "nov_all"
     if dash_dir.exists():
         dash_target = dash_dir / output_path.name
