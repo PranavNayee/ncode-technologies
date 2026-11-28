@@ -375,16 +375,15 @@ html_content = f"""<!DOCTYPE html>
           <!-- Media & Content Split -->
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-5">
             <!-- Image Thumbnail -->
-            <div class="sm:col-span-5 relative aspect-[1080/1350] rounded-2xl overflow-hidden bg-black group cursor-pointer shadow-xl border border-white/10" onclick="openMediaModalByDate('2026-11-29')">
-              <img id="upcomingPostImg" src="assets/generated/nov_all/2026-11-29_one_month_left_in_2026.jpg" alt="Upcoming Post" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='assets/logo.png'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                <div class="w-10 h-10 rounded-full bg-neonCyan text-black flex items-center justify-center font-bold shadow-lg">
-                  <i class="fa-solid fa-expand"></i>
-                </div>
+            <div class="sm:col-span-5 relative aspect-[1080/1350] rounded-2xl overflow-hidden bg-gradient-to-b from-brandSurface to-brandDark flex flex-col items-center justify-center p-6 text-center shadow-xl border border-white/10 group cursor-pointer" onclick="openMediaModalByDate('2026-11-29')">
+              <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center mb-3 text-neonCyan group-hover:scale-110 transition">
+                <i class="fa-regular fa-clock text-2xl"></i>
               </div>
-              <div class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/80 text-[9px] font-mono text-neonCyan font-bold border border-cyan-500/30">
-                Scheduled Slot: 08:30 AM
-              </div>
+              <span class="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">Scheduled Queue</span>
+              <span class="text-xs text-white font-bold mt-1 line-clamp-2">What do you want to say on Dec 31?</span>
+              <span class="mt-4 px-2.5 py-1 rounded-full text-[9px] font-mono font-bold bg-cyan-500/20 text-neonCyan border border-cyan-500/40">
+                Auto-Generates at 08:30 AM
+              </span>
             </div>
 
             <!-- Content Details -->
@@ -442,9 +441,10 @@ html_content = f"""<!DOCTYPE html>
               <i class="fa-regular fa-copy"></i>
               <span>Copy</span>
             </button>
-            <a id="upcomingDownloadBtn" href="assets/generated/nov_all/2026-11-29_one_month_left_in_2026.jpg" download="2026-11-29_one_month_left_in_2026.jpg" target="_blank" class="px-3 py-2 rounded-xl text-xs font-mono font-bold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition flex items-center space-x-1.5 active:scale-95">
-              <i class="fa-solid fa-download text-neonCyan"></i>
-            </a>
+            <span class="px-3 py-2 rounded-xl text-xs font-mono font-bold bg-white/5 text-slate-400 border border-white/10 flex items-center space-x-1.5 cursor-default">
+              <i class="fa-regular fa-clock text-neonCyan"></i>
+              <span>Scheduled 08:30 AM</span>
+            </span>
           </div>
           <button onclick="openMediaModalByDate('2026-11-29')" class="text-xs font-mono text-neonCyan hover:underline flex items-center space-x-1">
             <span>Inspect Full Details</span>
@@ -470,7 +470,7 @@ html_content = f"""<!DOCTYPE html>
       <div class="panel-card rounded-2xl p-4 flex items-center justify-between">
         <div>
           <div class="text-[10px] font-mono uppercase text-slate-400">Published / Live</div>
-          <div id="statPublishedCount" class="text-xl sm:text-2xl font-black text-neonEmerald font-mono mt-0.5">28 Posts</div>
+          <div id="statPublishedCount" class="text-xl sm:text-2xl font-black text-neonEmerald font-mono mt-0.5">1 Post</div>
         </div>
         <div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-neonEmerald text-lg border border-emerald-500/30">
           <i class="fa-solid fa-circle-check"></i>
@@ -479,7 +479,7 @@ html_content = f"""<!DOCTYPE html>
       <div class="panel-card rounded-2xl p-4 flex items-center justify-between">
         <div>
           <div class="text-[10px] font-mono uppercase text-slate-400">Next Scheduled</div>
-          <div id="statUpcomingCount" class="text-xl sm:text-2xl font-black text-brandOrange font-mono mt-0.5">1 Post</div>
+          <div id="statUpcomingCount" class="text-xl sm:text-2xl font-black text-brandOrange font-mono mt-0.5">28 Posts</div>
         </div>
         <div class="w-10 h-10 rounded-xl bg-orange-500/10 flex items-center justify-center text-brandOrange text-lg border border-orange-500/30">
           <i class="fa-solid fa-clock"></i>
@@ -618,8 +618,15 @@ html_content = f"""<!DOCTYPE html>
         
         <!-- Left: Image Viewer -->
         <div class="md:col-span-5 flex flex-col items-center justify-center">
-          <div class="relative w-full aspect-[1080/1350] rounded-2xl overflow-hidden bg-black shadow-2xl border border-white/10">
+          <div class="relative w-full aspect-[1080/1350] rounded-2xl overflow-hidden bg-gradient-to-b from-brandSurface to-brandDark shadow-2xl border border-white/10 flex items-center justify-center">
             <img id="modalImgDisplay" src="assets/logo.png" alt="Post View" class="w-full h-full object-cover">
+            <div id="modalNoImgPlaceholder" class="hidden flex flex-col items-center justify-center p-6 text-center">
+              <div class="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-3 text-slate-500">
+                <i class="fa-regular fa-clock text-3xl text-neonCyan"></i>
+              </div>
+              <span class="text-xs font-mono font-bold text-slate-300 uppercase">Scheduled Post</span>
+              <span class="text-[11px] text-slate-500 mt-1 max-w-[200px]">Creative visual will be generated automatically at scheduled time</span>
+            </div>
           </div>
           <div class="w-full mt-3 flex items-center justify-between text-xs font-mono">
             <a id="modalDownloadBtn" href="#" download target="_blank" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white flex items-center space-x-1.5 transition">
@@ -979,11 +986,27 @@ html_content = f"""<!DOCTYPE html>
           ? '<span class="text-[9px] font-mono font-bold text-neonEmerald flex items-center space-x-1"><i class="fa-solid fa-check text-[8px]"></i><span>POSTED</span></span>'
           : '<span class="text-[9px] font-mono font-bold text-neonCyan">SCHEDULED</span>';
 
+        const mediaHtml = hasImg ? `
+          <img src="${{p.image_url}}" alt="${{p.topic}}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" onerror="this.src='assets/logo.png'">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 opacity-60 group-hover:opacity-30 transition"></div>
+        ` : `
+          <div class="w-full h-full flex flex-col items-center justify-center p-5 text-center bg-gradient-to-b from-brandSurface/80 to-brandDark">
+            <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-2.5 text-slate-500 group-hover:text-neonCyan group-hover:border-neonCyan/30 transition">
+              <i class="fa-regular fa-calendar text-lg"></i>
+            </div>
+            <span class="text-[9px] font-mono font-bold text-slate-400 uppercase tracking-wider">Scheduled Slot</span>
+            <span class="text-xs text-slate-200 font-semibold mt-1 line-clamp-2 px-1">${{p.topic}}</span>
+            <span class="mt-2.5 inline-flex items-center text-[9px] font-mono text-slate-500">
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-600 mr-1.5"></span>
+              Pending Generation
+            </span>
+          </div>
+        `;
+
         return `
           <div class="panel-card rounded-2xl overflow-hidden flex flex-col group ${{ringClass}} transition duration-300">
             <div class="relative aspect-[1080/1350] bg-black overflow-hidden cursor-pointer" onclick="openMediaModal(${{globalIdx}})">
-              <img src="${{imgThumb}}" alt="${{p.topic}}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" onerror="this.src='assets/logo.png'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 opacity-60 group-hover:opacity-30 transition"></div>
+              ${{mediaHtml}}
               <div class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-black/80 text-white border border-white/10">
                 ${{p.day || 'Day'}}
               </div>
@@ -1043,12 +1066,23 @@ html_content = f"""<!DOCTYPE html>
       document.getElementById('modalGraphicIdeaText').textContent = post.graphic_idea || post.hook || 'Executive graphic layout.';
 
       const imgDisplay = document.getElementById('modalImgDisplay');
+      const noImgPlaceholder = document.getElementById('modalNoImgPlaceholder');
       const downloadBtn = document.getElementById('modalDownloadBtn');
       const hasImg = post.image_url && post.image_url.length > 0;
-      const imgPath = hasImg ? post.image_url : 'assets/logo.png';
       
-      imgDisplay.src = imgPath;
-      downloadBtn.href = imgPath;
+      if (hasImg) {{
+        imgDisplay.src = post.image_url;
+        imgDisplay.classList.remove('hidden');
+        if (noImgPlaceholder) noImgPlaceholder.classList.add('hidden');
+        downloadBtn.href = post.image_url;
+        downloadBtn.classList.remove('opacity-40', 'pointer-events-none');
+      }} else {{
+        imgDisplay.src = '';
+        imgDisplay.classList.add('hidden');
+        if (noImgPlaceholder) noImgPlaceholder.classList.remove('hidden');
+        downloadBtn.href = '#';
+        downloadBtn.classList.add('opacity-40', 'pointer-events-none');
+      }}
       downloadBtn.download = `${{post.date}}_${{post.topic.toLowerCase().replace(/[^a-z0-9]+/g, '_')}}.jpg`;
 
       // Status
