@@ -104,13 +104,23 @@ def render_portrait(brief: CreativeBrief, output_path: Optional[Path] = None) ->
     orb_layer = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
     odraw = ImageDraw.Draw(orb_layer)
     if brief.palette == "A":
-        odraw.ellipse([_s(-100), _s(-100), _s(500), _s(500)], fill=(255, 232, 222, 120))
-        odraw.ellipse([sw - _s(400), sh - _s(500), sw + _s(200), sh + _s(100)], fill=(255, 232, 222, 90))
+        odraw.ellipse([_s(-100), _s(-100), _s(650), _s(650)], fill=(255, 230, 218, 140))
+        odraw.ellipse([sw - _s(500), sh - _s(600), sw + _s(250), sh + _s(150)], fill=(255, 230, 218, 110))
     else:
         odraw.ellipse([_s(-100), _s(-100), _s(600), _s(600)], fill=(14, 21, 43, 180))
         odraw.ellipse([sw - _s(500), sh - _s(600), sw + _s(200), sh + _s(100)], fill=(0, 229, 255, 25))
-    orb_layer = orb_layer.filter(ImageFilter.GaussianBlur(radius=_s(40)))
+    orb_layer = orb_layer.filter(ImageFilter.GaussianBlur(radius=_s(45)))
     img.alpha_composite(orb_layer)
+
+    # Subtle tech dot matrix in header zone
+    dot_layer = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
+    ddraw = ImageDraw.Draw(dot_layer)
+    spacing = _s(32)
+    dot_fill = (12, 25, 98, 22) if brief.palette == "A" else (255, 255, 255, 20)
+    for x in range(_s(80), sw - _s(80), spacing):
+        for y in range(_s(80), _s(380), spacing):
+            ddraw.ellipse([x, y, x + _s(2), y + _s(2)], fill=dot_fill)
+    img.alpha_composite(dot_layer)
     draw = ImageDraw.Draw(img)
 
     margin_x = _s(72)
@@ -155,9 +165,18 @@ def render_portrait(brief: CreativeBrief, output_path: Optional[Path] = None) ->
     f_headline = _get_font("Poppins-Bold", _s(52))
     h_y = hook_y + _s(44)
     
-    # Split headline into 2 lines if needed
+    # Split headline into 2 lines: smart split at highlight word or balanced break
+    hl_lower = brief.highlight_word.lower()
     h_words = brief.headline.split()
-    if len(h_words) > 4:
+    if hl_lower and any(hl_lower in w.lower() for w in h_words) and len(h_words) > 3:
+        idx = next(i for i, w in enumerate(h_words) if hl_lower in w.lower())
+        if idx > 0:
+            line1 = " ".join(h_words[:idx])
+            line2_words = h_words[idx:]
+        else:
+            line1 = " ".join(h_words[:len(h_words)//2])
+            line2_words = h_words[len(h_words)//2:]
+    elif len(h_words) > 4:
         line1 = " ".join(h_words[:len(h_words)//2])
         line2_words = h_words[len(h_words)//2:]
     else:
@@ -260,6 +279,28 @@ def render_banner(brief: CreativeBrief, output_path: Optional[Path] = None) -> I
     img = Image.new("RGBA", (sw, sh), rgb_bottom)
     _draw_gradient_background(img, rgb_top, rgb_bottom)
 
+    # Ambient depth orbs
+    orb_layer = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
+    odraw = ImageDraw.Draw(orb_layer)
+    if brief.palette == "A":
+        odraw.ellipse([_s(-100), _s(-100), _s(600), _s(600)], fill=(255, 230, 218, 130))
+        odraw.ellipse([sw - _s(500), sh - _s(500), sw + _s(200), sh + _s(100)], fill=(255, 230, 218, 100))
+    else:
+        odraw.ellipse([_s(-100), _s(-100), _s(600), _s(600)], fill=(14, 21, 43, 180))
+        odraw.ellipse([sw - _s(500), sh - _s(500), sw + _s(200), sh + _s(100)], fill=(0, 229, 255, 25))
+    orb_layer = orb_layer.filter(ImageFilter.GaussianBlur(radius=_s(40)))
+    img.alpha_composite(orb_layer)
+
+    # Tech dot matrix in upper corner
+    dot_layer = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
+    ddraw = ImageDraw.Draw(dot_layer)
+    spacing = _s(32)
+    dot_fill = (12, 25, 98, 20) if brief.palette == "A" else (255, 255, 255, 18)
+    for x in range(_s(80), _s(800), spacing):
+        for y in range(_s(80), _s(320), spacing):
+            ddraw.ellipse([x, y, x + _s(2), y + _s(2)], fill=dot_fill)
+    img.alpha_composite(dot_layer)
+
     margin_x = _s(84)
     top_y = _s(64)
 
@@ -301,12 +342,41 @@ def render_banner(brief: CreativeBrief, output_path: Optional[Path] = None) -> I
     hook_y = top_y + _s(120)
     draw.text((margin_x, hook_y), f"● {brief.hook_text}", font=f_hook, fill=c_primary)
 
-    # Headline
-    f_headline = _get_font("Poppins-Bold", _s(54))
+    # Headline with Accent Highlight
+    f_headline = _get_font("Poppins-Bold", _s(52))
     h_y = hook_y + _s(46)
-    draw.text((margin_x, h_y), brief.headline, font=f_headline, fill=c_primary)
+    
+    hl_lower = brief.highlight_word.lower()
+    h_words = brief.headline.split()
+    if hl_lower and any(hl_lower in w.lower() for w in h_words) and len(h_words) > 3:
+        idx = next(i for i, w in enumerate(h_words) if hl_lower in w.lower())
+        if idx > 0:
+            line1 = " ".join(h_words[:idx])
+            line2_words = h_words[idx:]
+        else:
+            line1 = " ".join(h_words[:len(h_words)//2])
+            line2_words = h_words[len(h_words)//2:]
+    elif len(h_words) > 4:
+        line1 = " ".join(h_words[:len(h_words)//2])
+        line2_words = h_words[len(h_words)//2:]
+    else:
+        line1 = brief.headline
+        line2_words = []
 
-    bar_y = h_y + _s(76)
+    draw.text((margin_x, h_y), line1, font=f_headline, fill=c_primary)
+    h_y2 = h_y + _s(68)
+    if line2_words:
+        cur_x = margin_x
+        for w in line2_words:
+            is_accent = (brief.highlight_word.lower() in w.lower())
+            w_fill = c_accent if is_accent else c_primary
+            draw.text((cur_x, h_y2), w + " ", font=f_headline, fill=w_fill)
+            bbox = f_headline.getbbox(w + " ")
+            cur_x += (bbox[2] - bbox[0])
+    else:
+        h_y2 = h_y
+
+    bar_y = h_y2 + _s(74)
     draw.rounded_rectangle([margin_x, bar_y, margin_x + _s(92), bar_y + _s(6)], radius=_s(3), fill=c_accent)
 
     # Supporting
@@ -429,28 +499,144 @@ def _render_card_content(draw, brief: CreativeBrief, x1, y1, x2, y2, _s, c_prima
     layout = brief.layout
 
     if layout in ("loop_diagram", "staircase_minimal"):
-        # Flywheel Loop / Milestones
-        cx1 = x1 + w // 4
-        cx2 = x2 - w // 4
-        cy_node = cy - _s(10)
-        node_r = _s(34)
+        # Rich Retention Flywheel / Compounding Architecture Card
+        if w >= _s(650):
+            # Wide Format (Portrait Card)
+            # 1. Header Bar
+            f_bar = _get_font("Poppins-Bold", _s(11))
+            f_stat = _get_font("Poppins-Bold", _s(12))
+            
+            draw.ellipse([x1 + _s(24), y1 + _s(22), x1 + _s(34), y1 + _s(32)], fill="#10B981") # emerald pulse
+            draw.text((x1 + _s(42), y1 + _s(20)), "RETENTION FLYWHEEL ARCHITECTURE", font=f_bar, fill=c_primary)
+            
+            badge_text = "LTV COMPOUND: 3.8×"
+            bbox_b = f_stat.getbbox(badge_text)
+            bw = bbox_b[2] - bbox_b[0] + _s(20)
+            bh = _s(24)
+            bx = x2 - _s(24) - bw
+            by = y1 + _s(16)
+            draw.rounded_rectangle([bx, by, bx + bw, by + bh], radius=_s(12), fill=(255, 91, 46, 25), outline=c_accent, width=_s(1))
+            draw.text((bx + _s(10), by + _s(4)), badge_text, font=f_stat, fill=c_accent)
+            
+            div_y = y1 + _s(52)
+            draw.line([(x1 + _s(20), div_y), (x2 - _s(20), div_y)], fill=(12, 25, 98, 20), width=_s(1))
+            
+            # 2. Box 1: Order #1 (Acquisition)
+            box_w = _s(260)
+            box_h = _s(250)
+            box1_x1 = x1 + _s(28)
+            box1_y1 = div_y + _s(28)
+            box1_x2 = box1_x1 + box_w
+            box1_y2 = box1_y1 + box_h
+            
+            draw.rounded_rectangle([box1_x1, box1_y1, box1_x2, box1_y2], radius=_s(16), fill=(245, 247, 252, 255), outline=(220, 226, 238, 255), width=_s(1))
+            draw.rounded_rectangle([box1_x1 + _s(16), box1_y1 + _s(16), box1_x1 + _s(110), box1_y1 + _s(38)], radius=_s(11), fill=(12, 25, 98, 20))
+            draw.text((box1_x1 + _s(24), box1_y1 + _s(20)), "ORDER #1", font=_get_font("Poppins-Bold", _s(11)), fill=c_primary)
+            
+            draw.text((box1_x1 + _s(16), box1_y1 + _s(52)), "The Transaction", font=_get_font("Poppins-Bold", _s(16)), fill=c_primary)
+            draw.text((box1_x1 + _s(16), box1_y1 + _s(76)), "Discounted initial order", font=_get_font("Poppins-Regular", _s(11)), fill=(100, 116, 139))
+            
+            m_items_1 = [
+                ("Acquisition Margin", "Low / Discounted"),
+                ("Ad Spend (CAC)", "High ($40 - $80)"),
+                ("Future Loyalty", "Fragile · Single Buy"),
+            ]
+            my = box1_y1 + _s(104)
+            for k, v in m_items_1:
+                draw.text((box1_x1 + _s(16), my), k, font=_get_font("Poppins-Medium", _s(10)), fill=(100, 116, 139))
+                draw.text((box1_x1 + _s(16), my + _s(16)), v, font=_get_font("Poppins-SemiBold", _s(12)), fill=c_primary)
+                my += _s(36)
+                
+            # 3. Box 2: Order #2 (The Customer)
+            box2_x2 = x2 - _s(28)
+            box2_x1 = box2_x2 - box_w
+            box2_y1 = box1_y1
+            box2_y2 = box1_y2
+            
+            draw.rounded_rectangle([box2_x1, box2_y1, box2_x2, box2_y2], radius=_s(16), fill=(255, 248, 244, 255), outline=c_accent, width=_s(2))
+            draw.rounded_rectangle([box2_x1 + _s(16), box2_y1 + _s(16), box2_x1 + _s(120), box2_y1 + _s(38)], radius=_s(11), fill=(255, 91, 46, 30))
+            draw.text((box2_x1 + _s(24), box2_y1 + _s(20)), "ORDER #2+", font=_get_font("Poppins-Bold", _s(11)), fill=c_accent)
+            
+            draw.text((box2_x1 + _s(16), box2_y1 + _s(52)), "The Customer", font=_get_font("Poppins-Bold", _s(16)), fill=c_accent)
+            draw.text((box2_x1 + _s(16), box2_y1 + _s(76)), "Earned by trust & speed", font=_get_font("Poppins-Regular", _s(11)), fill=(100, 116, 139))
+            
+            m_items_2 = [
+                ("Repeat Margin", "100% Full Price"),
+                ("Ad Spend (CAC)", "$0.00 Direct"),
+                ("Future Loyalty", "Advocate · Compounding"),
+            ]
+            my2 = box2_y1 + _s(104)
+            for k, v in m_items_2:
+                draw.text((box2_x1 + _s(16), my2), k, font=_get_font("Poppins-Medium", _s(10)), fill=(100, 116, 139))
+                draw.text((box2_x1 + _s(16), my2 + _s(16)), v, font=_get_font("Poppins-Bold", _s(12)), fill=c_accent if "0.00" in v or "100%" in v else c_primary)
+                my2 += _s(36)
+                
+            # 4. Center Connector: The Retention Bridge
+            mid_x1 = box1_x2 + _s(14)
+            mid_x2 = box2_x1 - _s(14)
+            mid_cx = (mid_x1 + mid_x2) // 2
+            bridge_cy = box1_y1 + box_h // 2 - _s(14)
+            
+            draw.line([(mid_x1, bridge_cy - _s(30)), (mid_x2, bridge_cy - _s(30))], fill=c_primary, width=_s(3))
+            draw.polygon([(mid_x2, bridge_cy - _s(36)), (mid_x2 + _s(10), bridge_cy - _s(30)), (mid_x2, bridge_cy - _s(24))], fill=c_primary)
+            
+            pill_txt = "RETENTION BRIDGE"
+            f_pt = _get_font("Poppins-Bold", _s(9))
+            bbox_p = f_pt.getbbox(pill_txt)
+            pw = bbox_p[2] - bbox_p[0] + _s(16)
+            ph = _s(20)
+            draw.rounded_rectangle([mid_cx - pw//2, bridge_cy - _s(40), mid_cx + pw//2, bridge_cy - _s(20)], radius=_s(10), fill=(12, 25, 98), outline=(255, 255, 255), width=_s(1))
+            draw.text((mid_cx - pw//2 + _s(8), bridge_cy - _s(36)), pill_txt, font=f_pt, fill="#FFFFFF")
+            
+            pills = [
+                "⚡ Sub-3s Checkout",
+                "📦 Live Order Sync",
+                "🤝 Frictionless Returns",
+            ]
+            py = bridge_cy - _s(4)
+            for p in pills:
+                draw.text((mid_cx - _s(68), py), p, font=_get_font("Poppins-Medium", _s(10)), fill=c_primary)
+                py += _s(20)
+                
+            loop_box = [mid_x1 + _s(10), bridge_cy + _s(40), mid_x2 - _s(10), bridge_cy + _s(90)]
+            draw.arc(loop_box, start=10, end=170, fill=c_accent, width=_s(2))
+            draw.polygon([(mid_x1 + _s(20), bridge_cy + _s(65)), (mid_x1 + _s(10), bridge_cy + _s(70)), (mid_x1 + _s(22), bridge_cy + _s(75))], fill=c_accent)
+            draw.text((mid_cx - _s(44), bridge_cy + _s(74)), "repeat customer loop", font=_get_font("Poppins-Medium", _s(9)), fill=c_accent)
 
-        # Vector arcs
-        draw.arc([cx1 - _s(30), cy_node - _s(120), cx2 + _s(30), cy_node + _s(80)], start=185, end=355, fill=c_primary, width=_s(4))
-        draw.polygon([(cx2 - _s(10), cy_node - _s(120)), (cx2 + _s(14), cy_node - _s(110)), (cx2 - _s(6), cy_node - _s(96))], fill=c_primary)
-        draw.arc([cx1 - _s(20), cy_node - _s(70), cx2 + _s(20), cy_node + _s(130)], start=5, end=175, fill=c_accent, width=_s(3))
-
-        # Node 1
-        draw.ellipse([cx1 - node_r, cy_node - node_r, cx1 + node_r, cy_node + node_r], fill=c_primary)
-        draw.text((cx1 - _s(6), cy_node - _s(12)), "1", font=_get_font("Poppins-Bold", _s(18)), fill="#FFFFFF")
-        draw.text((cx1 - _s(20), cy_node + node_r + _s(12)), "START", font=_get_font("Poppins-Bold", _s(13)), fill=c_primary)
-
-        # Node 2
-        node2_r = _s(42)
-        draw.ellipse([cx2 - node2_r - _s(6), cy_node - node2_r - _s(6), cx2 + node2_r + _s(6), cy_node + node2_r + _s(6)], outline=c_accent, width=_s(3))
-        draw.ellipse([cx2 - node2_r, cy_node - node2_r, cx2 + node2_r, cy_node + node2_r], fill=c_primary)
-        draw.text((cx2 - _s(7), cy_node - _s(13)), "2", font=_get_font("Poppins-Bold", _s(18)), fill="#FFFFFF")
-        draw.text((cx2 - _s(34), cy_node + node2_r + _s(12)), "COMPOUND", font=_get_font("Poppins-Bold", _s(13)), fill=c_accent)
+            # 5. Bottom Card Callout Banner
+            bot_y1 = box1_y2 + _s(22)
+            bot_y2 = y2 - _s(20)
+            draw.rounded_rectangle([x1 + _s(28), bot_y1, x2 - _s(28), bot_y2], radius=_s(12), fill=(12, 25, 98, 12))
+            callout_txt = "Discounts buy the first transaction. Frictionless tech earns the repeat customer."
+            draw.text((x1 + _s(44), bot_y1 + _s(14)), "💡 KEY INSIGHT:", font=_get_font("Poppins-Bold", _s(11)), fill=c_accent)
+            draw.text((x1 + _s(140), bot_y1 + _s(14)), callout_txt, font=_get_font("Poppins-Medium", _s(11)), fill=c_primary)
+        else:
+            # Compact Vertical Format (Banner Right Card)
+            draw.ellipse([x1 + _s(20), y1 + _s(20), x1 + _s(28), y1 + _s(28)], fill="#10B981")
+            draw.text((x1 + _s(34), y1 + _s(17)), "RETENTION ARCHITECTURE", font=_get_font("Poppins-Bold", _s(10)), fill=c_primary)
+            draw.text((x2 - _s(130), y1 + _s(17)), "LTV 3.8×", font=_get_font("Poppins-Bold", _s(10)), fill=c_accent)
+            
+            b1_y1 = y1 + _s(44)
+            b1_y2 = b1_y1 + _s(96)
+            draw.rounded_rectangle([x1 + _s(20), b1_y1, x2 - _s(20), b1_y2], radius=_s(12), fill=(245, 247, 252, 255), outline=(220, 226, 238, 255), width=_s(1))
+            draw.text((x1 + _s(32), b1_y1 + _s(12)), "ORDER #1: THE SALE", font=_get_font("Poppins-Bold", _s(12)), fill=c_primary)
+            draw.text((x1 + _s(32), b1_y1 + _s(34)), "Heavy discounts · High acquisition spend", font=_get_font("Poppins-Regular", _s(10)), fill=(100, 116, 139))
+            draw.text((x1 + _s(32), b1_y1 + _s(56)), "CAC: $45-$80 | Margin: Discounted", font=_get_font("Poppins-SemiBold", _s(11)), fill=c_primary)
+            
+            draw.line([(cx, b1_y2 + _s(8)), (cx, b1_y2 + _s(46))], fill=c_primary, width=_s(2))
+            draw.polygon([(cx - _s(5), b1_y2 + _s(46)), (cx + _s(5), b1_y2 + _s(46)), (cx, b1_y2 + _s(54))], fill=c_primary)
+            draw.text((cx + _s(14), b1_y2 + _s(20)), "⚡ Sub-3s Checkout & Support", font=_get_font("Poppins-Medium", _s(10)), fill=c_accent)
+            
+            b2_y1 = b1_y2 + _s(58)
+            b2_y2 = b2_y1 + _s(96)
+            draw.rounded_rectangle([x1 + _s(20), b2_y1, x2 - _s(20), b2_y2], radius=_s(12), fill=(255, 248, 244, 255), outline=c_accent, width=_s(2))
+            draw.text((x1 + _s(32), b2_y1 + _s(12)), "ORDER #2+: THE CUSTOMER", font=_get_font("Poppins-Bold", _s(12)), fill=c_accent)
+            draw.text((x1 + _s(32), b2_y1 + _s(34)), "Full margin repeat buyer · Direct return", font=_get_font("Poppins-Regular", _s(10)), fill=(100, 116, 139))
+            draw.text((x1 + _s(32), b2_y1 + _s(56)), "CAC: $0.00 | Repeat Margin: 100%", font=_get_font("Poppins-Bold", _s(11)), fill=c_accent)
+            
+            loop_y = b2_y2 + _s(14)
+            draw.text((x1 + _s(24), loop_y), "🔁 Compounding LTV Flywheel", font=_get_font("Poppins-Bold", _s(10)), fill=c_primary)
+            draw.text((x1 + _s(24), loop_y + _s(18)), "Earned by UX, speed & reliability.", font=_get_font("Poppins-Medium", _s(9)), fill=(100, 116, 139))
 
     elif layout == "stopwatch":
         # Minimalist Latency Dial
