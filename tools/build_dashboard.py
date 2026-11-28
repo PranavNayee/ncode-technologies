@@ -468,7 +468,7 @@ html_content = f"""<!DOCTYPE html>
 
             <!-- Media Preview Layer -->
             <div class="w-full h-full rounded-[2.1rem] overflow-hidden bg-black relative flex items-center justify-center cursor-pointer" onclick="openHeroModal()">
-              <img id="heroImagePlayer" src="assets/generated/nov_all/2026-11-27_clarity_beats_volume.jpg" alt="Active Creative Post" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+              <img id="heroImagePlayer" src="assets/generated/nov_all/2026-11-27_everyone_is_shouting_this_week.jpg" alt="Active Creative Post" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
               
               <!-- Hover Overlay with Expand & Zoom -->
               <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20">
@@ -585,7 +585,7 @@ html_content = f"""<!DOCTYPE html>
               <i class="fa-brands fa-instagram text-sm"></i>
               <span>Open on Instagram</span>
             </a>
-            <a id="heroDownloadLink" href="assets/generated/nov_all/2026-11-27_clarity_beats_volume.jpg" download="2026-11-27_clarity_beats_volume.jpg" target="_blank" class="px-4 py-2.5 rounded-xl font-mono font-bold text-xs bg-cyberPanel hover:bg-slate-800 text-slate-200 border border-cyberBorder transition flex items-center space-x-2 active:scale-95">
+            <a id="heroDownloadLink" href="assets/generated/nov_all/2026-11-27_everyone_is_shouting_this_week.jpg" download="2026-11-27_everyone_is_shouting_this_week.jpg" target="_blank" class="px-4 py-2.5 rounded-xl font-mono font-bold text-xs bg-cyberPanel hover:bg-slate-800 text-slate-200 border border-cyberBorder transition flex items-center space-x-2 active:scale-95">
               <i class="fa-solid fa-download text-sm text-neonCyan"></i>
               <span>Download High-Res</span>
             </a>
@@ -1117,7 +1117,7 @@ html_content = f"""<!DOCTYPE html>
       'nov27_clarity': {{
         date: '2026-11-27',
         title: 'Everyone is shouting this week. Try speaking clearly.',
-        img: 'assets/generated/nov_all/2026-11-27_clarity_beats_volume.jpg',
+        img: 'assets/generated/nov_all/2026-11-27_everyone_is_shouting_this_week.jpg',
         kicker: '💡 THOUGHTFUL &middot; LEADERSHIP',
         archetype: 'Corporate White Hero',
         badge: 'LATEST POSTED &middot; NOV 27, 2026',
@@ -1126,7 +1126,7 @@ html_content = f"""<!DOCTYPE html>
       'nov25_blackfriday': {{
         date: '2026-11-25',
         title: 'Black Friday: The 5-minute checklist before launch.',
-        img: 'assets/generated/nov_all/2026-11-25_black_friday_the_5_minute_checklist.jpg',
+        img: 'assets/generated/nov_all/2026-11-25_black_friday_is_2_days_away__t.jpg',
         kicker: '🛒 ECOMMERCE &middot; RELIABILITY',
         archetype: 'Corporate White Hero',
         badge: 'CHECKLIST MATRIX',
@@ -1135,7 +1135,7 @@ html_content = f"""<!DOCTYPE html>
       'nov14_ai_draft': {{
         date: '2026-11-14',
         title: 'Let AI draft. Let humans decide.',
-        img: 'assets/generated/nov_all/2026-11-14_let_ai_draft_let_humans_decide.jpg',
+        img: 'assets/generated/nov_all/2026-11-14_let_ai_draft__let_humans_decid.jpg',
         kicker: '🤖 SAAS & AI &middot; GOVERNANCE',
         archetype: 'Corporate White Hero',
         badge: 'AI GOVERNANCE',
@@ -1144,7 +1144,7 @@ html_content = f"""<!DOCTYPE html>
       'nov12_webapp': {{
         date: '2026-11-12',
         title: 'A website shows. A web app does.',
-        img: 'assets/generated/nov_all/2026-11-12_a_website_shows_a_web_app_does.jpg',
+        img: 'assets/generated/nov_all/2026-11-12_a_website_shows__a_web_applica.jpg',
         kicker: '🌐 CUSTOM WEB APP &middot; STRATEGY',
         archetype: 'Corporate White Hero',
         badge: 'SYSTEM COMPARISON',
@@ -1153,7 +1153,7 @@ html_content = f"""<!DOCTYPE html>
       'nov10_mobile': {{
         date: '2026-11-10',
         title: "Your app doesn't need 50 features. It needs one reason to open.",
-        img: 'assets/generated/nov_all/2026-11-10_your_app_doesn_t_need_50_features.jpg',
+        img: 'assets/generated/nov_all/2026-11-10_your_app_doesn_t_need_50_featu.jpg',
         kicker: '📱 MOBILE APP &middot; ARCHITECTURE',
         archetype: 'Corporate White Hero',
         badge: 'APP ARCHITECTURE',
@@ -1162,7 +1162,7 @@ html_content = f"""<!DOCTYPE html>
       'nov09_saal': {{
         date: '2026-11-09',
         title: 'Saal Mubarak: A fresh set of books, a clean slate.',
-        img: 'assets/generated/nov_all/2026-11-09_saal_mubarak_a_fresh_set_of_books.jpg',
+        img: 'assets/generated/nov_all/2026-11-09_saal_mubarak__in_gujarat__the.jpg',
         kicker: '🏆 LEADERSHIP &middot; NEW YEAR',
         archetype: 'Corporate White Hero',
         badge: 'LEADERSHIP MANIFESTO',
