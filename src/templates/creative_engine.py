@@ -1503,8 +1503,8 @@ def _render_portrait_hero(
     short supporting block at lower left, navy website button.
     """
     sw, sh = W * SS, H * SS
-    # Palette A: Peach #FFE8DE → white soft gradient background
-    canvas = _vgrad(sw, sh, ["#FFE8DE", "#FFF7F2", "#FFFFFF"]).convert("RGBA")
+    # Palette A: Crisp White #FFFFFF → subtle cool slate #F8FAFC
+    canvas = _vgrad(sw, sh, ["#FFFFFF", "#FFFFFF", "#F8FAFC"]).convert("RGBA")
 
     # Ambient Ethereal Glows
     glow_peach = _glow_disc(_s(950), "#FF5B2E", alpha=22, power=2.5)
@@ -1931,7 +1931,7 @@ def _render_split_banner(
     is_light = (palette.upper() == "A")
 
     if is_light:
-        canvas = _vgrad(sw, sh, ["#FFE8DE", "#FFF8F4", "#FFFFFF"]).convert("RGBA")
+        canvas = _vgrad(sw, sh, ["#FFFFFF", "#FFFFFF", "#F8FAFC"]).convert("RGBA")
         glow_peach = _glow_disc(_s(950), "#FF5B2E", alpha=25, power=2.4)
         canvas.alpha_composite(glow_peach, (sw - _s(700), _s(-200)))
         text_primary = "#0C1962"
@@ -2459,14 +2459,14 @@ def _draw_agency_top_header(canvas: Image.Image, draw: ImageDraw.Draw, kicker_te
     # 1. Official Logo at left
     _paste_logo(canvas, margin_x, top_y, _s(200), max_h=_s(50), light_bg=True)
 
-    # 2. Category Kicker Pill at right
+    # Category Kicker Pill at right - Crisp White with Brand Orange Accent
     f_kicker = _load_font_ss("Poppins-Bold.ttf", 11)
     k_text = re.sub(r"[^\w\s·•\-—/&,]", "", kicker_text).strip().upper() or "LEADERSHIP"
     k_tw = draw.textlength(k_text, font=f_kicker)
     k_w = int(k_tw + _s(32))
     k_h = _s(32)
     k_x = margin_x + content_w - k_w
-    draw.rounded_rectangle([k_x, top_y + _s(8), k_x + k_w, top_y + _s(8) + k_h], radius=_s(16), fill=(255, 237, 230, 255), outline=(252, 91, 49, 120), width=_s(1))
+    draw.rounded_rectangle([k_x, top_y + _s(8), k_x + k_w, top_y + _s(8) + k_h], radius=_s(16), fill=(255, 255, 255, 255), outline=(252, 91, 49, 200), width=_s(1.5))
     draw.text((k_x + k_w // 2, top_y + _s(8) + k_h // 2), k_text, font=f_kicker, fill="#FC5B31", anchor="mm")
 
 
@@ -2494,7 +2494,7 @@ def _draw_agency_author_block(draw: ImageDraw.Draw, cy: int, margin_x: int, cont
 
 def _render_agency_quote_manifesto(headline: str, quote: str, tenets: Sequence[str], kicker: str = "✦ LEADERSHIP MANIFESTO") -> Image.Image:
     sw, sh = W * SS, H * SS
-    canvas = _vgrad(sw, sh, ["#FFEFE8", "#FFFDFB", "#FFFFFF"]).convert("RGBA")
+    canvas = _vgrad(sw, sh, ["#FFFFFF", "#FFFFFF", "#F8FAFC"]).convert("RGBA")
     draw = ImageDraw.Draw(canvas)
     margin_x = _s(64)
     content_w = sw - margin_x * 2
@@ -2512,19 +2512,22 @@ def _render_agency_quote_manifesto(headline: str, quote: str, tenets: Sequence[s
 
     cy += _s(18)
 
-    # 2. Hero Quote Card
+    # 2. Hero Quote Card - Crisp Corporate White with Left Brand Orange Bar
     quote_text = quote or headline
     f_quote = _load_font_ss("DMSerifDisplay-Regular.ttf", 44)
     q_lines = _wrap_text(draw, quote_text, f_quote, content_w - _s(100))
     q_card_h = _s(130 + len(q_lines) * 56)
     
-    draw.rounded_rectangle([margin_x, cy, margin_x + content_w, cy + q_card_h], radius=_s(26), fill=(255, 255, 255, 255), outline=(226, 232, 240, 255), width=_s(2))
+    draw.rounded_rectangle([margin_x, cy, margin_x + content_w, cy + q_card_h], radius=_s(24), fill=(255, 255, 255, 255), outline=(226, 232, 240, 255), width=_s(2))
+    # Brand Orange Accent Bar on left edge
+    draw.rounded_rectangle([margin_x, cy, margin_x + _s(8), cy + q_card_h], radius=_s(4), fill=(252, 91, 49, 255))
+    
     f_mark = _load_font_ss("DMSerifDisplay-Italic.ttf", 80)
-    draw.text((margin_x + content_w - _s(70), cy + _s(40)), "“", font=f_mark, fill=(252, 91, 49, 40), anchor="mm")
+    draw.text((margin_x + content_w - _s(70), cy + _s(40)), "“", font=f_mark, fill=(252, 91, 49, 35), anchor="mm")
     
     f_pill = _load_font_ss("Poppins-Bold.ttf", 10)
-    draw.rounded_rectangle([margin_x + _s(40), cy + _s(32), margin_x + _s(170), cy + _s(62)], radius=_s(8), fill=(255, 237, 230, 255), outline=(252, 91, 49, 100), width=_s(1))
-    draw.text((margin_x + _s(105), cy + _s(47)), "CORE PRINCIPLE", font=f_pill, fill="#FC5B31", anchor="mm")
+    draw.rounded_rectangle([margin_x + _s(40), cy + _s(32), margin_x + _s(170), cy + _s(62)], radius=_s(8), fill=(12, 24, 98, 255))
+    draw.text((margin_x + _s(105), cy + _s(47)), "CORE PRINCIPLE", font=f_pill, fill="#FFFFFF", anchor="mm")
 
     qy = cy + _s(82)
     for qln in q_lines[:4]:
@@ -2556,7 +2559,7 @@ def _render_agency_quote_manifesto(headline: str, quote: str, tenets: Sequence[s
 
 def _render_agency_comparison(headline: str, left_title: str, left_points: Sequence[str], right_title: str, right_points: Sequence[str], takeaway: str, kicker: str = "✦ SYSTEM ARCHITECTURE") -> Image.Image:
     sw, sh = W * SS, H * SS
-    canvas = _vgrad(sw, sh, ["#FFEFE8", "#FFFDFB", "#FFFFFF"]).convert("RGBA")
+    canvas = _vgrad(sw, sh, ["#FFFFFF", "#FFFFFF", "#F8FAFC"]).convert("RGBA")
     draw = ImageDraw.Draw(canvas)
     margin_x = _s(64)
     content_w = sw - margin_x * 2
@@ -2627,7 +2630,7 @@ def _render_agency_comparison(headline: str, left_title: str, left_points: Seque
 
 def _render_agency_checklist(headline: str, subtitle: str, items: Sequence[Any], kicker: str = "✦ TACTICAL AUDIT") -> Image.Image:
     sw, sh = W * SS, H * SS
-    canvas = _vgrad(sw, sh, ["#FFEFE8", "#FFFDFB", "#FFFFFF"]).convert("RGBA")
+    canvas = _vgrad(sw, sh, ["#FFFFFF", "#FFFFFF", "#F8FAFC"]).convert("RGBA")
     draw = ImageDraw.Draw(canvas)
     margin_x = _s(64)
     content_w = sw - margin_x * 2
@@ -2684,7 +2687,7 @@ def _render_agency_checklist(headline: str, subtitle: str, items: Sequence[Any],
 
 def _render_agency_festive(headline: str, subtext: str, greeting_lines: Sequence[str], kicker: str = "✦ FESTIVE GREETINGS") -> Image.Image:
     sw, sh = W * SS, H * SS
-    canvas = _vgrad(sw, sh, ["#FFF8E7", "#FFFDF5", "#FFFFFF"]).convert("RGBA")
+    canvas = _vgrad(sw, sh, ["#FFFFFF", "#FFFFFF", "#F8FAFC"]).convert("RGBA")
     draw = ImageDraw.Draw(canvas)
     margin_x = _s(64)
     content_w = sw - margin_x * 2
@@ -2736,7 +2739,7 @@ def _render_agency_festive(headline: str, subtext: str, greeting_lines: Sequence
 
 def _render_agency_product_ux(headline: str, subtitle: str, primary_action: str, avoided_bloat: Sequence[str], takeaway: str, kicker: str = "✦ PRODUCT ARCHITECTURE") -> Image.Image:
     sw, sh = W * SS, H * SS
-    canvas = _vgrad(sw, sh, ["#FFEFE8", "#FFFDFB", "#FFFFFF"]).convert("RGBA")
+    canvas = _vgrad(sw, sh, ["#FFFFFF", "#FFFFFF", "#F8FAFC"]).convert("RGBA")
     draw = ImageDraw.Draw(canvas)
     margin_x = _s(64)
     content_w = sw - margin_x * 2
