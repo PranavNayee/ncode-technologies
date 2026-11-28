@@ -387,9 +387,9 @@
               <span class="text-[11px] font-mono font-bold text-neonCyan">STAGE 01</span>
               <i class="fa-solid fa-file-excel text-neonEmerald text-xs"></i>
             </div>
-            <h4 class="font-bold text-white text-sm">Schedule Ingest</h4>
+            <h4 class="font-bold text-white text-sm">Master Multi-Sheet Ingest</h4>
             <p class="text-[11px] text-slate-400 font-mono leading-relaxed">
-              18-column Excel (.xlsx) / CSV calendar loaded via openpyxl. Identifies date-matched entries (Asia/Kolkata timezone).
+              Multi-sheet Excel workbook (`Master Calendar`, `LinkedIn`, `Instagram`, `Facebook`, `X — Daily Tweets`) ingested. Resolves hooks, graphic ideas, and platform captions.
             </p>
           </div>
 
@@ -462,23 +462,23 @@
             <span>DATA FLOW & COMPONENT BUS INTERCONNECT</span>
           </div>
           <pre class="leading-relaxed text-slate-300">
-┌────────────────────────┐      ┌─────────────────────────┐      ┌─────────────────────────┐
-│ Content Calendar       │ ───► │ Calendar Manager        │ ───► │ Brand Safety Guard      │
-│ (Excel 18-col / CSV)   │      │ (openpyxl / pandas / TZ)│      │ (ISO 9001 Fact Checker) │
-└────────────────────────┘      └─────────────────────────┘      └────────────┬────────────┘
-                                                                              │ Validated Entry
-                                                                              ▼
-┌────────────────────────┐      ┌─────────────────────────┐      ┌─────────────────────────┐
-│ Cloud Multi-Publisher  │ ◄─── │ High-DPI Vector Studio  │ ◄─── │ Creative Layout Engine  │
-│ (Meta, YouTube, Tel.)  │      │ (Pillow 2x Lanczos PIL) │      │ (7 Visual Archetypes)   │
-└───────────┬────────────┘      └─────────────────────────┘      └─────────────────────────┘
-            │
-            ├──────────────────────────┬─────────────────────────┬─────────────────────────┐
-            ▼                          ▼                         ▼                         ▼
-   ┌─────────────────┐        ┌─────────────────┐       ┌─────────────────┐       ┌─────────────────┐
-   │ Instagram API   │        │ Facebook Page   │       │ YouTube Data v3 │       │ Telegram Remote │
-   │ (Container Pub) │        │ (Feed & Reels)  │       │ (Shorts Resum.) │       │ (Interactive)   │
-   └─────────────────┘        └─────────────────┘       └─────────────────┘       └─────────────────┘</pre>
+┌────────────────────────────┐      ┌─────────────────────────┐      ┌─────────────────────────┐
+│ Master Multi-Sheet Excel   │ ───► │ Calendar Manager        │ ───► │ Brand Safety Guard      │
+│ (Master + LI + IG + FB + X)│      │ (openpyxl / pandas / TZ)│      │ (ISO 9001 Fact Checker) │
+└────────────────────────────┘      └─────────────────────────┘      └────────────┬────────────┘
+                                                                                  │ Validated Entry
+                                                                                  ▼
+┌────────────────────────────┐      ┌─────────────────────────┐      ┌─────────────────────────┐
+│ Cloud Multi-Publisher      │ ◄─── │ High-DPI Vector Studio  │ ◄─── │ Creative Layout Engine  │
+│ (Meta, LinkedIn, X, Tel.)  │      │ (Pillow 2x Lanczos PIL) │      │ (Render Graphic Idea)   │
+└─────────────┬──────────────┘      └─────────────────────────┘      └─────────────────────────┘
+              │
+              ├──────────────────────────┬─────────────────────────┬─────────────────────────┐
+              ▼                          ▼                         ▼                         ▼
+     ┌─────────────────┐        ┌─────────────────┐       ┌─────────────────┐       ┌─────────────────┐
+     │ Instagram API   │        │ LinkedIn API v2 │       │ X / Twitter v2  │       │ Facebook Page   │
+     │ (1st-Comment SEO│        │ (UGC + Comment) │       │ (Media Upload)  │       │ (High-Res Feed) │
+     └─────────────────┘        └─────────────────┘       └─────────────────┘       └─────────────────┘</pre>
         </div>
       </div>
 
@@ -683,6 +683,137 @@
             </div>
           </div>
 
+          <!-- Integration 10: LinkedIn Professional REST API v2 -->
+          <div class="cyber-card rounded-2xl p-5 space-y-3 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <div class="w-10 h-10 rounded-xl bg-blue-600/10 flex items-center justify-center text-blue-400 border border-blue-500/20 text-lg">
+                  <i class="fa-brands fa-linkedin"></i>
+                </div>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300">REST API v2</span>
+              </div>
+              <h4 class="font-bold text-white text-base mt-3">LinkedIn Professional Publisher</h4>
+              <p class="text-xs text-slate-400 leading-relaxed mt-1">
+                Authoritative B2B thought leadership publisher. Uses LinkedIn UGC Posts v2 API with binary image upload registration. Automatically takes platform-custom captions from the dedicated <code class="text-neonCyan">LinkedIn</code> sheet, publishes rich executive copy, and injects first-comment hashtags within 1s.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-white/10 font-mono text-[11px] text-slate-300 space-y-1">
+              <div class="flex justify-between"><span>API Protocol:</span> <span class="text-neonCyan">UGC Post v2</span></div>
+              <div class="flex justify-between"><span>Image Media:</span> <span class="text-neonEmerald">RegisterUpload Binary</span></div>
+              <div class="flex justify-between"><span>First Comment:</span> <span class="text-neonAmber">Social Actions API</span></div>
+            </div>
+          </div>
+
+          <!-- Integration 11: X / Twitter API v2 Direct Engine -->
+          <div class="cyber-card rounded-2xl p-5 space-y-3 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <div class="w-10 h-10 rounded-xl bg-slate-700/20 flex items-center justify-center text-white border border-slate-600/30 text-lg">
+                  <i class="fa-brands fa-x-twitter"></i>
+                </div>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300">Twitter API v2</span>
+              </div>
+              <h4 class="font-bold text-white text-base mt-3">X / Twitter Fast Dispatcher</h4>
+              <p class="text-xs text-slate-400 leading-relaxed mt-1">
+                Direct short-form syndication. Automatically maps tweets from the <code class="text-neonCyan">X — Daily Tweets</code> sheet or cross-platform fallback. Uploads media via chunked upload endpoints and tweets via OAuth 1.0a / OAuth 2.0 user-context endpoints with sub-second execution.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-white/10 font-mono text-[11px] text-slate-300 space-y-1">
+              <div class="flex justify-between"><span>API Endpoint:</span> <span class="text-neonCyan">POST /2/tweets</span></div>
+              <div class="flex justify-between"><span>Media Upload:</span> <span class="text-neonEmerald">v1.1 Chunked Upload</span></div>
+              <div class="flex justify-between"><span>Length Guard:</span> <span class="text-neonAmber">280-char Validation</span></div>
+            </div>
+          </div>
+
+          <!-- Integration 12: Master Multi-Sheet Workbook Engine -->
+          <div class="cyber-card rounded-2xl p-5 space-y-3 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-neonEmerald border border-emerald-500/20 text-lg">
+                  <i class="fa-solid fa-file-excel"></i>
+                </div>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300">Multi-Sheet Master</span>
+              </div>
+              <h4 class="font-bold text-white text-base mt-3">Master Multi-Sheet Controller</h4>
+              <p class="text-xs text-slate-400 leading-relaxed mt-1">
+                Single source of truth workbook with 5 synchronized sheets: <code class="text-neonCyan">Master Calendar</code> (master schedule, hook, graphic idea), <code class="text-neonCyan">LinkedIn</code>, <code class="text-neonCyan">Instagram</code>, <code class="text-neonCyan">Facebook</code>, and <code class="text-neonCyan">X — Daily Tweets</code>. Resolves cross-tab pointers dynamically and performs atomic updates.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-white/10 font-mono text-[11px] text-slate-300 space-y-1">
+              <div class="flex justify-between"><span>Sheets Synced:</span> <span class="text-neonCyan">5 Specialized Tabs</span></div>
+              <div class="flex justify-between"><span>Routing Logic:</span> <span class="text-neonEmerald">Per-Platform Auto</span></div>
+              <div class="flex justify-between"><span>State Mutation:</span> <span class="text-neonAmber">In-Place Atomic Write</span></div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ============================================================= -->
+      <!-- EXECUTIVE PLUG & PLAY ARCHITECTURE (PLUG-AND-PLAY SPEC) -->
+      <!-- ============================================================= -->
+      <div id="plug-and-play" class="cyber-card rounded-3xl p-6 sm:p-8 relative overflow-hidden shadow-2xl space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/10">
+          <div class="flex items-center space-x-2">
+            <span class="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-cyan-500/15 text-neonCyan border border-cyan-500/30">MODULE SPEC</span>
+            <h3 class="text-base sm:text-xl font-bold font-orbitron text-white">Executive Plug & Play Architecture</h3>
+          </div>
+          <span class="text-xs font-mono text-neonEmerald flex items-center space-x-1">
+            <i class="fa-solid fa-bolt"></i>
+            <span>60-Second Onboarding & Zero-Hardcoding</span>
+          </span>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-300 font-sans leading-relaxed">
+          The system is architected to be completely <strong class="text-white">plug-and-play</strong>. Any executive, team member, or stakeholder (e.g. your boss) can clone the repository, provide their API keys or Excel spreadsheet, and immediately launch the full autonomous pipeline without writing or modifying a single line of code.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+          
+          <div class="p-4 rounded-2xl bg-cyberDark/90 border border-white/5 space-y-2">
+            <div class="w-8 h-8 rounded-lg bg-neonCyan/15 flex items-center justify-center text-neonCyan font-mono font-bold text-xs">
+              01
+            </div>
+            <h4 class="font-bold text-white text-sm font-orbitron">1. Add Your Keys or Excel</h4>
+            <p class="text-[11px] text-slate-400 font-mono leading-relaxed">
+              Drop any <code class="text-white">.xlsx</code> calendar in the project root or copy <code class="text-neonCyan">.env.example</code> to <code class="text-neonCyan">.env</code>. The engine automatically discovers and binds to your workbook.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-cyberDark/90 border border-white/5 space-y-2">
+            <div class="w-8 h-8 rounded-lg bg-neonEmerald/15 flex items-center justify-center text-neonEmerald font-mono font-bold text-xs">
+              02
+            </div>
+            <h4 class="font-bold text-white text-sm font-orbitron">2. Launch Quickstart</h4>
+            <p class="text-[11px] text-slate-400 font-mono leading-relaxed">
+              Run <code class="text-neonEmerald">python quickstart.py</code>. The interactive dashboard conducts an instant environment audit and presents a 1-tap execution menu.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-cyberDark/90 border border-white/5 space-y-2">
+            <div class="w-8 h-8 rounded-lg bg-neonOrange/15 flex items-center justify-center text-neonOrange font-mono font-bold text-xs">
+              03
+            </div>
+            <h4 class="font-bold text-white text-sm font-orbitron">3. Auto-Gen & Scheduled Post</h4>
+            <p class="text-[11px] text-slate-400 font-mono leading-relaxed">
+              Choose Option 2 to batch-generate all remaining graphics from the Master Calendar, or Option 3 to safely post to Instagram, LinkedIn, FB, and X on schedule.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Terminal Command Box -->
+        <div class="p-4 rounded-2xl bg-black/70 border border-white/10 font-mono text-xs text-slate-300 space-y-2">
+          <div class="text-[10px] text-slate-500 uppercase tracking-wider flex items-center justify-between">
+            <span>Terminal Quick Launch:</span>
+            <span class="text-neonCyan">CLI Ready</span>
+          </div>
+          <div class="space-y-1 text-slate-200">
+            <p><span class="text-neonCyan">$</span> <strong class="text-white">python quickstart.py</strong> <span class="text-slate-500"># Interactive menu & diagnostics</span></p>
+            <p><span class="text-neonCyan">$</span> <strong class="text-white">python -m src.main --generate-remaining</strong> <span class="text-slate-500"># Bulk generate 2x visuals for all unposted dates</span></p>
+            <p><span class="text-neonCyan">$</span> <strong class="text-white">python -m src.main --post-scheduled --dry-run</strong> <span class="text-slate-500"># Simulate multi-platform publishing safely</span></p>
+          </div>
         </div>
 
       </div>

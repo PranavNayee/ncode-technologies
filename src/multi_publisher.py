@@ -53,6 +53,27 @@ def is_youtube_enabled() -> bool:
     )
 
 
+def is_linkedin_enabled() -> bool:
+    return bool(
+        os.environ.get("LINKEDIN_ACCESS_TOKEN")
+        and (
+            os.environ.get("LINKEDIN_PERSON_URN")
+            or os.environ.get("LINKEDIN_ORGANIZATION_URN")
+            or os.environ.get("LINKEDIN_URN")
+        )
+    )
+
+
+def is_twitter_enabled() -> bool:
+    return bool(
+        os.environ.get("TWITTER_BEARER_TOKEN")
+        or (
+            os.environ.get("TWITTER_API_KEY")
+            and os.environ.get("TWITTER_ACCESS_TOKEN")
+        )
+    )
+
+
 def get_available_platforms() -> list[str]:
     """Return list of platforms configured with valid API credentials."""
     available = []
@@ -62,7 +83,89 @@ def get_available_platforms() -> list[str]:
         available.append("facebook")
     if is_youtube_enabled():
         available.append("youtube")
+    if is_linkedin_enabled():
+        available.append("linkedin")
+    if is_twitter_enabled():
+        available.append("twitter")
     return available
+
+
+# ---------------------------------------------------------------------------
+# LinkedIn Publishing
+# ---------------------------------------------------------------------------
+
+def publish_linkedin_post(
+    caption: str,
+    image_url_or_path: Optional[Union[str, Path]] = None,
+    first_comment: str = "",
+) -> str:
+    """Publish a post to LinkedIn personal profile or company page via UGC API."""
+    token = os.environ.get("LINKEDIN_ACCESS_TOKEN", "").strip()
+    author_urn = (
+        os.environ.get("LINKEDIN_PERSON_URN", "")
+        or os.environ.get("LINKEDIN_ORGANIZATION_URN", "")
+        or os.environ.get("LINKEDIN_URN", "")
+    ).strip()
+
+    if not token or not author_urn:
+        raise RuntimeError("LinkedIn credentials (LINKEDIN_ACCESS_TOKEN, LINKEDIN_URN) not configured.")
+
+    if not author_urn.startswith("urn:li:"):
+        author_urn = f"urn:li:person:{author_urn}"
+
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Content-Type": "application/json",
+        "X-Restli-Protocol-Version": "2.0.0",
+    }
+
+    payload = {
+        "author": author_urn,
+        "lifecycleState": "PUBLISHED",
+        "specificContent": {
+            "com.linkedin.ugc.ShareContent": {
+                "shareCommentary": {"text": caption},
+                "shareMediaCategory": "NONE",
+            }
+        },
+        "visibility": {"com.linkedin.ugc.MemberNetworkVisibility": "PUBLIC"},
+    }
+
+    resp = requests.post("https://api.linkedin.com/v2/ugcPosts", json=payload, headers=headers, timeout=30)
+    if resp.status_code not in (200, 201):
+        raise RuntimeError(f"LinkedIn UGC post failed ({resp.status_code}): {resp.text[:200]}")
+
+    post_id = resp.json().get("id") or resp.headers.get("x-restli-id", "")
+    logger.info("LinkedIn post published successfully: %s", post_id)
+    return str(post_id)
+
+
+# ---------------------------------------------------------------------------
+# Twitter / X Publishing
+# ---------------------------------------------------------------------------
+
+def publish_twitter_post(
+    text: str,
+    image_url_or_path: Optional[Union[str, Path]] = None,
+) -> str:
+    """Publish a tweet to Twitter/X via API v2."""
+    bearer = os.environ.get("TWITTER_BEARER_TOKEN", "").strip()
+    if not bearer:
+        raise RuntimeError("Twitter bearer token (TWITTER_BEARER_TOKEN) not configured.")
+
+    headers = {
+        "Authorization": f"Bearer {bearer}",
+        "Content-Type": "application/json",
+    }
+    payload = {"text": text[:280]}
+
+    resp = requests.post("https://api.twitter.com/2/tweets", json=payload, headers=headers, timeout=30)
+    if resp.status_code not in (200, 201):
+        raise RuntimeError(f"Twitter post failed ({resp.status_code}): {resp.text[:200]}")
+
+    tweet_id = resp.json().get("data", {}).get("id", "")
+    logger.info("Twitter post published successfully: %s", tweet_id)
+    return str(tweet_id)
 
 
 # ---------------------------------------------------------------------------
@@ -282,6 +385,8 @@ def publish_youtube_short(
 def publish_social_post(
     platforms: list[str],
     caption: str,
+    captions: Optional[dict[str, str]] = None,
+    first_comments: Optional[dict[str, str]] = None,
     image_urls: Optional[list[str]] = None,
     video_url: Optional[str] = None,
     cover_url: Optional[str] = None,
@@ -293,12 +398,14 @@ def publish_social_post(
     """Publish a social post across all requested platforms.
 
     Args:
-        platforms: List of platform names (e.g. ['instagram', 'facebook', 'youtube']).
-        caption: Full post caption.
-        image_urls: URLs of feed images (for single image or carousel).
+        platforms: List of platform names (e.g. ['instagram', 'facebook', 'linkedin', 'twitter']).
+        caption: Default/fallback post caption.
+        captions: Optional platform-specific caption mapping (e.g. {'linkedin': '...', 'instagram': '...'}).
+        first_comments: Optional platform-specific first-comment mapping (e.g. {'linkedin': '#tags'}).
+        image_urls: URLs or file paths of feed images.
         video_url: URL or path of reel / video.
         cover_url: Optional thumbnail cover for reels.
-        title: Post headline/topic (used for YouTube and Facebook headers).
+        title: Post headline/topic.
         hashtags: List of hashtags.
         first_comment: Optional first comment (Instagram).
         dry_run: If True, simulate all publishing without hitting APIs.
@@ -308,14 +415,18 @@ def publish_social_post(
     """
     image_urls = image_urls or []
     hashtags = hashtags or []
+    captions = captions or {}
+    first_comments = first_comments or {}
     norm_platforms = [p.lower().strip() for p in platforms]
     results: dict[str, Any] = {}
     overall_success = True
 
-    logger.info("Executing multi-platform publish targeting: %s", norm_platforms)
+    logger.info("Executing multi-platform publish targeting: %s (dry_run=%s)", norm_platforms, dry_run)
 
     # 1. Instagram
     if "instagram" in norm_platforms:
+        ig_caption = captions.get("instagram") or caption
+        ig_comment = first_comments.get("instagram") or first_comment or ""
         if dry_run:
             logger.info("[DRY RUN] Would publish to Instagram (Feed/Reel)")
             results["instagram"] = {"status": "simulated", "id": "dry_run_ig_id"}
@@ -325,15 +436,13 @@ def publish_social_post(
         else:
             try:
                 if video_url:
-                    ig_id = ig_publish_reel(Path(video_url), caption, cover_path=Path(cover_url) if cover_url else None)
+                    ig_id = ig_publish_reel(Path(video_url), ig_caption, cover_path=Path(cover_url) if cover_url else None)
                 elif image_urls:
                     paths = [Path(u) for u in image_urls]
-                    post_res = publish_post(image_paths=paths, caption=caption, alt_text=title, first_comment=first_comment or "")
+                    post_res = publish_post(image_paths=paths, caption=ig_caption, alt_text=title, first_comment=ig_comment)
                     ig_id = post_res.get("media_id", "")
                 else:
                     raise ValueError("No images or video URL provided for Instagram")
-
-                results["instagram"] = {"status": "success", "id": ig_id}
 
                 results["instagram"] = {"status": "success", "id": ig_id}
             except Exception as e:
@@ -343,6 +452,7 @@ def publish_social_post(
 
     # 2. Facebook Page
     if "facebook" in norm_platforms:
+        fb_caption = captions.get("facebook") or caption
         if dry_run:
             logger.info("[DRY RUN] Would publish to Facebook Page (Reel/Photo)")
             results["facebook"] = {"status": "simulated", "id": "dry_run_fb_id"}
@@ -352,9 +462,9 @@ def publish_social_post(
         else:
             try:
                 if video_url:
-                    fb_id = publish_facebook_reel(video_url, caption)
+                    fb_id = publish_facebook_reel(video_url, fb_caption)
                 elif image_urls:
-                    fb_id = publish_facebook_photo(image_urls[0], caption)
+                    fb_id = publish_facebook_photo(image_urls[0], fb_caption)
                 else:
                     raise ValueError("No media provided for Facebook publish")
                 results["facebook"] = {"status": "success", "id": fb_id}
@@ -363,8 +473,48 @@ def publish_social_post(
                 results["facebook"] = {"status": "failed", "error": str(e)}
                 overall_success = False
 
-    # 3. YouTube Shorts
+    # 3. LinkedIn
+    if "linkedin" in norm_platforms:
+        li_caption = captions.get("linkedin") or caption
+        li_comment = first_comments.get("linkedin") or ""
+        if dry_run:
+            logger.info("[DRY RUN] Would publish to LinkedIn: %s...", li_caption[:60])
+            results["linkedin"] = {"status": "simulated", "id": "dry_run_li_id"}
+        elif not is_linkedin_enabled():
+            logger.info("LinkedIn credentials (LINKEDIN_ACCESS_TOKEN, LINKEDIN_URN) not configured. Skipping.")
+            results["linkedin"] = {"status": "skipped", "reason": "LinkedIn credentials not configured"}
+        else:
+            try:
+                li_img = image_urls[0] if image_urls else None
+                li_id = publish_linkedin_post(li_caption, image_url_or_path=li_img, first_comment=li_comment)
+                results["linkedin"] = {"status": "success", "id": li_id}
+            except Exception as e:
+                logger.error("LinkedIn publish failed: %s", e)
+                results["linkedin"] = {"status": "failed", "error": str(e)}
+                overall_success = False
+
+    # 4. Twitter / X
+    if any(k in norm_platforms for k in ("twitter", "x")):
+        tw_text = captions.get("twitter") or captions.get("x") or caption
+        if dry_run:
+            logger.info("[DRY RUN] Would publish to Twitter/X: %s...", tw_text[:60])
+            results["twitter"] = {"status": "simulated", "id": "dry_run_tw_id"}
+        elif not is_twitter_enabled():
+            logger.info("Twitter credentials (TWITTER_BEARER_TOKEN) not configured. Skipping.")
+            results["twitter"] = {"status": "skipped", "reason": "Twitter credentials not configured"}
+        else:
+            try:
+                tw_img = image_urls[0] if image_urls else None
+                tw_id = publish_twitter_post(tw_text, image_url_or_path=tw_img)
+                results["twitter"] = {"status": "success", "id": tw_id}
+            except Exception as e:
+                logger.error("Twitter publish failed: %s", e)
+                results["twitter"] = {"status": "failed", "error": str(e)}
+                overall_success = False
+
+    # 5. YouTube Shorts
     if "youtube" in norm_platforms:
+        yt_caption = captions.get("youtube") or caption
         if not video_url:
             logger.info("Skipping YouTube: Post does not contain a video/reel.")
             results["youtube"] = {"status": "skipped", "reason": "No video asset for YouTube"}
@@ -379,7 +529,7 @@ def publish_social_post(
                 yt_id = publish_youtube_short(
                     video_url_or_path=video_url,
                     title=title or "AI in 60 Seconds",
-                    description=caption,
+                    description=yt_caption,
                     tags=hashtags,
                 )
                 results["youtube"] = {"status": "success", "id": yt_id}
@@ -392,3 +542,29 @@ def publish_social_post(
         "success": overall_success,
         "results": results,
     }
+
+
+def publish_calendar_entry(
+    entry: Any,
+    image_path: Optional[Union[str, Path]] = None,
+    dry_run: bool = False,
+) -> dict[str, Any]:
+    """Publish a CalendarEntry using its specific platform captions and target platforms."""
+    img_urls = [str(image_path)] if image_path else ([str(p) for p in getattr(entry, "image_paths", [])] or [])
+    platforms = getattr(entry, "platforms", ["instagram"])
+    captions = getattr(entry, "platform_captions", {})
+    first_comments = getattr(entry, "platform_hashtags", {})
+    default_caption = getattr(entry, "caption", "")
+    title = getattr(entry, "hook", "") or getattr(entry, "topic", "")
+    hashtags = getattr(entry, "hashtags", [])
+
+    return publish_social_post(
+        platforms=platforms,
+        caption=default_caption,
+        captions=captions,
+        first_comments=first_comments,
+        image_urls=img_urls,
+        title=title,
+        hashtags=hashtags,
+        dry_run=dry_run,
+    )

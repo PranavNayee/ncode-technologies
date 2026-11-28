@@ -51,3 +51,32 @@ def test_publish_social_post_skips_youtube_if_no_video():
         dry_run=True,
     )
     assert res["results"]["youtube"]["status"] == "skipped"
+
+
+def test_publish_calendar_entry_multi_platform():
+    from src.multi_publisher import publish_calendar_entry
+    from src.calendar_manager import CalendarEntry
+    from datetime import date
+
+    entry = CalendarEntry(
+        date=date(2026, 11, 28),
+        topic="🛒 eCommerce",
+        hook="A sale doesn't create customers.",
+        platforms=["instagram", "facebook", "linkedin", "twitter"],
+        platform_captions={
+            "instagram": "IG caption",
+            "linkedin": "LinkedIn caption",
+            "facebook": "FB caption",
+            "twitter": "Tweet text",
+        },
+        platform_hashtags={
+            "linkedin": "#NCode #eCommerce",
+        },
+        image_paths=[Path("assets/logo.png")],
+    )
+    res = publish_calendar_entry(entry, dry_run=True)
+    assert res["success"] is True
+    assert res["results"]["instagram"]["status"] == "simulated"
+    assert res["results"]["facebook"]["status"] == "simulated"
+    assert res["results"]["linkedin"]["status"] == "simulated"
+    assert res["results"]["twitter"]["status"] == "simulated"

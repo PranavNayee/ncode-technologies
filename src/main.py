@@ -62,6 +62,8 @@ def parse_args() -> argparse.Namespace:
                         help="Calendar mode: 'auto' falls back to weekly calendar if date is missing; 'strict' only posts scheduled entries")
     parser.add_argument("--platforms", type=str, default=None, help="Comma-separated target platforms (e.g. instagram,facebook,youtube)")
     parser.add_argument("--list-calendar", action="store_true", help="Print upcoming schedule from Excel/CSV calendar")
+    parser.add_argument("--generate-remaining", action="store_true", help="Batch generate creative graphics for all remaining dates in Master Calendar")
+    parser.add_argument("--post-scheduled", action="store_true", help="Publish due scheduled posts across all platforms listed in Master Calendar")
     parser.add_argument("--create-sample-calendar", action="store_true", help="Generate sample content_calendar.xlsx and .csv in data/")
     parser.add_argument("--listen-telegram", action="store_true", help="Listen for Telegram bot commands (/post, /postnow, /skip, /schedule)")
     parser.add_argument("--log-level", type=str, default="INFO", help="Logging level")
@@ -816,6 +818,14 @@ def main() -> None:
     args = parse_args()
     configure_logging(args.log_level)
 
+    target_date: Optional[date] = None
+    if args.date:
+        try:
+            target_date = parse_date(args.date)
+        except ValueError:
+            logger.error("Invalid date format: %s (expected YYYY-MM-DD)", args.date)
+            sys.exit(1)
+
     # 1. Quick helper actions
     if args.create_sample_calendar:
         from src.calendar_manager import create_sample_calendar
@@ -847,6 +857,69 @@ def main() -> None:
                 print("-" * 80)
             print()
         sys.exit(0)
+
+    if args.generate_remaining:
+        from src.calendar_manager import get_remaining_entries
+        from src.image_gen import generate_from_calendar_entry
+        rem_entries = get_remaining_entries(custom_path=args.sheet)
+        print("\n" + "=" * 75)
+        print(f"🚀 BATCH GENERATING IMAGES FOR {len(rem_entries)} REMAINING MASTER CALENDAR DATES")
+        print("=" * 75)
+        generated_count = 0
+        for idx, entry in enumerate(rem_entries, start=1):
+            print(f"[{idx:>2}/{len(rem_entries)}] {entry.date} ({entry.day:<8} {entry.time:<8}) | {entry.topic}")
+            print(f"       Hook: \"{entry.hook[:60]}...\"")
+            print(f"       Idea: \"{entry.graphic_idea[:60]}...\"")
+            try:
+                p = generate_from_calendar_entry(entry, use_ai_image=args.ai_image)
+                print(f"       ✅ Saved: {p.name} ({p.stat().st_size // 1024} KB)")
+                generated_count += 1
+            except Exception as e:
+                print(f"       ❌ Failed: {e}")
+        print("=" * 75)
+        print(f"✨ Successfully generated {generated_count}/{len(rem_entries)} graphics!\n")
+        sys.exit(0)
+
+    if args.post_scheduled:
+        from src.calendar_manager import load_calendar, get_entry_for_date, update_calendar_status
+        from src.multi_publisher import publish_calendar_entry
+        from src.image_gen import generate_from_calendar_entry
+
+        t_date = target_date or today_ist()
+        entry = get_entry_for_date(t_date, custom_path=args.sheet)
+        if not entry:
+            print(f"\n❌ No scheduled post found for {t_date.isoformat()} in Master Calendar.\n")
+            sys.exit(1)
+
+        print("\n" + "=" * 75)
+        print(f"📱 PUBLISHING SCHEDULED POST FOR {entry.date.isoformat()} ({entry.day} {entry.time})")
+        print(f"   Topic: {entry.topic}")
+        print(f"   Platforms: {', '.join(entry.platforms).title()}")
+        print(f"   Mode: {'[DRY RUN SIMULATION]' if args.dry_run else '[LIVE BROADCAST]'}")
+        print("=" * 75)
+
+        # Ensure image exists
+        img_path = None
+        if entry.image_paths and entry.image_paths[0].exists():
+            img_path = entry.image_paths[0]
+        else:
+            print("   🎨 Generating post graphic from hook & graphic idea...")
+            img_path = generate_from_calendar_entry(entry, use_ai_image=args.ai_image)
+            entry.image_paths = [img_path]
+            print(f"   ✅ Graphic ready: {img_path.name}")
+
+        res = publish_calendar_entry(entry, image_path=img_path, dry_run=args.dry_run)
+        print("\n   Dispatch Summary:")
+        for plat, detail in res.get("results", {}).items():
+            status_icon = "✅" if detail.get("status") in ("success", "simulated") else ("⚠️" if detail.get("status") == "skipped" else "❌")
+            print(f"   • {plat.title():<12}: {status_icon} {detail.get('status').upper()} (ID: {detail.get('id', detail.get('reason', detail.get('error', 'N/A')))})")
+
+        if not args.dry_run and res.get("success"):
+            update_calendar_status(entry.date, status="✅ Posted", post_id=str(res.get("results")), custom_path=args.sheet)
+            print(f"\n   💾 Master Calendar updated: status set to '✅ Posted' for {entry.date}")
+
+        print("=" * 75 + "\n")
+        sys.exit(0 if res.get("success") else 1)
 
     if args.listen_telegram:
         import time
@@ -882,14 +955,6 @@ def main() -> None:
         except KeyboardInterrupt:
             print("\nStopped.")
             sys.exit(0)
-
-    target_date: Optional[date] = None
-    if args.date:
-        try:
-            target_date = parse_date(args.date)
-        except ValueError:
-            logger.error("Invalid date format: %s (expected YYYY-MM-DD)", args.date)
-            sys.exit(1)
 
     if args.approve:
         sys.exit(approve_pending())

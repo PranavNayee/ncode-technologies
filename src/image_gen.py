@@ -358,3 +358,14 @@ def generate_story_image(
     _save_jpeg(img, path)
     logger.info("Saved Story companion card: %s", path.name)
     return path
+
+
+def generate_from_calendar_entry(
+    entry: Any,
+    use_ai_image: bool = False,
+    output_path: Optional[Union[str, Path]] = None,
+) -> Path:
+    """Generate image directly from a CalendarEntry's hook & graphic idea."""
+    from src.templates.creative_engine import render_from_graphic_idea
+    _img, saved_path = render_from_graphic_idea(entry, use_ai_image=use_ai_image, output_path=output_path)
+    return saved_path

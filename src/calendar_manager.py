@@ -66,12 +66,39 @@ class CalendarEntry:
     file_path: Optional[Path] = None
     raw_data: dict[str, Any] = field(default_factory=dict)
     palette: str = "A"
+    day: str = ""
+    time: str = ""
+    hook: str = ""
+    graphic_idea: str = ""
+    needs_input: str = ""
+    platform_captions: dict[str, str] = field(default_factory=dict)
+    platform_hashtags: dict[str, str] = field(default_factory=dict)
 
     def is_posted(self) -> bool:
-        return self.status.upper() == "POSTED"
+        stat = str(self.status or "").lower()
+        return any(k in stat for k in ("posted", "✅", "published", "done"))
 
     def is_pending(self) -> bool:
-        return self.status.upper() in ("PENDING", "SCHEDULED")
+        return not self.is_posted()
+
+    def get_caption_for_platform(self, platform: str) -> str:
+        plat = platform.lower().strip()
+        if plat in ("twitter", "x"):
+            if "twitter" in self.platform_captions and self.platform_captions["twitter"]:
+                return self.platform_captions["twitter"]
+            if "x" in self.platform_captions and self.platform_captions["x"]:
+                return self.platform_captions["x"]
+        if plat in self.platform_captions and self.platform_captions[plat]:
+            return self.platform_captions[plat]
+        return self.caption
+
+    def get_hashtags_for_platform(self, platform: str) -> list[str]:
+        plat = platform.lower().strip()
+        if plat in self.platform_hashtags and self.platform_hashtags[plat]:
+            found = re.findall(r"#\w+", self.platform_hashtags[plat])
+            if found:
+                return found
+        return self.hashtags
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -98,6 +125,13 @@ class CalendarEntry:
             "published_at": self.published_at,
             "row_idx": self.row_idx,
             "file_path": str(self.file_path) if self.file_path else "",
+            "day": self.day,
+            "time": self.time,
+            "hook": self.hook,
+            "graphic_idea": self.graphic_idea,
+            "needs_input": self.needs_input,
+            "platform_captions": self.platform_captions,
+            "platform_hashtags": self.platform_hashtags,
         }
 
 
@@ -328,6 +362,27 @@ COLUMN_SYNONYMS = {
     "palette": [
         "palette", "color_palette", "colour_palette", "theme", "palette_choice",
     ],
+    "day": [
+        "day", "weekday", "day_of_week",
+    ],
+    "time": [
+        "time", "posting_time", "schedule_time", "post_time",
+    ],
+    "hook": [
+        "hook", "hook_first_line", "hook_line", "first_line", "hook (first line)",
+    ],
+    "graphic_idea": [
+        "graphic_idea", "graphic", "image_idea", "visual_idea", "art_direction", "visual", "graphic idea",
+    ],
+    "needs_input": [
+        "needs_your_input", "needs_input", "input_needed", "action_item", "needs your input",
+    ],
+    "platform_captions": [
+        "platform_captions", "captions_map",
+    ],
+    "platform_hashtags": [
+        "platform_hashtags", "hashtags_map",
+    ],
 }
 
 
@@ -448,14 +503,18 @@ def _row_to_entry(
             parsed_plats.append("instagram")
         if any(k in raw_plat for k in ("fb", "facebook")):
             parsed_plats.append("facebook")
+        if any(k in raw_plat for k in ("linkedin", "linkdin", "li")):
+            parsed_plats.append("linkedin")
+        if any(k in raw_plat for k in ("twitter", "tweet", " x", "x ", "x only", "/x")):
+            parsed_plats.append("twitter")
         if any(k in raw_plat for k in ("yt", "youtube", "shorts")):
             parsed_plats.append("youtube")
         if any(k in raw_plat for k in ("all", "both")):
-            parsed_plats = ["instagram", "facebook", "youtube"]
+            parsed_plats = ["instagram", "facebook", "linkedin", "twitter"]
         if parsed_plats:
             platforms = parsed_plats
 
-    status = get_val("status").upper() or "PENDING"
+    status = get_val("status") or "PENDING"
     first_comment = get_val("first_comment")
     notes = get_val("notes")
     tagline = get_val("tagline")
@@ -471,6 +530,30 @@ def _row_to_entry(
     author_role = get_val("author_role")
     photo = get_val("photo")
     palette = get_val("palette") or "A"
+
+    day = get_val("day")
+    time = get_val("time")
+    hook = get_val("hook") or tagline
+    graphic_idea = get_val("graphic_idea") or notes
+    needs_input = get_val("needs_input")
+
+    raw_p_caps = get_val("platform_captions")
+    platform_captions: dict[str, str] = {}
+    if raw_p_caps:
+        try:
+            import json
+            platform_captions = json.loads(raw_p_caps)
+        except Exception:
+            pass
+
+    raw_p_tags = get_val("platform_hashtags")
+    platform_hashtags: dict[str, str] = {}
+    if raw_p_tags:
+        try:
+            import json
+            platform_hashtags = json.loads(raw_p_tags)
+        except Exception:
+            pass
 
     raw_data = {
         col_name: (row[idx] if idx < len(row) else None)
@@ -502,6 +585,13 @@ def _row_to_entry(
         file_path=file_path,
         raw_data=raw_data,
         palette=palette,
+        day=day,
+        time=time,
+        hook=hook,
+        graphic_idea=graphic_idea,
+        needs_input=needs_input,
+        platform_captions=platform_captions,
+        platform_hashtags=platform_hashtags,
     )
 
 
@@ -576,54 +666,116 @@ def _find_header_row_index(rows: list[Any]) -> int:
 
 
 def _read_ceo_workbook(wb: Any, file_path: Path) -> tuple[list[str], list[list[Any]]]:
-    """Parse a multi-sheet CEO calendar workbook (Master Calendar & platform sheets)."""
-    ig_captions: dict[date, str] = {}
-    if "Instagram" in wb.sheetnames:
-        ws_ig = wb["Instagram"]
-        rows_ig = list(ws_ig.iter_rows(values_only=True))
-        h_idx_ig = _find_header_row_index(rows_ig)
-        for r in rows_ig[h_idx_ig + 1:]:
+    """Parse a multi-sheet CEO master calendar workbook (Master Calendar & platform sheets)."""
+    import json
+
+    def find_sheet(keywords: list[str]) -> Any:
+        for s in wb.sheetnames:
+            clean = re.sub(r"[^a-zA-Z0-9]+", "", s).lower()
+            if any(k in clean for k in keywords):
+                return wb[s]
+        return None
+
+    def parse_platform_sheet(ws: Any) -> dict[date, dict[str, str]]:
+        data: dict[date, dict[str, str]] = {}
+        if not ws:
+            return data
+        rows = list(ws.iter_rows(values_only=True))
+        if not rows:
+            return data
+        h_idx = _find_header_row_index(rows)
+        headers = [str(c or "").strip().lower() for c in rows[h_idx]]
+        col_date = 0
+        col_cap = 2
+        col_tags = None
+        for idx, h in enumerate(headers):
+            if "caption" in h:
+                col_cap = idx
+            elif "hashtag" in h or "first comment" in h:
+                col_tags = idx
+        for r in rows[h_idx + 1:]:
             if not r or not r[0]:
                 continue
             d = parse_calendar_date(r[0])
-            if d and len(r) > 2 and r[2]:
-                ig_captions[d] = str(r[2]).strip()
+            if not d:
+                continue
+            cap = str(r[col_cap] or "").strip() if col_cap < len(r) else ""
+            tags = str(r[col_tags] or "").strip() if col_tags is not None and col_tags < len(r) else ""
+            data[d] = {"caption": cap, "hashtags": tags}
+        return data
 
-    # Determine master rows
-    if "Master Calendar" in wb.sheetnames:
-        ws_m = wb["Master Calendar"]
-    elif "Instagram" in wb.sheetnames:
-        ws_m = wb["Instagram"]
-    else:
-        ws_m = wb.active
+    ig_data = parse_platform_sheet(find_sheet(["instagram", "insta"]))
+    li_data = parse_platform_sheet(find_sheet(["linkedin", "linkdin"]))
+    fb_data = parse_platform_sheet(find_sheet(["facebook", "fb"]))
+    x_data = parse_platform_sheet(find_sheet(["xdailytweets", "xtweets", "daily", "twitter"]))
+
+    # Find master sheet
+    ws_m = find_sheet(["master"])
+    if not ws_m:
+        ws_m = find_sheet(["calendar", "schedule"]) or wb.active
 
     rows_m = list(ws_m.iter_rows(values_only=True))
     h_idx_m = _find_header_row_index(rows_m)
     raw_headers = [str(c or "").strip() for c in rows_m[h_idx_m]]
     data_rows_raw = rows_m[h_idx_m + 1:]
-
     col_map = _map_headers(raw_headers)
 
     standard_headers = [
         "Date", "Topic", "Tagline", "Caption", "Post_Type", "Layout",
         "Kicker", "Highlight", "Points", "Author", "Author_Role", "Photo",
-        "Platforms", "Status", "Image_Paths", "Hashtags", "First_Comment", "Notes", "Palette"
+        "Platforms", "Status", "Image_Paths", "Hashtags", "First_Comment", "Notes", "Palette",
+        "Day", "Time", "Hook", "Graphic_Idea", "Needs_Input", "Platform_Captions", "Platform_Hashtags"
     ]
 
     out_rows: list[list[Any]] = []
     for r in data_rows_raw:
         if not r or not any(r):
             continue
-        d_val = r[col_map["date"]] if "date" in col_map and col_map["date"] < len(r) else None
+        d_val = r[col_map["date"]] if "date" in col_map and col_map["date"] < len(r) else (r[1] if len(r) > 1 else None)
         d_obj = parse_calendar_date(d_val)
         if not d_obj:
             continue
 
-        topic_val = str(r[col_map["topic"]] if "topic" in col_map and col_map["topic"] < len(r) and r[col_map["topic"]] is not None else "").strip()
-        hook_val = str(r[col_map["tagline"]] if "tagline" in col_map and col_map["tagline"] < len(r) and r[col_map["tagline"]] is not None else "").strip()
-        graphic_val = str(r[col_map["layout"]] if "layout" in col_map and col_map["layout"] < len(r) and r[col_map["layout"]] is not None else "").strip()
-        status_raw = str(r[col_map["status"]] if "status" in col_map and col_map["status"] < len(r) and r[col_map["status"]] is not None else "").strip()
-        platforms_raw = str(r[col_map["platforms"]] if "platforms" in col_map and col_map["platforms"] < len(r) and r[col_map["platforms"]] is not None else "instagram").strip()
+        day_val = str(r[col_map["day"]] if "day" in col_map and col_map["day"] < len(r) and r[col_map["day"]] is not None else (r[2] if len(r) > 2 else "")).strip()
+        platforms_raw = str(r[col_map["platforms"]] if "platforms" in col_map and col_map["platforms"] < len(r) and r[col_map["platforms"]] is not None else (r[3] if len(r) > 3 else "instagram")).strip()
+        topic_val = str(r[col_map["topic"]] if "topic" in col_map and col_map["topic"] < len(r) and r[col_map["topic"]] is not None else (r[4] if len(r) > 4 else "")).strip()
+        hook_val = str(r[col_map["hook"]] if "hook" in col_map and col_map["hook"] < len(r) and r[col_map["hook"]] is not None else (r[col_map.get("tagline", 5)] if "tagline" in col_map and col_map["tagline"] < len(r) else (r[5] if len(r) > 5 else ""))).strip()
+        graphic_val = str(r[col_map["graphic_idea"]] if "graphic_idea" in col_map and col_map["graphic_idea"] < len(r) and r[col_map["graphic_idea"]] is not None else (r[col_map.get("layout", 6)] if "layout" in col_map and col_map["layout"] < len(r) else (r[6] if len(r) > 6 else ""))).strip()
+        time_val = str(r[col_map["time"]] if "time" in col_map and col_map["time"] < len(r) and r[col_map["time"]] is not None else (r[7] if len(r) > 7 else "9:00 AM")).strip()
+        needs_input_val = str(r[col_map["needs_input"]] if "needs_input" in col_map and col_map["needs_input"] < len(r) and r[col_map["needs_input"]] is not None else (r[8] if len(r) > 8 else "")).strip()
+        status_raw = str(r[col_map["status"]] if "status" in col_map and col_map["status"] < len(r) and r[col_map["status"]] is not None else (r[9] if len(r) > 9 else "PENDING")).strip()
+
+        # Build platform captions and hashtags map
+        p_caps: dict[str, str] = {}
+        p_tags: dict[str, str] = {}
+
+        x_entry = x_data.get(d_obj, {})
+        ig_entry = ig_data.get(d_obj, {})
+        li_entry = li_data.get(d_obj, {})
+        fb_entry = fb_data.get(d_obj, {})
+
+        x_cap = x_entry.get("caption", "")
+        ig_cap = ig_entry.get("caption", "")
+        li_cap = li_entry.get("caption", "")
+        fb_cap = fb_entry.get("caption", "")
+
+        # Fallback if placeholder [X-only day...]
+        if "[x-only day" in ig_cap.lower():
+            ig_cap = x_cap or hook_val
+        if "[x-only day" in li_cap.lower():
+            li_cap = x_cap or hook_val
+        if "[x-only day" in fb_cap.lower():
+            fb_cap = x_cap or hook_val
+
+        if ig_cap: p_caps["instagram"] = ig_cap
+        if li_cap: p_caps["linkedin"] = li_cap
+        if fb_cap: p_caps["facebook"] = fb_cap
+        if x_cap: p_caps["twitter"] = x_cap
+
+        li_tags = li_entry.get("hashtags", "")
+        if li_tags: p_tags["linkedin"] = li_tags
+        ig_tags = ig_entry.get("hashtags", "")
+        if ig_tags: p_tags["instagram"] = ig_tags
 
         # Graphic idea quote extraction
         q_match = re.search(r"[\x27\"]([^\x27\"]+)[\x27\"]", graphic_val)
@@ -642,47 +794,49 @@ def _read_ceo_workbook(wb: Any, file_path: Path) -> tuple[list[str], list[list[A
             final_tagline = "Clarity beats volume."
             quote_text = "volume."
             final_palette = "A"
+        elif "portrait" in g_low or "cutout" in g_low or "photo" in g_low:
+            final_layout = "portrait_hero"
         elif "minimal" in g_low:
             final_layout = "minimal_luxury"
         elif "split" in g_low or "mood:" in g_low:
             final_layout = "bento_grid"
         elif "quote" in g_low or "urgent" in final_topic.lower():
             final_layout = "executive_quote"
-        elif "checklist" in g_low or "steps" in g_low or "5-item" in g_low:
+        elif "checklist" in g_low or "steps" in g_low or "5-item" in g_low or "4-item" in g_low:
             final_layout = "editorial_bold"
         elif any(char.isdigit() for char in final_topic) and ("%" in final_topic or "x" in final_topic.lower()):
             final_layout = "stat_spotlight"
         else:
             final_layout = "minimal_luxury" if "thoughtful" in topic_val.lower() else "executive_quote"
 
-        caption_text = ig_captions.get(d_obj, final_topic)
-        status = "POSTED" if "posted" in status_raw.lower() else "PENDING"
+        caption_text = p_caps.get("instagram") or p_caps.get("linkedin") or p_caps.get("twitter") or final_topic
+        status = "POSTED" if any(w in status_raw.lower() for w in ("posted", "✅", "published")) else status_raw
 
         p_low = platforms_raw.lower()
         plat_list = []
         if "instagram" in p_low: plat_list.append("instagram")
         if "facebook" in p_low: plat_list.append("facebook")
-        if "linkedin" in p_low: plat_list.append("linkedin")
+        if "linkedin" in p_low or "linkdin" in p_low: plat_list.append("linkedin")
         if "x" in p_low or "twitter" in p_low: plat_list.append("twitter")
         if not plat_list: plat_list = ["instagram"]
         platforms_str = ", ".join(plat_list)
 
         tags_found = re.findall(r"#\w+", caption_text)
-        hashtags_str = " ".join(tags_found) if tags_found else "#NCodeTechnologies"
+        hashtags_str = " ".join(tags_found) if tags_found else (li_tags or "#NCodeTechnologies")
 
         if is_nov_27:
             photo_cand = ""
         else:
             photo_cand = "assets/ashish_shah_portrait.png" if (ROOT / "assets" / "ashish_shah_portrait.png").exists() else "assets/logo.png"
 
-        # Extract points/bullets from caption if present (e.g. 1., 2., 3., or 'Say what you do.')
+        # Extract points/bullets
         pts_list = []
         for line in caption_text.splitlines():
             line_s = line.strip()
             if not line_s or line_s.startswith("#") or line_s.startswith("http"):
                 continue
-            if line_s.startswith(("•", "-", "*", "✓", "1.", "2.", "3.", "4.", "5.")):
-                clean_pt = re.sub(r"^[\s•\-*✓\d.]+", "", line_s).strip()
+            if line_s.startswith(("•", "-", "*", "✓", "→", "1.", "2.", "3.", "4.", "5.")):
+                clean_pt = re.sub(r"^[\s•\-*✓→\d.]+", "", line_s).strip()
                 if clean_pt:
                     pts_list.append(clean_pt)
             elif line_s.lower().startswith("say "):
@@ -709,11 +863,17 @@ def _read_ceo_workbook(wb: Any, file_path: Path) -> tuple[list[str], list[list[A
             "What's your take? Share your thoughts below! 👇",
             graphic_val,
             final_palette,
+            day_val,
+            time_val,
+            hook_val,
+            graphic_val,
+            needs_input_val,
+            json.dumps(p_caps),
+            json.dumps(p_tags),
         ]
         out_rows.append(row_data)
 
     return standard_headers, out_rows
-
 
 def read_calendar_rows(file_path: Path) -> tuple[list[str], list[list[Any]]]:
     """Read header row and data rows from an Excel or CSV calendar."""
@@ -840,6 +1000,17 @@ def get_entry_for_date(
     return None
 
 
+
+
+def get_remaining_entries(
+    custom_path: Optional[Union[str, Path]] = None,
+    include_past_scheduled: bool = True,
+) -> list[CalendarEntry]:
+    """Retrieve all remaining scheduled posts from the active Master Calendar."""
+    entries = load_calendar(custom_path)
+    return [e for e in entries if not e.is_posted()]
+
+
 def get_upcoming_entries(
     limit: int = 10,
     from_date: Optional[date] = None,
@@ -878,8 +1049,19 @@ def update_calendar_status(
             try:
                 import openpyxl  # type: ignore
                 wb = openpyxl.load_workbook(path)
-                ws = wb.active
-                headers = [str(cell.value or "") for cell in ws[1]]
+                
+                # Fuzzy find Master Calendar sheet
+                target_sheet = None
+                for sname in wb.sheetnames:
+                    s_clean = re.sub(r"[^a-zA-Z0-9]+", "", sname).lower()
+                    if "master" in s_clean:
+                        target_sheet = wb[sname]
+                        break
+                ws = target_sheet if target_sheet is not None else wb.active
+
+                rows_list = list(ws.iter_rows(values_only=True))
+                h_idx = _find_header_row_index(rows_list)
+                headers = [str(cell or "") for cell in rows_list[h_idx]]
                 col_map = _map_headers(headers)
 
                 date_col = col_map.get("date")
@@ -892,18 +1074,18 @@ def update_calendar_status(
                 if status_col is None:
                     max_col += 1
                     status_col = max_col - 1
-                    ws.cell(row=1, column=max_col, value="Status")
+                    ws.cell(row=h_idx + 1, column=max_col, value="Status")
                 if post_id_col is None:
                     max_col += 1
                     post_id_col = max_col - 1
-                    ws.cell(row=1, column=max_col, value="Post_ID")
+                    ws.cell(row=h_idx + 1, column=max_col, value="Post_ID")
                 if pub_col is None:
                     max_col += 1
                     pub_col = max_col - 1
-                    ws.cell(row=1, column=max_col, value="Published_At")
+                    ws.cell(row=h_idx + 1, column=max_col, value="Published_At")
 
                 updated = False
-                for row_idx in range(2, ws.max_row + 1):
+                for row_idx in range(h_idx + 2, ws.max_row + 1):
                     raw_val = ws.cell(row=row_idx, column=date_col + 1).value
                     parsed_d = parse_calendar_date(raw_val)
                     if parsed_d == target_date:

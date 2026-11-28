@@ -113,3 +113,17 @@ def test_content_planner_falls_back_when_no_entry_in_calendar(tmp_path):
     assert plan.calendar_entry is None
     assert plan.pillar == "festival"
     assert "diwali" in plan.topic_id
+
+
+def test_master_multi_sheet_and_remaining():
+    from src.calendar_manager import load_calendar, get_remaining_entries
+    entries = load_calendar()
+    assert len(entries) >= 28
+    remaining = get_remaining_entries()
+    assert len(remaining) >= 20
+    # Test Nov 28
+    e28 = [e for e in entries if e.date == date(2026, 11, 28)][0]
+    assert e28.hook == "A sale doesn't create customers."
+    assert "Build for the second purchase" in e28.graphic_idea
+    assert "Black Friday reminder" in e28.get_caption_for_platform("twitter")
+    assert "twitter" in e28.platforms

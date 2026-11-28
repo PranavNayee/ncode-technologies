@@ -2449,3 +2449,123 @@ def render_creative_story(
     draw.text((sw // 2, safe_bot_y - _s(30)), "@ncodetechnologiesinc  •  NCode Technologies", font=_load_font_ss("Poppins-Medium.ttf", 14), fill="#94A3B8", anchor="mm")
 
     return canvas.resize((SW, SH), Image.Resampling.LANCZOS).convert("RGB")
+
+
+# ---------------------------------------------------------------------------
+# Master Calendar & Graphic Idea Dispatcher
+# ---------------------------------------------------------------------------
+
+def render_from_graphic_idea(
+    entry: Any,
+    use_ai_image: bool = False,
+    output_path: Optional[Union[str, Path]] = None,
+) -> tuple[Image.Image, Path]:
+    """Generate and save a 2x supersampled graphic based on a CalendarEntry's hook & graphic idea."""
+    import shutil
+
+    hook = getattr(entry, "hook", "") or getattr(entry, "topic", "")
+    graphic_idea = getattr(entry, "graphic_idea", "") or getattr(entry, "notes", "")
+    topic = getattr(entry, "topic", "") or hook
+    caption = getattr(entry, "caption", "")
+    target_date = getattr(entry, "date", None)
+
+    # Extract quote from graphic_idea
+    q_match = re.search(r"['\"]([^'\"]+)['\"]", graphic_idea)
+    quote_text = q_match.group(1).strip() if q_match else ""
+
+    # Detect layout archetype
+    g_low = graphic_idea.lower()
+    if "portrait" in g_low or "cutout" in g_low or "photo" in g_low:
+        layout = Layout.PORTRAIT_HERO
+    elif "quote" in g_low or (quote_text and not ("checklist" in g_low or "steps" in g_low or "item" in g_low)):
+        layout = Layout.EXECUTIVE_QUOTE
+    elif "checklist" in g_low or "steps" in g_low or "item" in g_low:
+        layout = Layout.PORTRAIT_HERO
+    elif "stat" in g_low:
+        layout = Layout.STAT_SPOTLIGHT
+    elif "minimal" in g_low:
+        layout = Layout.MINIMAL_LUXURY
+    else:
+        layout = Layout.PORTRAIT_HERO
+
+    # Extract points from caption/idea
+    pts_list = []
+    for line in caption.splitlines():
+        line_s = line.strip()
+        if not line_s or line_s.startswith(("#", "http")):
+            continue
+        if line_s.startswith(("•", "-", "*", "✓", "→", "1.", "2.", "3.", "4.", "5.")):
+            clean_pt = re.sub(r"^[\s•\-*✓→\d.]+", "", line_s).strip()
+            if clean_pt:
+                pts_list.append(clean_pt)
+        elif line_s.lower().startswith("say "):
+            pts_list.append(line_s)
+    points = pts_list[:3]
+
+    # Headline and tagline
+    headline = hook
+    tagline = quote_text or hook
+
+    # Highlight word
+    highlight = ""
+    for candidate in (quote_text, hook):
+        if candidate:
+            words = candidate.split()
+            if len(words) >= 2:
+                highlight = " ".join(words[-3:])
+                break
+
+    # Clean kicker
+    kicker = re.sub(r"[^\w\s·•\-—/&,]", "", topic).strip() or "DIGITAL INNOVATION"
+
+    # Photo candidate
+    photo = "assets/ashish_shah_portrait.png" if (ROOT / "assets" / "ashish_shah_portrait.png").exists() else "assets/logo.png"
+
+    # AI hero image integration if requested / enabled
+    photo_plan = None
+    if use_ai_image:
+        try:
+            from src.ai_image import generate_ai_hero_image, build_image_prompt
+            prompt = build_image_prompt(topic=topic, alt_text=graphic_idea)
+            ai_img = generate_ai_hero_image(prompt)
+            if ai_img is not None:
+                photo_plan = {"ai_image": ai_img}
+        except Exception as e:
+            logger.warning("AI image generation skipped/failed: %s", e)
+
+    img = render_creative_post(
+        topic=topic,
+        headline=headline,
+        tagline=tagline,
+        kicker=kicker,
+        highlight=highlight,
+        points=points,
+        layout=layout,
+        author="Ashish Shah",
+        author_role="Managing Director · NCode Technologies",
+        photo=photo,
+        takeaway=quote_text or "Engineering durable software architectures.",
+        target_date=target_date,
+        photo_plan=photo_plan,
+    )
+
+    if output_path is None:
+        safe_slug = re.sub(r"[^\w\-]", "_", hook.lower())[:30].strip("_")
+        d_str = target_date.isoformat() if target_date else "post"
+        output_path = ROOT / "assets" / "generated" / f"{d_str}_{safe_slug}.jpg"
+    else:
+        output_path = Path(output_path)
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(str(output_path), format="JPEG", quality=95, optimize=True)
+
+    # Sync to dashboard nov_all directory if applicable
+    dash_dir = ROOT / "docs" / "assets" / "generated" / "nov_all"
+    if dash_dir.exists():
+        dash_target = dash_dir / output_path.name
+        try:
+            shutil.copy2(output_path, dash_target)
+        except Exception:
+            pass
+
+    return img, output_path

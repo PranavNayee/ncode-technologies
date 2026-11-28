@@ -1,41 +1,81 @@
 import os
 import csv
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 
-# Read calendar data
+# Read calendar data with Master Multi-Sheet Excel support
 calendar_entries = []
-csv_path = ROOT / "data" / "content_calendar.csv"
-if csv_path.exists():
-    with open(csv_path, encoding="utf-8") as f:
-        reader = csv.DictReader(f)
-        for r in reader:
-            d_str = r.get("Date", "").strip()
-            # Map generated visual directly from calendar Image_Paths
-            img_url = r.get("Image_Paths", "").strip()
-            if not img_url:
-                cands = list((ROOT / "docs" / "assets" / "generated" / "nov_all").glob(f"{d_str}_*.jpg"))
-                if cands:
-                    img_url = f"assets/generated/nov_all/{cands[0].name}"
+try:
+    from src.calendar_manager import load_calendar
+    entries = load_calendar()
+    for e in entries:
+        d_str = e.date.strftime("%Y-%m-%d")
+        # Map generated visual directly from calendar Image_Paths or docs assets
+        img_url = ""
+        cands = sorted(list((ROOT / "docs" / "assets" / "generated" / "nov_all").glob(f"{d_str}_*.jpg")))
+        if cands:
+            img_url = f"assets/generated/nov_all/{cands[0].name}"
+        elif e.image_paths:
+            img_url = e.image_paths[0]
 
-            clean_entry = {
-                "date": d_str,
-                "topic": r.get("Topic", "").strip(),
-                "tagline": r.get("Tagline", "").strip(),
-                "caption": r.get("Caption", "").strip(),
-                "kicker": r.get("Kicker", "").strip() or "LEADERSHIP",
-                "highlight": r.get("Highlight", "").strip(),
-                "points": r.get("Points", "").strip(),
-                "layout": r.get("Layout", "").strip() or "portrait_hero",
-                "platforms": r.get("Platforms", "").strip() or "instagram, linkedin, facebook, twitter",
-                "status": "READY" if img_url else r.get("Status", "PENDING").strip(),
-                "image_url": img_url,
-                "author": r.get("Author", "").strip() or "Ashish Shah",
-                "author_role": r.get("Author_Role", "").strip() or "Managing Director · NCode Technologies",
-            }
-            calendar_entries.append(clean_entry)
+        clean_entry = {
+            "date": d_str,
+            "day": e.day,
+            "time": e.time,
+            "topic": e.topic,
+            "hook": e.hook or e.topic,
+            "graphic_idea": e.graphic_idea or "",
+            "tagline": e.tagline or e.hook or "",
+            "caption": e.caption,
+            "kicker": e.kicker or "LEADERSHIP",
+            "highlight": e.highlight or "",
+            "points": e.points or "",
+            "layout": e.layout or "portrait_hero",
+            "platforms": e.platforms,
+            "status": "POSTED" if e.is_posted() else ("READY" if img_url else "PENDING"),
+            "image_url": img_url,
+            "author": e.author or "Ashish Shah",
+            "author_role": e.author_role or "Managing Director · NCode Technologies",
+            "platform_captions": e.platform_captions or {},
+            "platform_hashtags": e.platform_hashtags or {},
+        }
+        calendar_entries.append(clean_entry)
+except Exception as exc:
+    print(f"Loading via calendar_manager fallback to CSV: {exc}")
+    csv_path = ROOT / "data" / "content_calendar.csv"
+    if csv_path.exists():
+        with open(csv_path, encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            for r in reader:
+                d_str = r.get("Date", "").strip()
+                img_url = r.get("Image_Paths", "").strip()
+                if not img_url:
+                    cands = list((ROOT / "docs" / "assets" / "generated" / "nov_all").glob(f"{d_str}_*.jpg"))
+                    if cands:
+                        img_url = f"assets/generated/nov_all/{cands[0].name}"
+
+                clean_entry = {
+                    "date": d_str,
+                    "topic": r.get("Topic", "").strip(),
+                    "tagline": r.get("Tagline", "").strip(),
+                    "caption": r.get("Caption", "").strip(),
+                    "kicker": r.get("Kicker", "").strip() or "LEADERSHIP",
+                    "highlight": r.get("Highlight", "").strip(),
+                    "points": r.get("Points", "").strip(),
+                    "layout": r.get("Layout", "").strip() or "portrait_hero",
+                    "platforms": [p.strip().lower() for p in (r.get("Platforms", "").strip() or "instagram, linkedin, facebook, twitter").split(",") if p.strip()],
+                    "status": "READY" if img_url else r.get("Status", "PENDING").strip(),
+                    "image_url": img_url,
+                    "author": r.get("Author", "").strip() or "Ashish Shah",
+                    "author_role": r.get("Author_Role", "").strip() or "Managing Director · NCode Technologies",
+                    "platform_captions": {},
+                    "platform_hashtags": {},
+                }
+                calendar_entries.append(clean_entry)
 
 cal_json = json.dumps(calendar_entries, indent=2)
 
@@ -286,6 +326,12 @@ html_content = f"""<!DOCTYPE html>
         <a href="about.html" class="px-3 py-2 rounded-xl text-xs font-mono font-bold flex items-center space-x-1.5 bg-cyberPanel hover:bg-slate-800 text-slate-200 hover:text-white border border-cyberBorder hover:border-cyan-500/40 transition shadow-lg active:scale-95" title="About NCode Technologies, System Architecture & Integrations">
           <i class="fa-solid fa-microchip text-neonCyan text-xs"></i>
           <span class="hidden sm:inline">About & Blueprint</span>
+        </a>
+
+        <!-- Plug & Play Guide Link -->
+        <a href="about.html#plug-and-play" class="px-3 py-2 rounded-xl text-xs font-mono font-bold flex items-center space-x-1.5 bg-cyan-500/10 hover:bg-cyan-500/20 text-neonCyan border border-cyan-500/30 transition shadow-lg active:scale-95" title="Plug & Play Executive Deployment Guide & Master Sheet Spec">
+          <i class="fa-solid fa-plug text-xs"></i>
+          <span class="hidden sm:inline">Plug & Play Guide</span>
         </a>
 
         <!-- Connection Test Button -->
@@ -842,7 +888,31 @@ html_content = f"""<!DOCTYPE html>
           <h3 id="modalMediaTitle" class="text-lg sm:text-xl font-bold text-white mt-3 sm:mt-4">Post Title</h3>
           <p id="modalMediaDate" class="text-xs text-slate-400 font-mono mt-1">Date</p>
 
-          <div class="mt-3 sm:mt-4 p-3.5 sm:p-4 rounded-xl bg-cyberDark border border-white/10 text-xs text-slate-300 leading-relaxed max-h-40 sm:max-h-52 overflow-y-auto font-sans" id="modalMediaCaption">
+          <!-- Master Excel Hook & Graphic Idea Box -->
+          <div id="modalGraphicIdeaBox" class="mt-3 p-3 rounded-xl bg-cyan-950/30 border border-cyan-500/20 text-xs font-mono space-y-1">
+            <div class="flex items-center justify-between text-[10px] text-neonCyan font-bold uppercase tracking-wider">
+              <span>💡 MASTER EXCEL &middot; GRAPHIC IDEA:</span>
+              <span id="modalChannelsBadge" class="text-[9px] text-slate-400 flex items-center space-x-1"></span>
+            </div>
+            <p id="modalGraphicIdeaText" class="text-slate-300 font-sans italic text-[11px] leading-relaxed"></p>
+          </div>
+
+          <!-- Multi-Platform Caption Switcher Tabs -->
+          <div class="mt-3">
+            <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 uppercase tracking-wider mb-1.5">
+              <span>Platform-Specific Captions:</span>
+              <span id="activePlatformLabel" class="text-neonCyan font-bold">DEFAULT</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-xs font-mono" id="modalPlatformTabs">
+              <button onclick="switchModalPlatformCaption('default')" id="tabPlat_default" class="px-2.5 py-1 rounded-lg bg-neonCyan/20 text-neonCyan border border-cyan-500/40 font-bold transition">Default</button>
+              <button onclick="switchModalPlatformCaption('instagram')" id="tabPlat_instagram" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-bold transition">Instagram</button>
+              <button onclick="switchModalPlatformCaption('linkedin')" id="tabPlat_linkedin" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-bold transition">LinkedIn</button>
+              <button onclick="switchModalPlatformCaption('facebook')" id="tabPlat_facebook" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-bold transition">Facebook</button>
+              <button onclick="switchModalPlatformCaption('twitter')" id="tabPlat_twitter" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-bold transition">X (Twitter)</button>
+            </div>
+          </div>
+
+          <div class="mt-2.5 p-3.5 sm:p-4 rounded-xl bg-cyberDark border border-white/10 text-xs text-slate-300 leading-relaxed max-h-40 sm:max-h-52 overflow-y-auto font-sans" id="modalMediaCaption">
             Full Caption
           </div>
         </div>
@@ -1618,6 +1688,21 @@ html_content = f"""<!DOCTYPE html>
         const cardRing = isToday ? 'ring-2 ring-neonEmerald shadow-2xl shadow-emerald-950/70 border-neonEmerald/80' : '';
         const todayTag = isToday ? '<div class="absolute top-2.5 right-2.5 bg-neonEmerald text-black font-extrabold text-[9px] font-mono px-2.5 py-0.5 rounded-full shadow-lg shadow-emerald-500/50 flex items-center space-x-1 animate-pulse"><span class="w-1.5 h-1.5 rounded-full bg-black"></span><span>TODAY</span></div>' : `<div class="absolute top-2.5 right-2.5 bg-black/80 backdrop-blur-md text-slate-300 text-[9px] font-mono px-2 py-0.5 rounded-full border border-white/10">${{p.date}}</div>`;
 
+        // Multi-Platform Channel Pills
+        const platIcons = {{
+          instagram: '<span class="px-1.5 py-0.5 rounded text-[8px] font-mono font-bold bg-pink-500/20 text-pink-300 border border-pink-500/30" title="Instagram Feed"><i class="fa-brands fa-instagram"></i> IG</span>',
+          linkedin: '<span class="px-1.5 py-0.5 rounded text-[8px] font-mono font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30" title="LinkedIn"><i class="fa-brands fa-linkedin"></i> LI</span>',
+          facebook: '<span class="px-1.5 py-0.5 rounded text-[8px] font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30" title="Facebook Page"><i class="fa-brands fa-facebook"></i> FB</span>',
+          twitter: '<span class="px-1.5 py-0.5 rounded text-[8px] font-mono font-bold bg-slate-500/20 text-slate-200 border border-slate-500/30" title="X / Twitter"><i class="fa-brands fa-x-twitter"></i> X</span>'
+        }};
+        const channelsHtml = Array.isArray(p.platforms) ? p.platforms.map(pl => platIcons[pl.toLowerCase()] || '').join(' ') : '';
+        
+        // Status Badge
+        const isPosted = (p.status || '').toUpperCase() === 'POSTED';
+        const statusBadge = isPosted 
+          ? '<span class="px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-neonEmerald/20 text-neonEmerald border border-neonEmerald/40"><i class="fa-solid fa-check mr-1"></i>POSTED</span>'
+          : '<span class="px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-cyan-500/15 text-neonCyan border border-cyan-500/30">READY</span>';
+
         return `
           <div class="cyber-card rounded-2xl overflow-hidden flex flex-col group shadow-lg ${{cardRing}}">
             
@@ -1640,9 +1725,15 @@ html_content = f"""<!DOCTYPE html>
 
             <div class="p-4 flex-1 flex flex-col justify-between bg-cyberPanel/90">
               <div>
-                <span class="text-[9px] font-mono font-bold text-neonOrange uppercase tracking-wider block mb-1">${{kickerText}}</span>
+                <div class="flex items-center justify-between gap-1 mb-1.5">
+                  <span class="text-[9px] font-mono font-bold text-neonOrange uppercase tracking-wider block">${{kickerText}}</span>
+                  <div>${{statusBadge}}</div>
+                </div>
                 <h3 class="text-xs font-extrabold text-white group-hover:text-neonCyan transition line-clamp-2 leading-snug">${{p.topic}}</h3>
                 <p class="text-[11px] text-slate-400 mt-1 line-clamp-2 leading-relaxed">${{p.tagline || ''}}</p>
+                <div class="flex flex-wrap gap-1 mt-2.5">
+                  ${{channelsHtml}}
+                </div>
               </div>
 
               <div class="mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between text-xs font-mono">
@@ -1663,20 +1754,35 @@ html_content = f"""<!DOCTYPE html>
     }}
 
     // Media Theater Modal
+    let activeModalPlatform = 'default';
+
     function openMediaModal(index) {{
       const post = allCalendarData[index];
       if (!post) return;
       currentModalIndex = index;
+      activeModalPlatform = 'default';
 
       const imgDisplay = document.getElementById('modalImageDisplay');
       const titleEl = document.getElementById('modalMediaTitle');
       const dateEl = document.getElementById('modalMediaDate');
-      const captionEl = document.getElementById('modalMediaCaption');
+      const ideaText = document.getElementById('modalGraphicIdeaText');
+      const channelsBadge = document.getElementById('modalChannelsBadge');
       const downloadBtn = document.getElementById('modalDownloadBtn');
 
       titleEl.textContent = post.topic;
-      dateEl.textContent = `Scheduled: ${{post.date}} &middot; ${{post.kicker || 'TECH INSIGHTS'}} &middot; Spokesperson: ${{post.author || 'Ashish Shah'}}`;
-      captionEl.textContent = post.caption || post.tagline || post.topic;
+      dateEl.textContent = `Scheduled: ${{post.date}} (${{post.day || ''}} ${{post.time || ''}}) &middot; ${{post.kicker || 'TECH INSIGHTS'}} &middot; Spokesperson: ${{post.author || 'Ashish Shah'}}`;
+      
+      if (ideaText) {{
+        ideaText.textContent = post.graphic_idea || post.hook || 'Minimal graphic layout generated from CEO master workbook.';
+      }}
+
+      if (channelsBadge) {{
+        const plats = post.platforms || ['instagram', 'linkedin', 'facebook', 'twitter'];
+        channelsBadge.textContent = `Post On: ${{plats.join(', ').toUpperCase()}}`;
+      }}
+
+      // Reset platform tabs
+      switchModalPlatformCaption('default');
 
       const hasImg = post.image_url && post.image_url.length > 0;
       const imgPath = hasImg ? post.image_url : (window.location.origin.includes('localhost') ? `/api/preview_creative?date=${{post.date}}` : 'assets/logo.png');
@@ -1686,6 +1792,37 @@ html_content = f"""<!DOCTYPE html>
       downloadBtn.download = `${{post.date}}_${{post.topic.toLowerCase().replace(/[^a-z0-9]+/g, '_')}}.jpg`;
 
       document.getElementById('mediaModal').classList.remove('hidden');
+    }}
+
+    function switchModalPlatformCaption(platformKey) {{
+      activeModalPlatform = platformKey;
+      const post = allCalendarData[currentModalIndex];
+      if (!post) return;
+
+      const captionEl = document.getElementById('modalMediaCaption');
+      const labelEl = document.getElementById('activePlatformLabel');
+      if (labelEl) labelEl.textContent = platformKey.toUpperCase();
+
+      // Update button styling
+      ['default', 'instagram', 'linkedin', 'facebook', 'twitter'].forEach(k => {{
+        const btn = document.getElementById(`tabPlat_${{k}}`);
+        if (btn) {{
+          if (k === platformKey) {{
+            btn.className = "px-2.5 py-1 rounded-lg bg-neonCyan/20 text-neonCyan border border-cyan-500/40 font-bold transition";
+          }} else {{
+            btn.className = "px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-bold transition";
+          }}
+        }}
+      }});
+
+      let captionText = post.caption || post.tagline || post.topic;
+      if (platformKey !== 'default' && post.platform_captions && post.platform_captions[platformKey]) {{
+        captionText = post.platform_captions[platformKey];
+        if (post.platform_hashtags && post.platform_hashtags[platformKey]) {{
+          captionText += `\n\n[1st Comment Hashtags]:\n${{post.platform_hashtags[platformKey]}}`;
+        }}
+      }}
+      if (captionEl) captionEl.innerText = captionText;
     }}
 
     function closeMediaModal() {{
