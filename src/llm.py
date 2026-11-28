@@ -293,9 +293,9 @@ Remember: max 3 emojis, no banned words, no fabricated stats."""
 # Provider implementations
 # ---------------------------------------------------------------------------
 
-# Google retires Gemini models regularly (gemini-2.0-flash shut down 2026-06-01).
+# Google retires Gemini models regularly (gemini-1.5-flash retired).
 # Override with the GEMINI_MODEL env var (comma-separated, tried in order).
-DEFAULT_GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-1.5-flash"]
+DEFAULT_GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.0-flash"]
 DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
 
 

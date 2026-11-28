@@ -89,6 +89,11 @@ jobs:
           X_MODE: ${{ secrets.X_MODE || 'auto' }}
           PUBLISH_ENABLED: ${{ secrets.PUBLISH_ENABLED || 'false' }}
           ENABLE_AI_IMAGE_GEN: "true"
+          AI_IMAGE_PROVIDERS: ${{ secrets.AI_IMAGE_PROVIDERS || 'gemini,cloudflare,huggingface,pollinations' }}
+          GEMINI_IMAGE_MODEL: ${{ secrets.GEMINI_IMAGE_MODEL || 'gemini-2.5-flash-image,imagen-3.0-generate-002' }}
+          GEMINI_IMAGE_DAILY_CAP: ${{ secrets.GEMINI_IMAGE_DAILY_CAP || '12' }}
+          GEMINI_IMAGE_CANDIDATES: ${{ secrets.GEMINI_IMAGE_CANDIDATES || '1' }}
+          GEMINI_IMAGE_MODE: ${{ secrets.GEMINI_IMAGE_MODE || 'background' }}
           # Inputs go through env vars (never interpolated into the shell script).
           IN_DRY_RUN: ${{ inputs.dry_run }}
           IN_FORCE_TOPIC: ${{ inputs.force_topic }}

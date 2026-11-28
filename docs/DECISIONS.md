@@ -60,3 +60,56 @@ All legacy date-specific hardcoded strings (such as `2026-11-27` and `Clarity be
 - `src/templates/creative_engine.py`
 
 The system now parses any month's workbook (e.g. `CEO_December2026_Calendar.xlsx` or `CEO_January2027_Calendar.xlsx`) preserving exact layout and multi-platform extraction logic.
+
+---
+
+## 5. Gemini Image Generation Architecture & Quota Handling
+
+### Supported Image Model IDs & Defaults
+- **Primary Model**: `gemini-2.5-flash-image` (Google GenAI native multimodal image generation) or `gemini-2.0-flash-exp`.
+- **Diffusion Alternate**: `imagen-3.0-generate-002` (Dedicated high-fidelity Imagen 3 text-to-image).
+- **Configurable Env Var**: `GEMINI_IMAGE_MODEL` (comma-separated, tried in order, default: `gemini-2.5-flash-image,imagen-3.0-generate-002`).
+
+### Request Shapes & Response Parsing
+1. **Gemini Multimodal (`generateContent`)**:
+   - **Endpoint**: `POST https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent`
+   - **Payload**:
+     ```json
+     {
+       "contents": [{"parts": [{"text": "<prompt>"}]}],
+       "generationConfig": {
+         "responseModalities": ["TEXT", "IMAGE"],
+         "imageConfig": {
+           "aspectRatio": "3:4"
+         }
+       }
+     }
+     ```
+   - **Response Decoding**: Extracts `candidates[0].content.parts[...].inlineData.data` (Base64 JPEG/PNG), decoded to PIL Image.
+
+2. **Imagen 3 (`:predict`)**:
+   - **Endpoint**: `POST https://generativelanguage.googleapis.com/v1beta/models/{model}:predict`
+   - **Payload**:
+     ```json
+     {
+       "instances": [{"prompt": "<prompt>"}],
+       "parameters": {
+         "sampleCount": 1,
+         "aspectRatio": "3:4",
+         "outputMimeType": "image/jpeg"
+       }
+     }
+     ```
+   - **Response Decoding**: Extracts `predictions[0].bytesBase64Encoded`, decoded to PIL Image.
+
+### Quota, Billing & Fallback Policy
+- **Free Tier Reality**: Google's image generation models require a billing-enabled Google Cloud / AI Studio project; free tier projects typically have a quota of 0 RPM (`limit: 0`, HTTP 429 `RESOURCE_EXHAUSTED`).
+- **Fast Failover**: When HTTP 429, `limit: 0`, or billing errors are returned, the engine **immediately aborts retrying Gemini**, logs a clear warning, sends a one-time Telegram warning, and falls back to the next provider:
+  `Gemini Image → Cloudflare Workers AI (FLUX.1) → Hugging Face (SDXL) → Pollinations.ai → Pure Pillow Design`.
+- **Cost Guard & Daily Cap**:
+  - `GEMINI_IMAGE_DAILY_CAP` defaults to **12 images/day**.
+  - Usage is tracked per IST calendar day in `data/ai_image_usage.json`.
+  - When the cap is reached, Gemini is skipped and the chain proceeds directly to Cloudflare.
+- **Prompt & Text Invariance**:
+  - In default `background` mode, the model generates NO text, typography, human faces, or logos. All typography, branding, and graphics are composited strictly by Pillow.
+  - `full_post` mode is experimental and OFF by default (`GEMINI_IMAGE_MODE=background`). When enabled, generated images must pass strict OCR verification matching all required words before acceptance.

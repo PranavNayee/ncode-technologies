@@ -126,7 +126,7 @@ def render(
     draw_tracked_text(draw, _s(W // 2), by1 + _s(20), badge_text, badge_font, "#00E5FF", tracking=_s(2.4), anchor="mm")
 
     # -----------------------------------------------------------------------
-    # Headline Section
+    # Headline Section with Contrast Assurance Scrim
     # -----------------------------------------------------------------------
     hl_font = _load_font_ss("Poppins-Bold.ttf", 46)
     lines = _wrap_text(draw, headline, hl_font, _s(W - 130))
@@ -136,14 +136,35 @@ def render(
 
     hl_lh = int(hl_font.size * 1.24)
     hl_y = _s(165)
-    for i, ln in enumerate(lines[:3]):
-        draw.text((_s(W // 2), hl_y + i * hl_lh), ln, font=hl_font, fill="#FFFFFF", anchor="mm")
 
     # Subtext Hook
     sub_y = hl_y + len(lines[:3]) * hl_lh + _s(16)
     sub_font = _load_font_ss("Poppins-Regular.ttf", 24)
     sub_lines = _wrap_text(draw, subtext, sub_font, _s(W - 180))
     sub_lh = int(sub_font.size * 1.34)
+    text_bottom = sub_y + len(sub_lines[:2]) * sub_lh
+
+    # Compute contrast in text region: sample canvas pixels
+    text_crop = canvas.crop((_s(54), hl_y - _s(20), sw - _s(54), text_bottom + _s(20))).convert("L")
+    crop_data = list(text_crop.get_flattened_data()) if hasattr(text_crop, "get_flattened_data") else list(text_crop.getdata())
+    avg_luma = sum(crop_data) / max(1, len(crop_data)) / 255.0
+    contrast_ratio = 1.05 / (avg_luma + 0.05)
+    if contrast_ratio < 4.5:
+        # Soft dark gradient scrim behind text
+        scrim = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
+        scrim_draw = ImageDraw.Draw(scrim)
+        scrim_draw.rounded_rectangle(
+            [_s(40), hl_y - _s(30), sw - _s(40), text_bottom + _s(30)],
+            radius=_s(24),
+            fill=(6, 11, 24, 190)
+        )
+        scrim = scrim.filter(ImageFilter.GaussianBlur(_s(16)))
+        canvas.alpha_composite(scrim)
+        draw = ImageDraw.Draw(canvas)
+
+    for i, ln in enumerate(lines[:3]):
+        draw.text((_s(W // 2), hl_y + i * hl_lh), ln, font=hl_font, fill="#FFFFFF", anchor="mm")
+
     for i, ln in enumerate(sub_lines[:2]):
         draw.text((_s(W // 2), sub_y + i * sub_lh), ln, font=sub_font, fill="#D8E5F8", anchor="mm")
 

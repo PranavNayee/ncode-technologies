@@ -50,7 +50,7 @@ def _render_single(plan: ContentPlan, content: PostContent, force_ai_image: bool
     import os
 
     # 0. Calendar Scheduled Entry (Uses Topic & Tagline directly from Excel sheet / Creative Brief)
-    if plan.calendar_entry:
+    if plan.calendar_entry and not force_ai_image:
         from src.templates.social_photo_card import render as render_photo_card
         cal = plan.calendar_entry
         layout_val = getattr(cal, "layout", None) or getattr(content, "layout", None)
@@ -93,9 +93,9 @@ def _render_single(plan: ContentPlan, content: PostContent, force_ai_image: bool
             kicker=badge_val,
         )
 
-    # Check if AI image generation should be attempted (Cloudflare -> HF -> Pollinations -> Template fallback)
+    # Check if AI image generation should be attempted (Gemini -> Cloudflare -> HF -> Pollinations -> Template fallback)
     enable_ai = force_ai_image or os.environ.get("ENABLE_AI_IMAGE_GEN", "").lower() in ("true", "1", "yes")
-    has_keys = bool(os.environ.get("CLOUDFLARE_API_TOKEN") or os.environ.get("HF_TOKEN") or os.environ.get("HUGGINGFACE_API_TOKEN"))
+    has_keys = bool(os.environ.get("GEMINI_API_KEY") or os.environ.get("CLOUDFLARE_API_TOKEN") or os.environ.get("HF_TOKEN") or os.environ.get("HUGGINGFACE_API_TOKEN"))
 
     if (enable_ai or has_keys) and pillar != "festival":
         try:
@@ -103,7 +103,7 @@ def _render_single(plan: ContentPlan, content: PostContent, force_ai_image: bool
             from src.templates.ai_hero_card import render as render_ai_hero
 
             prompt = build_image_prompt(topic=plan.topic_title, pillar=pillar, alt_text=content.alt_text)
-            ai_img = generate_ai_hero_image(prompt)
+            ai_img = generate_ai_hero_image(prompt, aspect_ratio="4:5")
             if ai_img is not None:
                 logger.info("Using AI Hero Card with generated 3D visual.")
                 return render_ai_hero(
