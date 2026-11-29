@@ -64,3 +64,7 @@ data/test_calendar.xlsx
 data/*.db
 
 
+# Downloaded files from admin panel
+downloads/*.json
+downloads/*.xlsx
+downloads/*.csv
