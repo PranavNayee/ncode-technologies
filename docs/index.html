@@ -513,7 +513,7 @@ ${caption.substring(0, 200)}${caption.length > 200 ? '...' : ''}
     async function postContent(date, source) {
       try {
         // This would call your Python posting script
-        const response = await fetch('/api/post', {
+        const response = await fetch('http://localhost:5001/api/post', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ date, source })
@@ -533,7 +533,7 @@ ${caption.substring(0, 200)}${caption.length > 200 ? '...' : ''}
 
     async function regenerateContent(date) {
       try {
-        const response = await fetch('/api/regenerate', {
+        const response = await fetch('http://localhost:5001/api/regenerate', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ date })

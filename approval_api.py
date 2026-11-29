@@ -226,11 +226,14 @@ if __name__ == '__main__':
             'last_updated': datetime.now().isoformat()
         })
     
+    # Use port 5001 to avoid conflict with macOS AirPlay on port 5000
+    port = int(os.getenv('API_PORT', 5001))
+    
     print("🚀 Zentora Approval API Server")
     print("=" * 60)
-    print(f"📡 Starting server on http://localhost:5000")
+    print(f"📡 Starting server on http://localhost:{port}")
     print(f"📂 Approval file: {APPROVAL_FILE}")
     print(f"📅 Calendar file: {CALENDAR_FILE}")
     print("=" * 60)
     
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    app.run(host='0.0.0.0', port=port, debug=True)
