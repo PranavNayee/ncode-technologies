@@ -30,30 +30,58 @@
       border: 1px solid rgba(59, 130, 246, 0.3);
     }
     
+    .pulse-animation {
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    
+    .hover-scale {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .hover-scale:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 48px rgba(59, 130, 246, 0.3);
+    }
+    
+    .btn-approve {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-approve:hover {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      transform: scale(1.05);
+    }
+    
+    .btn-decline {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-decline:hover {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      transform: scale(1.05);
+    }
+    
     .caption-box {
       background: rgba(0, 0, 0, 0.3);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      max-height: 300px;
+      max-height: 400px;
       overflow-y: auto;
-      white-space: pre-wrap;
     }
     
-    .caption-box::-webkit-scrollbar {
-      width: 6px;
-    }
-    
-    .caption-box::-webkit-scrollbar-track {
-      background: rgba(0, 0, 0, 0.1);
-      border-radius: 10px;
-    }
-    
-    .caption-box::-webkit-scrollbar-thumb {
-      background: rgba(59, 130, 246, 0.5);
-      border-radius: 10px;
-    }
+    .caption-box::-webkit-scrollbar { width: 6px; }
+    .caption-box::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.1); border-radius: 10px; }
+    .caption-box::-webkit-scrollbar-thumb { background: rgba(59, 130, 246, 0.5); border-radius: 10px; }
     
     .platform-tab {
       transition: all 0.3s ease;
+      cursor: pointer;
     }
     
     .platform-tab.active {
@@ -62,49 +90,11 @@
       transform: scale(1.05);
     }
     
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.25rem 0.75rem;
-      border-radius: 9999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-    
-    .status-scheduled {
-      background: rgba(59, 130, 246, 0.1);
-      color: #3b82f6;
-      border: 1px solid rgba(59, 130, 246, 0.3);
-    }
-    
-    .status-posted {
-      background: rgba(34, 197, 94, 0.1);
-      color: #22c55e;
-      border: 1px solid rgba(34, 197, 94, 0.3);
-    }
-    
-    .status-draft {
-      background: rgba(234, 179, 8, 0.1);
-      color: #eab308;
-      border: 1px solid rgba(234, 179, 8, 0.3);
-    }
-    
-    .hover-scale {
-      transition: transform 0.3s ease;
-    }
-    
-    .hover-scale:hover {
-      transform: scale(1.02);
-    }
-    
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.5; }
-    }
-    
-    .animate-pulse {
-      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    .countdown-timer {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 2rem;
+      font-weight: bold;
+      color: #f59e0b;
     }
   </style>
 
@@ -117,7 +107,7 @@
             primary: '#3b82f6',
             secondary: '#8b5cf6',
             success: '#22c55e',
-            warning: '#eab308',
+            warning: '#f59e0b',
             danger: '#ef4444',
           }
         }
@@ -140,26 +130,22 @@
             <h1 class="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
               NCode Technologies
             </h1>
-            <p class="text-xs text-gray-400 font-mono">Social Media Command Center</p>
+            <p class="text-xs text-gray-400 font-mono">Social Media Approval Center</p>
           </div>
         </div>
         
         <div class="flex items-center space-x-3">
           <div class="hidden md:flex items-center space-x-2 glass-card px-4 py-2 rounded-lg">
-            <i class="fas fa-calendar-alt text-blue-400"></i>
-            <span id="currentDate" class="text-sm font-semibold"></span>
-          </div>
-          <div class="hidden md:flex items-center space-x-2 glass-card px-4 py-2 rounded-lg">
             <i class="fas fa-clock text-purple-400"></i>
             <span id="currentTime" class="text-sm font-mono font-semibold"></span>
           </div>
-          <a href="about.html" class="glass-card px-4 py-2 rounded-lg hover:bg-white/10 transition font-semibold text-sm">
-            <i class="fas fa-info-circle text-cyan-400 mr-2"></i>About
+          <a href="all-posts.html" class="glass-card px-4 py-2 rounded-lg hover:bg-white/10 transition font-semibold text-sm">
+            <i class="fas fa-th-list text-cyan-400 mr-2"></i>All Posts
           </a>
           <a href="admin.html" class="glass-card px-4 py-2 rounded-lg hover:bg-white/10 transition font-semibold text-sm bg-gradient-to-r from-purple-500/20 to-pink-500/20">
             <i class="fas fa-plus-circle text-pink-400 mr-2"></i>Add Content
           </a>
-          <button onclick="loadCalendar()" class="glass-card px-4 py-2 rounded-lg hover:bg-white/10 transition">
+          <button onclick="loadDashboard()" class="glass-card px-4 py-2 rounded-lg hover:bg-white/10 transition">
             <i class="fas fa-sync-alt text-blue-400"></i>
           </button>
         </div>
@@ -171,13 +157,13 @@
   <main class="container mx-auto px-4 py-8">
     
     <!-- Stats Row -->
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-4 mb-8">
       <div class="glass-card rounded-xl p-6 hover-scale">
         <div class="flex items-center justify-between mb-2">
           <i class="fas fa-calendar-check text-3xl text-blue-400"></i>
           <span id="totalPosts" class="text-3xl font-bold">0</span>
         </div>
-        <p class="text-sm text-gray-400">Total Scheduled</p>
+        <p class="text-sm text-gray-400">Total Posts</p>
       </div>
       
       <div class="glass-card rounded-xl p-6 hover-scale">
@@ -188,9 +174,17 @@
         <p class="text-sm text-gray-400">Posted</p>
       </div>
       
+      <div class="glass-card rounded-xl p-6 hover-scale border-2 border-yellow-500/30">
+        <div class="flex items-center justify-between mb-2">
+          <i class="fas fa-hourglass-half text-3xl text-yellow-400 pulse-animation"></i>
+          <span id="pendingCount" class="text-3xl font-bold">0</span>
+        </div>
+        <p class="text-sm text-gray-400">Pending Approval</p>
+      </div>
+      
       <div class="glass-card rounded-xl p-6 hover-scale">
         <div class="flex items-center justify-between mb-2">
-          <i class="fas fa-clock text-3xl text-yellow-400"></i>
+          <i class="fas fa-clock text-3xl text-purple-400"></i>
           <span id="upcomingCount" class="text-3xl font-bold">0</span>
         </div>
         <p class="text-sm text-gray-400">Upcoming</p>
@@ -198,48 +192,56 @@
       
       <div class="glass-card rounded-xl p-6 hover-scale">
         <div class="flex items-center justify-between mb-2">
-          <i class="fas fa-share-alt text-3xl text-purple-400"></i>
+          <i class="fas fa-share-alt text-3xl text-cyan-400"></i>
           <span class="text-3xl font-bold">4</span>
         </div>
         <p class="text-sm text-gray-400">Platforms</p>
       </div>
     </div>
 
-    <!-- Featured Post -->
-    <div id="featuredPost" class="glass-card rounded-2xl p-8 mb-8 gradient-border">
-      <!-- Will be populated by JavaScript -->
+    <!-- Current Live Post -->
+    <div id="currentPostSection" class="mb-8" style="display: none;">
+      <h2 class="text-2xl font-bold mb-4 flex items-center space-x-2">
+        <i class="fas fa-broadcast-tower text-green-400"></i>
+        <span>Currently Live</span>
+      </h2>
+      <div id="currentPost" class="glass-card rounded-2xl p-8 gradient-border">
+        <!-- Will be populated by JavaScript -->
+      </div>
     </div>
 
-    <!-- Calendar Grid -->
-    <div class="glass-card rounded-2xl p-6">
-      <div class="flex items-center justify-between mb-6">
+    <!-- Pending Approval Post -->
+    <div id="pendingPostSection" class="mb-8" style="display: none;">
+      <div class="flex items-center justify-between mb-4">
         <h2 class="text-2xl font-bold flex items-center space-x-2">
-          <i class="fas fa-calendar-alt text-blue-400"></i>
-          <span>Content Calendar</span>
+          <i class="fas fa-exclamation-triangle text-yellow-400 pulse-animation"></i>
+          <span>Pending Approval</span>
         </h2>
-        <div class="flex items-center space-x-2">
-          <input type="text" id="searchInput" placeholder="Search topics..." 
-                 class="glass-card px-4 py-2 rounded-lg text-sm bg-white/5 border-white/10 focus:border-blue-400 focus:outline-none"
-                 onkeyup="filterCalendar()">
-          <select id="statusFilter" onchange="filterCalendar()" 
-                  class="glass-card px-4 py-2 rounded-lg text-sm bg-white/5 border-white/10 focus:border-blue-400 focus:outline-none">
-            <option value="all">All Status</option>
-            <option value="scheduled">Scheduled</option>
-            <option value="posted">Posted</option>
-            <option value="draft">Draft</option>
-          </select>
+        <div class="glass-card px-6 py-3 rounded-xl border-2 border-yellow-500/50">
+          <p class="text-sm text-gray-400 mb-1">Time Until Auto-Post</p>
+          <div id="countdown" class="countdown-timer text-center"></div>
         </div>
       </div>
-      
-      <div id="calendarGrid" class="space-y-4">
+      <div id="pendingPost" class="glass-card rounded-2xl p-8 border-2 border-yellow-500/30">
+        <!-- Will be populated by JavaScript -->
+      </div>
+    </div>
+
+    <!-- Next Upcoming Post -->
+    <div id="upcomingPostSection" class="mb-8" style="display: none;">
+      <h2 class="text-2xl font-bold mb-4 flex items-center space-x-2">
+        <i class="fas fa-clock text-purple-400"></i>
+        <span>Next Scheduled</span>
+      </h2>
+      <div id="upcomingPost" class="glass-card rounded-2xl p-8">
         <!-- Will be populated by JavaScript -->
       </div>
     </div>
 
   </main>
 
-  <!-- Modal for Post Details -->
-  <div id="postModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4" onclick="closeModal(event)">
+  <!-- Modal for Platform Preview -->
+  <div id="platformModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4" onclick="closeModal(event)">
     <div class="glass-card rounded-2xl max-w-5xl w-full max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
       <div id="modalContent">
         <!-- Will be populated by JavaScript -->
@@ -249,23 +251,23 @@
 
   <script>
     let calendarData = [];
-    let allPosts = [];
+    let postedData = [];
+    let approvalData = {};
+    let currentPendingPost = null;
+    let countdownInterval = null;
 
     // Initialize
     document.addEventListener('DOMContentLoaded', function() {
-      updateDateTime();
-      setInterval(updateDateTime, 1000);
-      loadCalendar();
+      updateClock();
+      setInterval(updateClock, 1000);
+      loadDashboard();
+      
+      // Check for auto-post every minute
+      setInterval(checkAutoPost, 60000);
     });
 
-    function updateDateTime() {
+    function updateClock() {
       const now = new Date();
-      document.getElementById('currentDate').textContent = now.toLocaleDateString('en-US', {
-        weekday: 'short',
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric'
-      });
       document.getElementById('currentTime').textContent = now.toLocaleTimeString('en-US', {
         hour: '2-digit',
         minute: '2-digit',
@@ -273,55 +275,147 @@
       });
     }
 
-    async function loadCalendar() {
+    async function loadDashboard() {
       try {
-        const response = await fetch('calendar_data.json');
-        const data = await response.json();
-        calendarData = data.calendar || [];
-        allPosts = [...calendarData];
+        // Load calendar data
+        const calResponse = await fetch('calendar_data.json');
+        const calData = await calResponse.json();
+        calendarData = calData.calendar || [];
         
-        // Update stats
-        document.getElementById('totalPosts').textContent = calendarData.length;
-        const posted = calendarData.filter(p => p.status.includes('Posted') || p.is_live).length;
-        document.getElementById('postedCount').textContent = posted;
-        document.getElementById('upcomingCount').textContent = calendarData.length - posted;
-        
-        // Display featured post (first one)
-        if (calendarData.length > 0) {
-          displayFeaturedPost(calendarData[0]);
+        // Load posted log
+        try {
+          const postResponse = await fetch('../data/posted_log.json');
+          postedData = await postResponse.json();
+        } catch (e) {
+          postedData = [];
         }
         
-        // Display calendar grid
-        displayCalendar(calendarData);
+        // Load approval status
+        try {
+          const approvalResponse = await fetch('../data/approval_status.json');
+          approvalData = await approvalResponse.json();
+        } catch (e) {
+          approvalData = { pending_approvals: [], approved: [], declined: [], auto_posted: [] };
+        }
+        
+        // Update stats
+        updateStats();
+        
+        // Display sections
+        displayCurrentPost();
+        displayPendingPost();
+        displayUpcomingPost();
         
       } catch (error) {
-        console.error('Error loading calendar:', error);
-        document.getElementById('featuredPost').innerHTML = `
-          <div class="text-center text-red-400">
-            <i class="fas fa-exclamation-triangle text-4xl mb-4"></i>
-            <p>Error loading calendar data</p>
-          </div>
-        `;
+        console.error('Error loading dashboard:', error);
       }
     }
 
-    function displayFeaturedPost(post) {
+    function updateStats() {
+      document.getElementById('totalPosts').textContent = calendarData.length;
+      
+      const posted = calendarData.filter(p => p.is_live || p.status.includes('Posted')).length;
+      document.getElementById('postedCount').textContent = posted;
+      
+      // Count pending (posts that need approval and are today or future)
+      const now = new Date();
+      const pending = calendarData.filter(p => {
+        const postDate = new Date(p.date);
+        return postDate >= now && !p.is_live && !approvalData.approved.includes(p.date);
+      }).length;
+      document.getElementById('pendingCount').textContent = pending > 0 ? 1 : 0; // Show only next pending
+      
+      document.getElementById('upcomingCount').textContent = calendarData.length - posted - (pending > 0 ? 1 : 0);
+    }
+
+    function displayCurrentPost() {
+      // Find today's posted content
+      const today = new Date().toISOString().split('T')[0];
+      const todayPost = calendarData.find(p => p.date === today && p.is_live);
+      
+      if (todayPost) {
+        document.getElementById('currentPostSection').style.display = 'block';
+        document.getElementById('currentPost').innerHTML = renderPost(todayPost, 'live');
+      } else {
+        document.getElementById('currentPostSection').style.display = 'none';
+      }
+    }
+
+    function displayPendingPost() {
+      // Find next post that needs approval
+      const now = new Date();
+      const pending = calendarData.filter(p => {
+        const postDate = new Date(p.date + ' ' + p.time);
+        return postDate > now && !p.is_live && !approvalData.approved.includes(p.date);
+      }).sort((a, b) => new Date(a.date) - new Date(b.date))[0];
+      
+      if (pending) {
+        currentPendingPost = pending;
+        document.getElementById('pendingPostSection').style.display = 'block';
+        document.getElementById('pendingPost').innerHTML = renderPost(pending, 'pending');
+        startCountdown(pending);
+      } else {
+        document.getElementById('pendingPostSection').style.display = 'none';
+        if (countdownInterval) clearInterval(countdownInterval);
+      }
+    }
+
+    function displayUpcomingPost() {
+      // Find next upcoming post after pending
+      const now = new Date();
+      const upcoming = calendarData.filter(p => {
+        const postDate = new Date(p.date + ' ' + p.time);
+        return postDate > now && !p.is_live && p.date !== currentPendingPost?.date;
+      }).sort((a, b) => new Date(a.date) - new Date(b.date))[0];
+      
+      if (upcoming) {
+        document.getElementById('upcomingPostSection').style.display = 'block';
+        document.getElementById('upcomingPost').innerHTML = renderPost(upcoming, 'upcoming');
+      } else {
+        document.getElementById('upcomingPostSection').style.display = 'none';
+      }
+    }
+
+    function renderPost(post, type) {
       const platforms = Array.isArray(post.platforms) ? post.platforms : ['instagram', 'facebook', 'linkedin', 'twitter'];
       const imgSrc = post.image_url || 'assets/logo.png';
-      const caption = post.caption || post.platform_captions?.instagram || 'No caption available';
+      const caption = post.platform_captions?.instagram || post.caption || 'No caption available';
       
-      document.getElementById('featuredPost').innerHTML = `
+      let actionButtons = '';
+      if (type === 'pending') {
+        actionButtons = `
+          <div class="flex gap-4 mt-6">
+            <button onclick="approvePost('${post.date}')" class="flex-1 btn-approve text-white px-8 py-4 rounded-xl font-bold text-lg shadow-lg">
+              <i class="fas fa-check-circle mr-2"></i>Approve & Post Now
+            </button>
+            <button onclick="declinePost('${post.date}')" class="flex-1 btn-decline text-white px-8 py-4 rounded-xl font-bold text-lg shadow-lg">
+              <i class="fas fa-times-circle mr-2"></i>Decline & Regenerate
+            </button>
+          </div>
+        `;
+      }
+      
+      let statusBadge = '';
+      if (type === 'live') {
+        statusBadge = '<span class="inline-flex items-center px-4 py-2 rounded-full bg-green-500/20 text-green-400 border border-green-500/50 font-semibold"><i class="fas fa-broadcast-tower mr-2 pulse-animation"></i>LIVE NOW</span>';
+      } else if (type === 'pending') {
+        statusBadge = '<span class="inline-flex items-center px-4 py-2 rounded-full bg-yellow-500/20 text-yellow-400 border border-yellow-500/50 font-semibold"><i class="fas fa-hourglass-half mr-2 pulse-animation"></i>PENDING APPROVAL</span>';
+      } else {
+        statusBadge = '<span class="inline-flex items-center px-4 py-2 rounded-full bg-purple-500/20 text-purple-400 border border-purple-500/50 font-semibold"><i class="fas fa-clock mr-2"></i>SCHEDULED</span>';
+      }
+      
+      return `
         <div class="flex items-center justify-between mb-6">
           <div>
-            <h2 class="text-3xl font-bold mb-2">${post.topic}</h2>
-            <div class="flex items-center space-x-4 text-sm text-gray-400">
+            <h3 class="text-3xl font-bold mb-2">${post.topic}</h3>
+            <div class="flex items-center space-x-4 text-sm text-gray-400 mb-3">
               <span><i class="far fa-calendar mr-2"></i>${post.date} (${post.day})</span>
               <span><i class="far fa-clock mr-2"></i>${post.time}</span>
-              <span class="${getStatusClass(post.status)}">${post.status}</span>
             </div>
+            ${statusBadge}
           </div>
-          <button onclick="openPostModal('${post.date}')" class="px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg font-semibold hover:shadow-lg transition">
-            View Full Details
+          <button onclick="viewFullDetails('${post.date}')" class="px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg font-semibold hover:shadow-lg transition">
+            <i class="fas fa-expand mr-2"></i>Full Details
           </button>
         </div>
         
@@ -338,13 +432,8 @@
           
           <!-- Content -->
           <div class="space-y-4">
-            <div>
-              <h3 class="text-sm font-semibold text-gray-400 mb-2">KICKER</h3>
-              <p class="text-lg">${post.kicker || post.tagline || '-'}</p>
-            </div>
-            
-            <div>
-              <h3 class="text-sm font-semibold text-gray-400 mb-2">PLATFORMS</h3>
+            <div class="glass-card rounded-lg p-4">
+              <p class="text-sm text-gray-400 mb-2">Platforms</p>
               <div class="flex flex-wrap gap-2">
                 ${platforms.map(p => `
                   <span class="glass-card px-3 py-1 rounded-full text-xs font-semibold flex items-center space-x-1">
@@ -355,226 +444,136 @@
               </div>
             </div>
             
-            <div>
-              <h3 class="text-sm font-semibold text-gray-400 mb-2">CAPTION PREVIEW</h3>
-              <div class="caption-box rounded-lg p-4 text-sm leading-relaxed">
-${caption.substring(0, 300)}${caption.length > 300 ? '...' : ''}
+            <div class="glass-card rounded-lg p-4">
+              <p class="text-sm text-gray-400 mb-2">Kicker</p>
+              <p class="text-lg">${post.kicker || post.tagline || '-'}</p>
+            </div>
+            
+            <div class="glass-card rounded-lg p-4">
+              <p class="text-sm text-gray-400 mb-2">Highlight</p>
+              <p class="text-blue-400">${post.highlight || '-'}</p>
+            </div>
+            
+            <div class="glass-card rounded-lg p-4">
+              <p class="text-sm text-gray-400 mb-2">Caption Preview</p>
+              <div class="caption-box rounded-lg p-4 text-sm leading-relaxed max-h-48 overflow-y-auto">
+${caption.substring(0, 200)}${caption.length > 200 ? '...' : ''}
               </div>
             </div>
             
-            <div>
-              <h3 class="text-sm font-semibold text-gray-400 mb-2">AUTHOR</h3>
-              <p class="text-sm">${post.author || 'Ashish Shah'}</p>
+            <div class="glass-card rounded-lg p-4">
+              <p class="text-sm text-gray-400 mb-2">Author</p>
+              <p class="font-semibold">${post.author || 'Ashish Shah'}</p>
               <p class="text-xs text-gray-500">${post.author_role || 'Managing Director'}</p>
             </div>
           </div>
         </div>
+        
+        ${actionButtons}
       `;
     }
 
-    function displayCalendar(posts) {
-      const grid = document.getElementById('calendarGrid');
-      grid.innerHTML = posts.map(post => {
-        const platforms = Array.isArray(post.platforms) ? post.platforms : ['instagram', 'facebook', 'linkedin', 'twitter'];
-        return `
-          <div class="glass-card rounded-xl p-6 hover-scale cursor-pointer" onclick="openPostModal('${post.date}')">
-            <div class="flex items-start justify-between mb-4">
-              <div class="flex-1">
-                <div class="flex items-center space-x-3 mb-2">
-                  <span class="text-2xl font-bold text-blue-400">${new Date(post.date).getDate()}</span>
-                  <div>
-                    <p class="text-sm text-gray-400">${post.day}</p>
-                    <p class="text-xs font-mono text-gray-500">${post.time}</p>
-                  </div>
-                </div>
-                <h3 class="font-semibold text-lg mb-2">${post.topic}</h3>
-                <p class="text-sm text-gray-400 mb-3">${post.hook || post.tagline || ''}</p>
-                <div class="flex flex-wrap gap-2">
-                  ${platforms.slice(0, 4).map(p => `
-                    <span class="text-xs px-2 py-1 bg-white/5 rounded-full">
-                      <i class="fab fa-${p === 'twitter' ? 'x-twitter' : p} mr-1"></i>${p}
-                    </span>
-                  `).join('')}
-                </div>
-              </div>
-              <div class="ml-4">
-                <span class="${getStatusClass(post.status)}">${post.status}</span>
-              </div>
-            </div>
-            ${post.image_url ? `
-              <img src="${post.image_url}" alt="${post.topic}" 
-                   class="w-full h-48 object-cover rounded-lg" 
-                   onerror="this.style.display='none'">
-            ` : ''}
-          </div>
-        `;
-      }).join('');
-    }
-
-    function openPostModal(date) {
-      const post = calendarData.find(p => p.date === date);
-      if (!post) return;
+    function startCountdown(post) {
+      if (countdownInterval) clearInterval(countdownInterval);
       
-      const platforms = Array.isArray(post.platforms) ? post.platforms : ['instagram', 'facebook', 'linkedin', 'twitter'];
-      const imgSrc = post.image_url || 'assets/logo.png';
-      
-      document.getElementById('modalContent').innerHTML = `
-        <div class="p-8">
-          <div class="flex items-center justify-between mb-6">
-            <h2 class="text-3xl font-bold">${post.topic}</h2>
-            <button onclick="closeModal()" class="text-gray-400 hover:text-white text-2xl">
-              <i class="fas fa-times"></i>
-            </button>
-          </div>
+      countdownInterval = setInterval(() => {
+        const now = new Date();
+        const postTime = new Date(post.date + ' ' + post.time);
+        const diff = postTime - now;
+        
+        if (diff <= 0) {
+          document.getElementById('countdown').innerHTML = '<span class="text-red-500">AUTO-POSTING NOW</span>';
+          clearInterval(countdownInterval);
+          autoPost(post.date);
+        } else {
+          const hours = Math.floor(diff / (1000 * 60 * 60));
+          const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+          const seconds = Math.floor((diff % (1000 * 60)) / 1000);
           
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-            <div>
-              <img src="${imgSrc}" alt="${post.topic}" 
-                   class="w-full rounded-xl shadow-2xl" 
-                   onerror="this.src='assets/logo.png'">
-              ${imgSrc !== 'assets/logo.png' ? `
-                <a href="${imgSrc}" download class="block mt-4 text-center px-4 py-2 bg-blue-500 hover:bg-blue-600 rounded-lg transition">
-                  <i class="fas fa-download mr-2"></i>Download Image
-                </a>
-              ` : ''}
-            </div>
-            
-            <div class="space-y-4">
-              <div class="glass-card rounded-lg p-4">
-                <p class="text-sm text-gray-400 mb-1">Date & Time</p>
-                <p class="text-lg font-semibold">${post.date} (${post.day}) · ${post.time}</p>
-              </div>
-              
-              <div class="glass-card rounded-lg p-4">
-                <p class="text-sm text-gray-400 mb-1">Status</p>
-                <span class="${getStatusClass(post.status)}">${post.status}</span>
-              </div>
-              
-              <div class="glass-card rounded-lg p-4">
-                <p class="text-sm text-gray-400 mb-2">Layout</p>
-                <p class="font-semibold">${post.layout || 'standard'}</p>
-              </div>
-              
-              <div class="glass-card rounded-lg p-4">
-                <p class="text-sm text-gray-400 mb-2">Kicker / Tagline</p>
-                <p>${post.kicker || post.tagline || '-'}</p>
-              </div>
-              
-              <div class="glass-card rounded-lg p-4">
-                <p class="text-sm text-gray-400 mb-2">Highlight</p>
-                <p class="text-blue-400">${post.highlight || '-'}</p>
-              </div>
-              
-              <div class="glass-card rounded-lg p-4">
-                <p class="text-sm text-gray-400 mb-2">Author</p>
-                <p class="font-semibold">${post.author || 'Ashish Shah'}</p>
-                <p class="text-xs text-gray-500">${post.author_role || 'Managing Director'}</p>
-              </div>
-            </div>
-          </div>
-          
-          <!-- Platform Tabs -->
-          <div class="mb-6">
-            <div class="flex flex-wrap gap-2 mb-4">
-              ${platforms.map((p, i) => `
-                <button onclick="switchPlatform('${post.date}', '${p}')" 
-                        id="tab-${post.date}-${p}"
-                        class="platform-tab px-6 py-3 glass-card rounded-lg font-semibold ${i === 0 ? 'active' : ''}">
-                  <i class="fab fa-${p === 'twitter' ? 'x-twitter' : p} mr-2"></i>
-                  ${p.charAt(0).toUpperCase() + p.slice(1)}
-                </button>
-              `).join('')}
-            </div>
-            
-            <div id="caption-${post.date}" class="caption-box rounded-xl p-6 text-sm leading-relaxed min-h-[200px]">
-              ${post.platform_captions?.[platforms[0]] || post.caption || 'No caption available'}
-            </div>
-            
-            ${post.platform_hashtags?.[platforms[0]] ? `
-              <div class="glass-card rounded-lg p-4 mt-4">
-                <p class="text-sm text-gray-400 mb-2">Hashtags (First Comment)</p>
-                <p class="text-sm text-blue-400">${post.platform_hashtags[platforms[0]]}</p>
-              </div>
-            ` : ''}
-          </div>
-          
-          <!-- Links -->
-          ${post.instagram_url ? `
-            <div class="flex gap-4">
-              <a href="${post.instagram_url}" target="_blank" 
-                 class="flex-1 text-center px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-600 rounded-lg font-semibold hover:shadow-lg transition">
-                <i class="fab fa-instagram mr-2"></i>View on Instagram
-              </a>
-            </div>
-          ` : ''}
-        </div>
-      `;
-      
-      document.getElementById('postModal').classList.remove('hidden');
-    }
-
-    function switchPlatform(date, platform) {
-      const post = calendarData.find(p => p.date === date);
-      if (!post) return;
-      
-      // Update active tab
-      const platforms = Array.isArray(post.platforms) ? post.platforms : ['instagram', 'facebook', 'linkedin', 'twitter'];
-      platforms.forEach(p => {
-        const tab = document.getElementById(`tab-${date}-${p}`);
-        if (tab) {
-          if (p === platform) {
-            tab.classList.add('active');
-          } else {
-            tab.classList.remove('active');
-          }
+          document.getElementById('countdown').textContent = 
+            `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
         }
-      });
-      
-      // Update caption
-      const captionDiv = document.getElementById(`caption-${date}`);
-      if (captionDiv) {
-        captionDiv.textContent = post.platform_captions?.[platform] || post.caption || 'No caption available';
+      }, 1000);
+    }
+
+    function approvePost(date) {
+      if (confirm('Approve and post this content immediately to all platforms?')) {
+        // Call backend API to post
+        postContent(date, 'approved');
       }
+    }
+
+    function declinePost(date) {
+      if (confirm('Decline this post and regenerate with different creativity?')) {
+        // Call backend API to regenerate
+        regenerateContent(date);
+      }
+    }
+
+    async function postContent(date, source) {
+      try {
+        // This would call your Python posting script
+        const response = await fetch('/api/post', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ date, source })
+        });
+        
+        if (response.ok) {
+          alert('✅ Post published successfully!');
+          loadDashboard();
+        } else {
+          alert('❌ Error posting content. Check logs.');
+        }
+      } catch (error) {
+        console.error('Error posting:', error);
+        alert('⚠️ Could not connect to posting service. Please check if the backend is running.');
+      }
+    }
+
+    async function regenerateContent(date) {
+      try {
+        const response = await fetch('/api/regenerate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ date })
+        });
+        
+        if (response.ok) {
+          alert('✅ Content regenerated! Refreshing...');
+          loadDashboard();
+        } else {
+          alert('❌ Error regenerating content.');
+        }
+      } catch (error) {
+        console.error('Error regenerating:', error);
+        alert('⚠️ Could not connect to regeneration service.');
+      }
+    }
+
+    function autoPost(date) {
+      console.log('Auto-posting:', date);
+      postContent(date, 'auto');
+    }
+
+    function checkAutoPost() {
+      if (currentPendingPost) {
+        const now = new Date();
+        const postTime = new Date(currentPendingPost.date + ' ' + currentPendingPost.time);
+        if (postTime <= now) {
+          autoPost(currentPendingPost.date);
+        }
+      }
+    }
+
+    function viewFullDetails(date) {
+      window.location.href = `all-posts.html?date=${date}`;
     }
 
     function closeModal(event) {
-      if (!event || event.target.id === 'postModal') {
-        document.getElementById('postModal').classList.add('hidden');
+      if (!event || event.target.id === 'platformModal') {
+        document.getElementById('platformModal').classList.add('hidden');
       }
-    }
-
-    function filterCalendar() {
-      const search = document.getElementById('searchInput').value.toLowerCase();
-      const status = document.getElementById('statusFilter').value;
-      
-      let filtered = allPosts;
-      
-      if (search) {
-        filtered = filtered.filter(p => 
-          p.topic.toLowerCase().includes(search) ||
-          p.caption?.toLowerCase().includes(search) ||
-          p.hook?.toLowerCase().includes(search)
-        );
-      }
-      
-      if (status !== 'all') {
-        filtered = filtered.filter(p => {
-          const postStatus = p.status.toLowerCase();
-          if (status === 'scheduled') return postStatus.includes('scheduled');
-          if (status === 'posted') return postStatus.includes('posted') || p.is_live;
-          if (status === 'draft') return postStatus.includes('draft');
-          return true;
-        });
-      }
-      
-      displayCalendar(filtered);
-    }
-
-    function getStatusClass(status) {
-      const statusLower = status.toLowerCase();
-      if (statusLower.includes('posted')) return 'status-badge status-posted';
-      if (statusLower.includes('draft')) return 'status-badge status-draft';
-      return 'status-badge status-scheduled';
     }
   </script>
 
