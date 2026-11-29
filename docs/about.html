@@ -2,1098 +2,730 @@
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>About & System Architecture &middot; NCode Technologies, Inc. &middot; Quantum OS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About · Zentora System | NCode Technologies</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    
+    body {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      min-height: 100vh;
+    }
+    
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+    
+    .flow-step {
+      position: relative;
+      padding-left: 2rem;
+    }
+    
+    .flow-step::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 1.5rem;
+      bottom: -1.5rem;
+      width: 2px;
+      background: linear-gradient(180deg, #3b82f6, #8b5cf6);
+    }
+    
+    .flow-step:last-child::before {
+      display: none;
+    }
+  </style>
+
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-            orbitron: ['"Orbitron"', 'sans-serif']
-          },
           colors: {
-            void: '#02040A',
-            cyberDark: '#050914',
-            cyberPanel: '#080E1C',
-            cyberCard: '#0C152B',
-            cyberBorder: '#16233B',
-            neonCyan: '#00F0FF',
-            neonOrange: '#FF5440',
-            neonAmber: '#FFB800',
-            neonEmerald: '#00FF9D',
-            neonViolet: '#8B5CF6',
-            brandNavy: '#0C1862',
-            brandOrange: '#FC5B31'
+            primary: '#3b82f6',
+            secondary: '#8b5cf6',
           }
         }
       }
     }
   </script>
-
-  <style>
-    body {
-      background-color: #02040A;
-      background-image: 
-        radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.08) 0%, transparent 60%),
-        radial-gradient(circle at 100% 40%, rgba(255, 84, 64, 0.06) 0%, transparent 50%),
-        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
-      background-attachment: fixed;
-    }
-
-    .cyber-card {
-      background: rgba(8, 14, 28, 0.88);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(0, 240, 255, 0.15);
-      position: relative;
-    }
-    .cyber-card::before {
-      content: '';
-      position: absolute;
-      top: -1px; left: -1px;
-      width: 12px; height: 12px;
-      border-top: 2px solid #00F0FF;
-      border-left: 2px solid #00F0FF;
-      pointer-events: none;
-    }
-    .cyber-card::after {
-      content: '';
-      position: absolute;
-      bottom: -1px; right: -1px;
-      width: 12px; height: 12px;
-      border-bottom: 2px solid #FF5440;
-      border-right: 2px solid #FF5440;
-      pointer-events: none;
-    }
-
-    .cyber-glow-cyan {
-      box-shadow: 0 0 25px rgba(0, 240, 255, 0.15);
-    }
-
-    .cyber-glow-orange {
-      box-shadow: 0 0 25px rgba(255, 84, 64, 0.15);
-    }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #050914;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #16233B;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #00F0FF;
-    }
-
-    .pipeline-step {
-      position: relative;
-    }
-    @media (min-width: 1024px) {
-      .pipeline-step:not(:last-child)::after {
-        content: '→';
-        position: absolute;
-        right: -14px;
-        top: 50%;
-        transform: translateY(-50%);
-        font-family: 'JetBrains Mono', monospace;
-        font-weight: 900;
-        color: #00F0FF;
-        font-size: 16px;
-        z-index: 10;
-        opacity: 0.7;
-      }
-    }
-  </style>
 </head>
-<body class="text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-neonCyan selection:text-black">
 
-  <!-- TOP HEADER -->
-  <header class="sticky top-0 z-50 bg-void/90 backdrop-blur-2xl border-b border-cyberBorder/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      
-      <!-- Brand Logo -->
-      <a href="index.html" class="flex items-center space-x-3 group">
-        <div class="w-11 h-11 rounded-xl bg-cyberPanel flex items-center justify-center border border-neonCyan/40 text-neonCyan shadow-lg group-hover:scale-105 transition">
-          <i class="fa-solid fa-atom text-xl text-neonCyan"></i>
-        </div>
-        <div>
-          <h1 class="text-lg sm:text-xl font-black font-orbitron bg-gradient-to-r from-white via-cyan-100 to-neonCyan bg-clip-text text-transparent">
-            NCODE TECHNOLOGIES
-          </h1>
-          <p class="text-[11px] font-mono text-slate-400">Transforming Ideas into Digital Realities &middot; ISO 9001:2015</p>
-        </div>
-      </a>
+<body class="text-gray-100">
 
-      <!-- Navigation & Action Buttons -->
-      <div class="flex items-center space-x-2 sm:space-x-3 font-mono text-xs">
-        <a href="#architecture" class="hidden md:flex px-3 py-2 rounded-xl bg-cyberDark hover:bg-slate-800 text-slate-300 hover:text-neonCyan border border-cyberBorder transition items-center space-x-1.5">
-          <i class="fa-solid fa-diagram-project text-xs text-neonCyan"></i>
-          <span>Architecture</span>
-        </a>
-        <a href="#integrations" class="hidden md:flex px-3 py-2 rounded-xl bg-cyberDark hover:bg-slate-800 text-slate-300 hover:text-neonOrange border border-cyberBorder transition items-center space-x-1.5">
-          <i class="fa-solid fa-puzzle-piece text-xs text-neonOrange"></i>
-          <span>Integrations</span>
-        </a>
-        <a href="#techstack" class="hidden lg:flex px-3 py-2 rounded-xl bg-cyberDark hover:bg-slate-800 text-slate-300 hover:text-neonEmerald border border-cyberBorder transition items-center space-x-1.5">
-          <i class="fa-solid fa-microchip text-xs text-neonEmerald"></i>
-          <span>Tech Stack</span>
-        </a>
-        <a href="index.html" class="px-3.5 py-2 rounded-xl bg-cyberPanel hover:bg-slate-800 text-neonCyan border border-cyan-500/40 transition flex items-center space-x-1.5 shadow active:scale-95">
-          <i class="fa-solid fa-gauge-high text-xs"></i>
-          <span>Command Center</span>
-        </a>
-        <a href="https://www.ncodetechnologies.com" target="_blank" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-bold transition flex items-center space-x-1.5 shadow-lg active:scale-95">
-          <span>Website</span>
-          <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+  <!-- Header -->
+  <header class="glass-card border-b border-white/10">
+    <div class="container mx-auto px-4 py-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center space-x-4">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+            <i class="fas fa-info-circle text-white text-xl"></i>
+          </div>
+          <div>
+            <h1 class="text-2xl font-bold gradient-text">About Zentora System</h1>
+            <p class="text-xs text-gray-400 font-mono">AI-Powered Social Media Automation</p>
+          </div>
+        </div>
+        
+        <a href="index.html" class="glass-card px-6 py-2 rounded-lg hover:bg-white/10 transition font-semibold">
+          <i class="fas fa-arrow-left mr-2"></i>Back to Dashboard
         </a>
       </div>
-
     </div>
   </header>
 
-  <!-- MAIN ABOUT HERO -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex-1 space-y-12 w-full">
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 py-8 max-w-6xl">
 
-    <!-- HERO INTRODUCTION -->
-    <div class="cyber-card rounded-3xl p-6 sm:p-10 relative overflow-hidden shadow-2xl">
-      <div class="max-w-3xl space-y-4">
-        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-neonCyan text-xs font-mono">
-          <span class="w-2 h-2 rounded-full bg-neonCyan animate-ping"></span>
-          <span>ESTABLISHED 2006 &middot; ISO 9001:2015 CERTIFIED IT FIRM</span>
-        </div>
-        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white font-orbitron leading-tight">
-          Engineering Durable Software & Digital Authority
-        </h2>
-        <p class="text-slate-300 text-sm sm:text-base leading-relaxed font-sans pt-2">
-          <strong class="text-white">NCode Technologies, Inc.</strong> is an ISO 9001:2015 certified software development and digital transformation company. For over <strong>20+ years</strong>, we have empowered startups, mid-market businesses, and Fortune enterprises worldwide by architecting scalable custom web applications, native mobile apps, intelligent AI workflows, and high-conversion digital ecosystems.
-        </p>
+    <!-- Hero Section -->
+    <div class="glass-card rounded-2xl p-8 mb-8 text-center">
+      <h2 class="text-4xl font-bold mb-4">Zentora</h2>
+      <p class="text-xl text-gray-300 mb-6">
+        Autonomous Multi-Platform Social Media Management System
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <span class="glass-card px-4 py-2 rounded-full text-sm font-semibold text-blue-400">
+          <i class="fas fa-robot mr-2"></i>AI-Powered
+        </span>
+        <span class="glass-card px-4 py-2 rounded-full text-sm font-semibold text-purple-400">
+          <i class="fas fa-calendar-alt mr-2"></i>Excel-Driven
+        </span>
+        <span class="glass-card px-4 py-2 rounded-full text-sm font-semibold text-green-400">
+          <i class="fas fa-share-alt mr-2"></i>Multi-Platform
+        </span>
+        <span class="glass-card px-4 py-2 rounded-full text-sm font-semibold text-yellow-400">
+          <i class="fas fa-paint-brush mr-2"></i>Creative Engine
+        </span>
       </div>
+    </div>
 
-      <!-- KEY STATS STRIP -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8 pt-6 border-t border-white/10 font-mono">
-        <div class="p-4 rounded-2xl bg-cyberDark/90 border border-white/5">
-          <span class="text-2xl sm:text-3xl font-black text-neonCyan block">20+</span>
-          <span class="text-xs text-slate-400 uppercase tracking-wider block mt-1">Years in IT</span>
+    <!-- What is Zentora -->
+    <div class="glass-card rounded-2xl p-8 mb-8">
+      <h3 class="text-2xl font-bold mb-6 flex items-center">
+        <i class="fas fa-lightbulb text-yellow-400 mr-3"></i>
+        What is Zentora?
+      </h3>
+      <p class="text-gray-300 leading-relaxed mb-4">
+        Zentora is an enterprise-grade social media automation system built for <strong>NCode Technologies</strong>. 
+        It combines intelligent content planning, AI-powered graphic generation, and automated multi-platform publishing 
+        into a single, cohesive system controlled entirely through Excel spreadsheets.
+      </p>
+      <p class="text-gray-300 leading-relaxed">
+        The system eliminates manual social media management while maintaining professional quality and brand consistency 
+        across Instagram, Facebook, LinkedIn, and X (Twitter).
+      </p>
+    </div>
+
+    <!-- Key Features -->
+    <div class="glass-card rounded-2xl p-8 mb-8">
+      <h3 class="text-2xl font-bold mb-6 flex items-center">
+        <i class="fas fa-star text-yellow-400 mr-3"></i>
+        Key Features
+      </h3>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Feature 1 -->
+        <div class="glass-card rounded-xl p-6">
+          <div class="flex items-center mb-4">
+            <div class="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center mr-3">
+              <i class="fas fa-file-excel text-blue-400 text-xl"></i>
+            </div>
+            <h4 class="font-bold text-lg">Excel-Driven Calendar</h4>
+          </div>
+          <p class="text-sm text-gray-400">
+            Manage your entire content calendar from a single Excel file. No complex interfaces - 
+            just update your spreadsheet and the system syncs automatically.
+          </p>
         </div>
-        <div class="p-4 rounded-2xl bg-cyberDark/90 border border-white/5">
-          <span class="text-2xl sm:text-3xl font-black text-neonEmerald block">1,000+</span>
-          <span class="text-xs text-slate-400 uppercase tracking-wider block mt-1">Projects Delivered</span>
+
+        <!-- Feature 2 -->
+        <div class="glass-card rounded-xl p-6">
+          <div class="flex items-center mb-4">
+            <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center mr-3">
+              <i class="fas fa-paint-brush text-purple-400 text-xl"></i>
+            </div>
+            <h4 class="font-bold text-lg">AI Creative Engine</h4>
+          </div>
+          <p class="text-sm text-gray-400">
+            6 professional design layouts: Executive Quote, Bento Grid, Tech Blueprint, Editorial Bold, 
+            Stat Spotlight, and Minimal Luxury. Auto-generates high-quality 1080x1350 images.
+          </p>
         </div>
-        <div class="p-4 rounded-2xl bg-cyberDark/90 border border-white/5">
-          <span class="text-2xl sm:text-3xl font-black text-neonOrange block">98%</span>
-          <span class="text-xs text-slate-400 uppercase tracking-wider block mt-1">Client Satisfaction</span>
+
+        <!-- Feature 3 -->
+        <div class="glass-card rounded-xl p-6">
+          <div class="flex items-center mb-4">
+            <div class="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center mr-3">
+              <i class="fas fa-share-alt text-green-400 text-xl"></i>
+            </div>
+            <h4 class="font-bold text-lg">Multi-Platform Publishing</h4>
+          </div>
+          <p class="text-sm text-gray-400">
+            Publish to Instagram, Facebook Pages, LinkedIn, and X (Twitter) simultaneously. 
+            Platform-specific captions optimized for each audience.
+          </p>
         </div>
-        <div class="p-4 rounded-2xl bg-cyberDark/90 border border-white/5">
-          <span class="text-2xl sm:text-3xl font-black text-neonAmber block">70+</span>
-          <span class="text-xs text-slate-400 uppercase tracking-wider block mt-1">In-House Engineers</span>
+
+        <!-- Feature 4 -->
+        <div class="glass-card rounded-xl p-6">
+          <div class="flex items-center mb-4">
+            <div class="w-10 h-10 rounded-lg bg-yellow-500/20 flex items-center justify-center mr-3">
+              <i class="fas fa-robot text-yellow-400 text-xl"></i>
+            </div>
+            <h4 class="font-bold text-lg">AI-Powered Captions</h4>
+          </div>
+          <p class="text-sm text-gray-400">
+            Uses Gemini and GROQ AI models to generate engaging, platform-optimized captions. 
+            Maintains brand voice and includes relevant hashtags automatically.
+          </p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="glass-card rounded-xl p-6">
+          <div class="flex items-center mb-4">
+            <div class="w-10 h-10 rounded-lg bg-red-500/20 flex items-center justify-center mr-3">
+              <i class="fas fa-video text-red-400 text-xl"></i>
+            </div>
+            <h4 class="font-bold text-lg">Vertical Reels Generator</h4>
+          </div>
+          <p class="text-sm text-gray-400">
+            Creates animated vertical videos (1080x1920) with TTS voice-overs, motion graphics, 
+            and professional transitions for Instagram and Facebook Reels.
+          </p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="glass-card rounded-xl p-6">
+          <div class="flex items-center mb-4">
+            <div class="w-10 h-10 rounded-lg bg-cyan-500/20 flex items-center justify-center mr-3">
+              <i class="fas fa-chart-line text-cyan-400 text-xl"></i>
+            </div>
+            <h4 class="font-bold text-lg">Web Dashboard</h4>
+          </div>
+          <p class="text-sm text-gray-400">
+            Real-time web interface showing 30-day calendar, post previews, all captions, 
+            status tracking, and one-click actions for content management.
+          </p>
         </div>
       </div>
     </div>
 
-    <!-- LEADERSHIP & SPOKESPERSON SECTION -->
-    <div class="cyber-card rounded-3xl p-6 sm:p-10 relative overflow-hidden shadow-2xl">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        
-        <!-- Portrait Photo -->
-        <div class="lg:col-span-4 flex justify-center">
-          <div class="w-64 sm:w-72 aspect-[4/5] rounded-3xl overflow-hidden border-2 border-cyan-500/30 shadow-2xl relative bg-cyberDark">
-            <img src="assets/ashish_shah_portrait.png" alt="Ashish Shah, Managing Director" class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-            <div class="absolute bottom-4 left-4 right-4 text-left">
-              <span class="text-[10px] font-mono text-neonCyan uppercase tracking-widest block font-bold">MANAGING DIRECTOR</span>
-              <h3 class="text-lg font-bold text-white">Ashish Shah</h3>
-              <p class="text-[11px] text-slate-300 font-mono">NCode Technologies, Inc.</p>
+    <!-- How It Works -->
+    <div class="glass-card rounded-2xl p-8 mb-8">
+      <h3 class="text-2xl font-bold mb-6 flex items-center">
+        <i class="fas fa-cogs text-blue-400 mr-3"></i>
+        How It Works
+      </h3>
+
+      <div class="space-y-6">
+        <!-- Step 1 -->
+        <div class="flow-step">
+          <div class="flex items-start">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center font-bold text-xl flex-shrink-0">
+              1
+            </div>
+            <div class="ml-4">
+              <h4 class="font-bold text-lg mb-2">Content Planning (Excel)</h4>
+              <p class="text-gray-400 text-sm">
+                Update the master Excel calendar with dates, topics, hooks, and captions. 
+                Supports 18-column format with platform-specific content.
+              </p>
             </div>
           </div>
         </div>
 
-        <!-- Leadership Bio & Philosophy -->
-        <div class="lg:col-span-8 space-y-4">
-          <div class="flex items-center space-x-2">
-            <span class="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-neonOrange/15 text-neonOrange border border-neonOrange/30">EXECUTIVE LEADERSHIP</span>
-            <span class="text-xs font-mono text-slate-400">Founder & CEO Philosophy</span>
-          </div>
-
-          <h3 class="text-2xl sm:text-3xl font-extrabold text-white font-orbitron">
-            "Clarity beats volume. Value beats feature bloat."
-          </h3>
-
-          <p class="text-slate-300 text-sm leading-relaxed">
-            Under Ashish Shah's leadership, NCode Technologies has cultivated a culture of disciplined engineering, transparent delivery, and customer-first software craftsmanship. Rather than chasing fleeting tech trends, NCode focuses on building durable software architectures that solve real operational bottlenecks and compound enterprise valuation.
-          </p>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 font-mono text-xs">
-            <div class="p-3.5 rounded-xl bg-cyberDark border border-white/5 flex items-start space-x-2.5">
-              <i class="fa-solid fa-check text-neonEmerald mt-0.5"></i>
-              <div>
-                <strong class="text-white block font-sans text-sm">Discipline in Execution</strong>
-                <span class="text-slate-400 text-[11px]">Deploying small, testable increments with zero unmanaged technical debt.</span>
-              </div>
+        <!-- Step 2 -->
+        <div class="flow-step">
+          <div class="flex items-start">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center font-bold text-xl flex-shrink-0">
+              2
             </div>
-            <div class="p-3.5 rounded-xl bg-cyberDark border border-white/5 flex items-start space-x-2.5">
-              <i class="fa-solid fa-check text-neonEmerald mt-0.5"></i>
-              <div>
-                <strong class="text-white block font-sans text-sm">Proactive Trust</strong>
-                <span class="text-slate-400 text-[11px]">Honest communication and deterministic deadlines over buzzword promises.</span>
-              </div>
+            <div class="ml-4">
+              <h4 class="font-bold text-lg mb-2">AI Processing</h4>
+              <p class="text-gray-400 text-sm">
+                System reads Excel, analyzes content, generates AI-enhanced captions for each platform 
+                (Instagram, LinkedIn, Facebook, X). Uses Gemini 2.5 Flash and GROQ models.
+              </p>
             </div>
           </div>
         </div>
 
+        <!-- Step 3 -->
+        <div class="flow-step">
+          <div class="flex items-start">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center font-bold text-xl flex-shrink-0">
+              3
+            </div>
+            <div class="ml-4">
+              <h4 class="font-bold text-lg mb-2">Creative Generation</h4>
+              <p class="text-gray-400 text-sm">
+                Creative engine renders professional graphics (1080x1350) using Python PIL/Pillow. 
+                Applies design templates, typography, branding, and exports high-quality JPEGs.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="flow-step">
+          <div class="flex items-start">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center font-bold text-xl flex-shrink-0">
+              4
+            </div>
+            <div class="ml-4">
+              <h4 class="font-bold text-lg mb-2">Multi-Platform Publishing</h4>
+              <p class="text-gray-400 text-sm">
+                Posts are published to Instagram Graph API, Facebook Pages API, LinkedIn API, 
+                and X (Twitter) API simultaneously with platform-specific captions and hashtags.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="flow-step">
+          <div class="flex items-start">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center font-bold text-xl flex-shrink-0">
+              5
+            </div>
+            <div class="ml-4">
+              <h4 class="font-bold text-lg mb-2">Status Sync & Tracking</h4>
+              <p class="text-gray-400 text-sm">
+                Excel is automatically updated with post IDs, URLs, timestamps, and "✅ Posted" status. 
+                All data syncs to web dashboard for real-time monitoring.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- CORE ENGINEERING SERVICES -->
-    <div class="space-y-4">
-      <div class="flex items-center space-x-2">
-        <span class="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-neonCyan/15 text-neonCyan border border-neonCyan/30">CAPABILITIES</span>
-        <h3 class="text-lg sm:text-xl font-bold font-orbitron text-white">Full-Stack Digital Engineering Solutions</h3>
-      </div>
+    <!-- Tech Stack -->
+    <div class="glass-card rounded-2xl p-8 mb-8">
+      <h3 class="text-2xl font-bold mb-6 flex items-center">
+        <i class="fas fa-code text-purple-400 mr-3"></i>
+        Technology Stack
+      </h3>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        
-        <!-- Service 1 -->
-        <div class="cyber-card rounded-2xl p-5 space-y-2.5">
-          <div class="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center text-neonCyan border border-cyan-500/20 text-lg">
-            <i class="fa-solid fa-laptop-code"></i>
-          </div>
-          <h4 class="font-bold text-white text-base">Custom Web Applications</h4>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            Scalable SaaS architectures, internal ERP/CRM portals, and high-performance workflow engines built with React, Node.js, Python, and modern cloud stacks.
-          </p>
+      <div class="tech-grid">
+        <div class="glass-card rounded-lg p-4 text-center">
+          <i class="fab fa-python text-4xl text-blue-400 mb-2"></i>
+          <p class="font-semibold">Python 3.12</p>
+          <p class="text-xs text-gray-400">Core Backend</p>
         </div>
 
-        <!-- Service 2 -->
-        <div class="cyber-card rounded-2xl p-5 space-y-2.5">
-          <div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-neonEmerald border border-emerald-500/20 text-lg">
-            <i class="fa-solid fa-mobile-screen"></i>
-          </div>
-          <h4 class="font-bold text-white text-base">Mobile App Development</h4>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            Native iOS & Android and cross-platform Flutter/React Native applications engineered for sub-second onboarding, offline caching, and high retention.
-          </p>
+        <div class="glass-card rounded-lg p-4 text-center">
+          <i class="fas fa-file-excel text-4xl text-green-400 mb-2"></i>
+          <p class="font-semibold">Excel / openpyxl</p>
+          <p class="text-xs text-gray-400">Data Source</p>
         </div>
 
-        <!-- Service 3 -->
-        <div class="cyber-card rounded-2xl p-5 space-y-2.5">
-          <div class="w-10 h-10 rounded-xl bg-orange-500/10 flex items-center justify-center text-neonOrange border border-orange-500/20 text-lg">
-            <i class="fa-solid fa-brain"></i>
-          </div>
-          <h4 class="font-bold text-white text-base">AI & Intelligent Automation</h4>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            Custom LLM integrations, retrieval-augmented generation (RAG), automated support triage pipelines, and AI agent workflows with enterprise governance.
-          </p>
+        <div class="glass-card rounded-lg p-4 text-center">
+          <i class="fas fa-brain text-4xl text-purple-400 mb-2"></i>
+          <p class="font-semibold">Gemini 2.5 Flash</p>
+          <p class="text-xs text-gray-400">AI Captions</p>
         </div>
 
-        <!-- Service 4 -->
-        <div class="cyber-card rounded-2xl p-5 space-y-2.5">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-neonAmber border border-amber-500/20 text-lg">
-            <i class="fa-solid fa-cart-shopping"></i>
-          </div>
-          <h4 class="font-bold text-white text-base">Enterprise eCommerce</h4>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            High-converting digital storefronts, Shopify Plus, Magento, and custom headless commerce systems built for lightning-fast mobile checkouts.
-          </p>
+        <div class="glass-card rounded-lg p-4 text-center">
+          <i class="fas fa-paint-brush text-4xl text-pink-400 mb-2"></i>
+          <p class="font-semibold">PIL / Pillow</p>
+          <p class="text-xs text-gray-400">Image Generation</p>
         </div>
 
-        <!-- Service 5 -->
-        <div class="cyber-card rounded-2xl p-5 space-y-2.5">
-          <div class="w-10 h-10 rounded-xl bg-violet-500/10 flex items-center justify-center text-neonViolet border border-violet-500/20 text-lg">
-            <i class="fa-solid fa-cloud"></i>
-          </div>
-          <h4 class="font-bold text-white text-base">Cloud & DevOps Infrastructure</h4>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            Multi-cloud architecture on AWS and Azure, CI/CD automated deployment pipelines, Docker containerization, and 99.99% high-availability clusters.
-          </p>
+        <div class="glass-card rounded-lg p-4 text-center">
+          <i class="fab fa-instagram text-4xl text-pink-500 mb-2"></i>
+          <p class="font-semibold">Meta Graph API</p>
+          <p class="text-xs text-gray-400">IG & FB Publishing</p>
         </div>
 
-        <!-- Service 6 -->
-        <div class="cyber-card rounded-2xl p-5 space-y-2.5">
-          <div class="w-10 h-10 rounded-xl bg-pink-500/10 flex items-center justify-center text-pink-400 border border-pink-500/20 text-lg">
-            <i class="fa-solid fa-users-gear"></i>
-          </div>
-          <h4 class="font-bold text-white text-base">Dedicated Engineering Teams</h4>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            Pre-vetted senior software engineers, architects, and QA specialists who integrate seamlessly into your internal sprint cycles as your long-term offshore arm.
-          </p>
+        <div class="glass-card rounded-lg p-4 text-center">
+          <i class="fab fa-linkedin text-4xl text-blue-500 mb-2"></i>
+          <p class="font-semibold">LinkedIn API</p>
+          <p class="text-xs text-gray-400">Professional Network</p>
         </div>
 
+        <div class="glass-card rounded-lg p-4 text-center">
+          <i class="fab fa-x-twitter text-4xl text-gray-400 mb-2"></i>
+          <p class="font-semibold">X (Twitter) API</p>
+          <p class="text-xs text-gray-400">Tweet Publishing</p>
+        </div>
+
+        <div class="glass-card rounded-lg p-4 text-center">
+          <i class="fas fa-database text-4xl text-green-400 mb-2"></i>
+          <p class="font-semibold">Supabase</p>
+          <p class="text-xs text-gray-400">Cloud Database</p>
+        </div>
+
+        <div class="glass-card rounded-lg p-4 text-center">
+          <i class="fab fa-html5 text-4xl text-orange-400 mb-2"></i>
+          <p class="font-semibold">HTML/CSS/JS</p>
+          <p class="text-xs text-gray-400">Web Dashboard</p>
+        </div>
+
+        <div class="glass-card rounded-lg p-4 text-center">
+          <i class="fas fa-wind text-4xl text-cyan-400 mb-2"></i>
+          <p class="font-semibold">Tailwind CSS</p>
+          <p class="text-xs text-gray-400">UI Framework</p>
+        </div>
+
+        <div class="glass-card rounded-lg p-4 text-center">
+          <i class="fab fa-github text-4xl text-gray-300 mb-2"></i>
+          <p class="font-semibold">GitHub Pages</p>
+          <p class="text-xs text-gray-400">Static Hosting</p>
+        </div>
+
+        <div class="glass-card rounded-lg p-4 text-center">
+          <i class="fas fa-robot text-4xl text-yellow-400 mb-2"></i>
+          <p class="font-semibold">GROQ</p>
+          <p class="text-xs text-gray-400">AI Processing</p>
+        </div>
       </div>
     </div>
 
-    <!-- ================================================================= -->
-    <!-- COMPREHENSIVE SYSTEM ARCHITECTURE & INTEGRATION BLUEPRINT -->
-    <!-- ================================================================= -->
-    <div id="architecture" class="space-y-8 pt-4">
+    <!-- Architecture -->
+    <div class="glass-card rounded-2xl p-8 mb-8">
+      <h3 class="text-2xl font-bold mb-6 flex items-center">
+        <i class="fas fa-sitemap text-cyan-400 mr-3"></i>
+        System Architecture
+      </h3>
 
-      <!-- SECTION TITLE -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-white/10">
+      <div class="bg-black/30 rounded-xl p-6 font-mono text-sm overflow-x-auto">
+        <pre class="text-gray-300">
+┌─────────────────────────────────────────────────────────────┐
+│                     EXCEL MASTER CALENDAR                   │
+│              (data/content_calendar.xlsx)                   │
+└──────────────────────┬──────────────────────────────────────┘
+                       │
+                       ▼
+        ┌──────────────────────────────┐
+        │   Calendar Manager (Python)   │
+        │   - openpyxl Excel Reader     │
+        │   - Date Parser               │
+        │   - Status Updater            │
+        └──────────┬───────────────────┘
+                   │
+                   ▼
+        ┌──────────────────────────────┐
+        │    Content Planner            │
+        │   - Topic Selection           │
+        │   - Platform Routing          │
+        │   - Schedule Management       │
+        └──────────┬───────────────────┘
+                   │
+         ┌─────────┴─────────┐
+         │                   │
+         ▼                   ▼
+┌────────────────┐   ┌────────────────┐
+│  AI Caption    │   │  Creative      │
+│  Generator     │   │  Engine        │
+│  - Gemini API  │   │  - PIL/Pillow  │
+│  - GROQ API    │   │  - 6 Layouts   │
+│  - 4 Platforms │   │  - 1080x1350   │
+└────────┬───────┘   └────────┬───────┘
+         │                     │
+         └──────────┬──────────┘
+                    │
+                    ▼
+        ┌──────────────────────────────┐
+        │   Multi-Platform Publisher    │
+        │   - Instagram Graph API       │
+        │   - Facebook Pages API        │
+        │   - LinkedIn API              │
+        │   - X (Twitter) API           │
+        └──────────┬───────────────────┘
+                   │
+         ┌─────────┴─────────┐
+         │                   │
+         ▼                   ▼
+┌────────────────┐   ┌────────────────┐
+│  Excel Update  │   │  Web Dashboard │
+│  - Post IDs    │   │  - GitHub Pages│
+│  - URLs        │   │  - Live Preview│
+│  - Status ✅   │   │  - Real-time   │
+└────────────────┘   └────────────────┘
+        </pre>
+      </div>
+    </div>
+
+    <!-- Data Flow -->
+    <div class="glass-card rounded-2xl p-8 mb-8">
+      <h3 class="text-2xl font-bold mb-6 flex items-center">
+        <i class="fas fa-project-diagram text-green-400 mr-3"></i>
+        Data Flow Diagram
+      </h3>
+
+      <div class="space-y-4">
+        <div class="glass-card rounded-lg p-4">
+          <div class="flex items-center mb-2">
+            <span class="font-mono text-sm text-gray-400 mr-3">INPUT:</span>
+            <span class="font-semibold">Excel Calendar (18 columns)</span>
+          </div>
+          <p class="text-xs text-gray-400 ml-20">
+            Date, Topic, Hook, Caption, Platforms, Status, Time, etc.
+          </p>
+        </div>
+
+        <div class="text-center text-blue-400">
+          <i class="fas fa-arrow-down text-2xl"></i>
+        </div>
+
+        <div class="glass-card rounded-lg p-4">
+          <div class="flex items-center mb-2">
+            <span class="font-mono text-sm text-gray-400 mr-3">PROCESS:</span>
+            <span class="font-semibold">AI Enhancement & Creative Generation</span>
+          </div>
+          <p class="text-xs text-gray-400 ml-20">
+            Gemini analyzes → GROQ optimizes → PIL renders → Saves outputs/
+          </p>
+        </div>
+
+        <div class="text-center text-purple-400">
+          <i class="fas fa-arrow-down text-2xl"></i>
+        </div>
+
+        <div class="glass-card rounded-lg p-4">
+          <div class="flex items-center mb-2">
+            <span class="font-mono text-sm text-gray-400 mr-3">PUBLISH:</span>
+            <span class="font-semibold">Multi-Platform Dispatch</span>
+          </div>
+          <p class="text-xs text-gray-400 ml-20">
+            POST → IG + FB + LI + X → Receive IDs/URLs
+          </p>
+        </div>
+
+        <div class="text-center text-green-400">
+          <i class="fas fa-arrow-down text-2xl"></i>
+        </div>
+
+        <div class="glass-card rounded-lg p-4">
+          <div class="flex items-center mb-2">
+            <span class="font-mono text-sm text-gray-400 mr-3">OUTPUT:</span>
+            <span class="font-semibold">Excel Updated + Dashboard Synced</span>
+          </div>
+          <p class="text-xs text-gray-400 ml-20">
+            Status: "✅ Posted" | IDs: saved | Dashboard: JSON updated
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Files & Structure -->
+    <div class="glass-card rounded-2xl p-8 mb-8">
+      <h3 class="text-2xl font-bold mb-6 flex items-center">
+        <i class="fas fa-folder-open text-yellow-400 mr-3"></i>
+        Project Structure
+      </h3>
+
+      <div class="bg-black/30 rounded-xl p-6 font-mono text-xs overflow-x-auto">
+        <pre class="text-gray-300">
+zentora/
+├── <span class="text-blue-400">src/</span>                      # Core Python Application
+│   ├── calendar_manager.py    # Excel reader & updater
+│   ├── content_planner.py     # Scheduling logic
+│   ├── image_gen.py           # Image orchestrator
+│   ├── multi_publisher.py     # API integrations
+│   ├── reels/                 # Video generation
+│   └── templates/
+│       └── creative_engine.py # 6 design layouts
+│
+├── <span class="text-green-400">data/</span>                     # Data Storage
+│   ├── content_calendar.xlsx  # 📊 Master calendar
+│   ├── festivals.json         # Holiday calendar
+│   ├── posted_log.json        # Publishing history
+│   └── zentora.db             # Supabase local
+│
+├── <span class="text-purple-400">outputs/</span>                  # Generated Content
+│   └── YYYY-MM-DD/
+│       ├── instagram/         # IG portrait + story
+│       ├── facebook/          # FB post
+│       ├── linkedin/          # LI post
+│       └── x/                 # Twitter banner
+│
+├── <span class="text-cyan-400">docs/</span>                     # 🌐 GitHub Pages Site
+│   ├── index.html             # Main dashboard
+│   ├── about.html             # This page
+│   ├── calendar_data.json     # Live data feed
+│   └── assets/
+│       └── outputs/           # Published images
+│
+├── <span class="text-yellow-400">config/</span>                   # Configuration
+│   ├── brand.yaml             # NCode branding
+│   ├── content_plan.yaml      # Weekly themes
+│   └── schedule.yaml          # Posting times
+│
+├── <span class="text-orange-400">assets/</span>                   # Design Assets
+│   ├── fonts/                 # DM Serif, Inter
+│   ├── logo.png               # NCode logo
+│   └── team/                  # Team photos
+│
+├── .env                       # 🔐 API Keys (local only)
+├── requirements.txt           # Python dependencies
+├── dashboard_server.py        # Local dashboard server
+└── rebuild_dashboard.py       # Data sync script
+        </pre>
+      </div>
+    </div>
+
+    <!-- Features in Detail -->
+    <div class="glass-card rounded-2xl p-8 mb-8">
+      <h3 class="text-2xl font-bold mb-6 flex items-center">
+        <i class="fas fa-list-check text-blue-400 mr-3"></i>
+        Features in Detail
+      </h3>
+
+      <div class="space-y-6">
+        <!-- Creative Layouts -->
         <div>
-          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-neonCyan text-xs font-mono mb-2">
-            <i class="fa-solid fa-microchip animate-pulse"></i>
-            <span>SYSTEM BLUEPRINT & ARCHITECTURAL SCHEMATIC</span>
-          </div>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-white font-orbitron tracking-tight">
-            How NCode Quantum OS Is Built
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-400 font-mono mt-1">
-            Autonomous multi-platform social media orchestration, 2x supersampled graphic rendering, and cloud CI/CD architecture.
-          </p>
+          <h4 class="font-bold text-lg mb-3 text-blue-400">🎨 6 Creative Layouts</h4>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li class="flex items-start">
+              <i class="fas fa-quote-right text-purple-400 mr-2 mt-1"></i>
+              <div>
+                <strong class="text-white">Executive Quote:</strong> Editorial typography, founder photo integration, 
+                highlighted italic coral accents
+              </div>
+            </li>
+            <li class="flex items-start">
+              <i class="fas fa-th text-cyan-400 mr-2 mt-1"></i>
+              <div>
+                <strong class="text-white">Bento Grid:</strong> Ultra-modern glassmorphism cards, 
+                neon cyan/amber accents, micro-metric badges
+              </div>
+            </li>
+            <li class="flex items-start">
+              <i class="fas fa-drafting-compass text-blue-400 mr-2 mt-1"></i>
+              <div>
+                <strong class="text-white">Tech Blueprint:</strong> Engineering grid, HUD telemetry crosshairs, 
+                monospaced technical indicators
+              </div>
+            </li>
+            <li class="flex items-start">
+              <i class="fas fa-newspaper text-yellow-400 mr-2 mt-1"></i>
+              <div>
+                <strong class="text-white">Editorial Bold:</strong> High-impact modern editorial layout, 
+                index numbering, high-contrast typography
+              </div>
+            </li>
+            <li class="flex items-start">
+              <i class="fas fa-chart-bar text-green-400 mr-2 mt-1"></i>
+              <div>
+                <strong class="text-white">Stat Spotlight:</strong> Giant glowing metrics, 
+                verified callouts, breakdown pill cards
+              </div>
+            </li>
+            <li class="flex items-start">
+              <i class="fas fa-gem text-purple-400 mr-2 mt-1"></i>
+              <div>
+                <strong class="text-white">Minimal Luxury:</strong> Midnight dark elegance, 
+                gold/amber borders, spacious typography
+              </div>
+            </li>
+          </ul>
         </div>
-        
-        <div class="flex items-center space-x-3">
-          <span class="px-3 py-1.5 rounded-xl bg-cyberPanel border border-cyberBorder text-xs font-mono text-neonEmerald flex items-center space-x-2">
-            <span class="w-2 h-2 rounded-full bg-neonEmerald animate-ping"></span>
-            <span>112 UNIT TESTS PASSING</span>
-          </span>
-          <a href="index.html" class="px-4 py-2 rounded-xl bg-neonCyan/15 hover:bg-neonCyan/25 text-neonCyan border border-cyan-500/40 text-xs font-mono transition flex items-center space-x-1.5 active:scale-95">
-            <i class="fa-solid fa-terminal text-[11px]"></i>
-            <span>Inspect Live State</span>
-          </a>
+
+        <!-- Platform Support -->
+        <div>
+          <h4 class="font-bold text-lg mb-3 text-green-400">📱 Multi-Platform Support</h4>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="glass-card rounded-lg p-3">
+              <div class="flex items-center mb-2">
+                <i class="fab fa-instagram text-pink-500 text-xl mr-2"></i>
+                <span class="font-semibold">Instagram</span>
+              </div>
+              <p class="text-xs text-gray-400">Feed posts, Stories (9:16), Reels, Carousels</p>
+            </div>
+            <div class="glass-card rounded-lg p-3">
+              <div class="flex items-center mb-2">
+                <i class="fab fa-facebook text-blue-500 text-xl mr-2"></i>
+                <span class="font-semibold">Facebook</span>
+              </div>
+              <p class="text-xs text-gray-400">Page posts, Facebook Reels, photo albums</p>
+            </div>
+            <div class="glass-card rounded-lg p-3">
+              <div class="flex items-center mb-2">
+                <i class="fab fa-linkedin text-blue-600 text-xl mr-2"></i>
+                <span class="font-semibold">LinkedIn</span>
+              </div>
+              <p class="text-xs text-gray-400">Company posts, professional captions</p>
+            </div>
+            <div class="glass-card rounded-lg p-3">
+              <div class="flex items-center mb-2">
+                <i class="fab fa-x-twitter text-gray-400 text-xl mr-2"></i>
+                <span class="font-semibold">X (Twitter)</span>
+              </div>
+              <p class="text-xs text-gray-400">Tweets, threads, 280-character optimization</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Automation -->
+        <div>
+          <h4 class="font-bold text-lg mb-3 text-yellow-400">🤖 Automation Features</h4>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li><i class="fas fa-check text-green-400 mr-2"></i>Scheduled posting with cron jobs</li>
+            <li><i class="fas fa-check text-green-400 mr-2"></i>Automatic caption generation (AI-powered)</li>
+            <li><i class="fas fa-check text-green-400 mr-2"></i>Image rendering pipeline</li>
+            <li><i class="fas fa-check text-green-400 mr-2"></i>Hashtag optimization per platform</li>
+            <li><i class="fas fa-check text-green-400 mr-2"></i>Status syncing back to Excel</li>
+            <li><i class="fas fa-check text-green-400 mr-2"></i>Post ID and URL logging</li>
+            <li><i class="fas fa-check text-green-400 mr-2"></i>Dashboard JSON auto-generation</li>
+          </ul>
         </div>
       </div>
-
-      <!-- ARCHITECTURAL PIPELINE OVERVIEW (6 STAGES) -->
-      <div class="cyber-card rounded-3xl p-6 sm:p-8 relative overflow-hidden shadow-2xl space-y-6">
-        <div class="flex items-center justify-between pb-3 border-b border-white/10">
-          <div class="flex items-center space-x-2">
-            <span class="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-cyan-500/15 text-neonCyan border border-cyan-500/30">END-TO-END PIPELINE</span>
-            <h3 class="text-base sm:text-lg font-bold font-orbitron text-white">Execution Lifecycle Flow</h3>
-          </div>
-          <span class="text-xs font-mono text-slate-400 hidden sm:inline">Execution Time: &lt; 4.2s per card</span>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3 pt-2">
-          
-          <!-- Stage 1 -->
-          <div class="pipeline-step p-4 rounded-2xl bg-cyberDark/90 border border-white/5 space-y-2 hover:border-cyan-500/40 transition">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-mono font-bold text-neonCyan">STAGE 01</span>
-              <i class="fa-solid fa-file-excel text-neonEmerald text-xs"></i>
-            </div>
-            <h4 class="font-bold text-white text-sm">Master Multi-Sheet Ingest</h4>
-            <p class="text-[11px] text-slate-400 font-mono leading-relaxed">
-              Multi-sheet Excel workbook (`Master Calendar`, `LinkedIn`, `Instagram`, `Facebook`, `X — Daily Tweets`) ingested. Resolves hooks, graphic ideas, and platform captions.
-            </p>
-          </div>
-
-          <!-- Stage 2 -->
-          <div class="pipeline-step p-4 rounded-2xl bg-cyberDark/90 border border-white/5 space-y-2 hover:border-orange-500/40 transition">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-mono font-bold text-neonOrange">STAGE 02</span>
-              <i class="fa-solid fa-shield-halved text-neonOrange text-xs"></i>
-            </div>
-            <h4 class="font-bold text-white text-sm">Fact-Guard Audit</h4>
-            <p class="text-[11px] text-slate-400 font-mono leading-relaxed">
-              Brand safety rules audit claims: checks ISO 9001:2015 certs, 20+ yrs stats, verbatim caption integrity, and bans buzzwords.
-            </p>
-          </div>
-
-          <!-- Stage 3 -->
-          <div class="pipeline-step p-4 rounded-2xl bg-cyberDark/90 border border-white/5 space-y-2 hover:border-cyan-500/40 transition">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-mono font-bold text-neonCyan">STAGE 03</span>
-              <i class="fa-solid fa-wand-magic-sparkles text-neonCyan text-xs"></i>
-            </div>
-            <h4 class="font-bold text-white text-sm">2x Vector Render</h4>
-            <p class="text-[11px] text-slate-400 font-mono leading-relaxed">
-              Pillow renders 2160x2700 ultra-canvas with FreeType fonts, two-tone typography, then Lanczos downsamples to 1080x1350.
-            </p>
-          </div>
-
-          <!-- Stage 4 -->
-          <div class="pipeline-step p-4 rounded-2xl bg-cyberDark/90 border border-white/5 space-y-2 hover:border-violet-500/40 transition">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-mono font-bold text-neonViolet">STAGE 04</span>
-              <i class="fa-solid fa-video text-neonViolet text-xs"></i>
-            </div>
-            <h4 class="font-bold text-white text-sm">Reels Synthesizer</h4>
-            <p class="text-[11px] text-slate-400 font-mono leading-relaxed">
-              Edge-TTS neural voices (Madhur/Christopher) generate audio; NumPy frame buffers stream into FFmpeg 1080x1920 30fps.
-            </p>
-          </div>
-
-          <!-- Stage 5 -->
-          <div class="pipeline-step p-4 rounded-2xl bg-cyberDark/90 border border-white/5 space-y-2 hover:border-amber-500/40 transition">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-mono font-bold text-neonAmber">STAGE 05</span>
-              <i class="fa-solid fa-cloud-arrow-up text-neonAmber text-xs"></i>
-            </div>
-            <h4 class="font-bold text-white text-sm">Multi-Cloud API</h4>
-            <p class="text-[11px] text-slate-400 font-mono leading-relaxed">
-              Meta Graph API creates containers, polls status to FINISHED, publishes media, and posts 1st-comment SEO tags.
-            </p>
-          </div>
-
-          <!-- Stage 6 -->
-          <div class="pipeline-step p-4 rounded-2xl bg-cyberDark/90 border border-white/5 space-y-2 hover:border-emerald-500/40 transition">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-mono font-bold text-neonEmerald">STAGE 06</span>
-              <i class="fa-solid fa-database text-neonEmerald text-xs"></i>
-            </div>
-            <h4 class="font-bold text-white text-sm">In-Place Archival</h4>
-            <p class="text-[11px] text-slate-400 font-mono leading-relaxed">
-              Calendar updated with POSTED state, post IDs, and timestamps. Telegram bot sends delivery receipt to channel.
-            </p>
-          </div>
-
-        </div>
-
-        <!-- ASCII ARCHITECTURAL DATA FLOW -->
-        <div class="p-4 rounded-2xl bg-black/60 border border-white/10 font-mono text-[11px] text-slate-300 overflow-x-auto">
-          <div class="text-neonCyan font-bold pb-2 flex items-center space-x-2">
-            <i class="fa-solid fa-network-wired"></i>
-            <span>DATA FLOW & COMPONENT BUS INTERCONNECT</span>
-          </div>
-          <pre class="leading-relaxed text-slate-300">
-┌────────────────────────────┐      ┌─────────────────────────┐      ┌─────────────────────────┐
-│ Master Multi-Sheet Excel   │ ───► │ Calendar Manager        │ ───► │ Brand Safety Guard      │
-│ (Master + LI + IG + FB + X)│      │ (openpyxl / pandas / TZ)│      │ (ISO 9001 Fact Checker) │
-└────────────────────────────┘      └─────────────────────────┘      └────────────┬────────────┘
-                                                                                  │ Validated Entry
-                                                                                  ▼
-┌────────────────────────────┐      ┌─────────────────────────┐      ┌─────────────────────────┐
-│ Cloud Multi-Publisher      │ ◄─── │ High-DPI Vector Studio  │ ◄─── │ Creative Layout Engine  │
-│ (Meta, LinkedIn, X, Tel.)  │      │ (Pillow 2x Lanczos PIL) │      │ (Render Graphic Idea)   │
-└─────────────┬──────────────┘      └─────────────────────────┘      └─────────────────────────┘
-              │
-              ├──────────────────────────┬─────────────────────────┬─────────────────────────┐
-              ▼                          ▼                         ▼                         ▼
-     ┌─────────────────┐        ┌─────────────────┐       ┌─────────────────┐       ┌─────────────────┐
-     │ Instagram API   │        │ LinkedIn API v2 │       │ X / Twitter v2  │       │ Facebook Page   │
-     │ (1st-Comment SEO│        │ (UGC + Comment) │       │ (Media Upload)  │       │ (High-Res Feed) │
-     └─────────────────┘        └─────────────────┘       └─────────────────┘       └─────────────────┘</pre>
-        </div>
-      </div>
-
-      <!-- ============================================================= -->
-      <!-- INTEGRATED SYSTEMS & APIS BREAKDOWN (ALL INTEGRATIONS) -->
-      <!-- ============================================================= -->
-      <div id="integrations" class="space-y-6 pt-4">
-        
-        <div class="flex items-center space-x-2">
-          <span class="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-neonOrange/15 text-neonOrange border border-neonOrange/30">INTEGRATION MATRIX</span>
-          <h3 class="text-lg sm:text-xl font-bold font-orbitron text-white">Integrated Services, APIs & Protocols</h3>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 font-sans">
-
-          <!-- Integration 1: Meta Graph API (Instagram) -->
-          <div class="cyber-card rounded-2xl p-5 space-y-3 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between">
-                <div class="w-10 h-10 rounded-xl bg-pink-500/10 flex items-center justify-center text-pink-400 border border-pink-500/20 text-lg">
-                  <i class="fa-brands fa-instagram"></i>
-                </div>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300">Meta Graph v21.0</span>
-              </div>
-              <h4 class="font-bold text-white text-base mt-3">Instagram Professional API</h4>
-              <p class="text-xs text-slate-400 leading-relaxed mt-1">
-                Full-lifecycle container publisher. Creates media containers for 1080x1350 single feed images, 10-slide carousels, and 9:16 vertical reels. Polls container status (<code class="text-neonCyan">IN_PROGRESS</code> → <code class="text-neonEmerald">FINISHED</code>) before triggering publish. Automatically injects 15-20 targeted SEO hashtags into the first comment within 800ms of posting to maintain clean captions.
-              </p>
-            </div>
-            <div class="pt-3 border-t border-white/10 font-mono text-[11px] text-slate-300 space-y-1">
-              <div class="flex justify-between"><span>Container Polling:</span> <span class="text-neonCyan">3s backoff interval</span></div>
-              <div class="flex justify-between"><span>First-Comment API:</span> <span class="text-neonEmerald">Auto-injected</span></div>
-              <div class="flex justify-between"><span>Token Health Guard:</span> <span class="text-neonAmber">Pre-flight check</span></div>
-            </div>
-          </div>
-
-          <!-- Integration 2: Facebook Page Graph API -->
-          <div class="cyber-card rounded-2xl p-5 space-y-3 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between">
-                <div class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 border border-blue-500/20 text-lg">
-                  <i class="fa-brands fa-facebook"></i>
-                </div>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300">Graph API v21.0</span>
-              </div>
-              <h4 class="font-bold text-white text-base mt-3">Facebook Business Pages</h4>
-              <p class="text-xs text-slate-400 leading-relaxed mt-1">
-                Cross-publishes feed cards and high-resolution marketing artwork to the official NCode Facebook page. Automatically resolves Page Access Tokens from user credentials, formats multi-paragraph status updates with verified corporate links, and monitors post feedback edges.
-              </p>
-            </div>
-            <div class="pt-3 border-t border-white/10 font-mono text-[11px] text-slate-300 space-y-1">
-              <div class="flex justify-between"><span>Endpoint:</span> <span class="text-neonCyan">/{page_id}/photos</span></div>
-              <div class="flex justify-between"><span>Auth Flow:</span> <span class="text-neonEmerald">Page Access Token</span></div>
-              <div class="flex justify-between"><span>Media Type:</span> <span class="text-slate-300">High-Res JPEG / Album</span></div>
-            </div>
-          </div>
-
-          <!-- Integration 3: YouTube Data API v3 -->
-          <div class="cyber-card rounded-2xl p-5 space-y-3 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between">
-                <div class="w-10 h-10 rounded-xl bg-red-500/10 flex items-center justify-center text-red-400 border border-red-500/20 text-lg">
-                  <i class="fa-brands fa-youtube"></i>
-                </div>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300">Google Cloud v3</span>
-              </div>
-              <h4 class="font-bold text-white text-base mt-3">YouTube Shorts Uploader</h4>
-              <p class="text-xs text-slate-400 leading-relaxed mt-1">
-                Automated vertical 9:16 Shorts syndication using the Google YouTube Data API v3. Handles automatic OAuth2 refresh token renewals, sets category 28 (Science & Technology), formats title and tags with <code class="text-red-400">#Shorts</code>, and uploads via resumable chunked streaming.
-              </p>
-            </div>
-            <div class="pt-3 border-t border-white/10 font-mono text-[11px] text-slate-300 space-y-1">
-              <div class="flex justify-between"><span>Protocol:</span> <span class="text-neonCyan">Resumable Chunked</span></div>
-              <div class="flex justify-between"><span>Aspect Ratio:</span> <span class="text-neonEmerald">9:16 (1080x1920)</span></div>
-              <div class="flex justify-between"><span>Category ID:</span> <span class="text-neonAmber">28 (Technology)</span></div>
-            </div>
-          </div>
-
-          <!-- Integration 4: Telegram Bot Remote Control -->
-          <div class="cyber-card rounded-2xl p-5 space-y-3 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between">
-                <div class="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center text-neonCyan border border-cyan-500/20 text-lg">
-                  <i class="fa-brands fa-telegram"></i>
-                </div>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300">Telegram Bot API</span>
-              </div>
-              <h4 class="font-bold text-white text-base mt-3">Telegram Mobile Command</h4>
-              <p class="text-xs text-slate-400 leading-relaxed mt-1">
-                Interactive two-way administrative bridge. Delivers real-time image/video previews directly to executive Telegram chats with one-tap approval. Listens for remote commands: <code class="text-neonCyan">/postnow</code> (immediate trigger), <code class="text-neonCyan">/schedule</code> (list calendar), <code class="text-neonCyan">/status</code> (token diagnostics), and <code class="text-neonCyan">/skip</code>.
-              </p>
-            </div>
-            <div class="pt-3 border-t border-white/10 font-mono text-[11px] text-slate-300 space-y-1">
-              <div class="flex justify-between"><span>Delivery:</span> <span class="text-neonCyan">Push Preview + Approval</span></div>
-              <div class="flex justify-between"><span>Command Listener:</span> <span class="text-neonEmerald">Long-poll / Dispatch</span></div>
-              <div class="flex justify-between"><span>Notification Mode:</span> <span class="text-slate-300">HTML Rich Text</span></div>
-            </div>
-          </div>
-
-          <!-- Integration 5: Excel & CSV Two-Way Sync -->
-          <div class="cyber-card rounded-2xl p-5 space-y-3 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between">
-                <div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-neonEmerald border border-emerald-500/20 text-lg">
-                  <i class="fa-solid fa-table-cells"></i>
-                </div>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300">openpyxl & CSV</span>
-              </div>
-              <h4 class="font-bold text-white text-base mt-3">Excel/CSV 18-Column Engine</h4>
-              <p class="text-xs text-slate-400 leading-relaxed mt-1">
-                Bidirectional synchronization with spreadsheets. Preserves exact author captions without generative corruption, parses kickers, highlights, and 3-step points, and performs in-place row rewriting to mark status as <code class="text-neonEmerald">POSTED</code> with post IDs and timestamps upon publish.
-              </p>
-            </div>
-            <div class="pt-3 border-t border-white/10 font-mono text-[11px] text-slate-300 space-y-1">
-              <div class="flex justify-between"><span>Schema:</span> <span class="text-neonCyan">18 Strict Columns</span></div>
-              <div class="flex justify-between"><span>Caption Integrity:</span> <span class="text-neonEmerald">100% Verbatim</span></div>
-              <div class="flex justify-between"><span>In-Place Mutator:</span> <span class="text-neonAmber">Atomic XML Write</span></div>
-            </div>
-          </div>
-
-          <!-- Integration 6: Vector Creative 2x Supersampling -->
-          <div class="cyber-card rounded-2xl p-5 space-y-3 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between">
-                <div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-neonAmber border border-amber-500/20 text-lg">
-                  <i class="fa-solid fa-palette"></i>
-                </div>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300">Pillow & FreeType</span>
-              </div>
-              <h4 class="font-bold text-white text-base mt-3">2x Supersampled Creative Studio</h4>
-              <p class="text-xs text-slate-400 leading-relaxed mt-1">
-                High-DPI algorithmic graphics engine. Renders on an oversized canvas at 2160x2700 (2x density) with sub-pixel text rasterization, dynamic quote boxes, 01/02/03 step cards, and dual-tone headlines, then downsamples with Lanczos interpolation into 1080x1350 for crystal-sharp mobile displays.
-              </p>
-            </div>
-            <div class="pt-3 border-t border-white/10 font-mono text-[11px] text-slate-300 space-y-1">
-              <div class="flex justify-between"><span>Render Canvas:</span> <span class="text-neonCyan">2160 x 2700 px (2x)</span></div>
-              <div class="flex justify-between"><span>Output Resolution:</span> <span class="text-neonEmerald">1080 x 1350 px (4:5)</span></div>
-              <div class="flex justify-between"><span>Filtering:</span> <span class="text-neonOrange">Lanczos Anti-Aliasing</span></div>
-            </div>
-          </div>
-
-          <!-- Integration 7: AI Motion Reels & Neural TTS -->
-          <div class="cyber-card rounded-2xl p-5 space-y-3 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between">
-                <div class="w-10 h-10 rounded-xl bg-violet-500/10 flex items-center justify-center text-neonViolet border border-violet-500/20 text-lg">
-                  <i class="fa-solid fa-microphone-lines"></i>
-                </div>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300">edge-tts & FFmpeg</span>
-              </div>
-              <h4 class="font-bold text-white text-base mt-3">Motion Reels & Voice Synthesizer</h4>
-              <p class="text-xs text-slate-400 leading-relaxed mt-1">
-                Generates 1080x1920 30fps vertical video from scratch. Integrates Microsoft Edge neural text-to-speech for lifelike narration in Hinglish, English, and Hindi. Renders NumPy frame arrays directly into an FFmpeg subprocess pipe with bouncing karaoke-style word subtitles.
-              </p>
-            </div>
-            <div class="pt-3 border-t border-white/10 font-mono text-[11px] text-slate-300 space-y-1">
-              <div class="flex justify-between"><span>Framerate:</span> <span class="text-neonCyan">30 FPS Progressive</span></div>
-              <div class="flex justify-between"><span>Audio Engine:</span> <span class="text-neonEmerald">Neural Edge-TTS</span></div>
-              <div class="flex justify-between"><span>Subtitles:</span> <span class="text-neonViolet">Word-synced Karaoke</span></div>
-            </div>
-          </div>
-
-          <!-- Integration 8: Multi-Model Cognitive LLM Layer -->
-          <div class="cyber-card rounded-2xl p-5 space-y-3 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between">
-                <div class="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center text-neonCyan border border-cyan-500/20 text-lg">
-                  <i class="fa-solid fa-brain"></i>
-                </div>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300">Gemini / GPT / Groq</span>
-              </div>
-              <h4 class="font-bold text-white text-base mt-3">Cognitive LLM & Content Planner</h4>
-              <p class="text-xs text-slate-400 leading-relaxed mt-1">
-                Intelligent content drafting engine with multi-provider failover (Google Gemini, OpenAI GPT-4o, Anthropic Claude, Groq). Understands technical software engineering domains, corporate thought leadership, and festival calendars (Diwali, Black Friday, DevSecOps).
-              </p>
-            </div>
-            <div class="pt-3 border-t border-white/10 font-mono text-[11px] text-slate-300 space-y-1">
-              <div class="flex justify-between"><span>Primary Provider:</span> <span class="text-neonCyan">Google Gemini Pro</span></div>
-              <div class="flex justify-between"><span>Fallback:</span> <span class="text-neonEmerald">Deterministic Rules</span></div>
-              <div class="flex justify-between"><span>Holiday Engine:</span> <span class="text-slate-300">Python Holidays & Cultural</span></div>
-            </div>
-          </div>
-
-          <!-- Integration 9: GitHub Actions CI/CD & Browser Vault -->
-          <div class="cyber-card rounded-2xl p-5 space-y-3 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between">
-                <div class="w-10 h-10 rounded-xl bg-slate-700/30 flex items-center justify-center text-white border border-white/20 text-lg">
-                  <i class="fa-brands fa-github"></i>
-                </div>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300">CI/CD & Token Vault</span>
-              </div>
-              <h4 class="font-bold text-white text-base mt-3">GitHub Actions & Browser Vault</h4>
-              <p class="text-xs text-slate-400 leading-relaxed mt-1">
-                Zero-server serverless execution pipeline. Runs scheduled cron workflows twice daily (09:30 & 18:30 IST / 04:00 & 13:00 UTC). Features a client-side Browser Token Vault with encrypted localStorage for one-click manual workflow dispatches directly from the web dashboard.
-              </p>
-            </div>
-            <div class="pt-3 border-t border-white/10 font-mono text-[11px] text-slate-300 space-y-1">
-              <div class="flex justify-between"><span>Cron Frequency:</span> <span class="text-neonCyan">04:00 & 13:00 UTC</span></div>
-              <div class="flex justify-between"><span>Manual Dispatch:</span> <span class="text-neonEmerald">workflow_dispatch</span></div>
-              <div class="flex justify-between"><span>Browser Vault:</span> <span class="text-neonAmber">Client-side Encrypted</span></div>
-            </div>
-          </div>
-
-          <!-- Integration 10: LinkedIn Professional REST API v2 -->
-          <div class="cyber-card rounded-2xl p-5 space-y-3 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between">
-                <div class="w-10 h-10 rounded-xl bg-blue-600/10 flex items-center justify-center text-blue-400 border border-blue-500/20 text-lg">
-                  <i class="fa-brands fa-linkedin"></i>
-                </div>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300">REST API v2</span>
-              </div>
-              <h4 class="font-bold text-white text-base mt-3">LinkedIn Professional Publisher</h4>
-              <p class="text-xs text-slate-400 leading-relaxed mt-1">
-                Authoritative B2B thought leadership publisher. Uses LinkedIn UGC Posts v2 API with binary image upload registration. Automatically takes platform-custom captions from the dedicated <code class="text-neonCyan">LinkedIn</code> sheet, publishes rich executive copy, and injects first-comment hashtags within 1s.
-              </p>
-            </div>
-            <div class="pt-3 border-t border-white/10 font-mono text-[11px] text-slate-300 space-y-1">
-              <div class="flex justify-between"><span>API Protocol:</span> <span class="text-neonCyan">UGC Post v2</span></div>
-              <div class="flex justify-between"><span>Image Media:</span> <span class="text-neonEmerald">RegisterUpload Binary</span></div>
-              <div class="flex justify-between"><span>First Comment:</span> <span class="text-neonAmber">Social Actions API</span></div>
-            </div>
-          </div>
-
-          <!-- Integration 11: X / Twitter API v2 Direct Engine -->
-          <div class="cyber-card rounded-2xl p-5 space-y-3 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between">
-                <div class="w-10 h-10 rounded-xl bg-slate-700/20 flex items-center justify-center text-white border border-slate-600/30 text-lg">
-                  <i class="fa-brands fa-x-twitter"></i>
-                </div>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300">Twitter API v2</span>
-              </div>
-              <h4 class="font-bold text-white text-base mt-3">X / Twitter Fast Dispatcher</h4>
-              <p class="text-xs text-slate-400 leading-relaxed mt-1">
-                Direct short-form syndication. Automatically maps tweets from the <code class="text-neonCyan">X — Daily Tweets</code> sheet or cross-platform fallback. Uploads media via chunked upload endpoints and tweets via OAuth 1.0a / OAuth 2.0 user-context endpoints with sub-second execution.
-              </p>
-            </div>
-            <div class="pt-3 border-t border-white/10 font-mono text-[11px] text-slate-300 space-y-1">
-              <div class="flex justify-between"><span>API Endpoint:</span> <span class="text-neonCyan">POST /2/tweets</span></div>
-              <div class="flex justify-between"><span>Media Upload:</span> <span class="text-neonEmerald">v1.1 Chunked Upload</span></div>
-              <div class="flex justify-between"><span>Length Guard:</span> <span class="text-neonAmber">280-char Validation</span></div>
-            </div>
-          </div>
-
-          <!-- Integration 12: Master Multi-Sheet Workbook Engine -->
-          <div class="cyber-card rounded-2xl p-5 space-y-3 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between">
-                <div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-neonEmerald border border-emerald-500/20 text-lg">
-                  <i class="fa-solid fa-file-excel"></i>
-                </div>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300">Multi-Sheet Master</span>
-              </div>
-              <h4 class="font-bold text-white text-base mt-3">Master Multi-Sheet Controller</h4>
-              <p class="text-xs text-slate-400 leading-relaxed mt-1">
-                Single source of truth workbook with 5 synchronized sheets: <code class="text-neonCyan">Master Calendar</code> (master schedule, hook, graphic idea), <code class="text-neonCyan">LinkedIn</code>, <code class="text-neonCyan">Instagram</code>, <code class="text-neonCyan">Facebook</code>, and <code class="text-neonCyan">X — Daily Tweets</code>. Resolves cross-tab pointers dynamically and performs atomic updates.
-              </p>
-            </div>
-            <div class="pt-3 border-t border-white/10 font-mono text-[11px] text-slate-300 space-y-1">
-              <div class="flex justify-between"><span>Sheets Synced:</span> <span class="text-neonCyan">5 Specialized Tabs</span></div>
-              <div class="flex justify-between"><span>Routing Logic:</span> <span class="text-neonEmerald">Per-Platform Auto</span></div>
-              <div class="flex justify-between"><span>State Mutation:</span> <span class="text-neonAmber">In-Place Atomic Write</span></div>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-
-      <!-- ============================================================= -->
-      <!-- EXECUTIVE PLUG & PLAY ARCHITECTURE (PLUG-AND-PLAY SPEC) -->
-      <!-- ============================================================= -->
-      <div id="plug-and-play" class="cyber-card rounded-3xl p-6 sm:p-8 relative overflow-hidden shadow-2xl space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/10">
-          <div class="flex items-center space-x-2">
-            <span class="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-cyan-500/15 text-neonCyan border border-cyan-500/30">MODULE SPEC</span>
-            <h3 class="text-base sm:text-xl font-bold font-orbitron text-white">Executive Plug & Play Architecture</h3>
-          </div>
-          <span class="text-xs font-mono text-neonEmerald flex items-center space-x-1">
-            <i class="fa-solid fa-bolt"></i>
-            <span>60-Second Onboarding & Zero-Hardcoding</span>
-          </span>
-        </div>
-
-        <p class="text-xs sm:text-sm text-slate-300 font-sans leading-relaxed">
-          The system is architected to be completely <strong class="text-white">plug-and-play</strong>. Any executive, team member, or stakeholder (e.g. your boss) can clone the repository, provide their API keys or Excel spreadsheet, and immediately launch the full autonomous pipeline without writing or modifying a single line of code.
-        </p>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-          
-          <div class="p-4 rounded-2xl bg-cyberDark/90 border border-white/5 space-y-2">
-            <div class="w-8 h-8 rounded-lg bg-neonCyan/15 flex items-center justify-center text-neonCyan font-mono font-bold text-xs">
-              01
-            </div>
-            <h4 class="font-bold text-white text-sm font-orbitron">1. Add Your Keys or Excel</h4>
-            <p class="text-[11px] text-slate-400 font-mono leading-relaxed">
-              Drop any <code class="text-white">.xlsx</code> calendar in the project root or copy <code class="text-neonCyan">.env.example</code> to <code class="text-neonCyan">.env</code>. The engine automatically discovers and binds to your workbook.
-            </p>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-cyberDark/90 border border-white/5 space-y-2">
-            <div class="w-8 h-8 rounded-lg bg-neonEmerald/15 flex items-center justify-center text-neonEmerald font-mono font-bold text-xs">
-              02
-            </div>
-            <h4 class="font-bold text-white text-sm font-orbitron">2. Launch Quickstart</h4>
-            <p class="text-[11px] text-slate-400 font-mono leading-relaxed">
-              Run <code class="text-neonEmerald">python quickstart.py</code>. The interactive dashboard conducts an instant environment audit and presents a 1-tap execution menu.
-            </p>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-cyberDark/90 border border-white/5 space-y-2">
-            <div class="w-8 h-8 rounded-lg bg-neonOrange/15 flex items-center justify-center text-neonOrange font-mono font-bold text-xs">
-              03
-            </div>
-            <h4 class="font-bold text-white text-sm font-orbitron">3. Auto-Gen & Scheduled Post</h4>
-            <p class="text-[11px] text-slate-400 font-mono leading-relaxed">
-              Choose Option 2 to batch-generate all remaining graphics from the Master Calendar, or Option 3 to safely post to Instagram, LinkedIn, FB, and X on schedule.
-            </p>
-          </div>
-
-        </div>
-
-        <!-- Terminal Command Box -->
-        <div class="p-4 rounded-2xl bg-black/70 border border-white/10 font-mono text-xs text-slate-300 space-y-2">
-          <div class="text-[10px] text-slate-500 uppercase tracking-wider flex items-center justify-between">
-            <span>Terminal Quick Launch:</span>
-            <span class="text-neonCyan">CLI Ready</span>
-          </div>
-          <div class="space-y-1 text-slate-200">
-            <p><span class="text-neonCyan">$</span> <strong class="text-white">python quickstart.py</strong> <span class="text-slate-500"># Interactive menu & diagnostics</span></p>
-            <p><span class="text-neonCyan">$</span> <strong class="text-white">python -m src.main --generate-remaining</strong> <span class="text-slate-500"># Bulk generate 2x visuals for all unposted dates</span></p>
-            <p><span class="text-neonCyan">$</span> <strong class="text-white">python -m src.main --post-scheduled --dry-run</strong> <span class="text-slate-500"># Simulate multi-platform publishing safely</span></p>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- ============================================================= -->
-      <!-- CORE TECH STACK & FRAMEWORKS DIRECTORY -->
-      <!-- ============================================================= -->
-      <div id="techstack" class="cyber-card rounded-3xl p-6 sm:p-8 relative overflow-hidden shadow-2xl space-y-6">
-        <div class="flex items-center justify-between pb-3 border-b border-white/10">
-          <div class="flex items-center space-x-2">
-            <span class="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/15 text-neonEmerald border border-emerald-500/30">CORE LIBRARIES</span>
-            <h3 class="text-base sm:text-lg font-bold font-orbitron text-white">Full Technology & Dependency Stack</h3>
-          </div>
-          <span class="text-xs font-mono text-slate-400">Python 3.12 Runtime</span>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 font-mono text-xs">
-          
-          <div class="p-3.5 rounded-xl bg-cyberDark border border-white/5 space-y-1">
-            <span class="text-neonCyan font-bold block text-sm">Pillow 10+</span>
-            <span class="text-[11px] text-slate-400 font-sans block">High-DPI canvas & Lanczos filter</span>
-          </div>
-
-          <div class="p-3.5 rounded-xl bg-cyberDark border border-white/5 space-y-1">
-            <span class="text-neonEmerald font-bold block text-sm">openpyxl</span>
-            <span class="text-[11px] text-slate-400 font-sans block">Excel spreadsheet parsing & writeback</span>
-          </div>
-
-          <div class="p-3.5 rounded-xl bg-cyberDark border border-white/5 space-y-1">
-            <span class="text-neonOrange font-bold block text-sm">edge-tts</span>
-            <span class="text-[11px] text-slate-400 font-sans block">Microsoft neural voice synthesis</span>
-          </div>
-
-          <div class="p-3.5 rounded-xl bg-cyberDark border border-white/5 space-y-1">
-            <span class="text-neonViolet font-bold block text-sm">FFmpeg</span>
-            <span class="text-[11px] text-slate-400 font-sans block">Subprocess H.264 video encoding</span>
-          </div>
-
-          <div class="p-3.5 rounded-xl bg-cyberDark border border-white/5 space-y-1">
-            <span class="text-neonAmber font-bold block text-sm">NumPy</span>
-            <span class="text-[11px] text-slate-400 font-sans block">Video frame array buffer streaming</span>
-          </div>
-
-          <div class="p-3.5 rounded-xl bg-cyberDark border border-white/5 space-y-1">
-            <span class="text-pink-400 font-bold block text-sm">PyYAML</span>
-            <span class="text-[11px] text-slate-400 font-sans block">Brand rules & config loading</span>
-          </div>
-
-          <div class="p-3.5 rounded-xl bg-cyberDark border border-white/5 space-y-1">
-            <span class="text-cyan-300 font-bold block text-sm">Requests</span>
-            <span class="text-[11px] text-slate-400 font-sans block">Meta & Google Cloud REST APIs</span>
-          </div>
-
-          <div class="p-3.5 rounded-xl bg-cyberDark border border-white/5 space-y-1">
-            <span class="text-emerald-300 font-bold block text-sm">pytest 8+</span>
-            <span class="text-[11px] text-slate-400 font-sans block">112 automated unit & integration tests</span>
-          </div>
-
-          <div class="p-3.5 rounded-xl bg-cyberDark border border-white/5 space-y-1">
-            <span class="text-orange-300 font-bold block text-sm">Tailwind CSS</span>
-            <span class="text-[11px] text-slate-400 font-sans block">Cyber HUD command dashboard</span>
-          </div>
-
-          <div class="p-3.5 rounded-xl bg-cyberDark border border-white/5 space-y-1">
-            <span class="text-violet-300 font-bold block text-sm">FontAwesome 6</span>
-            <span class="text-[11px] text-slate-400 font-sans block">Vector icons & system telemetry glyphs</span>
-          </div>
-
-          <div class="p-3.5 rounded-xl bg-cyberDark border border-white/5 space-y-1">
-            <span class="text-amber-300 font-bold block text-sm">ZoneInfo</span>
-            <span class="text-[11px] text-slate-400 font-sans block">Deterministic Asia/Kolkata date clock</span>
-          </div>
-
-          <div class="p-3.5 rounded-xl bg-cyberDark border border-white/5 space-y-1">
-            <span class="text-white font-bold block text-sm">GitHub Pages</span>
-            <span class="text-[11px] text-slate-400 font-sans block">Serverless zero-cost web deployment</span>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- ============================================================= -->
-      <!-- 18-COLUMN CALENDAR SCHEMA SPECIFICATION -->
-      <!-- ============================================================= -->
-      <div id="calendar-schema" class="cyber-card rounded-3xl p-6 sm:p-8 relative overflow-hidden shadow-2xl space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/10">
-          <div>
-            <div class="flex items-center space-x-2">
-              <span class="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-cyan-500/15 text-neonCyan border border-cyan-500/30">DATA CONTRACT</span>
-              <h3 class="text-base sm:text-lg font-bold font-orbitron text-white">18-Column Content Calendar Schema</h3>
-            </div>
-            <p class="text-xs text-slate-400 font-mono mt-1">Strict bidirectional schema for data/content_calendar.xlsx & .csv</p>
-          </div>
-          <span class="px-3 py-1 rounded-xl bg-white/5 text-slate-300 border border-white/10 text-xs font-mono self-start sm:self-auto">
-            18 Columns &middot; 29 Active Days Indexed
-          </span>
-        </div>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-left font-mono text-xs border-collapse">
-            <thead>
-              <tr class="border-b border-white/10 text-slate-400 uppercase text-[10px] tracking-wider">
-                <th class="py-2.5 px-3">#</th>
-                <th class="py-2.5 px-3">Column Key</th>
-                <th class="py-2.5 px-3">Data Type</th>
-                <th class="py-2.5 px-3">Description & Validation Rule</th>
-                <th class="py-2.5 px-3">Example Value</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-white/5 text-slate-300">
-              <tr class="hover:bg-white/5 transition">
-                <td class="py-2.5 px-3 text-neonCyan font-bold">01</td>
-                <td class="py-2.5 px-3 font-bold text-white">Date</td>
-                <td class="py-2.5 px-3 text-slate-400">ISO Date</td>
-                <td class="py-2.5 px-3 font-sans text-xs">Primary calendar scheduling key (YYYY-MM-DD) matched against today_ist().</td>
-                <td class="py-2.5 px-3 text-neonCyan">2026-11-27</td>
-              </tr>
-              <tr class="hover:bg-white/5 transition">
-                <td class="py-2.5 px-3 text-neonCyan font-bold">02</td>
-                <td class="py-2.5 px-3 font-bold text-white">Day</td>
-                <td class="py-2.5 px-3 text-slate-400">String</td>
-                <td class="py-2.5 px-3 font-sans text-xs">Day of the week for human readability and cross-verification.</td>
-                <td class="py-2.5 px-3 text-slate-300">Friday</td>
-              </tr>
-              <tr class="hover:bg-white/5 transition">
-                <td class="py-2.5 px-3 text-neonCyan font-bold">03</td>
-                <td class="py-2.5 px-3 font-bold text-white">Topic / Title</td>
-                <td class="py-2.5 px-3 text-slate-400">String</td>
-                <td class="py-2.5 px-3 font-sans text-xs">Core theme or post title shown in dashboard headers.</td>
-                <td class="py-2.5 px-3 text-slate-300">Clarity Beats Volume</td>
-              </tr>
-              <tr class="hover:bg-white/5 transition">
-                <td class="py-2.5 px-3 text-neonCyan font-bold">04</td>
-                <td class="py-2.5 px-3 font-bold text-white">Headline</td>
-                <td class="py-2.5 px-3 text-slate-400">String</td>
-                <td class="py-2.5 px-3 font-sans text-xs">Primary 2-line visual headline rendered on the creative canvas.</td>
-                <td class="py-2.5 px-3 text-white">Everyone is shouting this week. Try speaking clearly.</td>
-              </tr>
-              <tr class="hover:bg-white/5 transition">
-                <td class="py-2.5 px-3 text-neonCyan font-bold">05</td>
-                <td class="py-2.5 px-3 font-bold text-white">Highlight_Word</td>
-                <td class="py-2.5 px-3 text-slate-400">String</td>
-                <td class="py-2.5 px-3 font-sans text-xs">Target word highlighted in flame orange (#FC5B31) inside the headline.</td>
-                <td class="py-2.5 px-3 text-brandOrange font-bold">speaking clearly</td>
-              </tr>
-              <tr class="hover:bg-white/5 transition">
-                <td class="py-2.5 px-3 text-neonCyan font-bold">06</td>
-                <td class="py-2.5 px-3 font-bold text-white">Kicker</td>
-                <td class="py-2.5 px-3 text-slate-400">String</td>
-                <td class="py-2.5 px-3 font-sans text-xs">Category badge / eyebrow text placed above the headline with icon.</td>
-                <td class="py-2.5 px-3 text-neonCyan">💡 THOUGHTFUL &middot; LEADERSHIP</td>
-              </tr>
-              <tr class="hover:bg-white/5 transition">
-                <td class="py-2.5 px-3 text-neonCyan font-bold">07</td>
-                <td class="py-2.5 px-3 font-bold text-white">Points</td>
-                <td class="py-2.5 px-3 text-slate-400">Delimited</td>
-                <td class="py-2.5 px-3 font-sans text-xs">Piped list (|) of 3 actionable cards with checkmarks (01, 02, 03).</td>
-                <td class="py-2.5 px-3 text-slate-400 text-[10px]">Say what you do | Say who it is for | Say it simply</td>
-              </tr>
-              <tr class="hover:bg-white/5 transition">
-                <td class="py-2.5 px-3 text-neonCyan font-bold">08</td>
-                <td class="py-2.5 px-3 font-bold text-white">Takeaway</td>
-                <td class="py-2.5 px-3 text-slate-400">String</td>
-                <td class="py-2.5 px-3 font-sans text-xs">Bottom executive takeaway pill rendered above author credentials.</td>
-                <td class="py-2.5 px-3 text-neonAmber">Clarity beats volume. In marketing, in leadership, in life.</td>
-              </tr>
-              <tr class="hover:bg-white/5 transition">
-                <td class="py-2.5 px-3 text-neonCyan font-bold">09</td>
-                <td class="py-2.5 px-3 font-bold text-white">Author</td>
-                <td class="py-2.5 px-3 text-slate-400">String</td>
-                <td class="py-2.5 px-3 font-sans text-xs">Author name rendered on executive signature badge.</td>
-                <td class="py-2.5 px-3 text-white">Ashish Shah</td>
-              </tr>
-              <tr class="hover:bg-white/5 transition">
-                <td class="py-2.5 px-3 text-neonCyan font-bold">10</td>
-                <td class="py-2.5 px-3 font-bold text-white">Author_Role</td>
-                <td class="py-2.5 px-3 text-slate-400">String</td>
-                <td class="py-2.5 px-3 font-sans text-xs">Author title and corporate affiliation.</td>
-                <td class="py-2.5 px-3 text-slate-400">Managing Director, NCode Technologies</td>
-              </tr>
-              <tr class="hover:bg-white/5 transition">
-                <td class="py-2.5 px-3 text-neonCyan font-bold">11</td>
-                <td class="py-2.5 px-3 font-bold text-white">Caption</td>
-                <td class="py-2.5 px-3 text-slate-400">Text</td>
-                <td class="py-2.5 px-3 font-sans text-xs">Full verbatim caption preserved with 100% fidelity without hallucination.</td>
-                <td class="py-2.5 px-3 text-slate-400 text-[10px]">When every voice is loud, the clear one stands out...</td>
-              </tr>
-              <tr class="hover:bg-white/5 transition">
-                <td class="py-2.5 px-3 text-neonCyan font-bold">12</td>
-                <td class="py-2.5 px-3 font-bold text-white">Format</td>
-                <td class="py-2.5 px-3 text-slate-400">Enum</td>
-                <td class="py-2.5 px-3 font-sans text-xs">Content format: single_image, carousel, reel, story, or video.</td>
-                <td class="py-2.5 px-3 text-neonCyan">single_image</td>
-              </tr>
-              <tr class="hover:bg-white/5 transition">
-                <td class="py-2.5 px-3 text-neonCyan font-bold">13</td>
-                <td class="py-2.5 px-3 font-bold text-white">Layout</td>
-                <td class="py-2.5 px-3 text-slate-400">Enum</td>
-                <td class="py-2.5 px-3 font-sans text-xs">Design archetype: portrait_hero, split_banner, big_stat, quote_card, bento.</td>
-                <td class="py-2.5 px-3 text-neonOrange">portrait_hero</td>
-              </tr>
-              <tr class="hover:bg-white/5 transition">
-                <td class="py-2.5 px-3 text-neonCyan font-bold">14</td>
-                <td class="py-2.5 px-3 font-bold text-white">Status</td>
-                <td class="py-2.5 px-3 text-slate-400">Enum</td>
-                <td class="py-2.5 px-3 font-sans text-xs">Lifecycle state: DRAFT, PENDING, SCHEDULED, POSTED, or SKIPPED.</td>
-                <td class="py-2.5 px-3 text-neonEmerald font-bold">POSTED</td>
-              </tr>
-              <tr class="hover:bg-white/5 transition">
-                <td class="py-2.5 px-3 text-neonCyan font-bold">15</td>
-                <td class="py-2.5 px-3 font-bold text-white">Post_ID</td>
-                <td class="py-2.5 px-3 text-slate-400">String</td>
-                <td class="py-2.5 px-3 font-sans text-xs">Returned social network media container / broadcast ID written back.</td>
-                <td class="py-2.5 px-3 text-slate-400">17983204918234</td>
-              </tr>
-              <tr class="hover:bg-white/5 transition">
-                <td class="py-2.5 px-3 text-neonCyan font-bold">16</td>
-                <td class="py-2.5 px-3 font-bold text-white">Published_At</td>
-                <td class="py-2.5 px-3 text-slate-400">Timestamp</td>
-                <td class="py-2.5 px-3 font-sans text-xs">ISO 8601 exact publishing timestamp written by orchestrator.</td>
-                <td class="py-2.5 px-3 text-slate-400">2026-11-27T09:30:14+05:30</td>
-              </tr>
-              <tr class="hover:bg-white/5 transition">
-                <td class="py-2.5 px-3 text-neonCyan font-bold">17</td>
-                <td class="py-2.5 px-3 font-bold text-white">Hashtags</td>
-                <td class="py-2.5 px-3 text-slate-400">List</td>
-                <td class="py-2.5 px-3 font-sans text-xs">15-20 comma-separated SEO tags routed to the first comment.</td>
-                <td class="py-2.5 px-3 text-slate-400">#NCodeTechnologies #Leadership</td>
-              </tr>
-              <tr class="hover:bg-white/5 transition">
-                <td class="py-2.5 px-3 text-neonCyan font-bold">18</td>
-                <td class="py-2.5 px-3 font-bold text-white">Notes</td>
-                <td class="py-2.5 px-3 text-slate-400">String</td>
-                <td class="py-2.5 px-3 font-sans text-xs">Internal notes, executive sign-off comments, or diagnostic details.</td>
-                <td class="py-2.5 px-3 text-slate-400">Verified by MD Ashish Shah</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
     </div>
-    <!-- END SYSTEM ARCHITECTURE & INTEGRATION BLUEPRINT -->
 
-    <!-- CONTACT & GET IN TOUCH -->
-    <div class="cyber-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 mt-12">
-      <div>
-        <h3 class="text-lg font-bold text-white font-orbitron">Ready to build durable enterprise software?</h3>
-        <p class="text-xs text-slate-400 mt-1">Connect with our managing director and senior engineering team.</p>
-      </div>
-      <div class="flex flex-wrap items-center gap-3">
-        <a href="mailto:sales@ncodetechnologies.com" class="px-4 py-2.5 rounded-xl bg-cyberPanel hover:bg-slate-800 text-white border border-cyberBorder text-xs font-mono transition flex items-center space-x-2">
-          <i class="fa-solid fa-envelope text-neonCyan"></i>
-          <span>sales@ncodetechnologies.com</span>
+    <!-- Contact -->
+    <div class="glass-card rounded-2xl p-8 text-center">
+      <h3 class="text-2xl font-bold mb-4">Built for NCode Technologies</h3>
+      <p class="text-gray-400 mb-6">
+        Enterprise software development and IT solutions
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="https://www.ncodetechnologies.com" target="_blank" 
+           class="glass-card px-6 py-3 rounded-lg hover:bg-white/10 transition font-semibold">
+          <i class="fas fa-globe mr-2"></i>Website
         </a>
-        <a href="https://www.ncodetechnologies.com" target="_blank" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-bold text-xs font-mono transition flex items-center space-x-1.5 shadow-lg">
-          <span>Visit ncodetechnologies.com</span>
-          <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+        <a href="tel:+919825752757" 
+           class="glass-card px-6 py-3 rounded-lg hover:bg-white/10 transition font-semibold">
+          <i class="fas fa-phone mr-2"></i>+91 98257 52757
+        </a>
+        <a href="https://www.instagram.com/ncodetechnologies" target="_blank"
+           class="glass-card px-6 py-3 rounded-lg hover:bg-white/10 transition font-semibold">
+          <i class="fab fa-instagram mr-2"></i>Instagram
         </a>
       </div>
     </div>
 
   </main>
 
-  <!-- FOOTER -->
-  <footer class="border-t border-cyberBorder/60 bg-cyberDark/90 py-6 px-4 font-mono text-xs text-slate-400">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-      <div>
-        <span class="text-white font-bold">&copy; 2026 NCode Technologies, Inc.</span>
-        <span class="mx-2">&middot;</span>
-        <span>ISO 9001:2015 Certified IT Firm</span>
-        <span class="mx-2 hidden sm:inline">&middot;</span>
-        <span class="hidden sm:inline">Transforming Ideas into Digital Realities</span>
-      </div>
-      <div class="flex items-center space-x-4">
-        <a href="index.html" class="text-neonCyan hover:underline">Command Center</a>
-        <a href="#architecture" class="text-slate-300 hover:text-white">Architecture Blueprint</a>
-        <a href="https://www.instagram.com/ncodetechnologiesinc/" target="_blank" class="text-slate-300 hover:text-white">Instagram</a>
-        <a href="https://www.ncodetechnologies.com" target="_blank" class="text-slate-300 hover:text-white">ncodetechnologies.com</a>
-      </div>
+  <!-- Footer -->
+  <footer class="glass-card border-t border-white/10 py-6">
+    <div class="container mx-auto px-4 text-center text-sm text-gray-400">
+      <p>© 2024 Zentora System | Built with ❤️ for NCode Technologies</p>
+      <p class="mt-2 font-mono text-xs">
+        Python · AI · React · Tailwind CSS · Meta Graph API · Supabase
+      </p>
     </div>
   </footer>
 
