@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NCode Technologies · Social Media Command Center</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    
+    body {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      min-height: 100vh;
+    }
+    
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    }
+    
+    .gradient-border {
+      position: relative;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+    
+    .caption-box {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      max-height: 300px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+    
+    .caption-box::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    .caption-box::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.1);
+      border-radius: 10px;
+    }
+    
+    .caption-box::-webkit-scrollbar-thumb {
+      background: rgba(59, 130, 246, 0.5);
+      border-radius: 10px;
+    }
+    
+    .platform-tab {
+      transition: all 0.3s ease;
+    }
+    
+    .platform-tab.active {
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      color: white;
+      transform: scale(1.05);
+    }
+    
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    
+    .status-scheduled {
+      background: rgba(59, 130, 246, 0.1);
+      color: #3b82f6;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+    
+    .status-posted {
+      background: rgba(34, 197, 94, 0.1);
+      color: #22c55e;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+    
+    .status-draft {
+      background: rgba(234, 179, 8, 0.1);
+      color: #eab308;
+      border: 1px solid rgba(234, 179, 8, 0.3);
+    }
+    
+    .hover-scale {
+      transition: transform 0.3s ease;
+    }
+    
+    .hover-scale:hover {
+      transform: scale(1.02);
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    
+    .animate-pulse {
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3b82f6',
+            secondary: '#8b5cf6',
+            success: '#22c55e',
+            warning: '#eab308',
+            danger: '#ef4444',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="text-gray-100">
+
+  <!-- Header -->
+  <header class="glass-card sticky top-0 z-50 border-b border-white/10">
+    <div class="container mx-auto px-4 py-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center space-x-4">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+            <i class="fas fa-rocket text-white text-xl"></i>
+          </div>
+          <div>
+            <h1 class="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+              NCode Technologies
+            </h1>
+            <p class="text-xs text-gray-400 font-mono">Social Media Command Center</p>
+          </div>
+        </div>
+        
+        <div class="flex items-center space-x-3">
+          <div class="hidden md:flex items-center space-x-2 glass-card px-4 py-2 rounded-lg">
+            <i class="fas fa-calendar-alt text-blue-400"></i>
+            <span id="currentDate" class="text-sm font-semibold"></span>
+          </div>
+          <div class="hidden md:flex items-center space-x-2 glass-card px-4 py-2 rounded-lg">
+            <i class="fas fa-clock text-purple-400"></i>
+            <span id="currentTime" class="text-sm font-mono font-semibold"></span>
+          </div>
+          <button onclick="loadCalendar()" class="glass-card px-4 py-2 rounded-lg hover:bg-white/10 transition">
+            <i class="fas fa-sync-alt text-blue-400"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 py-8">
+    
+    <!-- Stats Row -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+      <div class="glass-card rounded-xl p-6 hover-scale">
+        <div class="flex items-center justify-between mb-2">
+          <i class="fas fa-calendar-check text-3xl text-blue-400"></i>
+          <span id="totalPosts" class="text-3xl font-bold">0</span>
+        </div>
+        <p class="text-sm text-gray-400">Total Scheduled</p>
+      </div>
+      
+      <div class="glass-card rounded-xl p-6 hover-scale">
+        <div class="flex items-center justify-between mb-2">
+          <i class="fas fa-check-circle text-3xl text-green-400"></i>
+          <span id="postedCount" class="text-3xl font-bold">0</span>
+        </div>
+        <p class="text-sm text-gray-400">Posted</p>
+      </div>
+      
+      <div class="glass-card rounded-xl p-6 hover-scale">
+        <div class="flex items-center justify-between mb-2">
+          <i class="fas fa-clock text-3xl text-yellow-400"></i>
+          <span id="upcomingCount" class="text-3xl font-bold">0</span>
+        </div>
+        <p class="text-sm text-gray-400">Upcoming</p>
+      </div>
+      
+      <div class="glass-card rounded-xl p-6 hover-scale">
+        <div class="flex items-center justify-between mb-2">
+          <i class="fas fa-share-alt text-3xl text-purple-400"></i>
+          <span class="text-3xl font-bold">4</span>
+        </div>
+        <p class="text-sm text-gray-400">Platforms</p>
+      </div>
+    </div>
+
+    <!-- Featured Post -->
+    <div id="featuredPost" class="glass-card rounded-2xl p-8 mb-8 gradient-border">
+      <!-- Will be populated by JavaScript -->
+    </div>
+
+    <!-- Calendar Grid -->
+    <div class="glass-card rounded-2xl p-6">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold flex items-center space-x-2">
+          <i class="fas fa-calendar-alt text-blue-400"></i>
+          <span>Content Calendar</span>
+        </h2>
+        <div class="flex items-center space-x-2">
+          <input type="text" id="searchInput" placeholder="Search topics..." 
+                 class="glass-card px-4 py-2 rounded-lg text-sm bg-white/5 border-white/10 focus:border-blue-400 focus:outline-none"
+                 onkeyup="filterCalendar()">
+          <select id="statusFilter" onchange="filterCalendar()" 
+                  class="glass-card px-4 py-2 rounded-lg text-sm bg-white/5 border-white/10 focus:border-blue-400 focus:outline-none">
+            <option value="all">All Status</option>
+            <option value="scheduled">Scheduled</option>
+            <option value="posted">Posted</option>
+            <option value="draft">Draft</option>
+          </select>
+        </div>
+      </div>
+      
+      <div id="calendarGrid" class="space-y-4">
+        <!-- Will be populated by JavaScript -->
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Modal for Post Details -->
+  <div id="postModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4" onclick="closeModal(event)">
+    <div class="glass-card rounded-2xl max-w-5xl w-full max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+      <div id="modalContent">
+        <!-- Will be populated by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let calendarData = [];
+    let allPosts = [];
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+      updateDateTime();
+      setInterval(updateDateTime, 1000);
+      loadCalendar();
+    });
+
+    function updateDateTime() {
+      const now = new Date();
+      document.getElementById('currentDate').textContent = now.toLocaleDateString('en-US', {
+        weekday: 'short',
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+      });
+      document.getElementById('currentTime').textContent = now.toLocaleTimeString('en-US', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+    }
+
+    async function loadCalendar() {
+      try {
+        const response = await fetch('calendar_data.json');
+        const data = await response.json();
+        calendarData = data.calendar || [];
+        allPosts = [...calendarData];
+        
+        // Update stats
+        document.getElementById('totalPosts').textContent = calendarData.length;
+        const posted = calendarData.filter(p => p.status.includes('Posted') || p.is_live).length;
+        document.getElementById('postedCount').textContent = posted;
+        document.getElementById('upcomingCount').textContent = calendarData.length - posted;
+        
+        // Display featured post (first one)
+        if (calendarData.length > 0) {
+          displayFeaturedPost(calendarData[0]);
+        }
+        
+        // Display calendar grid
+        displayCalendar(calendarData);
+        
+      } catch (error) {
+        console.error('Error loading calendar:', error);
+        document.getElementById('featuredPost').innerHTML = `
+          <div class="text-center text-red-400">
+            <i class="fas fa-exclamation-triangle text-4xl mb-4"></i>
+            <p>Error loading calendar data</p>
+          </div>
+        `;
+      }
+    }
+
+    function displayFeaturedPost(post) {
+      const platforms = Array.isArray(post.platforms) ? post.platforms : ['instagram', 'facebook', 'linkedin', 'twitter'];
+      const imgSrc = post.image_url || 'assets/logo.png';
+      const caption = post.caption || post.platform_captions?.instagram || 'No caption available';
+      
+      document.getElementById('featuredPost').innerHTML = `
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h2 class="text-3xl font-bold mb-2">${post.topic}</h2>
+            <div class="flex items-center space-x-4 text-sm text-gray-400">
+              <span><i class="far fa-calendar mr-2"></i>${post.date} (${post.day})</span>
+              <span><i class="far fa-clock mr-2"></i>${post.time}</span>
+              <span class="${getStatusClass(post.status)}">${post.status}</span>
+            </div>
+          </div>
+          <button onclick="openPostModal('${post.date}')" class="px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg font-semibold hover:shadow-lg transition">
+            View Full Details
+          </button>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Image -->
+          <div class="relative">
+            <img src="${imgSrc}" alt="${post.topic}" 
+                 class="w-full rounded-xl shadow-2xl" 
+                 onerror="this.src='assets/logo.png'">
+            <div class="absolute top-4 left-4 glass-card px-3 py-1 rounded-full text-xs font-semibold">
+              ${post.layout || 'standard'}
+            </div>
+          </div>
+          
+          <!-- Content -->
+          <div class="space-y-4">
+            <div>
+              <h3 class="text-sm font-semibold text-gray-400 mb-2">KICKER</h3>
+              <p class="text-lg">${post.kicker || post.tagline || '-'}</p>
+            </div>
+            
+            <div>
+              <h3 class="text-sm font-semibold text-gray-400 mb-2">PLATFORMS</h3>
+              <div class="flex flex-wrap gap-2">
+                ${platforms.map(p => `
+                  <span class="glass-card px-3 py-1 rounded-full text-xs font-semibold flex items-center space-x-1">
+                    <i class="fab fa-${p === 'twitter' ? 'x-twitter' : p}"></i>
+                    <span>${p.charAt(0).toUpperCase() + p.slice(1)}</span>
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+            
+            <div>
+              <h3 class="text-sm font-semibold text-gray-400 mb-2">CAPTION PREVIEW</h3>
+              <div class="caption-box rounded-lg p-4 text-sm leading-relaxed">
+${caption.substring(0, 300)}${caption.length > 300 ? '...' : ''}
+              </div>
+            </div>
+            
+            <div>
+              <h3 class="text-sm font-semibold text-gray-400 mb-2">AUTHOR</h3>
+              <p class="text-sm">${post.author || 'Ashish Shah'}</p>
+              <p class="text-xs text-gray-500">${post.author_role || 'Managing Director'}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function displayCalendar(posts) {
+      const grid = document.getElementById('calendarGrid');
+      grid.innerHTML = posts.map(post => {
+        const platforms = Array.isArray(post.platforms) ? post.platforms : ['instagram', 'facebook', 'linkedin', 'twitter'];
+        return `
+          <div class="glass-card rounded-xl p-6 hover-scale cursor-pointer" onclick="openPostModal('${post.date}')">
+            <div class="flex items-start justify-between mb-4">
+              <div class="flex-1">
+                <div class="flex items-center space-x-3 mb-2">
+                  <span class="text-2xl font-bold text-blue-400">${new Date(post.date).getDate()}</span>
+                  <div>
+                    <p class="text-sm text-gray-400">${post.day}</p>
+                    <p class="text-xs font-mono text-gray-500">${post.time}</p>
+                  </div>
+                </div>
+                <h3 class="font-semibold text-lg mb-2">${post.topic}</h3>
+                <p class="text-sm text-gray-400 mb-3">${post.hook || post.tagline || ''}</p>
+                <div class="flex flex-wrap gap-2">
+                  ${platforms.slice(0, 4).map(p => `
+                    <span class="text-xs px-2 py-1 bg-white/5 rounded-full">
+                      <i class="fab fa-${p === 'twitter' ? 'x-twitter' : p} mr-1"></i>${p}
+                    </span>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="ml-4">
+                <span class="${getStatusClass(post.status)}">${post.status}</span>
+              </div>
+            </div>
+            ${post.image_url ? `
+              <img src="${post.image_url}" alt="${post.topic}" 
+                   class="w-full h-48 object-cover rounded-lg" 
+                   onerror="this.style.display='none'">
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openPostModal(date) {
+      const post = calendarData.find(p => p.date === date);
+      if (!post) return;
+      
+      const platforms = Array.isArray(post.platforms) ? post.platforms : ['instagram', 'facebook', 'linkedin', 'twitter'];
+      const imgSrc = post.image_url || 'assets/logo.png';
+      
+      document.getElementById('modalContent').innerHTML = `
+        <div class="p-8">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="text-3xl font-bold">${post.topic}</h2>
+            <button onclick="closeModal()" class="text-gray-400 hover:text-white text-2xl">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+            <div>
+              <img src="${imgSrc}" alt="${post.topic}" 
+                   class="w-full rounded-xl shadow-2xl" 
+                   onerror="this.src='assets/logo.png'">
+              ${imgSrc !== 'assets/logo.png' ? `
+                <a href="${imgSrc}" download class="block mt-4 text-center px-4 py-2 bg-blue-500 hover:bg-blue-600 rounded-lg transition">
+                  <i class="fas fa-download mr-2"></i>Download Image
+                </a>
+              ` : ''}
+            </div>
+            
+            <div class="space-y-4">
+              <div class="glass-card rounded-lg p-4">
+                <p class="text-sm text-gray-400 mb-1">Date & Time</p>
+                <p class="text-lg font-semibold">${post.date} (${post.day}) · ${post.time}</p>
+              </div>
+              
+              <div class="glass-card rounded-lg p-4">
+                <p class="text-sm text-gray-400 mb-1">Status</p>
+                <span class="${getStatusClass(post.status)}">${post.status}</span>
+              </div>
+              
+              <div class="glass-card rounded-lg p-4">
+                <p class="text-sm text-gray-400 mb-2">Layout</p>
+                <p class="font-semibold">${post.layout || 'standard'}</p>
+              </div>
+              
+              <div class="glass-card rounded-lg p-4">
+                <p class="text-sm text-gray-400 mb-2">Kicker / Tagline</p>
+                <p>${post.kicker || post.tagline || '-'}</p>
+              </div>
+              
+              <div class="glass-card rounded-lg p-4">
+                <p class="text-sm text-gray-400 mb-2">Highlight</p>
+                <p class="text-blue-400">${post.highlight || '-'}</p>
+              </div>
+              
+              <div class="glass-card rounded-lg p-4">
+                <p class="text-sm text-gray-400 mb-2">Author</p>
+                <p class="font-semibold">${post.author || 'Ashish Shah'}</p>
+                <p class="text-xs text-gray-500">${post.author_role || 'Managing Director'}</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Platform Tabs -->
+          <div class="mb-6">
+            <div class="flex flex-wrap gap-2 mb-4">
+              ${platforms.map((p, i) => `
+                <button onclick="switchPlatform('${post.date}', '${p}')" 
+                        id="tab-${post.date}-${p}"
+                        class="platform-tab px-6 py-3 glass-card rounded-lg font-semibold ${i === 0 ? 'active' : ''}">
+                  <i class="fab fa-${p === 'twitter' ? 'x-twitter' : p} mr-2"></i>
+                  ${p.charAt(0).toUpperCase() + p.slice(1)}
+                </button>
+              `).join('')}
+            </div>
+            
+            <div id="caption-${post.date}" class="caption-box rounded-xl p-6 text-sm leading-relaxed min-h-[200px]">
+              ${post.platform_captions?.[platforms[0]] || post.caption || 'No caption available'}
+            </div>
+            
+            ${post.platform_hashtags?.[platforms[0]] ? `
+              <div class="glass-card rounded-lg p-4 mt-4">
+                <p class="text-sm text-gray-400 mb-2">Hashtags (First Comment)</p>
+                <p class="text-sm text-blue-400">${post.platform_hashtags[platforms[0]]}</p>
+              </div>
+            ` : ''}
+          </div>
+          
+          <!-- Links -->
+          ${post.instagram_url ? `
+            <div class="flex gap-4">
+              <a href="${post.instagram_url}" target="_blank" 
+                 class="flex-1 text-center px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-600 rounded-lg font-semibold hover:shadow-lg transition">
+                <i class="fab fa-instagram mr-2"></i>View on Instagram
+              </a>
+            </div>
+          ` : ''}
+        </div>
+      `;
+      
+      document.getElementById('postModal').classList.remove('hidden');
+    }
+
+    function switchPlatform(date, platform) {
+      const post = calendarData.find(p => p.date === date);
+      if (!post) return;
+      
+      // Update active tab
+      const platforms = Array.isArray(post.platforms) ? post.platforms : ['instagram', 'facebook', 'linkedin', 'twitter'];
+      platforms.forEach(p => {
+        const tab = document.getElementById(`tab-${date}-${p}`);
+        if (tab) {
+          if (p === platform) {
+            tab.classList.add('active');
+          } else {
+            tab.classList.remove('active');
+          }
+        }
+      });
+      
+      // Update caption
+      const captionDiv = document.getElementById(`caption-${date}`);
+      if (captionDiv) {
+        captionDiv.textContent = post.platform_captions?.[platform] || post.caption || 'No caption available';
+      }
+    }
+
+    function closeModal(event) {
+      if (!event || event.target.id === 'postModal') {
+        document.getElementById('postModal').classList.add('hidden');
+      }
+    }
+
+    function filterCalendar() {
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      const status = document.getElementById('statusFilter').value;
+      
+      let filtered = allPosts;
+      
+      if (search) {
+        filtered = filtered.filter(p => 
+          p.topic.toLowerCase().includes(search) ||
+          p.caption?.toLowerCase().includes(search) ||
+          p.hook?.toLowerCase().includes(search)
+        );
+      }
+      
+      if (status !== 'all') {
+        filtered = filtered.filter(p => {
+          const postStatus = p.status.toLowerCase();
+          if (status === 'scheduled') return postStatus.includes('scheduled');
+          if (status === 'posted') return postStatus.includes('posted') || p.is_live;
+          if (status === 'draft') return postStatus.includes('draft');
+          return true;
+        });
+      }
+      
+      displayCalendar(filtered);
+    }
+
+    function getStatusClass(status) {
+      const statusLower = status.toLowerCase();
+      if (statusLower.includes('posted')) return 'status-badge status-posted';
+      if (statusLower.includes('draft')) return 'status-badge status-draft';
+      return 'status-badge status-scheduled';
+    }
+  </script>
+
+</body>
+</html>
