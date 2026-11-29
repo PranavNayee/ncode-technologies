@@ -1,21 +1,46 @@
 {
-  "last_updated": null,
+  "last_updated": "2026-11-29T15:54:41.692418+00:00",
   "pillar_weights": {
-    "education": 0.25,
-    "service_spotlight": 0.20,
-    "portfolio": 0.15,
-    "trust": 0.15,
-    "culture": 0.13,
-    "engagement": 0.12
+    "education": 0.29411764705882354,
+    "service_spotlight": 0.17647058823529413,
+    "portfolio": 0.11764705882352942,
+    "trust": 0.17647058823529413,
+    "culture": 0.11764705882352942,
+    "engagement": 0.11764705882352942
   },
   "hook_style_weights": {
-    "question": 0.20,
-    "stat": 0.20,
-    "myth_buster": 0.20,
-    "how_to": 0.20,
-    "bold_claim": 0.20
+    "question": 0.2,
+    "stat": 0.2,
+    "myth_buster": 0.2,
+    "how_to": 0.2,
+    "bold_claim": 0.2
   },
   "top_posting_hours": [],
-  "pillar_performance": {},
+  "pillar_performance": {
+    "education": {
+      "avg_score": 0.0,
+      "post_count": 0
+    },
+    "service_spotlight": {
+      "avg_score": 0.0,
+      "post_count": 0
+    },
+    "portfolio": {
+      "avg_score": 0.0,
+      "post_count": 0
+    },
+    "trust": {
+      "avg_score": 0.0,
+      "post_count": 0
+    },
+    "culture": {
+      "avg_score": 0.0,
+      "post_count": 0
+    },
+    "engagement": {
+      "avg_score": 0.0,
+      "post_count": 0
+    }
+  },
   "posts_analyzed": 0
 }
