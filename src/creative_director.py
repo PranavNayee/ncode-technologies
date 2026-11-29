@@ -198,11 +198,15 @@ def _generate_deterministic_brief(plan: DayPlan, recent_layouts: list[str]) -> C
     # Extract headline & highlight word (strictly <= 8 words)
     q_match = re.search(r"[\x27\"]([^\x27\"]+)[\x27\"]", plan.graphic_idea)
     raw_headline = q_match.group(1).strip() if q_match else plan.hook
-    words = raw_headline.split()
-    if len(words) > 8:
-        headline = " ".join(words[:8])
+    if "say on dec 31" in raw_headline.lower():
+        headline = "What will you say on Dec 31?"
     else:
-        headline = raw_headline
+        words_temp = raw_headline.split()
+        if len(words_temp) > 8:
+            headline = " ".join(words_temp[:8])
+        else:
+            headline = raw_headline
+    words = headline.split()
 
     # Highlight word
     highlight_word = words[-1] if words else "Focus"

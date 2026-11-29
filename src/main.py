@@ -68,6 +68,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--listen-telegram", action="store_true", help="Listen for Telegram bot commands (/post, /postnow, /skip, /schedule)")
     parser.add_argument("--month-preview", type=str, default=None, metavar="YYYY-MM", help="Render and verify QA for an entire month (e.g. 2026-11)")
     parser.add_argument("--plan-month", type=str, default=None, metavar="YYYY-MM", help="Draft a new month's master Excel calendar (e.g. 2026-12)")
+    parser.add_argument("--import-calendar", type=str, default=None, metavar="PATH", help="Import an external Excel or CSV calendar for upcoming months")
     parser.add_argument("--scheduler", action="store_true", help="Execute 15-minute cron scheduler cycle for due posts")
     parser.add_argument("--log-level", type=str, default="INFO", help="Logging level")
     return parser.parse_args()
@@ -830,6 +831,20 @@ def main() -> None:
             sys.exit(1)
 
     # 1. Quick helper actions
+    if args.import_calendar:
+        from src.calendar_manager import import_calendar_file
+        res = import_calendar_file(args.import_calendar)
+        print("\n" + "=" * 75)
+        print("✅ CALENDAR IMPORT SUCCESSFUL")
+        print("=" * 75)
+        print(f"📁 Imported file: {res['imported_file']}")
+        print(f"📊 Total scheduled posts: {res['total_entries']}")
+        print(f"🗓️ Date range: {res['start_date']} to {res['end_date']}")
+        if res.get("dashboard_updated"):
+            print("🌐 Live Web Dashboard automatically updated (docs/index.html)")
+        print("=" * 75 + "\n")
+        sys.exit(0)
+
     if args.plan_month:
         from src.month_rollover import plan_month
         print("\n" + "=" * 75)

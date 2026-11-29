@@ -65,22 +65,63 @@ def is_already_posted(date_str: str, platform: str) -> bool:
     """Check if a date+platform has already been published in posted_log.json."""
     logs = load_posted_log()
     key = f"{date_str}:{platform.lower()}"
-    return any(item.get("idempotency_key") == key and item.get("status") in ("POSTED", "SUCCESS") for item in logs)
+    p_low = platform.lower()
+
+    for item in logs:
+        # Schema 1: scheduler-style {"idempotency_key": "2026-11-29:instagram", "status": "POSTED"}
+        if item.get("idempotency_key") == key and item.get("status") in ("POSTED", "SUCCESS", "success"):
+            return True
+
+        # Schema 2: storage-style {"date": "2026-11-29", "platforms": {"instagram": {"status": "success"}}}
+        if item.get("date") == date_str:
+            plat_data = item.get("platforms", {})
+            if isinstance(plat_data, dict):
+                p_info = plat_data.get(p_low, {})
+                if isinstance(p_info, dict) and p_info.get("status") in ("success", "POSTED", "SUCCESS"):
+                    return True
+                elif isinstance(p_info, str) and p_info.lower() in ("success", "posted"):
+                    return True
+            elif isinstance(plat_data, list):
+                if p_low in [str(p).lower() for p in plat_data]:
+                    return True
+
+    return False
 
 
 def record_posted(date_str: str, platform: str, post_id: str, layout: str = ""):
-    """Record successful publication in posted_log.json."""
+    """Record successful publication in posted_log.json, respecting both schemas."""
     logs = load_posted_log()
     key = f"{date_str}:{platform.lower()}"
-    logs.append({
-        "idempotency_key": key,
-        "date": date_str,
-        "platform": platform.lower(),
-        "post_id": post_id,
-        "layout": layout,
-        "timestamp_ist": datetime.now(IST).isoformat(),
-        "status": "POSTED",
-    })
+    now_iso = datetime.now(IST).isoformat()
+
+    matched = False
+    for item in logs:
+        if item.get("idempotency_key") == key:
+            item["status"] = "POSTED"
+            item["post_id"] = post_id
+            item["timestamp_ist"] = now_iso
+            matched = True
+            break
+        elif item.get("date") == date_str and isinstance(item.get("platforms"), dict):
+            item["platforms"][platform.lower()] = {
+                "status": "success",
+                "post_id": post_id,
+                "posted_at": now_iso,
+            }
+            matched = True
+            break
+
+    if not matched:
+        logs.append({
+            "idempotency_key": key,
+            "date": date_str,
+            "platform": platform.lower(),
+            "post_id": post_id,
+            "layout": layout,
+            "timestamp_ist": now_iso,
+            "status": "POSTED",
+        })
+
     POSTED_LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
     POSTED_LOG_PATH.write_text(json.dumps(logs, indent=2), encoding="utf-8")
 
@@ -207,7 +248,7 @@ class AutopilotScheduler:
 
         # Check platforms that have not been posted yet
         due_platforms = [p for p in plan.platforms if not is_already_posted(today.isoformat(), p)]
-        if not due_platforms and plan.is_posted():
+        if not due_platforms:
             return {"status": "ALREADY_POSTED", "date": today.isoformat()}
 
         # Render assets

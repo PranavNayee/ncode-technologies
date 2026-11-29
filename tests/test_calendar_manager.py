@@ -127,3 +127,30 @@ def test_master_multi_sheet_and_remaining():
     assert "Build for the second purchase" in e28.graphic_idea
     assert "Black Friday reminder" in e28.get_caption_for_platform("twitter")
     assert "twitter" in e28.platforms
+
+
+def test_import_calendar_file(tmp_path):
+    from src.calendar_manager import import_calendar_file
+    sample_csv = tmp_path / "january_calendar.csv"
+    with sample_csv.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["Date", "Topic", "Caption", "Platforms", "Status"])
+        writer.writerow(["2027-01-05", "New Year Tech Goals", "Starting 2027 with clarity", "Instagram, LinkedIn", "PENDING"])
+        writer.writerow(["2027-01-06", "Enterprise Modernization", "Modernize your legacy stack", "LinkedIn", "PENDING"])
+
+    target_dir = tmp_path / "data_import"
+    res = import_calendar_file(sample_csv, target_dir=target_dir, rebuild_dashboard=False)
+    assert res["status"] == "SUCCESS"
+    assert res["total_entries"] == 2
+    assert res["start_date"] == "2027-01-05"
+    assert res["end_date"] == "2027-01-06"
+    assert Path(res["imported_file"]).exists()
+
+
+def test_scheduler_dual_schema_idempotency():
+    from src.scheduler import is_already_posted
+    # Test our live post from today
+    assert is_already_posted("2026-11-29", "instagram") is True
+    assert is_already_posted("2026-11-29", "facebook") is True
+    assert is_already_posted("2026-11-29", "linkedin") is False
+    assert is_already_posted("2099-01-01", "instagram") is False

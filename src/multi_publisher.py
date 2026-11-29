@@ -197,7 +197,7 @@ def _get_facebook_page_token(page_id: str) -> str:
 
 
 def publish_facebook_photo(
-    image_url: str,
+    image_url_or_path: Union[str, Path],
     caption: str,
     page_id: Optional[str] = None,
 ) -> str:
@@ -207,13 +207,25 @@ def publish_facebook_photo(
         raise ValueError("FB_PAGE_ID is required for Facebook posting.")
 
     token = _get_facebook_page_token(page_id)
-    payload = {
-        "url": image_url,
-        "caption": caption[:2200],
-        "access_token": token,
-    }
 
-    resp = requests.post(f"{GRAPH_URL}/{page_id}/photos", data=payload, timeout=60)
+    # If it is a local file path, upload directly via multipart/form-data
+    p = Path(image_url_or_path) if not str(image_url_or_path).startswith(("http://", "https://")) else None
+    if p and p.exists():
+        with open(p, "rb") as f:
+            resp = requests.post(
+                f"{GRAPH_URL}/{page_id}/photos",
+                data={"caption": caption[:2200], "access_token": token},
+                files={"source": f},
+                timeout=120,
+            )
+    else:
+        payload = {
+            "url": str(image_url_or_path),
+            "caption": caption[:2200],
+            "access_token": token,
+        }
+        resp = requests.post(f"{GRAPH_URL}/{page_id}/photos", data=payload, timeout=60)
+
     data = resp.json()
 
     if resp.status_code != 200 or "id" not in data:

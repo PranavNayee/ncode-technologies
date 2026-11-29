@@ -52,7 +52,9 @@ def test_idempotency_prevents_double_posting(tmp_path, monkeypatch):
 
 
 def test_atomic_excel_status_writeback(tmp_path):
-    orig = Path("./CEO_November2026_Calendar (1).xlsx")
+    orig = Path("./CEO_November2026_Calendar.xlsx")
+    if not orig.exists():
+        orig = Path("./CEO_November2026_Calendar (1).xlsx")
     assert orig.exists()
 
     copy_path = tmp_path / "test_calendar.xlsx"

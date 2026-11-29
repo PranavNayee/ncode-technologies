@@ -84,6 +84,7 @@ def test_approval_mode_saves_pending_state(tmp_path, monkeypatch):
 
     telegram_called = []
     monkeypatch.setattr(main, "notify_approval_pending", lambda *a: telegram_called.append(a))
+    monkeypatch.setattr("src.calendar_manager.get_entry_for_date", lambda *a, **k: None)
 
     exit_code = main.run(dry_run=False, target_date=date(2026, 12, 7))
     assert exit_code == 0

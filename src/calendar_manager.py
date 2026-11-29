@@ -12,6 +12,8 @@ import csv
 import logging
 import os
 import re
+import shutil
+import subprocess
 import sys
 import zipfile
 import xml.etree.ElementTree as ET
@@ -37,6 +39,50 @@ DEFAULT_CALENDAR_PATHS = [
     ROOT / "data" / "schedule.xlsx",
     ROOT / "data" / "schedule.csv",
 ]
+
+
+def find_all_calendar_paths(custom_path: Optional[Union[str, Path]] = None) -> list[Path]:
+    """Dynamically scan for all calendar files (.xlsx, .csv) in data/ and ROOT."""
+    if custom_path:
+        p = Path(custom_path)
+        if not p.is_absolute():
+            p = ROOT / p
+        return [p] if p.exists() else []
+
+    found: list[Path] = []
+    seen: set[Path] = set()
+
+    def add_file(f: Path):
+        try:
+            rp = f.resolve()
+            if rp not in seen and f.is_file() and not f.name.startswith("~$") and f.suffix.lower() in (".xlsx", ".csv"):
+                seen.add(rp)
+                found.append(f)
+        except Exception:
+            pass
+
+    env_p = os.environ.get("CONTENT_CALENDAR_PATH")
+    if env_p:
+        p = Path(env_p)
+        if not p.is_absolute():
+            p = ROOT / p
+        add_file(p)
+
+    for folder in (ROOT / "data", ROOT):
+        if folder.exists():
+            for f in sorted(folder.glob("CEO_*Calendar*.xlsx")):
+                add_file(f)
+            for f in sorted(folder.glob("*Calendar*.xlsx")):
+                add_file(f)
+            for f in sorted(folder.glob("content_calendar*.xlsx")):
+                add_file(f)
+            for f in sorted(folder.glob("content_calendar*.csv")):
+                add_file(f)
+
+    for cand in DEFAULT_CALENDAR_PATHS:
+        add_file(cand)
+
+    return found
 
 
 @dataclass
@@ -956,34 +1002,34 @@ def resolve_calendar_path(custom_path: Optional[Union[str, Path]] = None) -> Opt
 
 
 def load_calendar(custom_path: Optional[Union[str, Path]] = None) -> list[CalendarEntry]:
-    """Load all scheduled calendar entries from the active calendar file."""
-    path = resolve_calendar_path(custom_path)
-    if not path:
+    """Load scheduled calendar entries across all active calendar files."""
+    paths = find_all_calendar_paths(custom_path)
+    if not paths:
         logger.info("No content calendar file found.")
         return []
 
-    try:
-        headers, data_rows = read_calendar_rows(path)
-        if not headers or not data_rows:
-            return []
+    entries_by_date: dict[date, CalendarEntry] = {}
+    for path in paths:
+        try:
+            headers, data_rows = read_calendar_rows(path)
+            if not headers or not data_rows:
+                continue
 
-        col_map = _map_headers(headers)
-        if "date" not in col_map:
-            logger.warning("Calendar file %s missing a recognizable 'Date' column.", path)
-            return []
+            col_map = _map_headers(headers)
+            if "date" not in col_map:
+                logger.warning("Calendar file %s missing a recognizable 'Date' column.", path)
+                continue
 
-        entries: list[CalendarEntry] = []
-        for row_idx, row in enumerate(data_rows, start=2):  # 1 is header, 2 is first data row
-            entry = _row_to_entry(row, col_map, row_idx=row_idx, file_path=path)
-            if entry:
-                entries.append(entry)
+            for row_idx, row in enumerate(data_rows, start=2):  # 1 is header, 2 is first data row
+                entry = _row_to_entry(row, col_map, row_idx=row_idx, file_path=path)
+                if entry and entry.date not in entries_by_date:
+                    entries_by_date[entry.date] = entry
+        except Exception as e:
+            logger.error("Failed to load content calendar from %s: %s", path, e)
 
-        # Sort chronologically
-        entries.sort(key=lambda e: e.date)
-        return entries
-    except Exception as e:
-        logger.error("Failed to load content calendar from %s: %s", path, e)
-        return []
+    entries = list(entries_by_date.values())
+    entries.sort(key=lambda e: e.date)
+    return entries
 
 
 def get_entry_for_date(
@@ -1033,127 +1079,138 @@ def update_calendar_status(
     post_id: str = "",
     custom_path: Optional[Union[str, Path]] = None,
 ) -> bool:
-    """Update the status, timestamp, and post ID for a date in the calendar file."""
-    path = resolve_calendar_path(custom_path)
-    if not path or not path.exists():
-        logger.warning("Cannot update calendar status: file not found (%s)", path)
+    """Update the status, timestamp, and post ID for a date in the calendar file that contains it."""
+    if custom_path:
+        paths = [Path(custom_path) if Path(custom_path).is_absolute() else ROOT / custom_path]
+    else:
+        entry = get_entry_for_date(target_date)
+        if entry and entry.file_path and entry.file_path.exists():
+            paths = [entry.file_path]
+        else:
+            paths = find_all_calendar_paths()
+
+    if not paths:
+        logger.warning("Cannot update calendar status: no calendar file found")
         return False
 
-    suffix = path.suffix.lower()
     now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-    try:
-        if suffix in (".xlsx", ".xlsm"):
-            try:
-                import openpyxl  # type: ignore
-                wb = openpyxl.load_workbook(path)
-                
-                # Fuzzy find Master Calendar sheet
-                target_sheet = None
-                for sname in wb.sheetnames:
-                    s_clean = re.sub(r"[^a-zA-Z0-9]+", "", sname).lower()
-                    if "master" in s_clean:
-                        target_sheet = wb[sname]
-                        break
-                ws = target_sheet if target_sheet is not None else wb.active
+    for path in paths:
+        if not path or not path.exists():
+            continue
+        suffix = path.suffix.lower()
 
-                rows_list = list(ws.iter_rows(values_only=True))
-                h_idx = _find_header_row_index(rows_list)
-                headers = [str(cell or "") for cell in rows_list[h_idx]]
+        try:
+            if suffix in (".xlsx", ".xlsm"):
+                try:
+                    import openpyxl  # type: ignore
+                    wb = openpyxl.load_workbook(path)
+                    
+                    # Fuzzy find Master Calendar sheet
+                    target_sheet = None
+                    for sname in wb.sheetnames:
+                        s_clean = re.sub(r"[^a-zA-Z0-9]+", "", sname).lower()
+                        if "master" in s_clean:
+                            target_sheet = wb[sname]
+                            break
+                    ws = target_sheet if target_sheet is not None else wb.active
+
+                    rows_list = list(ws.iter_rows(values_only=True))
+                    h_idx = _find_header_row_index(rows_list)
+                    headers = [str(cell or "") for cell in rows_list[h_idx]]
+                    col_map = _map_headers(headers)
+
+                    date_col = col_map.get("date")
+                    status_col = col_map.get("status")
+                    post_id_col = col_map.get("post_id")
+                    pub_col = col_map.get("published_at")
+
+                    # If status or post_id column doesn't exist, append header
+                    max_col = ws.max_column
+                    if status_col is None:
+                        max_col += 1
+                        status_col = max_col - 1
+                        ws.cell(row=h_idx + 1, column=max_col, value="Status")
+                    if post_id_col is None:
+                        max_col += 1
+                        post_id_col = max_col - 1
+                        ws.cell(row=h_idx + 1, column=max_col, value="Post_ID")
+                    if pub_col is None:
+                        max_col += 1
+                        pub_col = max_col - 1
+                        ws.cell(row=h_idx + 1, column=max_col, value="Published_At")
+
+                    updated = False
+                    for row_idx in range(h_idx + 2, ws.max_row + 1):
+                        raw_val = ws.cell(row=row_idx, column=date_col + 1).value
+                        parsed_d = parse_calendar_date(raw_val)
+                        if parsed_d == target_date:
+                            ws.cell(row=row_idx, column=status_col + 1, value=status)
+                            if post_id:
+                                ws.cell(row=row_idx, column=post_id_col + 1, value=post_id)
+                            ws.cell(row=row_idx, column=pub_col + 1, value=now_str)
+                            updated = True
+                            break
+
+                    if updated:
+                        wb.save(path)
+                        logger.info("Updated status for %s to %s in %s", target_date, status, path.name)
+                        return True
+                except Exception as e:
+                    logger.error("Failed to update status in .xlsx %s: %s", path, e)
+
+            elif suffix in (".csv", ".tsv"):
+                delimiter = "\t" if suffix == ".tsv" else ","
+                rows = []
+                with path.open("r", encoding="utf-8-sig", newline="") as f:
+                    reader = csv.reader(f, delimiter=delimiter)
+                    rows = list(reader)
+
+                if not rows:
+                    continue
+
+                headers = rows[0]
                 col_map = _map_headers(headers)
-
                 date_col = col_map.get("date")
                 status_col = col_map.get("status")
                 post_id_col = col_map.get("post_id")
                 pub_col = col_map.get("published_at")
 
-                # If status or post_id column doesn't exist, append header
-                max_col = ws.max_column
                 if status_col is None:
-                    max_col += 1
-                    status_col = max_col - 1
-                    ws.cell(row=h_idx + 1, column=max_col, value="Status")
+                    headers.append("Status")
+                    status_col = len(headers) - 1
                 if post_id_col is None:
-                    max_col += 1
-                    post_id_col = max_col - 1
-                    ws.cell(row=h_idx + 1, column=max_col, value="Post_ID")
+                    headers.append("Post_ID")
+                    post_id_col = len(headers) - 1
                 if pub_col is None:
-                    max_col += 1
-                    pub_col = max_col - 1
-                    ws.cell(row=h_idx + 1, column=max_col, value="Published_At")
+                    headers.append("Published_At")
+                    pub_col = len(headers) - 1
 
                 updated = False
-                for row_idx in range(h_idx + 2, ws.max_row + 1):
-                    raw_val = ws.cell(row=row_idx, column=date_col + 1).value
-                    parsed_d = parse_calendar_date(raw_val)
+                new_rows = [headers]
+                for row in rows[1:]:
+                    # Expand row if it has fewer cells than headers
+                    while len(row) < len(headers):
+                        row.append("")
+                    raw_d = row[date_col] if date_col is not None and date_col < len(row) else ""
+                    parsed_d = parse_calendar_date(raw_d)
                     if parsed_d == target_date:
-                        ws.cell(row=row_idx, column=status_col + 1, value=status)
+                        row[status_col] = status
                         if post_id:
-                            ws.cell(row=row_idx, column=post_id_col + 1, value=post_id)
-                        ws.cell(row=row_idx, column=pub_col + 1, value=now_str)
+                            row[post_id_col] = post_id
+                        row[pub_col] = now_str
                         updated = True
-                        break
+                    new_rows.append(row)
 
                 if updated:
-                    wb.save(path)
+                    with path.open("w", encoding="utf-8", newline="") as f:
+                        writer = csv.writer(f, delimiter=delimiter)
+                        writer.writerows(new_rows)
                     logger.info("Updated status for %s to %s in %s", target_date, status, path.name)
                     return True
-            except Exception as e:
-                logger.error("Failed to update status in .xlsx: %s", e)
-                return False
 
-        elif suffix in (".csv", ".tsv"):
-            delimiter = "\t" if suffix == ".tsv" else ","
-            rows = []
-            with path.open("r", encoding="utf-8-sig", newline="") as f:
-                reader = csv.reader(f, delimiter=delimiter)
-                rows = list(reader)
-
-            if not rows:
-                return False
-
-            headers = rows[0]
-            col_map = _map_headers(headers)
-            date_col = col_map.get("date")
-            status_col = col_map.get("status")
-            post_id_col = col_map.get("post_id")
-            pub_col = col_map.get("published_at")
-
-            if status_col is None:
-                headers.append("Status")
-                status_col = len(headers) - 1
-            if post_id_col is None:
-                headers.append("Post_ID")
-                post_id_col = len(headers) - 1
-            if pub_col is None:
-                headers.append("Published_At")
-                pub_col = len(headers) - 1
-
-            updated = False
-            new_rows = [headers]
-            for row in rows[1:]:
-                # Expand row if it has fewer cells than headers
-                while len(row) < len(headers):
-                    row.append("")
-                raw_d = row[date_col] if date_col is not None and date_col < len(row) else ""
-                parsed_d = parse_calendar_date(raw_d)
-                if parsed_d == target_date:
-                    row[status_col] = status
-                    if post_id:
-                        row[post_id_col] = post_id
-                    row[pub_col] = now_str
-                    updated = True
-                new_rows.append(row)
-
-            if updated:
-                with path.open("w", encoding="utf-8", newline="") as f:
-                    writer = csv.writer(f, delimiter=delimiter)
-                    writer.writerows(new_rows)
-                logger.info("Updated status for %s to %s in %s", target_date, status, path.name)
-                return True
-
-    except Exception as e:
-        logger.error("Error updating calendar status: %s", e)
+        except Exception as e:
+            logger.error("Error updating calendar status in %s: %s", path, e)
 
     return False
 
@@ -1462,3 +1519,137 @@ def create_sample_calendar(
 
     logger.info("Sample calendar created: %s", target_path)
     return target_path
+
+
+def import_calendar_file(
+    source_file: Union[str, Path],
+    target_dir: Optional[Union[str, Path]] = None,
+    overwrite: bool = True,
+    rebuild_dashboard: bool = True,
+) -> dict[str, Any]:
+    """Import and validate an external Excel or CSV calendar file into the system.
+    
+    1. Validates that the file exists and contains valid date headers.
+    2. Reads all rows to confirm count and date range.
+    3. Copies the file into data/ directory for automatic system discovery.
+    4. Automatically updates/rebuilds the web dashboard.
+    """
+    src = Path(source_file)
+    if not src.is_absolute():
+        src = ROOT / src
+    if not src.exists():
+        raise FileNotFoundError(f"Source calendar file not found: {src}")
+
+    headers, rows = read_calendar_rows(src)
+    if not headers or not rows:
+        raise ValueError(f"Could not read valid headers/rows from calendar: {src.name}")
+
+    col_map = _map_headers(headers)
+    if "date" not in col_map:
+        raise ValueError(f"Calendar file missing 'Date' column: {src.name}")
+
+    valid_entries = []
+    for idx, r in enumerate(rows, start=2):
+        entry = _row_to_entry(r, col_map, row_idx=idx, file_path=src)
+        if entry:
+            valid_entries.append(entry)
+
+    if not valid_entries:
+        raise ValueError(f"No valid scheduled date entries found in {src.name}")
+
+    min_date = min(e.date for e in valid_entries)
+    max_date = max(e.date for e in valid_entries)
+
+    dest_dir = Path(target_dir) if target_dir else ROOT / "data"
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    dest = dest_dir / src.name
+
+    if dest.exists() and not overwrite and dest.resolve() != src.resolve():
+        stem = src.stem
+        dest = dest_dir / f"{stem}_{datetime.now().strftime('%Y%m%d_%H%M%S')}{src.suffix}"
+
+    if src.resolve() != dest.resolve():
+        shutil.copyfile(src, dest)
+        logger.info("Imported %s to %s", src.name, dest)
+
+    dashboard_updated = False
+    if rebuild_dashboard:
+        try:
+            import subprocess
+            subprocess.run(
+                [sys.executable, str(ROOT / "tools" / "build_dashboard.py")],
+                cwd=str(ROOT),
+                capture_output=True,
+                check=True,
+            )
+            dashboard_updated = True
+        except Exception as e:
+            logger.warning("Could not automatically rebuild dashboard: %s", e)
+
+    return {
+        "status": "SUCCESS",
+        "imported_file": str(dest),
+        "total_entries": len(valid_entries),
+        "start_date": min_date.isoformat(),
+        "end_date": max_date.isoformat(),
+        "dashboard_updated": dashboard_updated,
+    }
+
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description="Zentora Content Calendar Manager")
+    parser.add_argument("--import", "-i", dest="import_file", type=str, help="Import an upcoming Excel/CSV calendar file")
+    parser.add_argument("--list", "-l", action="store_true", help="List all scheduled entries across all months")
+    parser.add_argument("--status", "-s", type=str, help="Check scheduled status for date (YYYY-MM-DD)")
+    parser.add_argument("--set-status", nargs=2, metavar=("DATE", "STATUS"), help="Set status for date (e.g. 2026-11-29 '✅ Posted')")
+    parser.add_argument("--create-sample", action="store_true", help="Generate sample calendar file in data/")
+    args = parser.parse_args()
+
+    if args.import_file:
+        res = import_calendar_file(args.import_file)
+        print(f"✅ Successfully imported {res['total_entries']} entries ({res['start_date']} to {res['end_date']})")
+        print(f"📁 Destination: {res['imported_file']}")
+        if res["dashboard_updated"]:
+            print("📊 Web Dashboard updated: docs/index.html")
+
+    elif args.list:
+        entries = load_calendar()
+        print(f"\n📅 Zentora Master Calendar — Total Scheduled: {len(entries)} posts")
+        print("-" * 75)
+        for e in entries:
+            stat_icon = "✅" if e.is_posted() else "⏳"
+            print(f"{stat_icon} {e.date.isoformat()} | {e.day[:3]:3} | {e.topic[:42]:42} | [{', '.join(e.platforms)}]")
+
+    elif args.status:
+        d = parse_calendar_date(args.status)
+        if not d:
+            print(f"❌ Invalid date format: {args.status}")
+            sys.exit(1)
+        entry = get_entry_for_date(d)
+        if entry:
+            print(f"Date: {entry.date} ({entry.day})")
+            print(f"Topic: {entry.topic}")
+            print(f"Status: {entry.status}")
+            print(f"Platforms: {', '.join(entry.platforms)}")
+            print(f"File: {entry.file_path}")
+        else:
+            print(f"No entry found for {args.status}")
+
+    elif args.set_status:
+        d = parse_calendar_date(args.set_status[0])
+        if not d:
+            print(f"❌ Invalid date format: {args.set_status[0]}")
+            sys.exit(1)
+        ok = update_calendar_status(d, status=args.set_status[1])
+        if ok:
+            print(f"✅ Updated status for {d} to '{args.set_status[1]}'")
+        else:
+            print(f"❌ Failed to update status for {d}")
+
+    elif args.create_sample:
+        p = create_sample_calendar()
+        print(f"✅ Sample calendar created at: {p}")
+
+    else:
+        parser.print_help()

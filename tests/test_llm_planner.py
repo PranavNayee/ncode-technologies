@@ -58,7 +58,8 @@ def test_template_fallback_when_all_providers_fail(monkeypatch):
     assert "++" not in c.caption and len(c.hashtags) >= 5
 
 
-def test_planner_weekday_pillars():
+def test_planner_weekday_pillars(monkeypatch):
+    monkeypatch.setattr("src.calendar_manager.get_entry_for_date", lambda *a, **k: None)
     expected = {date(2026, 12, 7): "education", date(2026, 12, 8): "service_spotlight",
                 date(2026, 12, 9): "portfolio", date(2026, 12, 11): "trust",
                 date(2026, 12, 12): "culture", date(2026, 12, 13): "engagement"}

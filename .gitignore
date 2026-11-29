@@ -61,4 +61,6 @@ assets/generated/5th1.jpg
 assets/generated/ai_cache/
 test_calendar.xlsx
 data/test_calendar.xlsx
+data/*.db
+
 

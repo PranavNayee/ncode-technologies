@@ -740,20 +740,35 @@ class DashboardServerHandler(http.server.BaseHTTPRequestHandler):
                         break
 
                 if uploaded_file and filename:
-                    suffix = Path(filename).suffix.lower()
+                    clean_name = re.sub(r"[^\w\-.]+", "_", Path(filename).name)
+                    suffix = Path(clean_name).suffix.lower()
                     if suffix not in (".xlsx", ".csv"):
                         self._send_json({"ok": False, "error": "Only .xlsx and .csv files allowed"}, status=400)
                         return
 
-                    target_file = ROOT / "data" / f"content_calendar{suffix}"
+                    target_file = ROOT / "data" / clean_name
                     target_file.write_bytes(uploaded_file)
 
-                    loaded = load_calendar(target_file)
-                    self._send_json({
-                        "ok": True,
-                        "filename": target_file.name,
-                        "entries_count": len(loaded),
-                    })
+                    try:
+                        from src.calendar_manager import import_calendar_file
+                        import_res = import_calendar_file(target_file, rebuild_dashboard=True)
+                        self._send_json({
+                            "ok": True,
+                            "filename": clean_name,
+                            "entries_count": import_res.get("total_entries", 0),
+                            "start_date": import_res.get("start_date", ""),
+                            "end_date": import_res.get("end_date", ""),
+                            "message": f"Successfully imported {import_res.get('total_entries', 0)} posts ({import_res.get('start_date')} to {import_res.get('end_date')})",
+                        })
+                    except Exception as imp_err:
+                        logger.warning("import_calendar_file failed, falling back to basic load: %s", imp_err)
+                        loaded = load_calendar(target_file)
+                        self._send_json({
+                            "ok": True,
+                            "filename": clean_name,
+                            "entries_count": len(loaded),
+                            "message": f"Uploaded {clean_name} ({len(loaded)} entries loaded)",
+                        })
                     return
             except Exception as e:
                 logger.error("Upload error: %s", e)

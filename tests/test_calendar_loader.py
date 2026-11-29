@@ -72,3 +72,12 @@ def test_human_approval_gate_flags():
     p28 = get_day_plan(date(2026, 11, 28))
     assert p28 is not None
     assert p28.requires_approval is False
+
+
+def test_december_multi_month_auto_discovery():
+    dec_days = list_month("2026-12")
+    assert len(dec_days) == 31, f"Expected 31 days for December, got {len(dec_days)}"
+    d1 = get_day_plan(date(2026, 12, 1))
+    assert d1 is not None
+    assert d1.date == date(2026, 12, 1)
+    assert "spreadsheet" in d1.hook.lower() or "custom web app" in d1.topic.lower()

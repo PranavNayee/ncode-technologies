@@ -8,6 +8,7 @@ Provides structured DayPlan objects with zero hardcoded dates.
 from __future__ import annotations
 
 import logging
+import os
 import re
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
@@ -26,6 +27,51 @@ DEFAULT_WORKBOOK_CANDIDATES = [
     ROOT / "data" / "content_calendar.xlsx",
     ROOT / "content_calendar.xlsx",
 ]
+
+
+def find_all_calendar_workbooks(custom_path: Optional[Union[str, Path]] = None) -> list[Path]:
+    """Dynamically scan data/ and ROOT for any calendar workbooks (.xlsx), returning a list of valid files."""
+    if custom_path:
+        p = Path(custom_path)
+        if not p.is_absolute():
+            p = ROOT / p
+        return [p] if p.exists() else []
+
+    found: list[Path] = []
+    seen: set[Path] = set()
+
+    def add_file(f: Path):
+        try:
+            rp = f.resolve()
+            if rp not in seen and f.is_file() and not f.name.startswith("~$") and f.suffix.lower() == ".xlsx":
+                seen.add(rp)
+                found.append(f)
+        except Exception:
+            pass
+
+    # 1. Environment variable if set
+    env_p = os.environ.get("CONTENT_CALENDAR_PATH")
+    if env_p:
+        p = Path(env_p)
+        if not p.is_absolute():
+            p = ROOT / p
+        add_file(p)
+
+    # 2. Dynamic glob in data/ and ROOT for CEO_*_Calendar*.xlsx and *Calendar*.xlsx
+    for folder in (ROOT / "data", ROOT):
+        if folder.exists():
+            for f in sorted(folder.glob("CEO_*Calendar*.xlsx")):
+                add_file(f)
+            for f in sorted(folder.glob("*Calendar*.xlsx")):
+                add_file(f)
+            for f in sorted(folder.glob("content_calendar*.xlsx")):
+                add_file(f)
+
+    # 3. Known candidates fallback
+    for cand in DEFAULT_WORKBOOK_CANDIDATES:
+        add_file(cand)
+
+    return found
 
 
 @dataclass
@@ -178,7 +224,12 @@ class CalendarLoader:
     """Universal loader that ingests multi-sheet master workbooks and outputs DayPlan records."""
 
     def __init__(self, workbook_path: Optional[Union[str, Path]] = None):
-        self.workbook_path = self._resolve_path(workbook_path)
+        self.workbook_paths = find_all_calendar_workbooks(workbook_path)
+        if not self.workbook_paths:
+            self.workbook_path = self._resolve_path(workbook_path)
+            self.workbook_paths = [self.workbook_path]
+        else:
+            self.workbook_path = self.workbook_paths[0]
 
     def _resolve_path(self, custom_path: Optional[Union[str, Path]]) -> Path:
         if custom_path:
@@ -199,13 +250,27 @@ class CalendarLoader:
         raise FileNotFoundError("No master calendar workbook found in workspace.")
 
     def load_all_days(self) -> list[DayPlan]:
+        """Parse all discovered master calendars into unified DayPlan records sorted by date."""
+        by_date: dict[date, DayPlan] = {}
+        for path in self.workbook_paths:
+            try:
+                plans = self._load_single_workbook(path)
+                for p in plans:
+                    if p.date not in by_date:
+                        by_date[p.date] = p
+            except Exception as e:
+                logger.warning("Error loading workbook %s: %s", path, e)
+
+        return sorted(by_date.values(), key=lambda p: p.date)
+
+    def _load_single_workbook(self, workbook_path: Path) -> list[DayPlan]:
         """Parse master calendar and all platform sheets into unified DayPlan records."""
         try:
             import openpyxl  # type: ignore
         except ImportError:
             raise RuntimeError("openpyxl required for CalendarLoader.")
 
-        wb = openpyxl.load_workbook(self.workbook_path, data_only=True)
+        wb = openpyxl.load_workbook(workbook_path, data_only=True)
 
         def find_sheet(keywords: list[str]):
             for s in wb.sheetnames:
