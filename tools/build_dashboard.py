@@ -15,8 +15,9 @@ try:
     all_entries = load_calendar()
     
     # Filter out unposted past dates (Nov 1-28 were never published to live accounts)
-    # Strictly preserve the live post (2026-11-29) and all upcoming dates (2026-11-30 through 2026-12-31)
-    filtered_entries = [e for e in all_entries if e.date.strftime("%Y-%m-%d") >= "2026-11-29"]
+    # Strictly preserve the live post (2026-11-29) and the upcoming post (2026-11-30)
+    # Exclude auto-generated / synthetic placeholder dates (e.g. December draft rollover)
+    filtered_entries = [e for e in all_entries if e.date.strftime("%Y-%m-%d") in ("2026-11-29", "2026-11-30")]
     
     for e in filtered_entries:
         d_str = e.date.strftime("%Y-%m-%d")
@@ -427,23 +428,17 @@ html_content = f"""<!DOCTYPE html>
 
           <!-- Media & Content Split -->
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-5">
-            <!-- Visual Concept Preview Box -->
-            <div class="sm:col-span-5 relative aspect-[1080/1350] rounded-2xl overflow-hidden bg-gradient-to-br from-brandNavy/90 via-brandPanel to-brandDark flex flex-col items-center justify-between p-5 text-center shadow-xl border border-cyan-500/30 group cursor-pointer" onclick="openMediaModalByDate('2026-11-30')">
-              <div class="w-full flex items-center justify-between text-[10px] font-mono text-cyan-300">
-                <span class="px-2 py-0.5 rounded bg-cyan-500/20 border border-cyan-500/30 font-bold">99.99% UPTIME</span>
-                <i class="fa-solid fa-server text-neonCyan"></i>
-              </div>
-              <div class="my-auto px-2">
-                <div class="w-12 h-12 mx-auto rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center mb-3 text-neonCyan group-hover:scale-110 transition">
-                  <i class="fa-solid fa-network-wired text-xl"></i>
+            <!-- Image Thumbnail -->
+            <div class="sm:col-span-5 relative aspect-[1080/1350] rounded-2xl overflow-hidden bg-black group cursor-pointer shadow-xl border border-cyan-500/30" onclick="openMediaModalByDate('2026-11-30')">
+              <img id="upcomingPostImg" src="assets/generated/nov_all/2026-11-30_cyber_monday_site_reliability.jpg" alt="Upcoming Post Photo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='assets/logo.png'">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <div class="w-10 h-10 rounded-full bg-neonCyan text-black flex items-center justify-center font-bold shadow-lg">
+                  <i class="fa-solid fa-expand"></i>
                 </div>
-                <span class="text-[10px] font-mono font-bold text-brandOrange uppercase tracking-wider block">Cyber Monday Tech</span>
-                <span class="text-xs text-white font-extrabold mt-1 block leading-snug">Site reliability is your biggest conversion feature.</span>
               </div>
-              <div class="w-full pt-2 border-t border-white/10">
-                <span class="px-2.5 py-1 rounded-full text-[9px] font-mono font-bold bg-cyan-500/20 text-neonCyan border border-cyan-500/40 inline-block">
-                  Auto-Dispatches 10:00 AM IST
-                </span>
+              <div class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/80 text-[9px] font-mono text-neonCyan font-bold border border-cyan-500/30 flex items-center space-x-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-neonCyan animate-pulse"></span>
+                <span>UPCOMING &middot; 1080x1350</span>
               </div>
             </div>
 
@@ -501,6 +496,10 @@ html_content = f"""<!DOCTYPE html>
               <i class="fa-regular fa-copy"></i>
               <span id="btnCopyUpcomingLabel">Copy Caption</span>
             </button>
+            <a href="assets/generated/nov_all/2026-11-30_cyber_monday_site_reliability.jpg" download target="_blank" class="px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-white/10 hover:bg-white/15 text-white transition flex items-center space-x-1.5">
+              <i class="fa-solid fa-download text-neonCyan"></i>
+              <span>Download</span>
+            </a>
             <span class="px-3 py-2 rounded-xl text-xs font-mono font-bold bg-white/5 text-slate-300 border border-white/10 flex items-center space-x-1.5 cursor-default">
               <i class="fa-regular fa-clock text-neonCyan"></i>
               <span>Scheduled 10:00 AM IST</span>
@@ -522,7 +521,7 @@ html_content = f"""<!DOCTYPE html>
         <div>
           <div class="text-[10px] font-mono uppercase text-slate-400">Total Active Schedule</div>
           <div id="statTotalCount" class="text-xl sm:text-2xl font-black text-white font-mono mt-0.5">{total_count} Posts</div>
-          <div id="statDateRangeLabel" class="text-[10px] font-mono text-slate-500 mt-0.5">Nov 29 &ndash; Dec 31</div>
+          <div id="statDateRangeLabel" class="text-[10px] font-mono text-slate-500 mt-0.5">Nov 29 &ndash; Nov 30</div>
         </div>
         <div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-neonCyan text-lg border border-white/10">
           <i class="fa-solid fa-calendar-days"></i>

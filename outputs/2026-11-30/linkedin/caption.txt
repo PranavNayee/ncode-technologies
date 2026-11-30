@@ -1,0 +1,13 @@
+Cyber Monday is not about discounts. It's about site reliability.
+
+When thousands of shoppers hit your store at the same second:
+→ A 1-second server delay cuts conversions by 7%
+→ A crashed database table loses thousands in minutes
+→ A timeout at checkout sends buyers straight to your competitor
+
+Your marketing team drove the traffic.
+Your software architecture protects the revenue.
+
+Does your tech stack hold under peak holiday load?
+
+📞 +91-9825752757 | 🌐 www.ncodetechnologies.com

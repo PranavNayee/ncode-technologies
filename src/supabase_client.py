@@ -127,6 +127,11 @@ class SupabaseClient:
             endpoint = f"{table}?on_conflict={on_conflict}"
         return self._request(endpoint, method="POST", data=records, prefer=prefer)
 
+    def delete(self, table: str, filters: str = "") -> Any:
+        """Delete records from a table matching filters."""
+        endpoint = f"{table}?{filters}" if filters else table
+        return self._request(endpoint, method="DELETE")
+
     def is_already_posted(self, date_str: str, platform: str) -> bool:
         """Query Supabase to see if a post has already been published."""
         plat = platform.lower().strip()
