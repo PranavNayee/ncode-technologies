@@ -44,12 +44,37 @@ def _make_filename(prefix: str, index: int = 0) -> Path:
 # Template dispatch
 # ---------------------------------------------------------------------------
 
-def _render_single(plan: ContentPlan, content: PostContent, force_ai_image: bool = False) -> Image.Image:
+def _render_single(
+    plan: ContentPlan,
+    content: PostContent,
+    force_ai_image: bool = False,
+    target_date: Optional[date] = None,
+) -> Image.Image:
     """Render a single image using the template appropriate for the pillar."""
     pillar = plan.pillar
     import os
 
-    # 0. Calendar Scheduled Entry (Uses Topic & Tagline directly from Excel sheet / Creative Brief)
+    # 0. High-craft Obsidian Tech Renderer (3D AI Hero visual + Technical Benchmark Architecture)
+    cal = plan.calendar_entry
+    target_d = target_date or getattr(plan, "date", None) or (getattr(cal, "date", None) if cal else None)
+    if target_d:
+        try:
+            from src.calendar_loader import get_day_plan
+            from src.creative_director import CreativeDirector
+            from src.renderer import render_portrait
+
+            day_plan = get_day_plan(target_d)
+            if day_plan:
+                cd = CreativeDirector()
+                brief = cd.create_brief(day_plan)
+                if brief.layout not in ("loop_diagram", "staircase_minimal", "stat_spotlight"):
+                    brief.layout = "stat_spotlight"
+                logger.info("Generating high-craft Obsidian Tech portrait via src.renderer (layout=%s)", brief.layout)
+                return render_portrait(brief)
+        except Exception as e:
+            logger.warning("High-craft renderer failed, trying template fallback: %s", e)
+
+    # 0b. Calendar Scheduled Entry (Fallback template dispatch)
     if plan.calendar_entry and not force_ai_image:
         from src.templates.social_photo_card import render as render_photo_card
         cal = plan.calendar_entry
@@ -281,7 +306,7 @@ def generate_images(
                 _save_jpeg(img, path)
                 paths.append(path)
         else:
-            img = _render_single(plan, content, force_ai_image=use_ai_image)
+            img = _render_single(plan, content, force_ai_image=use_ai_image, target_date=target_date)
             path = _make_filename(prefix)
             _save_jpeg(img, path)
             paths.append(path)
@@ -336,10 +361,24 @@ def generate_story_image(
 ) -> Path:
     """Generate and save a 9:16 vertical Instagram Story companion card. Returns JPEG path."""
     _ensure_gen_dir()
-    from src.templates.creative_engine import render_creative_story
-
     safe_topic = re.sub(r"[^a-zA-Z0-9_\-]", "_", plan.topic_id).strip("_")[:28] or "story"
     path = GEN_DIR / f"{target_date.isoformat()}_{safe_topic}_story_{uuid.uuid4().hex[:8]}.jpg"
+
+    try:
+        from src.calendar_loader import get_day_plan
+        from src.creative_director import CreativeDirector
+        from src.renderer import render_story
+        day_plan = get_day_plan(target_date)
+        if day_plan:
+            cd = CreativeDirector()
+            brief = cd.create_brief(day_plan)
+            render_story(brief, path)
+            logger.info("Saved high-craft Story companion card via src.renderer: %s (%d KB)", path.name, path.stat().st_size // 1024)
+            return path
+    except Exception as e:
+        logger.warning("High-craft story renderer failed, falling back: %s", e)
+
+    from src.templates.creative_engine import render_creative_story
 
     headline = content.image_headline or plan.topic_title
     subtext = content.image_subtext or content.hook_line

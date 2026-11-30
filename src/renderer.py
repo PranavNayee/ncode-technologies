@@ -90,6 +90,13 @@ def _get_ai_visual(brief: CreativeBrief, aspect_ratio: str = "4:5") -> Optional[
     cache_dir = ROOT / "assets" / "generated" / "ai_cache"
     if cache_dir.exists():
         topic_check = (brief.headline + " " + getattr(brief, "hook_text", "") + " " + getattr(brief, "kicker", "")).lower()
+        if any(k in topic_check for k in ("cyber monday", "uptime", "server", "site reliability", "ecommerce", "discount")):
+            nov30_cache = cache_dir / "nov30_cyber_monday_server.jpg"
+            if nov30_cache.exists():
+                try:
+                    return Image.open(nov30_cache).convert("RGBA")
+                except Exception:
+                    pass
         if any(k in topic_check for k in ("one month", "dec 31", "december", "year-end", "thoughtful", "hourglass")):
             nov29_cache = cache_dir / "nov29_hourglass.jpg"
             if nov29_cache.exists():
@@ -770,7 +777,7 @@ def _render_card_content(
 
     layout = brief.layout
 
-    if layout in ("loop_diagram", "staircase_minimal"):
+    if layout in ("loop_diagram", "staircase_minimal", "stat_spotlight"):
         if ai_img is not None and canvas_img is not None:
             # -------------------------------------------------------------
             # HYBRID SPLIT LAYOUT (3D AI Hero on Left + Data on Right)
@@ -793,19 +800,31 @@ def _render_card_content(
 
             topic_text = (brief.headline + " " + getattr(brief, "hook_text", "") + " " + getattr(brief, "kicker", "")).lower()
             is_year_end = any(k in topic_text for k in ("one month", "dec", "year-end", "thoughtful"))
+            is_uptime = any(k in topic_text for k in ("cyber monday", "uptime", "server", "site reliability", "ecommerce", "discount"))
 
             # Header Pulse
-            header_title = "YEAR-END SPRINT BENCHMARK" if is_year_end else "RETENTION FLYWHEEL BENCHMARK"
+            if is_uptime:
+                header_title = "CYBER MONDAY INFRASTRUCTURE SLA"
+            elif is_year_end:
+                header_title = "YEAR-END SPRINT BENCHMARK"
+            else:
+                header_title = "RETENTION FLYWHEEL BENCHMARK"
+
             draw.ellipse([data_x1, y1 + _s(30), data_x1 + _s(12), y1 + _s(42)], fill="#10B981")
             draw.text((data_x1 + _s(20), y1 + _s(27)), header_title, font=_get_font("Poppins-Bold", _s(11)), fill=c_cyan)
 
-            # Box 1: Order #1 (The Acquisition Transaction)
+            # Box 1: Order #1 / Bottleneck
             b1_y1 = y1 + _s(56)
             b1_h = _s(165)
             b1_y2 = b1_y1 + b1_h
             draw.rounded_rectangle([data_x1, b1_y1, data_x2, b1_y2], radius=_s(16), fill=(15, 22, 45, 255), outline=(35, 50, 85, 255), width=_s(1))
 
-            if is_year_end:
+            if is_uptime:
+                draw.text((data_x1 + _s(18), b1_y1 + _s(16)), "THE 0.1% RISK: INELASTIC SERVER QUEUES", font=_get_font("Poppins-Bold", _s(11)), fill="#94A3B8")
+                draw.text((data_x1 + _s(18), b1_y1 + _s(46)), "Peak Traffic: 15,000 req/s  |  Latency: > 3.8s", font=_get_font("Poppins-Bold", _s(13)), fill="#FFFFFF")
+                draw.text((data_x1 + _s(18), b1_y1 + _s(80)), "74% of buyers abandon carts during micro-outages.", font=_get_font("Poppins-SemiBold", _s(11)), fill="#FF5440")
+                draw.text((data_x1 + _s(18), b1_y1 + _s(110)), "Marketing discounts are wasted when the checkout stalls.", font=_get_font("Poppins-Regular", _s(10)), fill="#64748B")
+            elif is_year_end:
                 draw.text((data_x1 + _s(18), b1_y1 + _s(16)), "THE Q4 TRAP: LOW-PRIORITY BUSYWORK", font=_get_font("Poppins-Bold", _s(11)), fill="#94A3B8")
                 draw.text((data_x1 + _s(18), b1_y1 + _s(46)), "Tasks: 50+ Backlog Items  |  Impact: Fragmented", font=_get_font("Poppins-Bold", _s(13)), fill="#FFFFFF")
                 draw.text((data_x1 + _s(18), b1_y1 + _s(80)), "Fragmented focus drains momentum before Dec 31.", font=_get_font("Poppins-SemiBold", _s(11)), fill="#FF5440")
@@ -816,20 +835,31 @@ def _render_card_content(
                 draw.text((data_x1 + _s(18), b1_y1 + _s(80)), "68% of first-time buyers never return.", font=_get_font("Poppins-SemiBold", _s(11)), fill="#FF5440")
                 draw.text((data_x1 + _s(18), b1_y1 + _s(110)), "High ad spend drains unit economics without repeat purchases.", font=_get_font("Poppins-Regular", _s(10)), fill="#64748B")
 
-            # Connector: The Retention Bridge
+            # Connector: The Resilience Bridge
             br_y = b1_y2 + _s(14)
             draw.line([(data_x1 + _s(180), br_y - _s(2)), (data_x1 + _s(180), br_y + _s(14))], fill=c_cyan, width=_s(2))
             draw.polygon([(data_x1 + _s(176), br_y + _s(14)), (data_x1 + _s(184), br_y + _s(14)), (data_x1 + _s(180), br_y + _s(20))], fill=c_cyan)
-            bridge_lbl = "THE STRATEGIC MILESTONE FILTER (Focus on the 3 Big Wins)" if is_year_end else "THE RETENTION BRIDGE (Sub-3s Checkout + Real-Time Sync)"
+            if is_uptime:
+                bridge_lbl = "THE RESILIENCE BRIDGE (Edge Caching + Autoscaling Fleet)"
+            elif is_year_end:
+                bridge_lbl = "THE STRATEGIC MILESTONE FILTER (Focus on the 3 Big Wins)"
+            else:
+                bridge_lbl = "THE RETENTION BRIDGE (Sub-3s Checkout + Real-Time Sync)"
             draw.text((data_x1 + _s(196), br_y + _s(2)), bridge_lbl, font=_get_font("Poppins-Bold", _s(10)), fill=c_cyan)
 
-            # Box 2: Order #2+ (The Compounding Customer)
+            # Box 2: Order #2+ / High-Performance Standard
             b2_y1 = br_y + _s(26)
             b2_h = _s(190)
             b2_y2 = b2_y1 + b2_h
             draw.rounded_rectangle([data_x1, b2_y1, data_x2, b2_y2], radius=_s(16), fill=(24, 20, 36, 255), outline=(255, 91, 46, 220), width=_s(2))
 
-            if is_year_end:
+            if is_uptime:
+                draw.text((data_x1 + _s(18), b2_y1 + _s(16)), "THE ENTERPRISE SLA: 99.99% ZERO-DOWNTIME", font=_get_font("Poppins-Bold", _s(11)), fill=c_accent)
+                draw.text((data_x1 + _s(18), b2_y1 + _s(46)), "Uptime: 99.99% Guaranteed  |  Response: < 650ms", font=_get_font("Poppins-Bold", _s(13)), fill="#FFFFFF")
+                draw.text((data_x1 + _s(18), b2_y1 + _s(78)), "1. Global edge caching absorbs 94% of static load.", font=_get_font("Poppins-Bold", _s(11)), fill="#10B981")
+                draw.text((data_x1 + _s(18), b2_y1 + _s(104)), "2. Async checkout queue prevents database lockups.", font=_get_font("Poppins-Bold", _s(11)), fill=c_cyan)
+                draw.text((data_x1 + _s(18), b2_y1 + _s(130)), "3. 100% transaction capture during peak flash sales.", font=_get_font("Poppins-Bold", _s(11)), fill=c_accent)
+            elif is_year_end:
                 draw.text((data_x1 + _s(18), b2_y1 + _s(16)), "DEC 31: THE 3 WINS THAT MATTER", font=_get_font("Poppins-Bold", _s(11)), fill=c_accent)
                 draw.text((data_x1 + _s(18), b2_y1 + _s(46)), "Focus: 3 Core Milestones  |  Impact: 100%", font=_get_font("Poppins-Bold", _s(13)), fill="#FFFFFF")
                 draw.text((data_x1 + _s(18), b2_y1 + _s(78)), "1. Ship critical core software release.", font=_get_font("Poppins-Bold", _s(11)), fill="#10B981")
@@ -846,7 +876,12 @@ def _render_card_content(
             law_y1 = y2 - _s(50)
             law_y2 = y2 - _s(16)
             draw.rounded_rectangle([x1 + _s(20), law_y1, x2 - _s(20), law_y2], radius=_s(12), fill=(14, 21, 43, 255), outline=(35, 50, 85, 255), width=_s(1))
-            law_text = "THE ARCHITECTURAL LAW: December rewards ruthless focus. Pick 3 wins and sprint." if is_year_end else "THE ARCHITECTURAL LAW: Discounts buy the first cart. Flawless technology earns the repeat buyer."
+            if is_uptime:
+                law_text = "THE ARCHITECTURAL LAW: Discounts attract the surge. Rock-solid site reliability captures the revenue."
+            elif is_year_end:
+                law_text = "THE ARCHITECTURAL LAW: December rewards ruthless focus. Pick 3 wins and sprint."
+            else:
+                law_text = "THE ARCHITECTURAL LAW: Discounts buy the first cart. Flawless technology earns the repeat buyer."
             draw.text((x1 + _s(36), law_y1 + _s(9)), law_text, font=_get_font("Poppins-SemiBold", _s(11)), fill="#FFFFFF")
 
         elif w >= _s(650):
