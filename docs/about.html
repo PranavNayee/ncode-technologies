@@ -2,732 +2,997 @@
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About · Zentora System | NCode Technologies</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="referrer" content="no-referrer">
+  <title>System Architecture & Blueprint &middot; NCode Technologies</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   
-  <style>
-    * { font-family: 'Inter', sans-serif; }
-    .font-mono { font-family: 'JetBrains Mono', monospace; }
-    
-    body {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      min-height: 100vh;
-    }
-    
-    .glass-card {
-      background: rgba(255, 255, 255, 0.05);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-    }
-    
-    .gradient-text {
-      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    
-    .tech-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1rem;
-    }
-    
-    .flow-step {
-      position: relative;
-      padding-left: 2rem;
-    }
-    
-    .flow-step::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 1.5rem;
-      bottom: -1.5rem;
-      width: 2px;
-      background: linear-gradient(180deg, #3b82f6, #8b5cf6);
-    }
-    
-    .flow-step:last-child::before {
-      display: none;
-    }
-  </style>
-
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
           colors: {
-            primary: '#3b82f6',
-            secondary: '#8b5cf6',
+            brandDark: '#070C18',
+            brandPanel: '#0C1527',
+            brandSurface: '#111D35',
+            brandBorder: '#1B2C4B',
+            brandNavy: '#0C1862',
+            brandOrange: '#FC5B31',
+            neonCyan: '#00D8F6',
+            neonEmerald: '#00E599',
+            neonAmber: '#FFB800'
           }
         }
       }
     }
   </script>
+
+  <style>
+    body {
+      background-color: #070C18;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(12, 24, 98, 0.45) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(252, 91, 49, 0.15) 0px, transparent 50%);
+      background-attachment: fixed;
+    }
+    .panel-card {
+      background: rgba(12, 21, 39, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(27, 44, 75, 0.9);
+      box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.5);
+    }
+    .panel-card:hover {
+      border-color: rgba(0, 216, 246, 0.4);
+    }
+    .flow-connector {
+      position: relative;
+    }
+    .flow-connector::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 24px;
+      background: linear-gradient(180deg, #00D8F6, #00E599);
+    }
+    .terminal-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .terminal-scroll::-webkit-scrollbar-track {
+      background: rgba(7, 12, 24, 0.8);
+    }
+    .terminal-scroll::-webkit-scrollbar-thumb {
+      background: rgba(27, 44, 75, 0.9);
+      border-radius: 3px;
+    }
+    .terminal-scroll::-webkit-scrollbar-thumb:hover {
+      background: #00D8F6;
+    }
+  </style>
 </head>
+<body class="text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-brandOrange selection:text-white">
 
-<body class="text-gray-100">
-
-  <!-- Header -->
-  <header class="glass-card border-b border-white/10">
-    <div class="container mx-auto px-4 py-4">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center space-x-4">
-          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
-            <i class="fas fa-info-circle text-white text-xl"></i>
+  <!-- TOP EXECUTIVE HEADER (Identical to Command Center Dashboard) -->
+  <header class="sticky top-0 z-40 bg-brandDark/95 backdrop-blur-2xl border-b border-brandBorder transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Logo & Title -->
+      <div class="flex items-center space-x-3 sm:space-x-4">
+        <a href="index.html" class="flex items-center space-x-3 group">
+          <div class="w-10 sm:w-12 h-10 sm:h-12 rounded-xl bg-white flex items-center justify-center p-1.5 shadow-lg border border-white/20 transition group-hover:scale-105">
+            <img src="assets/logo.png" alt="NCode Logo" class="max-h-full max-w-full object-contain" onerror="this.src='assets/NCode-logo.png'">
           </div>
           <div>
-            <h1 class="text-2xl font-bold gradient-text">About Zentora System</h1>
-            <p class="text-xs text-gray-400 font-mono">AI-Powered Social Media Automation</p>
+            <div class="flex items-center space-x-2">
+              <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white group-hover:text-neonCyan transition">
+                NCode Technologies
+              </h1>
+              <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/15 text-neonEmerald border border-emerald-500/30">
+                <span class="w-1.5 h-1.5 rounded-full bg-neonEmerald animate-ping mr-1.5"></span>
+                ACTIVE
+              </span>
+            </div>
+            <div class="text-[11px] font-mono text-slate-400">
+              Social Media Command Center &middot; <span class="text-brandOrange">ISO 9001:2015</span>
+            </div>
           </div>
-        </div>
+        </a>
+      </div>
+
+      <!-- Controls & Navigation -->
+      <div class="flex items-center space-x-2 sm:space-x-3">
         
-        <a href="index.html" class="glass-card px-6 py-2 rounded-lg hover:bg-white/10 transition font-semibold">
-          <i class="fas fa-arrow-left mr-2"></i>Back to Dashboard
+        <!-- Live Date Pill -->
+        <div class="hidden md:flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-brandPanel border border-brandBorder text-xs font-mono">
+          <i class="fa-regular fa-calendar-check text-neonEmerald"></i>
+          <span class="text-slate-400">TODAY:</span>
+          <span id="headerLiveDate" class="font-bold text-white tracking-wide">--</span>
+        </div>
+
+        <!-- Live Clock -->
+        <div class="hidden lg:flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-brandPanel border border-brandBorder text-xs font-mono">
+          <i class="fa-regular fa-clock text-neonCyan"></i>
+          <span id="liveClock" class="font-bold text-white tracking-wider">--:--:-- IST</span>
+        </div>
+
+        <!-- Supabase Cloud Badge -->
+        <div class="hidden sm:flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-[11px] font-mono text-neonEmerald" title="Supabase Cloud Database Connected">
+          <i class="fa-solid fa-database text-xs"></i>
+          <span class="font-bold">SUPABASE CLOUD</span>
+        </div>
+
+        <!-- Back to Dashboard Primary Button -->
+        <a href="index.html" class="px-3.5 py-2 rounded-xl text-xs font-mono font-bold flex items-center space-x-1.5 bg-brandOrange/20 hover:bg-brandOrange/30 text-brandOrange border border-brandOrange/40 transition active:scale-95 shadow-md shadow-orange-950/20" title="Return to Live Command Center">
+          <i class="fa-solid fa-arrow-left text-xs"></i>
+          <span>Dashboard</span>
+        </a>
+
+        <!-- System Architecture Pill (Active) -->
+        <a href="#architecture" class="px-3 py-2 rounded-xl text-xs font-mono font-bold flex items-center space-x-1.5 bg-neonCyan/20 text-neonCyan border border-neonCyan/40 transition active:scale-95">
+          <i class="fa-solid fa-microchip text-xs"></i>
+          <span class="hidden sm:inline">Blueprint</span>
         </a>
       </div>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="container mx-auto px-4 py-8 max-w-6xl">
-
-    <!-- Hero Section -->
-    <div class="glass-card rounded-2xl p-8 mb-8 text-center">
-      <h2 class="text-4xl font-bold mb-4">Zentora</h2>
-      <p class="text-xl text-gray-300 mb-6">
-        Autonomous Multi-Platform Social Media Management System
-      </p>
-      <div class="flex flex-wrap justify-center gap-3">
-        <span class="glass-card px-4 py-2 rounded-full text-sm font-semibold text-blue-400">
-          <i class="fas fa-robot mr-2"></i>AI-Powered
-        </span>
-        <span class="glass-card px-4 py-2 rounded-full text-sm font-semibold text-purple-400">
-          <i class="fas fa-calendar-alt mr-2"></i>Excel-Driven
-        </span>
-        <span class="glass-card px-4 py-2 rounded-full text-sm font-semibold text-green-400">
-          <i class="fas fa-share-alt mr-2"></i>Multi-Platform
-        </span>
-        <span class="glass-card px-4 py-2 rounded-full text-sm font-semibold text-yellow-400">
-          <i class="fas fa-paint-brush mr-2"></i>Creative Engine
-        </span>
-      </div>
+  <!-- QUICK NAVIGATION STICKY SUB-BAR -->
+  <div class="sticky top-20 z-30 bg-brandDark/90 backdrop-blur-xl border-b border-brandBorder/80 py-2.5 px-4 overflow-x-auto terminal-scroll">
+    <div class="max-w-7xl mx-auto flex items-center space-x-3 text-xs font-mono">
+      <span class="text-slate-500 font-bold uppercase tracking-wider text-[10px] hidden sm:inline">Sections:</span>
+      <a href="#overview" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/5 transition flex items-center space-x-1">
+        <i class="fa-solid fa-gauge text-neonCyan text-[10px]"></i>
+        <span>Overview</span>
+      </a>
+      <a href="#approval-engine" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition flex items-center space-x-1 font-bold">
+        <i class="fa-solid fa-shield-halved text-amber-400 text-[10px]"></i>
+        <span>Approval Gate (3-State)</span>
+      </a>
+      <a href="#architecture" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/5 transition flex items-center space-x-1">
+        <i class="fa-solid fa-sitemap text-neonEmerald text-[10px]"></i>
+        <span>Architecture Pipeline</span>
+      </a>
+      <a href="#ai-engine" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/5 transition flex items-center space-x-1">
+        <i class="fa-solid fa-brain text-purple-400 text-[10px]"></i>
+        <span>Multi-Model AI Brain</span>
+      </a>
+      <a href="#live-broadcasts" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/5 transition flex items-center space-x-1">
+        <i class="fa-brands fa-instagram text-pink-400 text-[10px]"></i>
+        <span>Live Broadcasts</span>
+      </a>
+      <a href="#company" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/5 transition flex items-center space-x-1">
+        <i class="fa-solid fa-building text-brandOrange text-[10px]"></i>
+        <span>About NCode</span>
+      </a>
     </div>
+  </div>
 
-    <!-- What is Zentora -->
-    <div class="glass-card rounded-2xl p-8 mb-8">
-      <h3 class="text-2xl font-bold mb-6 flex items-center">
-        <i class="fas fa-lightbulb text-yellow-400 mr-3"></i>
-        What is Zentora?
-      </h3>
-      <p class="text-gray-300 leading-relaxed mb-4">
-        Zentora is an enterprise-grade social media automation system built for <strong>NCode Technologies</strong>. 
-        It combines intelligent content planning, AI-powered graphic generation, and automated multi-platform publishing 
-        into a single, cohesive system controlled entirely through Excel spreadsheets.
-      </p>
-      <p class="text-gray-300 leading-relaxed">
-        The system eliminates manual social media management while maintaining professional quality and brand consistency 
-        across Instagram, Facebook, LinkedIn, and X (Twitter).
-      </p>
-    </div>
+  <!-- MAIN WRAPPER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12 flex-1">
 
-    <!-- Key Features -->
-    <div class="glass-card rounded-2xl p-8 mb-8">
-      <h3 class="text-2xl font-bold mb-6 flex items-center">
-        <i class="fas fa-star text-yellow-400 mr-3"></i>
-        Key Features
-      </h3>
+    <!-- HERO SECTION -->
+    <section id="overview" class="panel-card rounded-3xl p-6 sm:p-10 border border-brandBorder relative overflow-hidden">
+      <div class="absolute -right-20 -top-20 w-80 h-80 bg-brandNavy/40 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -left-20 -bottom-20 w-80 h-80 bg-brandOrange/10 rounded-full blur-3xl pointer-events-none"></div>
       
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Feature 1 -->
-        <div class="glass-card rounded-xl p-6">
-          <div class="flex items-center mb-4">
-            <div class="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center mr-3">
-              <i class="fas fa-file-excel text-blue-400 text-xl"></i>
-            </div>
-            <h4 class="font-bold text-lg">Excel-Driven Calendar</h4>
-          </div>
-          <p class="text-sm text-gray-400">
-            Manage your entire content calendar from a single Excel file. No complex interfaces - 
-            just update your spreadsheet and the system syncs automatically.
-          </p>
+      <div class="relative z-10 max-w-4xl">
+        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-brandNavy/60 text-neonCyan border border-neonCyan/30 mb-4">
+          <i class="fa-solid fa-satellite-dish animate-pulse"></i>
+          <span>ENTERPRISE SOCIAL MEDIA AUTOPILOT &middot; SYSTEM V2.5</span>
         </div>
+        
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+          Autonomous Social Media Management, AI Creative Generation &amp; Human Governance
+        </h2>
+        
+        <p class="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed font-sans">
+          Engineered specifically for <strong class="text-white">NCode Technologies, Inc.</strong>, this mission-critical platform unifies dynamic Excel calendar planning, multi-model AI reasoning (OpenAI GPT-4o, Google Gemini, Groq Llama 3.3), automated PIL image generation (1080&times;1350 portrait &amp; 9:16 stories), human-in-the-loop executive approval governance, and simultaneous multi-platform publishing to <span class="text-neonCyan font-semibold">Instagram</span>, <span class="text-blue-400 font-semibold">Facebook Pages</span>, <span class="text-blue-300 font-semibold">LinkedIn</span>, and <span class="text-slate-300 font-semibold">X (Twitter)</span>.
+        </p>
 
-        <!-- Feature 2 -->
-        <div class="glass-card rounded-xl p-6">
-          <div class="flex items-center mb-4">
-            <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center mr-3">
-              <i class="fas fa-paint-brush text-purple-400 text-xl"></i>
+        <!-- Live Telemetry KPI Grid -->
+        <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="p-4 rounded-2xl bg-brandSurface/80 border border-brandBorder">
+            <div class="text-[11px] font-mono text-slate-400 uppercase tracking-wider flex items-center justify-between">
+              <span>Publishing Gate</span>
+              <i class="fa-solid fa-shield-check text-neonEmerald text-xs"></i>
             </div>
-            <h4 class="font-bold text-lg">AI Creative Engine</h4>
+            <div class="mt-2 text-xl font-bold font-mono text-neonEmerald">3-State Logic</div>
+            <div class="text-[10px] text-slate-400 font-mono mt-0.5">Approve &middot; Decline &middot; Fallback</div>
           </div>
-          <p class="text-sm text-gray-400">
-            6 professional design layouts: Executive Quote, Bento Grid, Tech Blueprint, Editorial Bold, 
-            Stat Spotlight, and Minimal Luxury. Auto-generates high-quality 1080x1350 images.
-          </p>
-        </div>
 
-        <!-- Feature 3 -->
-        <div class="glass-card rounded-xl p-6">
-          <div class="flex items-center mb-4">
-            <div class="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center mr-3">
-              <i class="fas fa-share-alt text-green-400 text-xl"></i>
+          <div class="p-4 rounded-2xl bg-brandSurface/80 border border-brandBorder">
+            <div class="text-[11px] font-mono text-slate-400 uppercase tracking-wider flex items-center justify-between">
+              <span>Broadcasting</span>
+              <i class="fa-solid fa-share-nodes text-neonCyan text-xs"></i>
             </div>
-            <h4 class="font-bold text-lg">Multi-Platform Publishing</h4>
+            <div class="mt-2 text-xl font-bold font-mono text-neonCyan">4 Platforms</div>
+            <div class="text-[10px] text-slate-400 font-mono mt-0.5">IG, FB, LinkedIn, X</div>
           </div>
-          <p class="text-sm text-gray-400">
-            Publish to Instagram, Facebook Pages, LinkedIn, and X (Twitter) simultaneously. 
-            Platform-specific captions optimized for each audience.
-          </p>
-        </div>
 
-        <!-- Feature 4 -->
-        <div class="glass-card rounded-xl p-6">
-          <div class="flex items-center mb-4">
-            <div class="w-10 h-10 rounded-lg bg-yellow-500/20 flex items-center justify-center mr-3">
-              <i class="fas fa-robot text-yellow-400 text-xl"></i>
+          <div class="p-4 rounded-2xl bg-brandSurface/80 border border-brandBorder">
+            <div class="text-[11px] font-mono text-slate-400 uppercase tracking-wider flex items-center justify-between">
+              <span>Autopilot Cron</span>
+              <i class="fa-solid fa-clock text-brandOrange text-xs"></i>
             </div>
-            <h4 class="font-bold text-lg">AI-Powered Captions</h4>
+            <div class="mt-2 text-xl font-bold font-mono text-brandOrange">15 Minutes</div>
+            <div class="text-[10px] text-slate-400 font-mono mt-0.5">Asia/Kolkata (IST)</div>
           </div>
-          <p class="text-sm text-gray-400">
-            Uses Gemini and GROQ AI models to generate engaging, platform-optimized captions. 
-            Maintains brand voice and includes relevant hashtags automatically.
-          </p>
-        </div>
 
-        <!-- Feature 5 -->
-        <div class="glass-card rounded-xl p-6">
-          <div class="flex items-center mb-4">
-            <div class="w-10 h-10 rounded-lg bg-red-500/20 flex items-center justify-center mr-3">
-              <i class="fas fa-video text-red-400 text-xl"></i>
+          <div class="p-4 rounded-2xl bg-brandSurface/80 border border-brandBorder">
+            <div class="text-[11px] font-mono text-slate-400 uppercase tracking-wider flex items-center justify-between">
+              <span>Design Engine</span>
+              <i class="fa-solid fa-palette text-purple-400 text-xs"></i>
             </div>
-            <h4 class="font-bold text-lg">Vertical Reels Generator</h4>
+            <div class="mt-2 text-xl font-bold font-mono text-purple-300">6 Layouts</div>
+            <div class="text-[10px] text-slate-400 font-mono mt-0.5">1080&times;1350 &amp; 9:16 Video</div>
           </div>
-          <p class="text-sm text-gray-400">
-            Creates animated vertical videos (1080x1920) with TTS voice-overs, motion graphics, 
-            and professional transitions for Instagram and Facebook Reels.
-          </p>
-        </div>
-
-        <!-- Feature 6 -->
-        <div class="glass-card rounded-xl p-6">
-          <div class="flex items-center mb-4">
-            <div class="w-10 h-10 rounded-lg bg-cyan-500/20 flex items-center justify-center mr-3">
-              <i class="fas fa-chart-line text-cyan-400 text-xl"></i>
-            </div>
-            <h4 class="font-bold text-lg">Web Dashboard</h4>
-          </div>
-          <p class="text-sm text-gray-400">
-            Real-time web interface showing 30-day calendar, post previews, all captions, 
-            status tracking, and one-click actions for content management.
-          </p>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- How It Works -->
-    <div class="glass-card rounded-2xl p-8 mb-8">
-      <h3 class="text-2xl font-bold mb-6 flex items-center">
-        <i class="fas fa-cogs text-blue-400 mr-3"></i>
-        How It Works
-      </h3>
+    <!-- SECTION 1: APPROVAL ENGINE & HUMAN-IN-THE-LOOP (Crucial User Requirement) -->
+    <section id="approval-engine" class="panel-card rounded-3xl p-6 sm:p-10 border border-amber-500/30 relative">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+        <div>
+          <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 mb-2">
+            <i class="fa-solid fa-gavel"></i>
+            <span>EXECUTIVE GOVERNANCE &middot; SRC/APPROVAL_ENGINE.PY</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold text-white">
+            Human-in-the-Loop 3-State Approval Engine
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">
+            Guarantees brand reputation while never stalling automated social momentum.
+          </p>
+        </div>
 
-      <div class="space-y-6">
-        <!-- Step 1 -->
-        <div class="flow-step">
-          <div class="flex items-start">
-            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center font-bold text-xl flex-shrink-0">
-              1
+        <div class="flex items-center space-x-2">
+          <span class="px-3 py-1.5 rounded-xl bg-brandPanel border border-brandBorder text-xs font-mono text-slate-300">
+            <i class="fa-solid fa-terminal text-neonCyan mr-1"></i>
+            <span>API: /api/post/approve &amp; /api/post/decline</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- 3-State Execution Rules Breakdown -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Case 1: APPROVE -->
+        <div class="p-6 rounded-2xl bg-brandSurface/90 border border-emerald-500/40 relative flex flex-col justify-between">
+          <div class="absolute top-4 right-4 w-7 h-7 rounded-full bg-emerald-500/20 text-neonEmerald flex items-center justify-center font-mono text-xs font-bold border border-emerald-500/40">
+            01
+          </div>
+          <div>
+            <div class="inline-flex items-center space-x-1.5 text-xs font-mono font-bold text-neonEmerald mb-2">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>CASE 1: USER APPROVES</span>
             </div>
-            <div class="ml-4">
-              <h4 class="font-bold text-lg mb-2">Content Planning (Excel)</h4>
-              <p class="text-gray-400 text-sm">
-                Update the master Excel calendar with dates, topics, hooks, and captions. 
-                Supports 18-column format with platform-specific content.
+            <h4 class="text-base font-bold text-white mb-2">Instant Multi-Platform Dispatch</h4>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              When the executive reviews the post draft in the Command Center or modal and clicks <strong class="text-neonEmerald">"Approve Post"</strong>:
+            </p>
+            <ul class="mt-3 space-y-1.5 text-[11px] font-mono text-slate-400">
+              <li class="flex items-start space-x-1.5">
+                <i class="fa-solid fa-arrow-right text-neonEmerald mt-0.5 text-[9px]"></i>
+                <span>Status recorded as <strong class="text-neonEmerald">APPROVED</strong> in <code class="text-slate-200">approval_status.json</code></span>
+              </li>
+              <li class="flex items-start space-x-1.5">
+                <i class="fa-solid fa-arrow-right text-neonEmerald mt-0.5 text-[9px]"></i>
+                <span>At scheduled slot time (09:00 AM IST), published to Instagram, Facebook, LinkedIn, X</span>
+              </li>
+              <li class="flex items-start space-x-1.5">
+                <i class="fa-solid fa-arrow-right text-neonEmerald mt-0.5 text-[9px]"></i>
+                <span>Post IDs, live URLs &amp; timestamps written to Excel &amp; Supabase</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] font-mono">
+            <span class="text-slate-400">Trigger:</span>
+            <span class="text-neonEmerald font-bold">Explicit Human Approval</span>
+          </div>
+        </div>
+
+        <!-- Case 2: DECLINE & REGENERATE -->
+        <div class="p-6 rounded-2xl bg-brandSurface/90 border border-rose-500/40 relative flex flex-col justify-between">
+          <div class="absolute top-4 right-4 w-7 h-7 rounded-full bg-rose-500/20 text-rose-300 flex items-center justify-center font-mono text-xs font-bold border border-rose-500/40">
+            02
+          </div>
+          <div>
+            <div class="inline-flex items-center space-x-1.5 text-xs font-mono font-bold text-rose-400 mb-2">
+              <i class="fa-solid fa-rotate"></i>
+              <span>CASE 2: USER DECLINES</span>
+            </div>
+            <h4 class="text-base font-bold text-white mb-2">Autonomous Re-Generation</h4>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              When the executive clicks <strong class="text-rose-400">"Decline &amp; Regenerate"</strong>:
+            </p>
+            <ul class="mt-3 space-y-1.5 text-[11px] font-mono text-slate-400">
+              <li class="flex items-start space-x-1.5">
+                <i class="fa-solid fa-arrow-right text-rose-400 mt-0.5 text-[9px]"></i>
+                <span>Approval engine invokes <code class="text-slate-200">regenerate_post()</code> immediately</span>
+              </li>
+              <li class="flex items-start space-x-1.5">
+                <i class="fa-solid fa-arrow-right text-rose-400 mt-0.5 text-[9px]"></i>
+                <span>Rotates creative angle (e.g. Architectural, Business ROI, or Customer Impact)</span>
+              </li>
+              <li class="flex items-start space-x-1.5">
+                <i class="fa-solid fa-arrow-right text-rose-400 mt-0.5 text-[9px]"></i>
+                <span>AI synthesizes new captions &amp; creative engine renders new 1080&times;1350 JPEG</span>
+              </li>
+              <li class="flex items-start space-x-1.5">
+                <i class="fa-solid fa-arrow-right text-rose-400 mt-0.5 text-[9px]"></i>
+                <span>Resets status to <strong class="text-amber-300">PENDING (REGENERATED)</strong> for new review</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] font-mono">
+            <span class="text-slate-400">Trigger:</span>
+            <span class="text-rose-400 font-bold">Dynamic AI Revision Loop</span>
+          </div>
+        </div>
+
+        <!-- Case 3: FALLBACK AUTO-POST -->
+        <div class="p-6 rounded-2xl bg-brandSurface/90 border border-amber-500/40 relative flex flex-col justify-between">
+          <div class="absolute top-4 right-4 w-7 h-7 rounded-full bg-amber-500/20 text-amber-300 flex items-center justify-center font-mono text-xs font-bold border border-amber-500/40">
+            03
+          </div>
+          <div>
+            <div class="inline-flex items-center space-x-1.5 text-xs font-mono font-bold text-amber-300 mb-2">
+              <i class="fa-solid fa-hourglass-half"></i>
+              <span>CASE 3: UNREVIEWED FALLBACK</span>
+            </div>
+            <h4 class="text-base font-bold text-white mb-2">Zero-Intervention Safety Net</h4>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              If the executive is in meetings or traveling and <strong>neither approves nor declines</strong> before slot time:
+            </p>
+            <ul class="mt-3 space-y-1.5 text-[11px] font-mono text-slate-400">
+              <li class="flex items-start space-x-1.5">
+                <i class="fa-solid fa-arrow-right text-amber-300 mt-0.5 text-[9px]"></i>
+                <span>Before slot time: Status is held; post waits for human input</span>
+              </li>
+              <li class="flex items-start space-x-1.5">
+                <i class="fa-solid fa-arrow-right text-amber-300 mt-0.5 text-[9px]"></i>
+                <span>At scheduled slot time (09:00 AM IST): Engine activates <strong>FALLBACK_AUTO_POST</strong></span>
+              </li>
+              <li class="flex items-start space-x-1.5">
+                <i class="fa-solid fa-arrow-right text-amber-300 mt-0.5 text-[9px]"></i>
+                <span>The currently available draft is automatically published across all channels</span>
+              </li>
+              <li class="flex items-start space-x-1.5">
+                <i class="fa-solid fa-arrow-right text-amber-300 mt-0.5 text-[9px]"></i>
+                <span>Schedule is never broken; consistency is 100% maintained</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] font-mono">
+            <span class="text-slate-400">Trigger:</span>
+            <span class="text-amber-300 font-bold">Slot Time Timeout (09:00 AM)</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Logic Code Snippet Verification -->
+      <div class="mt-8 p-4 rounded-xl bg-brandDark/90 border border-brandBorder font-mono text-xs overflow-x-auto terminal-scroll">
+        <div class="flex items-center justify-between pb-2 mb-2 border-b border-white/10 text-[10px] text-slate-400">
+          <span>SRC/APPROVAL_ENGINE.PY &middot; IS_ELIGIBLE_TO_POST()</span>
+          <span class="text-neonEmerald"><i class="fa-solid fa-check mr-1"></i>Verified &amp; Unit Tested</span>
+        </div>
+        <pre class="text-slate-300 leading-relaxed"><code><span class="text-slate-500"># Autonomous 3-State Scheduling Gate Evaluation</span>
+<span class="text-brandOrange">def</span> <span class="text-neonCyan">is_eligible_to_post</span>(date_str: str, slot_time_ist: time = time(9, 0)) -&gt; Tuple[bool, str]:
+    state = get_approval_state(date_str)
+    status = state.get(<span class="text-emerald-300">"status"</span>, <span class="text-emerald-300">"PENDING"</span>).upper()
+    
+    <span class="text-brandOrange">if</span> status == <span class="text-emerald-300">"APPROVED"</span>:
+        <span class="text-brandOrange">return</span> <span class="text-neonCyan">True</span>, <span class="text-emerald-300">"APPROVED_BY_USER: Dispatch to Instagram, Facebook, LinkedIn, X"</span>
+    
+    <span class="text-brandOrange">if</span> status == <span class="text-emerald-300">"DECLINED"</span>:
+        <span class="text-brandOrange">return</span> <span class="text-neonCyan">False</span>, <span class="text-emerald-300">"DECLINED_BY_USER: Hold publish until new draft is generated &amp; approved"</span>
+    
+    <span class="text-slate-500"># PENDING: Neither approved nor declined</span>
+    <span class="text-brandOrange">if</span> is_slot_reached(date_str, slot_time_ist):
+        <span class="text-brandOrange">return</span> <span class="text-neonCyan">True</span>, <span class="text-emerald-300">"FALLBACK_AUTO_POST: Auto-publishing available draft as fallback"</span>
+    
+    <span class="text-brandOrange">return</span> <span class="text-neonCyan">False</span>, <span class="text-emerald-300">"WAITING_FOR_REVIEW_OR_SLOT: Awaiting human review before slot time"</span></code></pre>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SYSTEM ARCHITECTURE & PIPELINE (#architecture) -->
+    <section id="architecture" class="panel-card rounded-3xl p-6 sm:p-10 border border-brandBorder relative">
+      <div class="pb-6 border-b border-white/10">
+        <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-cyan-500/20 text-neonCyan border border-cyan-500/30 mb-2">
+          <i class="fa-solid fa-microchip"></i>
+          <span>FULL STACK SPECIFICATION</span>
+        </div>
+        <h3 class="text-xl sm:text-2xl font-bold text-white">
+          End-to-End System Architecture Pipeline
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">
+          From non-destructive Excel intake to multi-network live delivery and Supabase Cloud state synchronization.
+        </p>
+      </div>
+
+      <!-- Visual Step-by-Step Flow -->
+      <div class="mt-8 space-y-4">
+        
+        <!-- Step 1 -->
+        <div class="p-5 rounded-2xl bg-brandSurface/80 border border-brandBorder flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="flex items-center space-x-4">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-neonEmerald flex items-center justify-center font-mono font-bold text-base flex-shrink-0">
+              <i class="fa-solid fa-file-excel"></i>
+            </div>
+            <div>
+              <div class="text-[10px] font-mono uppercase text-brandOrange font-bold tracking-wider">STAGE 01 &middot; INTAKE</div>
+              <h4 class="text-sm font-bold text-white">Excel Master Calendar Parser (<code class="text-neonCyan">CalendarLoader</code>)</h4>
+              <p class="text-xs text-slate-300 mt-0.5">
+                Ingests <code class="text-slate-200">CEO_December2026_Calendar.xlsx</code> with 18-column schema (Topic, Hook, Graphic Idea, Status, Scheduled Time). Preserves styles and sheet formatting non-destructively.
               </p>
             </div>
           </div>
+          <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/5 text-slate-300 border border-white/10 flex-shrink-0">
+            openpyxl
+          </span>
         </div>
 
         <!-- Step 2 -->
-        <div class="flow-step">
-          <div class="flex items-start">
-            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center font-bold text-xl flex-shrink-0">
-              2
+        <div class="p-5 rounded-2xl bg-brandSurface/80 border border-brandBorder flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="flex items-center space-x-4">
+            <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-300 flex items-center justify-center font-mono font-bold text-base flex-shrink-0">
+              <i class="fa-solid fa-brain"></i>
             </div>
-            <div class="ml-4">
-              <h4 class="font-bold text-lg mb-2">AI Processing</h4>
-              <p class="text-gray-400 text-sm">
-                System reads Excel, analyzes content, generates AI-enhanced captions for each platform 
-                (Instagram, LinkedIn, Facebook, X). Uses Gemini 2.5 Flash and GROQ models.
+            <div>
+              <div class="text-[10px] font-mono uppercase text-brandOrange font-bold tracking-wider">STAGE 02 &middot; REASONING</div>
+              <h4 class="text-sm font-bold text-white">Multi-Model AI Content Synthesis (<code class="text-neonCyan">src/llm.py</code>)</h4>
+              <p class="text-xs text-slate-300 mt-0.5">
+                Multi-model brain routing: OpenAI GPT-4o creative graphic ideation &rarr; Google Gemini 2.0 multi-channel caption formatting &rarr; Groq Llama 3.3 microsecond fallbacks.
               </p>
             </div>
           </div>
+          <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/5 text-slate-300 border border-white/10 flex-shrink-0">
+            GPT-4o &middot; Gemini &middot; Groq
+          </span>
         </div>
 
         <!-- Step 3 -->
-        <div class="flow-step">
-          <div class="flex items-start">
-            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center font-bold text-xl flex-shrink-0">
-              3
+        <div class="p-5 rounded-2xl bg-brandSurface/80 border border-brandBorder flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="flex items-center space-x-4">
+            <div class="w-12 h-12 rounded-xl bg-pink-500/15 border border-pink-500/30 text-pink-300 flex items-center justify-center font-mono font-bold text-base flex-shrink-0">
+              <i class="fa-solid fa-palette"></i>
             </div>
-            <div class="ml-4">
-              <h4 class="font-bold text-lg mb-2">Creative Generation</h4>
-              <p class="text-gray-400 text-sm">
-                Creative engine renders professional graphics (1080x1350) using Python PIL/Pillow. 
-                Applies design templates, typography, branding, and exports high-quality JPEGs.
+            <div>
+              <div class="text-[10px] font-mono uppercase text-brandOrange font-bold tracking-wider">STAGE 03 &middot; RENDERING</div>
+              <h4 class="text-sm font-bold text-white">High-Resolution Creative Engine (<code class="text-neonCyan">creative_engine.py</code>)</h4>
+              <p class="text-xs text-slate-300 mt-0.5">
+                Autonomous rendering of 1080&times;1350 portrait posts across 6 archetypes. Computes dynamic kerning, line wrapping, contrast overlays, NCode branding emblems, and verified badges.
               </p>
             </div>
           </div>
+          <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/5 text-slate-300 border border-white/10 flex-shrink-0">
+            PIL / Pillow
+          </span>
         </div>
 
         <!-- Step 4 -->
-        <div class="flow-step">
-          <div class="flex items-start">
-            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center font-bold text-xl flex-shrink-0">
-              4
+        <div class="p-5 rounded-2xl bg-brandSurface/80 border border-brandBorder flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="flex items-center space-x-4">
+            <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 flex items-center justify-center font-mono font-bold text-base flex-shrink-0">
+              <i class="fa-solid fa-shield-halved"></i>
             </div>
-            <div class="ml-4">
-              <h4 class="font-bold text-lg mb-2">Multi-Platform Publishing</h4>
-              <p class="text-gray-400 text-sm">
-                Posts are published to Instagram Graph API, Facebook Pages API, LinkedIn API, 
-                and X (Twitter) API simultaneously with platform-specific captions and hashtags.
+            <div>
+              <div class="text-[10px] font-mono uppercase text-brandOrange font-bold tracking-wider">STAGE 04 &middot; QUALITY GATE</div>
+              <h4 class="text-sm font-bold text-white">Automated QA Gate &amp; Human Approval (<code class="text-neonCyan">src/qa_gate.py</code>)</h4>
+              <p class="text-xs text-slate-300 mt-0.5">
+                Enforces WCAG contrast standards, 1080&times;1350 resolution validation, safe-zone padding, logo inclusion checks, and evaluates the 3-state human approval gate before triggering network dispatch.
               </p>
             </div>
           </div>
+          <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/5 text-slate-300 border border-white/10 flex-shrink-0">
+            QA Gate + Approval
+          </span>
         </div>
 
         <!-- Step 5 -->
-        <div class="flow-step">
-          <div class="flex items-start">
-            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center font-bold text-xl flex-shrink-0">
-              5
+        <div class="p-5 rounded-2xl bg-brandSurface/80 border border-brandBorder flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="flex items-center space-x-4">
+            <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-neonCyan flex items-center justify-center font-mono font-bold text-base flex-shrink-0">
+              <i class="fa-solid fa-satellite-dish"></i>
             </div>
-            <div class="ml-4">
-              <h4 class="font-bold text-lg mb-2">Status Sync & Tracking</h4>
-              <p class="text-gray-400 text-sm">
-                Excel is automatically updated with post IDs, URLs, timestamps, and "✅ Posted" status. 
-                All data syncs to web dashboard for real-time monitoring.
+            <div>
+              <div class="text-[10px] font-mono uppercase text-brandOrange font-bold tracking-wider">STAGE 05 &middot; BROADCAST</div>
+              <h4 class="text-sm font-bold text-white">Multi-Publisher Network Dispatch (<code class="text-neonCyan">multi_publisher.py</code>)</h4>
+              <p class="text-xs text-slate-300 mt-0.5">
+                Simultaneous API publishing: Instagram Graph API (container &rarr; publish pipeline), Facebook Pages API photo feed, LinkedIn UGC Posts API, and X (Twitter) media v2 endpoint.
               </p>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Tech Stack -->
-    <div class="glass-card rounded-2xl p-8 mb-8">
-      <h3 class="text-2xl font-bold mb-6 flex items-center">
-        <i class="fas fa-code text-purple-400 mr-3"></i>
-        Technology Stack
-      </h3>
-
-      <div class="tech-grid">
-        <div class="glass-card rounded-lg p-4 text-center">
-          <i class="fab fa-python text-4xl text-blue-400 mb-2"></i>
-          <p class="font-semibold">Python 3.12</p>
-          <p class="text-xs text-gray-400">Core Backend</p>
+          <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/5 text-slate-300 border border-white/10 flex-shrink-0">
+            Meta + LI + X APIs
+          </span>
         </div>
 
-        <div class="glass-card rounded-lg p-4 text-center">
-          <i class="fas fa-file-excel text-4xl text-green-400 mb-2"></i>
-          <p class="font-semibold">Excel / openpyxl</p>
-          <p class="text-xs text-gray-400">Data Source</p>
-        </div>
-
-        <div class="glass-card rounded-lg p-4 text-center">
-          <i class="fas fa-brain text-4xl text-purple-400 mb-2"></i>
-          <p class="font-semibold">Gemini 2.5 Flash</p>
-          <p class="text-xs text-gray-400">AI Captions</p>
-        </div>
-
-        <div class="glass-card rounded-lg p-4 text-center">
-          <i class="fas fa-paint-brush text-4xl text-pink-400 mb-2"></i>
-          <p class="font-semibold">PIL / Pillow</p>
-          <p class="text-xs text-gray-400">Image Generation</p>
-        </div>
-
-        <div class="glass-card rounded-lg p-4 text-center">
-          <i class="fab fa-instagram text-4xl text-pink-500 mb-2"></i>
-          <p class="font-semibold">Meta Graph API</p>
-          <p class="text-xs text-gray-400">IG & FB Publishing</p>
-        </div>
-
-        <div class="glass-card rounded-lg p-4 text-center">
-          <i class="fab fa-linkedin text-4xl text-blue-500 mb-2"></i>
-          <p class="font-semibold">LinkedIn API</p>
-          <p class="text-xs text-gray-400">Professional Network</p>
-        </div>
-
-        <div class="glass-card rounded-lg p-4 text-center">
-          <i class="fab fa-x-twitter text-4xl text-gray-400 mb-2"></i>
-          <p class="font-semibold">X (Twitter) API</p>
-          <p class="text-xs text-gray-400">Tweet Publishing</p>
-        </div>
-
-        <div class="glass-card rounded-lg p-4 text-center">
-          <i class="fas fa-database text-4xl text-green-400 mb-2"></i>
-          <p class="font-semibold">Supabase</p>
-          <p class="text-xs text-gray-400">Cloud Database</p>
-        </div>
-
-        <div class="glass-card rounded-lg p-4 text-center">
-          <i class="fab fa-html5 text-4xl text-orange-400 mb-2"></i>
-          <p class="font-semibold">HTML/CSS/JS</p>
-          <p class="text-xs text-gray-400">Web Dashboard</p>
-        </div>
-
-        <div class="glass-card rounded-lg p-4 text-center">
-          <i class="fas fa-wind text-4xl text-cyan-400 mb-2"></i>
-          <p class="font-semibold">Tailwind CSS</p>
-          <p class="text-xs text-gray-400">UI Framework</p>
-        </div>
-
-        <div class="glass-card rounded-lg p-4 text-center">
-          <i class="fab fa-github text-4xl text-gray-300 mb-2"></i>
-          <p class="font-semibold">GitHub Pages</p>
-          <p class="text-xs text-gray-400">Static Hosting</p>
-        </div>
-
-        <div class="glass-card rounded-lg p-4 text-center">
-          <i class="fas fa-robot text-4xl text-yellow-400 mb-2"></i>
-          <p class="font-semibold">GROQ</p>
-          <p class="text-xs text-gray-400">AI Processing</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Architecture -->
-    <div class="glass-card rounded-2xl p-8 mb-8">
-      <h3 class="text-2xl font-bold mb-6 flex items-center">
-        <i class="fas fa-sitemap text-cyan-400 mr-3"></i>
-        System Architecture
-      </h3>
-
-      <div class="bg-black/30 rounded-xl p-6 font-mono text-sm overflow-x-auto">
-        <pre class="text-gray-300">
-┌─────────────────────────────────────────────────────────────┐
-│                     EXCEL MASTER CALENDAR                   │
-│              (data/content_calendar.xlsx)                   │
-└──────────────────────┬──────────────────────────────────────┘
-                       │
-                       ▼
-        ┌──────────────────────────────┐
-        │   Calendar Manager (Python)   │
-        │   - openpyxl Excel Reader     │
-        │   - Date Parser               │
-        │   - Status Updater            │
-        └──────────┬───────────────────┘
-                   │
-                   ▼
-        ┌──────────────────────────────┐
-        │    Content Planner            │
-        │   - Topic Selection           │
-        │   - Platform Routing          │
-        │   - Schedule Management       │
-        └──────────┬───────────────────┘
-                   │
-         ┌─────────┴─────────┐
-         │                   │
-         ▼                   ▼
-┌────────────────┐   ┌────────────────┐
-│  AI Caption    │   │  Creative      │
-│  Generator     │   │  Engine        │
-│  - Gemini API  │   │  - PIL/Pillow  │
-│  - GROQ API    │   │  - 6 Layouts   │
-│  - 4 Platforms │   │  - 1080x1350   │
-└────────┬───────┘   └────────┬───────┘
-         │                     │
-         └──────────┬──────────┘
-                    │
-                    ▼
-        ┌──────────────────────────────┐
-        │   Multi-Platform Publisher    │
-        │   - Instagram Graph API       │
-        │   - Facebook Pages API        │
-        │   - LinkedIn API              │
-        │   - X (Twitter) API           │
-        └──────────┬───────────────────┘
-                   │
-         ┌─────────┴─────────┐
-         │                   │
-         ▼                   ▼
-┌────────────────┐   ┌────────────────┐
-│  Excel Update  │   │  Web Dashboard │
-│  - Post IDs    │   │  - GitHub Pages│
-│  - URLs        │   │  - Live Preview│
-│  - Status ✅   │   │  - Real-time   │
-└────────────────┘   └────────────────┘
-        </pre>
-      </div>
-    </div>
-
-    <!-- Data Flow -->
-    <div class="glass-card rounded-2xl p-8 mb-8">
-      <h3 class="text-2xl font-bold mb-6 flex items-center">
-        <i class="fas fa-project-diagram text-green-400 mr-3"></i>
-        Data Flow Diagram
-      </h3>
-
-      <div class="space-y-4">
-        <div class="glass-card rounded-lg p-4">
-          <div class="flex items-center mb-2">
-            <span class="font-mono text-sm text-gray-400 mr-3">INPUT:</span>
-            <span class="font-semibold">Excel Calendar (18 columns)</span>
+        <!-- Step 6 -->
+        <div class="p-5 rounded-2xl bg-brandSurface/80 border border-brandBorder flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="flex items-center space-x-4">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-neonEmerald flex items-center justify-center font-mono font-bold text-base flex-shrink-0">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+            </div>
+            <div>
+              <div class="text-[10px] font-mono uppercase text-brandOrange font-bold tracking-wider">STAGE 06 &middot; DUAL-TIER SYNC</div>
+              <h4 class="text-sm font-bold text-white">Idempotency Logging &amp; Supabase Cloud Sync</h4>
+              <p class="text-xs text-slate-300 mt-0.5">
+                Writes to <code class="text-slate-200">data/posted_log.json</code> to prevent duplicate broadcasting. Updates Excel row with live URLs and "✅ Posted". Synchronizes cloud state to Supabase and GitHub Pages dashboard.
+              </p>
+            </div>
           </div>
-          <p class="text-xs text-gray-400 ml-20">
-            Date, Topic, Hook, Caption, Platforms, Status, Time, etc.
-          </p>
+          <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/5 text-slate-300 border border-white/10 flex-shrink-0">
+            Supabase + GitHub Pages
+          </span>
         </div>
 
-        <div class="text-center text-blue-400">
-          <i class="fas fa-arrow-down text-2xl"></i>
-        </div>
+      </div>
 
-        <div class="glass-card rounded-lg p-4">
-          <div class="flex items-center mb-2">
-            <span class="font-mono text-sm text-gray-400 mr-3">PROCESS:</span>
-            <span class="font-semibold">AI Enhancement & Creative Generation</span>
+      <!-- Architectural Component Tree -->
+      <div class="mt-8 p-6 rounded-2xl bg-brandDark/90 border border-brandBorder font-mono text-xs overflow-x-auto terminal-scroll">
+        <div class="text-[11px] font-bold text-neonCyan mb-3">SYSTEM DIRECTORY REPOSITORY BLUEPRINT:</div>
+        <pre class="text-slate-300 leading-relaxed"><code>zentora/
+├── <span class="text-neonCyan font-bold">src/</span>                               <span class="text-slate-500"># Core Autopilot Architecture</span>
+│   ├── <span class="text-white font-bold">approval_engine.py</span>             <span class="text-emerald-400"># 3-State Governance Gate (Approve, Decline &amp; Fallback)</span>
+│   ├── <span class="text-white font-bold">scheduler.py</span>                   <span class="text-amber-300"># 15-Minute IST Autopilot Cron &amp; Excel Atomic Sync</span>
+│   ├── <span class="text-white font-bold">calendar_loader.py</span>             <span class="text-slate-400"># 18-Column Excel Ingestion Engine</span>
+│   ├── <span class="text-white font-bold">llm.py</span>                         <span class="text-purple-300"># Multi-Model Router (OpenAI, Gemini, Groq)</span>
+│   ├── <span class="text-white font-bold">multi_publisher.py</span>             <span class="text-cyan-300"># Meta Graph API (IG/FB), LinkedIn &amp; X Publisher</span>
+│   ├── <span class="text-white font-bold">qa_gate.py</span>                     <span class="text-slate-400"># Automated Pre-Flight Quality Assurance Gate</span>
+│   ├── <span class="text-white font-bold">renderer.py</span>                    <span class="text-slate-400"># Asset Generation Pipeline Coordinator</span>
+│   └── <span class="text-white font-bold">templates/creative_engine.py</span>   <span class="text-pink-300"># 6 Design Layout Archetypes (1080x1350)</span>
+│
+├── <span class="text-neonEmerald font-bold">data/</span>                              <span class="text-slate-500"># Persistent State &amp; Logs</span>
+│   ├── <span class="text-white font-bold">approval_status.json</span>           <span class="text-emerald-400"># Active human-in-the-loop state &amp; draft history</span>
+│   ├── <span class="text-white font-bold">posted_log.json</span>                <span class="text-slate-400"># Idempotent broadcast registry (prevents duplicate posts)</span>
+│   └── <span class="text-white font-bold">calendar_posts.json</span>            <span class="text-slate-400"># Local state mirrors</span>
+│
+├── <span class="text-brandOrange font-bold">docs/</span>                              <span class="text-slate-500"># GitHub Pages Live Command Center</span>
+│   ├── <span class="text-white font-bold">index.html</span>                     <span class="text-neonCyan"># Live Social Media Command Center Dashboard</span>
+│   ├── <span class="text-white font-bold">about.html</span>                     <span class="text-neonEmerald"># System Architecture &amp; Blueprint (This Page)</span>
+│   ├── <span class="text-white font-bold">calendar_data.json</span>             <span class="text-slate-400"># Real-time JSON data feed driving the dashboard</span>
+│   └── <span class="text-white font-bold">assets/generated/</span>              <span class="text-slate-400"># Verified published 1080x1350 image archive</span>
+│
+├── <span class="text-purple-400 font-bold">tools/</span>                             <span class="text-slate-500"># Automated Builders &amp; Pipelines</span>
+│   └── <span class="text-white font-bold">build_dashboard.py</span>             <span class="text-slate-400"># Static HTML &amp; data aggregator generator</span>
+│
+├── <span class="text-yellow-400 font-bold">CEO_December2026_Calendar.xlsx</span>     <span class="text-slate-400"># Master Content Calendar (18 columns, openpyxl synced)</span>
+└── <span class="text-blue-400 font-bold">dashboard_server.py</span>                <span class="text-slate-400"># Local Python HTTP API server &amp; approval endpoints</span></code></pre>
+      </div>
+    </section>
+
+    <!-- SECTION 3: MULTI-MODEL AI BRAIN & CREATIVE ENGINE (#ai-engine) -->
+    <section id="ai-engine" class="panel-card rounded-3xl p-6 sm:p-10 border border-brandBorder relative">
+      <div class="pb-6 border-b border-white/10">
+        <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30 mb-2">
+          <i class="fa-solid fa-brain"></i>
+          <span>GENERATIVE INTELLIGENCE &middot; 6 DESIGN ARCHETYPES</span>
+        </div>
+        <h3 class="text-xl sm:text-2xl font-bold text-white">
+          Multi-Model AI Brain &amp; Creative Engine
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">
+          Combining OpenAI ChatGPT, Google Gemini 2.0, Groq Llama 3.3, and bespoke typography layouts.
+        </p>
+      </div>
+
+      <!-- AI Brain Model Capabilities -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <div class="p-6 rounded-2xl bg-brandSurface/80 border border-brandBorder">
+          <div class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-300 flex items-center justify-center font-bold text-lg mb-4">
+            <i class="fa-solid fa-robot"></i>
           </div>
-          <p class="text-xs text-gray-400 ml-20">
-            Gemini analyzes → GROQ optimizes → PIL renders → Saves outputs/
+          <h4 class="text-base font-bold text-white mb-2">OpenAI GPT-4o / ChatGPT</h4>
+          <p class="text-xs text-slate-300 leading-relaxed mb-3">
+            Primary engine for high-concept graphic ideation, executive thought leadership hooks, and counter-intuitive industry insights tailored for enterprise software leaders.
           </p>
+          <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-purple-500/20 text-purple-300 border border-purple-500/30">
+            Creative Strategy &middot; Hook Engineering
+          </span>
         </div>
 
-        <div class="text-center text-purple-400">
-          <i class="fas fa-arrow-down text-2xl"></i>
-        </div>
-
-        <div class="glass-card rounded-lg p-4">
-          <div class="flex items-center mb-2">
-            <span class="font-mono text-sm text-gray-400 mr-3">PUBLISH:</span>
-            <span class="font-semibold">Multi-Platform Dispatch</span>
+        <div class="p-6 rounded-2xl bg-brandSurface/80 border border-brandBorder">
+          <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-300 flex items-center justify-center font-bold text-lg mb-4">
+            <i class="fa-solid fa-bolt"></i>
           </div>
-          <p class="text-xs text-gray-400 ml-20">
-            POST → IG + FB + LI + X → Receive IDs/URLs
+          <h4 class="text-base font-bold text-white mb-2">Google Gemini 2.0 Flash</h4>
+          <p class="text-xs text-slate-300 leading-relaxed mb-3">
+            High-speed multi-channel caption generator. Simultaneously adapts voice for Instagram (engaging bullets), LinkedIn (B2B executive tone), Facebook (community focus), and X (punchy).
           </p>
+          <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-blue-500/20 text-blue-300 border border-blue-500/30">
+            Channel Adaptation &middot; High Throughput
+          </span>
         </div>
 
-        <div class="text-center text-green-400">
-          <i class="fas fa-arrow-down text-2xl"></i>
-        </div>
-
-        <div class="glass-card rounded-lg p-4">
-          <div class="flex items-center mb-2">
-            <span class="font-mono text-sm text-gray-400 mr-3">OUTPUT:</span>
-            <span class="font-semibold">Excel Updated + Dashboard Synced</span>
+        <div class="p-6 rounded-2xl bg-brandSurface/80 border border-brandBorder">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-neonEmerald flex items-center justify-center font-bold text-lg mb-4">
+            <i class="fa-solid fa-shield-halved"></i>
           </div>
-          <p class="text-xs text-gray-400 ml-20">
-            Status: "✅ Posted" | IDs: saved | Dashboard: JSON updated
+          <h4 class="text-base font-bold text-white mb-2">Groq &amp; Editorial Fallback</h4>
+          <p class="text-xs text-slate-300 leading-relaxed mb-3">
+            Groq Llama 3.3 for sub-second failover. Coupled with an offline rule-based editorial engine ensuring zero network errors can ever crash a broadcast cycle.
           </p>
+          <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/20 text-neonEmerald border border-emerald-500/30">
+            Zero-Downtime Fallback Chain
+          </span>
+        </div>
+
+      </div>
+
+      <!-- 6 Creative Design Archetypes -->
+      <div class="mt-8 pt-8 border-t border-white/10">
+        <h4 class="text-sm font-mono font-bold text-neonCyan uppercase tracking-wider mb-4">
+          6 Master Visual Archetypes (1080&times;1350 Portrait &amp; 9:16 Video)
+        </h4>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          
+          <div class="p-4 rounded-xl bg-brandSurface/60 border border-brandBorder">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-white">01. Executive Quote</span>
+              <i class="fa-solid fa-quote-left text-brandOrange text-xs"></i>
+            </div>
+            <p class="text-[11px] text-slate-400 leading-snug">
+              Editorial typography, founder portrait integration, italic coral accents, high-status leadership styling.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-brandSurface/60 border border-brandBorder">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-white">02. Bento Grid</span>
+              <i class="fa-solid fa-table-cells text-neonCyan text-xs"></i>
+            </div>
+            <p class="text-[11px] text-slate-400 leading-snug">
+              Modular glassmorphic card layouts, micro-metric badges, neon cyan telemetry borders, high information density.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-brandSurface/60 border border-brandBorder">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-white">03. Tech Blueprint</span>
+              <i class="fa-solid fa-compass-drafting text-blue-400 text-xs"></i>
+            </div>
+            <p class="text-[11px] text-slate-400 leading-snug">
+              Engineering gridlines, HUD crosshairs, monospaced specs, enterprise software architectural aesthetic.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-brandSurface/60 border border-brandBorder">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-white">04. Editorial Bold</span>
+              <i class="fa-solid fa-newspaper text-neonEmerald text-xs"></i>
+            </div>
+            <p class="text-[11px] text-slate-400 leading-snug">
+              High-contrast editorial typography, prominent numbered take-aways, stark black and orange graphic authority.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-brandSurface/60 border border-brandBorder">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-white">05. Stat Spotlight</span>
+              <i class="fa-solid fa-chart-column text-amber-400 text-xs"></i>
+            </div>
+            <p class="text-[11px] text-slate-400 leading-snug">
+              Giant glowing numerical KPI callouts, verified metrics, ROI pill indicators, data-backed proof points.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-brandSurface/60 border border-brandBorder">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-white">06. Minimal Luxury</span>
+              <i class="fa-solid fa-gem text-purple-400 text-xs"></i>
+            </div>
+            <p class="text-[11px] text-slate-400 leading-snug">
+              Obsidian midnight styling, razor-thin amber borders, generous whitespace, understated enterprise elegance.
+            </p>
+          </div>
+
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Files & Structure -->
-    <div class="glass-card rounded-2xl p-8 mb-8">
-      <h3 class="text-2xl font-bold mb-6 flex items-center">
-        <i class="fas fa-folder-open text-yellow-400 mr-3"></i>
-        Project Structure
-      </h3>
-
-      <div class="bg-black/30 rounded-xl p-6 font-mono text-xs overflow-x-auto">
-        <pre class="text-gray-300">
-zentora/
-├── <span class="text-blue-400">src/</span>                      # Core Python Application
-│   ├── calendar_manager.py    # Excel reader & updater
-│   ├── content_planner.py     # Scheduling logic
-│   ├── image_gen.py           # Image orchestrator
-│   ├── multi_publisher.py     # API integrations
-│   ├── reels/                 # Video generation
-│   └── templates/
-│       └── creative_engine.py # 6 design layouts
-│
-├── <span class="text-green-400">data/</span>                     # Data Storage
-│   ├── content_calendar.xlsx  # 📊 Master calendar
-│   ├── festivals.json         # Holiday calendar
-│   ├── posted_log.json        # Publishing history
-│   └── zentora.db             # Supabase local
-│
-├── <span class="text-purple-400">outputs/</span>                  # Generated Content
-│   └── YYYY-MM-DD/
-│       ├── instagram/         # IG portrait + story
-│       ├── facebook/          # FB post
-│       ├── linkedin/          # LI post
-│       └── x/                 # Twitter banner
-│
-├── <span class="text-cyan-400">docs/</span>                     # 🌐 GitHub Pages Site
-│   ├── index.html             # Main dashboard
-│   ├── about.html             # This page
-│   ├── calendar_data.json     # Live data feed
-│   └── assets/
-│       └── outputs/           # Published images
-│
-├── <span class="text-yellow-400">config/</span>                   # Configuration
-│   ├── brand.yaml             # NCode branding
-│   ├── content_plan.yaml      # Weekly themes
-│   └── schedule.yaml          # Posting times
-│
-├── <span class="text-orange-400">assets/</span>                   # Design Assets
-│   ├── fonts/                 # DM Serif, Inter
-│   ├── logo.png               # NCode logo
-│   └── team/                  # Team photos
-│
-├── .env                       # 🔐 API Keys (local only)
-├── requirements.txt           # Python dependencies
-├── dashboard_server.py        # Local dashboard server
-└── rebuild_dashboard.py       # Data sync script
-        </pre>
-      </div>
-    </div>
-
-    <!-- Features in Detail -->
-    <div class="glass-card rounded-2xl p-8 mb-8">
-      <h3 class="text-2xl font-bold mb-6 flex items-center">
-        <i class="fas fa-list-check text-blue-400 mr-3"></i>
-        Features in Detail
-      </h3>
-
-      <div class="space-y-6">
-        <!-- Creative Layouts -->
+    <!-- SECTION 4: VERIFIED LIVE BROADCASTS (#live-broadcasts) -->
+    <section id="live-broadcasts" class="panel-card rounded-3xl p-6 sm:p-10 border border-brandBorder relative">
+      <div class="pb-6 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h4 class="font-bold text-lg mb-3 text-blue-400">🎨 6 Creative Layouts</h4>
-          <ul class="space-y-2 text-sm text-gray-400">
-            <li class="flex items-start">
-              <i class="fas fa-quote-right text-purple-400 mr-2 mt-1"></i>
-              <div>
-                <strong class="text-white">Executive Quote:</strong> Editorial typography, founder photo integration, 
-                highlighted italic coral accents
-              </div>
-            </li>
-            <li class="flex items-start">
-              <i class="fas fa-th text-cyan-400 mr-2 mt-1"></i>
-              <div>
-                <strong class="text-white">Bento Grid:</strong> Ultra-modern glassmorphism cards, 
-                neon cyan/amber accents, micro-metric badges
-              </div>
-            </li>
-            <li class="flex items-start">
-              <i class="fas fa-drafting-compass text-blue-400 mr-2 mt-1"></i>
-              <div>
-                <strong class="text-white">Tech Blueprint:</strong> Engineering grid, HUD telemetry crosshairs, 
-                monospaced technical indicators
-              </div>
-            </li>
-            <li class="flex items-start">
-              <i class="fas fa-newspaper text-yellow-400 mr-2 mt-1"></i>
-              <div>
-                <strong class="text-white">Editorial Bold:</strong> High-impact modern editorial layout, 
-                index numbering, high-contrast typography
-              </div>
-            </li>
-            <li class="flex items-start">
-              <i class="fas fa-chart-bar text-green-400 mr-2 mt-1"></i>
-              <div>
-                <strong class="text-white">Stat Spotlight:</strong> Giant glowing metrics, 
-                verified callouts, breakdown pill cards
-              </div>
-            </li>
-            <li class="flex items-start">
-              <i class="fas fa-gem text-purple-400 mr-2 mt-1"></i>
-              <div>
-                <strong class="text-white">Minimal Luxury:</strong> Midnight dark elegance, 
-                gold/amber borders, spacious typography
-              </div>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Platform Support -->
-        <div>
-          <h4 class="font-bold text-lg mb-3 text-green-400">📱 Multi-Platform Support</h4>
-          <div class="grid grid-cols-2 gap-4">
-            <div class="glass-card rounded-lg p-3">
-              <div class="flex items-center mb-2">
-                <i class="fab fa-instagram text-pink-500 text-xl mr-2"></i>
-                <span class="font-semibold">Instagram</span>
-              </div>
-              <p class="text-xs text-gray-400">Feed posts, Stories (9:16), Reels, Carousels</p>
-            </div>
-            <div class="glass-card rounded-lg p-3">
-              <div class="flex items-center mb-2">
-                <i class="fab fa-facebook text-blue-500 text-xl mr-2"></i>
-                <span class="font-semibold">Facebook</span>
-              </div>
-              <p class="text-xs text-gray-400">Page posts, Facebook Reels, photo albums</p>
-            </div>
-            <div class="glass-card rounded-lg p-3">
-              <div class="flex items-center mb-2">
-                <i class="fab fa-linkedin text-blue-600 text-xl mr-2"></i>
-                <span class="font-semibold">LinkedIn</span>
-              </div>
-              <p class="text-xs text-gray-400">Company posts, professional captions</p>
-            </div>
-            <div class="glass-card rounded-lg p-3">
-              <div class="flex items-center mb-2">
-                <i class="fab fa-x-twitter text-gray-400 text-xl mr-2"></i>
-                <span class="font-semibold">X (Twitter)</span>
-              </div>
-              <p class="text-xs text-gray-400">Tweets, threads, 280-character optimization</p>
-            </div>
+          <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-pink-500/20 text-pink-300 border border-pink-500/30 mb-2">
+            <i class="fa-brands fa-instagram"></i>
+            <span>VERIFIED ON-NETWORK TELEMETRY</span>
           </div>
+          <h3 class="text-xl sm:text-2xl font-bold text-white">
+            Verified Live Social Broadcasts
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">
+            Real broadcasts published automatically to verified official channels.
+          </p>
         </div>
 
-        <!-- Automation -->
-        <div>
-          <h4 class="font-bold text-lg mb-3 text-yellow-400">🤖 Automation Features</h4>
-          <ul class="space-y-2 text-sm text-gray-400">
-            <li><i class="fas fa-check text-green-400 mr-2"></i>Scheduled posting with cron jobs</li>
-            <li><i class="fas fa-check text-green-400 mr-2"></i>Automatic caption generation (AI-powered)</li>
-            <li><i class="fas fa-check text-green-400 mr-2"></i>Image rendering pipeline</li>
-            <li><i class="fas fa-check text-green-400 mr-2"></i>Hashtag optimization per platform</li>
-            <li><i class="fas fa-check text-green-400 mr-2"></i>Status syncing back to Excel</li>
-            <li><i class="fas fa-check text-green-400 mr-2"></i>Post ID and URL logging</li>
-            <li><i class="fas fa-check text-green-400 mr-2"></i>Dashboard JSON auto-generation</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <!-- Contact -->
-    <div class="glass-card rounded-2xl p-8 text-center">
-      <h3 class="text-2xl font-bold mb-4">Built for NCode Technologies</h3>
-      <p class="text-gray-400 mb-6">
-        Enterprise software development and IT solutions
-      </p>
-      <div class="flex flex-wrap justify-center gap-4">
-        <a href="https://www.ncodetechnologies.com" target="_blank" 
-           class="glass-card px-6 py-3 rounded-lg hover:bg-white/10 transition font-semibold">
-          <i class="fas fa-globe mr-2"></i>Website
-        </a>
-        <a href="tel:+919825752757" 
-           class="glass-card px-6 py-3 rounded-lg hover:bg-white/10 transition font-semibold">
-          <i class="fas fa-phone mr-2"></i>+91 98257 52757
-        </a>
-        <a href="https://www.instagram.com/ncodetechnologies" target="_blank"
-           class="glass-card px-6 py-3 rounded-lg hover:bg-white/10 transition font-semibold">
-          <i class="fab fa-instagram mr-2"></i>Instagram
+        <a href="https://www.instagram.com/ncode.technologies/" target="_blank" class="px-4 py-2 rounded-xl text-xs font-mono font-bold bg-pink-500/10 hover:bg-pink-500/20 text-pink-300 border border-pink-500/30 transition flex items-center space-x-2">
+          <i class="fa-brands fa-instagram"></i>
+          <span>@ncode.technologies</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
         </a>
       </div>
-    </div>
+
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Live Post 1: Nov 30 -->
+        <div class="p-6 rounded-2xl bg-brandSurface/80 border border-emerald-500/40 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-neonEmerald border border-emerald-500/30">
+                <span class="w-1.5 h-1.5 rounded-full bg-neonEmerald animate-ping inline-block mr-1"></span>
+                LIVE &middot; TODAY (NOV 30, 2026)
+              </span>
+              <span class="text-xs font-mono text-slate-400">09:00 AM IST</span>
+            </div>
+
+            <h4 class="text-base font-bold text-white mb-1">
+              Custom Web Application vs Off-The-Shelf Bottlenecks
+            </h4>
+            <p class="text-xs text-slate-300 mb-4 line-clamp-2">
+              Why growing enterprise businesses hit a ceiling with generic tools, and how tailored architecture unlocks 300% operational throughput.
+            </p>
+
+            <div class="p-3 rounded-xl bg-brandDark/80 border border-brandBorder font-mono text-[11px] text-slate-400 space-y-1">
+              <div><strong class="text-slate-300">Instagram Post:</strong> <code class="text-neonCyan">DgXUoDPDcIr</code></div>
+              <div><strong class="text-slate-300">Facebook Post:</strong> Verified on Page ID <code class="text-neonCyan">1405555835980877</code></div>
+              <div><strong class="text-slate-300">Format:</strong> Verified 1080&times;1350 (4:5 Portrait)</div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+            <span class="text-xs font-mono text-neonEmerald font-bold flex items-center">
+              <i class="fa-solid fa-circle-check mr-1.5"></i>
+              <span>Published Successfully</span>
+            </span>
+            <a href="https://www.instagram.com/p/DgXUoDPDcIr/" target="_blank" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-pink-500 hover:bg-pink-400 text-white transition flex items-center space-x-1 shadow-md">
+              <i class="fa-brands fa-instagram"></i>
+              <span>View Live Post</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Live Post 2: Nov 29 -->
+        <div class="p-6 rounded-2xl bg-brandSurface/80 border border-brandBorder flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-white/10 text-slate-300 border border-white/20">
+                LIVE &middot; SUNDAY (NOV 29, 2026)
+              </span>
+              <span class="text-xs font-mono text-slate-400">09:00 AM IST</span>
+            </div>
+
+            <h4 class="text-base font-bold text-white mb-1">
+              Legacy Spreadsheets vs Custom Web Architecture
+            </h4>
+            <p class="text-xs text-slate-300 mb-4 line-clamp-2">
+              The silent cost of managing mission-critical operations on fragile spreadsheets, and how modern web systems eliminate data corruption.
+            </p>
+
+            <div class="p-3 rounded-xl bg-brandDark/80 border border-brandBorder font-mono text-[11px] text-slate-400 space-y-1">
+              <div><strong class="text-slate-300">Instagram Post:</strong> <code class="text-neonCyan">DgUYbvujdzZ</code></div>
+              <div><strong class="text-slate-300">Facebook Post:</strong> Verified on Page ID <code class="text-neonCyan">1405555835980877</code></div>
+              <div><strong class="text-slate-300">Format:</strong> Verified 1080&times;1350 (4:5 Portrait)</div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+            <span class="text-xs font-mono text-neonEmerald font-bold flex items-center">
+              <i class="fa-solid fa-circle-check mr-1.5"></i>
+              <span>Published Successfully</span>
+            </span>
+            <a href="https://www.instagram.com/p/DgUYbvujdzZ/" target="_blank" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-pink-500 hover:bg-pink-400 text-white transition flex items-center space-x-1 shadow-md">
+              <i class="fa-brands fa-instagram"></i>
+              <span>View Live Post</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 5: ABOUT NCODE TECHNOLOGIES (#company) -->
+    <section id="company" class="panel-card rounded-3xl p-6 sm:p-10 border border-brandBorder relative">
+      <div class="pb-6 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-brandOrange/20 text-brandOrange border border-brandOrange/30 mb-2">
+            <i class="fa-solid fa-building"></i>
+            <span>CORPORATE PROFILE &middot; EST. 2006</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold text-white">
+            NCode Technologies, Inc.
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">
+            ISO 9001:2015 Certified Enterprise Software Engineering Firm.
+          </p>
+        </div>
+
+        <span class="inline-flex items-center px-3 py-1.5 rounded-xl bg-brandPanel border border-brandBorder text-xs font-mono text-brandOrange font-bold">
+          18+ Years of Engineering Excellence
+        </span>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <div class="lg:col-span-2 space-y-4 text-slate-300 text-sm leading-relaxed">
+          <p>
+            <strong class="text-white">NCode Technologies, Inc.</strong> is a premier software development powerhouse headquartered in Ahmedabad, Gujarat, India, delivering bespoke enterprise web applications, mobile architectures, cloud solutions, and generative AI integrations to high-growth global clients.
+          </p>
+          <p>
+            Certified under <strong class="text-neonCyan">ISO 9001:2015</strong>, NCode applies stringent engineering discipline to all digital assets. This Social Media Autopilot Command Center reflects that standard: autonomous execution paired with rock-solid human governance, cryptographic zero-leak credential management, and continuous CI/CD reliability.
+          </p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4">
+            <div class="p-3 rounded-xl bg-brandSurface/60 border border-brandBorder">
+              <div class="text-xs font-bold text-white mb-1"><i class="fa-solid fa-code text-neonCyan mr-1"></i>Web Apps</div>
+              <p class="text-[11px] text-slate-400">React, Node, Python, Next.js enterprise systems.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-brandSurface/60 border border-brandBorder">
+              <div class="text-xs font-bold text-white mb-1"><i class="fa-solid fa-mobile-screen text-neonEmerald mr-1"></i>Mobile Apps</div>
+              <p class="text-[11px] text-slate-400">iOS &amp; Android bespoke native &amp; Flutter apps.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-brandSurface/60 border border-brandBorder">
+              <div class="text-xs font-bold text-white mb-1"><i class="fa-solid fa-cloud text-brandOrange mr-1"></i>Cloud &amp; AI</div>
+              <p class="text-[11px] text-slate-400">DevOps, AWS, GCP, Supabase, LLM integrations.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Corporate Contact Card -->
+        <div class="p-6 rounded-2xl bg-brandSurface/90 border border-brandBorder flex flex-col justify-between">
+          <div>
+            <h4 class="text-sm font-mono font-bold text-white uppercase tracking-wider mb-4 flex items-center">
+              <i class="fa-solid fa-address-card text-brandOrange mr-2"></i>
+              <span>Official Channels</span>
+            </h4>
+
+            <div class="space-y-3 text-xs font-mono">
+              <div class="flex items-start space-x-3">
+                <i class="fa-solid fa-globe text-neonCyan mt-0.5"></i>
+                <div>
+                  <span class="text-slate-400 block text-[10px]">WEBSITE:</span>
+                  <a href="https://www.ncodetechnologies.com" target="_blank" class="text-white hover:text-neonCyan font-bold">
+                    ncodetechnologies.com
+                  </a>
+                </div>
+              </div>
+
+              <div class="flex items-start space-x-3">
+                <i class="fa-solid fa-phone text-neonEmerald mt-0.5"></i>
+                <div>
+                  <span class="text-slate-400 block text-[10px]">PHONE:</span>
+                  <a href="tel:+919825752757" class="text-white hover:text-neonEmerald">
+                    +91 98257 52757
+                  </a>
+                </div>
+              </div>
+
+              <div class="flex items-start space-x-3">
+                <i class="fa-solid fa-envelope text-brandOrange mt-0.5"></i>
+                <div>
+                  <span class="text-slate-400 block text-[10px]">EMAIL:</span>
+                  <a href="mailto:sales@ncodetechnologies.com" class="text-white hover:text-brandOrange">
+                    sales@ncodetechnologies.com
+                  </a>
+                </div>
+              </div>
+
+              <div class="flex items-start space-x-3">
+                <i class="fa-solid fa-location-dot text-pink-400 mt-0.5"></i>
+                <div>
+                  <span class="text-slate-400 block text-[10px]">LOCATION:</span>
+                  <span class="text-slate-300">Ahmedabad, Gujarat, India</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+            <a href="https://www.linkedin.com/company/ncode-technologies/" target="_blank" class="text-slate-400 hover:text-blue-400 transition" title="LinkedIn">
+              <i class="fa-brands fa-linkedin text-lg"></i>
+            </a>
+            <a href="https://www.instagram.com/ncode.technologies/" target="_blank" class="text-slate-400 hover:text-pink-400 transition" title="Instagram">
+              <i class="fa-brands fa-instagram text-lg"></i>
+            </a>
+            <a href="https://www.facebook.com/1405555835980877" target="_blank" class="text-slate-400 hover:text-blue-500 transition" title="Facebook">
+              <i class="fa-brands fa-facebook text-lg"></i>
+            </a>
+            <a href="https://twitter.com" target="_blank" class="text-slate-400 hover:text-white transition" title="X">
+              <i class="fa-brands fa-x-twitter text-lg"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
 
   </main>
 
-  <!-- Footer -->
-  <footer class="glass-card border-t border-white/10 py-6">
-    <div class="container mx-auto px-4 text-center text-sm text-gray-400">
-      <p>© 2024 Zentora System | Built with ❤️ for NCode Technologies</p>
-      <p class="mt-2 font-mono text-xs">
-        Python · AI · React · Tailwind CSS · Meta Graph API · Supabase
-      </p>
+  <!-- FOOTER (Identical to Command Center Dashboard) -->
+  <footer class="border-t border-brandBorder bg-brandDark/90 py-6 px-4 font-mono text-xs text-slate-400 mt-12">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+      <div>
+        <span class="text-white font-bold">&copy; 2026 NCode Technologies, Inc.</span>
+        <span class="mx-2">&middot;</span>
+        <span>ISO 9001:2015 Certified Software Engineering</span>
+      </div>
+      <div class="flex items-center space-x-4">
+        <a href="index.html" class="text-neonCyan hover:underline flex items-center space-x-1">
+          <i class="fa-solid fa-gauge text-xs"></i>
+          <span>Command Center</span>
+        </a>
+        <a href="#approval-engine" class="text-amber-300 hover:underline flex items-center space-x-1">
+          <i class="fa-solid fa-shield-halved text-xs"></i>
+          <span>Approval Gate</span>
+        </a>
+        <a href="#architecture" class="text-neonEmerald hover:underline flex items-center space-x-1">
+          <i class="fa-solid fa-microchip text-xs"></i>
+          <span>System Blueprint</span>
+        </a>
+        <a href="https://www.instagram.com/p/DgXUoDPDcIr/" target="_blank" class="text-brandOrange hover:underline flex items-center space-x-1">
+          <i class="fa-brands fa-instagram text-xs"></i>
+          <span>Live Post</span>
+        </a>
+        <a href="https://www.ncodetechnologies.com" target="_blank" class="text-slate-300 hover:text-white">ncodetechnologies.com</a>
+      </div>
     </div>
   </footer>
 
+  <!-- SCRIPT ENGINE -->
+  <script>
+    // Live IST Clock
+    function updateClock() {
+      const now = new Date();
+      // UTC to IST (+5:30)
+      const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+      const istDate = new Date(utc + (3600000 * 5.5));
+      
+      const hours = String(istDate.getHours()).padStart(2, '0');
+      const mins = String(istDate.getMinutes()).padStart(2, '0');
+      const secs = String(istDate.getSeconds()).padStart(2, '0');
+      
+      const clockEl = document.getElementById('liveClock');
+      if (clockEl) {
+        clockEl.textContent = `${hours}:${mins}:${secs} IST`;
+      }
+
+      const dateEl = document.getElementById('headerLiveDate');
+      if (dateEl) {
+        const options = { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' };
+        dateEl.textContent = istDate.toLocaleDateString('en-GB', options);
+      }
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Smooth Scroll for Internal Anchors
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
 </body>
 </html>
