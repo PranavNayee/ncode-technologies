@@ -6,8 +6,8 @@
   "full_post_accepted": 0,
   "provider_stats": {
     "gemini": 0,
-    "cloudflare": 34,
-    "huggingface": 5,
+    "cloudflare": 41,
+    "huggingface": 6,
     "pollinations": 0
   }
 }

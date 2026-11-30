@@ -177,15 +177,60 @@ def _generate_deterministic_brief(plan: DayPlan, recent_layouts: list[str]) -> C
         )
         rejected = [m1, m3]
         preferred_layout = "checklist_card"
-    else:
+    elif "mobile" in topic_low or "flutter" in topic_low or "ios" in topic_low or "android" in topic_low:
         winner = VisualMetaphor(
-            concept="Commanding Executive Pull-Quote",
-            visual_description="Elevated white card with 90px headline, signature orange underline bar, and 3 numbered foundational principles.",
-            clarity_score=8.9, originality_score=8.0, brand_fit_score=9.4, composite_score=8.75,
-            rationale="Editorial authority, founder-focused, clean visual hierarchy."
+            concept="Clean Minimal Mobile Viewport",
+            visual_description="Minimal sleek smartphone frame floating with high-contrast UI micro-interaction card.",
+            clarity_score=9.1, originality_score=8.5, brand_fit_score=9.3, composite_score=8.95,
+            rationale="Immediate visual cue for mobile engineering excellence."
         )
         rejected = [m1, m2]
-        preferred_layout = "quote_editorial"
+        preferred_layout = "phone_mockup"
+    elif any(k in topic_low for k in ("architecture", "cloud", "infrastructure", "devops", "kubernetes", "backend")):
+        winner = VisualMetaphor(
+            concept="Architectural Systems Blueprint",
+            visual_description="System topology schematic with clean vector server nodes and sub-millisecond data pipelines.",
+            clarity_score=9.3, originality_score=8.7, brand_fit_score=9.6, composite_score=9.2,
+            rationale="Signals enterprise cloud authority and disciplined system design."
+        )
+        rejected = [m1, m3]
+        preferred_layout = "product_wireframe_callouts"
+    elif any(k in topic_low for k in ("metric", "stat", "percent", "%", "roi", "sla", "latency")):
+        winner = VisualMetaphor(
+            concept="Verified Metric Spotlight",
+            visual_description="Massive high-contrast numeric display with supporting performance indicators.",
+            clarity_score=9.5, originality_score=8.4, brand_fit_score=9.2, composite_score=9.05,
+            rationale="Concrete data-backed proof stops scrolling immediately."
+        )
+        rejected = [m2, m3]
+        preferred_layout = "stat_spotlight"
+    elif "cyber monday" in topic_low or "founder wisdom" in topic_low or "ashish" in topic_low:
+        winner = VisualMetaphor(
+            concept="Executive Thought Leadership Desk",
+            visual_description="Authentic Managing Director desk portrait with strategic system resilience takeaways.",
+            clarity_score=9.4, originality_score=9.0, brand_fit_score=9.7, composite_score=9.35,
+            rationale="Human connection and founder credibility for peak business moments."
+        )
+        rejected = [m1, m2]
+        preferred_layout = "portrait_hero"
+    else:
+        # Dynamic fallback multi-archetype rotation across days
+        day_archetypes = [
+            ("Commanding Executive Pull-Quote", "Elevated white card with bold headline and numbered foundational principles.", "quote_editorial"),
+            ("Milestone Staircase Progression", "Ascending step milestone progression with key architectural markers.", "staircase_minimal"),
+            ("Engineering Decision Tree", "Structured decision flow branching with clear choice nodes and tradeoffs.", "decision_flow"),
+            ("Balance Sheet Ledger", "Clean corporate ledger balance sheet comparing legacy cost vs automated efficiency.", "ledger_notebook"),
+            ("Cascading Domino Chain", "Compounding cause-and-effect domino sequence showing system ripple effect.", "domino_chain"),
+        ]
+        chosen_title, chosen_desc, chosen_layout = day_archetypes[plan.date.toordinal() % len(day_archetypes)]
+        winner = VisualMetaphor(
+            concept=chosen_title,
+            visual_description=chosen_desc,
+            clarity_score=8.9, originality_score=8.4, brand_fit_score=9.3, composite_score=8.85,
+            rationale="Provides fresh daily visual identity and breaks aesthetic monotony."
+        )
+        rejected = [m1, m2]
+        preferred_layout = chosen_layout
 
     # Anti-repetition check against last 5 layouts
     layout = preferred_layout

@@ -205,9 +205,9 @@ def detect_layout(
     if "portrait_hero" in (topic + " " + tagline).lower() or "portrait hero" in (topic + " " + tagline).lower():
         return Layout.PORTRAIT_HERO
 
-    # 1. Executive quote check (Ashish Shah, founder quotes, or author specified)
-    combined = f"{topic} {tagline} {author}".lower()
-    if author or any(k in combined for k in ("urgent usually means", "ashish shah", "managing director", "quote", "founder wisdom")):
+    # 1. Executive quote check (Explicit quote or founder wisdom)
+    combined = f"{topic} {tagline}".lower()
+    if any(k in combined for k in ("urgent usually means", "founder wisdom", "founder quote", "pull-quote", "quote:")):
         return Layout.EXECUTIVE_QUOTE
 
     # 2. Metric or prominent statistic
@@ -230,15 +230,16 @@ def detect_layout(
     if any(k in combined for k in ("ecommerce", "headless", "luxury", "vision", "strategy", "executive", "paradigm")):
         return Layout.MINIMAL_LUXURY
 
-    # 7. Day-based rotation
+    # 7. Day-based guaranteed rotation across 7 distinct archetypes
     if target_date:
         rot = [
-            Layout.EXECUTIVE_QUOTE,
-            Layout.STAT_SPOTLIGHT,
+            Layout.PORTRAIT_HERO,
             Layout.TECH_BLUEPRINT,
+            Layout.STAT_SPOTLIGHT,
             Layout.BENTO_GRID,
             Layout.EDITORIAL_BOLD,
             Layout.MINIMAL_LUXURY,
+            Layout.EXECUTIVE_QUOTE,
         ]
         return rot[target_date.toordinal() % len(rot)]
 
