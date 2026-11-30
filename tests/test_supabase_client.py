@@ -9,6 +9,10 @@ from src.supabase_client import (
 )
 
 
+@pytest.mark.skipif(
+    not __import__("os").environ.get("SUPABASE_URL"),
+    reason="SUPABASE_URL not set – skipped in CI",
+)
 def test_supabase_config():
     url, key, anon = get_supabase_config()
     assert url.startswith("https://")
