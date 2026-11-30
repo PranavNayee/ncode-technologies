@@ -14,10 +14,11 @@ import re
 from pathlib import Path
 from typing import Optional, Union
 
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps
 
 from src.calendar_loader import DayPlan
 from src.creative_director import CreativeBrief, CreativeDirector
+from src.templates.base import _wrap_text
 
 logger = logging.getLogger(__name__)
 
@@ -626,26 +627,48 @@ def render_story(
         draw.rounded_rectangle([kx, ky, kx + kw, ky + kh], radius=_s(17), fill=(255, 91, 46, 25), outline=c_accent, width=_s(1))
         draw.text((kx + _s(18), ky + _s(8)), kicker_txt, font=f_kicker, fill=c_accent)
 
-    # 3. Hook & Headline (NO BROKEN EMOJIS)
+    # 3. Hook & Headline (NO BROKEN EMOJIS & WRAPPED HEADLINE)
     f_hook = _get_font("Poppins-SemiBold", _s(18))
     hook_y = ky + _s(58)
     draw.ellipse([margin_x, hook_y + _s(7), margin_x + _s(10), hook_y + _s(17)], fill=c_accent)
     draw.text((margin_x + _s(20), hook_y), brief.hook_text, font=f_hook, fill=c_accent)
 
-    f_h = _get_font("Poppins-Bold", _s(50))
-    draw.text((margin_x, hook_y + _s(40)), brief.headline, font=f_h, fill=c_primary)
+    f_h_size = _s(36) if len(brief.headline) > 40 else (_s(42) if len(brief.headline) > 28 else _s(48))
+    f_h = _get_font("Poppins-Bold", f_h_size)
+    h_lines = _wrap_text(draw, brief.headline, f_h, sw - 2 * margin_x)
+    cur_hy = hook_y + _s(40)
+    for hln in h_lines[:2]:
+        draw.text((margin_x, cur_hy), hln, font=f_h, fill=c_primary)
+        cur_hy += int(f_h_size * 1.25)
+    v_card_y = cur_hy + _s(24)
 
-    # 4. 3D AI Hero Showcase if present
+    # 4. 3D AI Hero Showcase if present (Smart aspect ratio preservation)
     hero_w = sw - 2 * margin_x
-    v_card_y = hook_y + _s(120)
     if ai_img is not None:
-        hero_h = _s(360)
-        ai_s_resized = ai_img.resize((hero_w, hero_h), Image.Resampling.LANCZOS)
+        hero_h = _s(480)
+        # Background: soft ambient blur expansion
+        card_composite = ai_img.convert("RGBA").resize((hero_w, hero_h), Image.Resampling.BILINEAR).filter(ImageFilter.GaussianBlur(_s(24)))
+        wash_col = (14, 21, 43, 160) if effective_palette == "B" else (255, 255, 255, 140)
+        wash = Image.new("RGBA", (hero_w, hero_h), wash_col)
+        card_composite.alpha_composite(wash)
+
+        # Center portrait photo inside hero card with original proportions preserved
+        asp = ai_img.width / max(1, ai_img.height)
+        fit_h = hero_h
+        fit_w = int(fit_h * asp)
+        if fit_w > hero_w:
+            fit_w = hero_w
+            fit_h = int(fit_w / asp)
+        p_resized = ai_img.convert("RGBA").resize((fit_w, fit_h), Image.Resampling.LANCZOS)
+        offset_x = (hero_w - fit_w) // 2
+        offset_y = (hero_h - fit_h) // 2
+        card_composite.alpha_composite(p_resized, (offset_x, offset_y))
+
         s_mask = Image.new("L", (hero_w, hero_h), 0)
         smdraw = ImageDraw.Draw(s_mask)
         smdraw.rounded_rectangle([0, 0, hero_w, hero_h], radius=_s(22), fill=255)
-        img.paste(ai_s_resized, (margin_x, v_card_y), s_mask)
-        draw.rounded_rectangle([margin_x, v_card_y, margin_x + hero_w, v_card_y + hero_h], radius=_s(22), outline=(255, 255, 255, 40), width=_s(1))
+        img.paste(card_composite, (margin_x, v_card_y), s_mask)
+        draw.rounded_rectangle([margin_x, v_card_y, margin_x + hero_w, v_card_y + hero_h], radius=_s(22), outline=(255, 255, 255, 40) if effective_palette == "B" else (226, 232, 240, 200), width=_s(1))
         v_card_y = v_card_y + hero_h + _s(22)
 
     topic_text = (brief.headline + " " + getattr(brief, "hook_text", "") + " " + getattr(brief, "kicker", "")).lower()

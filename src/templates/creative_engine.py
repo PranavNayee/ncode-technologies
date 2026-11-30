@@ -1602,27 +1602,45 @@ def _render_portrait_hero(
     lower_bot = sh - _s(130)
     avail_h = lower_bot - lower_top
 
+    if not resolved_photo or not resolved_photo.exists():
+        for cand_name in [
+            "ashish_executive_desk.png",
+            "ashish_executive_standing.png",
+            "ashish_portrait_clean_headshot.png",
+            "ashish_shah_portrait.png",
+        ]:
+            p = ROOT / "assets" / cand_name
+            if p.exists():
+                resolved_photo = p
+                break
+
     if resolved_photo and resolved_photo.exists():
-        photo_w = int(sw * 0.44)
-        photo_h = avail_h
-        photo_x = sw - margin_x - photo_w
-        photo_y = lower_top
-
-        # Soft drop shadow behind photo
-        shadow = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
-        sdraw = ImageDraw.Draw(shadow)
-        sdraw.rounded_rectangle(
-            [photo_x + _s(6), photo_y + _s(10), photo_x + photo_w + _s(6), photo_y + photo_h + _s(10)],
-            radius=_s(32),
-            fill=(12, 25, 98, 45),
-        )
-        shadow = shadow.filter(ImageFilter.GaussianBlur(_s(24)))
-        canvas.alpha_composite(shadow)
-
         try:
             with Image.open(resolved_photo) as pimg:
                 pim = pimg.convert("RGBA")
-                pim_fit = ImageOps.fit(pim, (photo_w, photo_h), centering=(0.5, 0.25))
+                orig_w, orig_h = pim.size
+                img_aspect = orig_h / max(1, orig_w)
+
+                # Balanced executive portrait card: keep natural half-body proportions
+                photo_w = int(sw * 0.46)
+                target_h = int(photo_w * min(1.22, max(0.98, img_aspect)))
+                photo_h = min(avail_h - _s(24), target_h)
+                photo_x = sw - margin_x - photo_w
+                photo_y = lower_top + _s(10)
+
+                # Soft drop shadow behind photo
+                shadow = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
+                sdraw = ImageDraw.Draw(shadow)
+                sdraw.rounded_rectangle(
+                    [photo_x + _s(6), photo_y + _s(10), photo_x + photo_w + _s(6), photo_y + photo_h + _s(10)],
+                    radius=_s(32),
+                    fill=(12, 25, 98, 40),
+                )
+                shadow = shadow.filter(ImageFilter.GaussianBlur(_s(24)))
+                canvas.alpha_composite(shadow)
+
+                # Smart framing: center on torso & head (0.5, 0.45) rather than extreme close-up
+                pim_fit = ImageOps.fit(pim, (photo_w, photo_h), centering=(0.5, 0.45))
                 mask_circle = Image.new("L", (photo_w, photo_h), 0)
                 mdraw = ImageDraw.Draw(mask_circle)
                 mdraw.rounded_rectangle([0, 0, photo_w, photo_h], radius=_s(32), fill=255)
@@ -1644,32 +1662,34 @@ def _render_portrait_hero(
 
     if photo_placed:
         # Lower Left: Supporting block + Author signature + Navy website button
-        left_w = photo_x - margin_x - _s(40)
+        left_w = photo_x - margin_x - _s(48)
         l_cy = lower_top + _s(10)
 
         # Supporting line
         sup_line = supporting_line.strip() if supporting_line else (tagline.strip() if tagline and tagline != headline_text else "When every voice is loud, the clear one stands out.")
         if sup_line:
-            f_sup = _load_font_ss("Poppins-Medium.ttf", 22)
+            f_sup = _load_font_ss("Poppins-Medium.ttf", 21)
             sup_lines = _wrap_text(draw, sup_line, f_sup, left_w)
             for sln in sup_lines[:3]:
                 draw.text((margin_x, l_cy), sln, font=f_sup, fill="#1E293B")
-                l_cy += _s(34)
-            l_cy += _s(20)
+                l_cy += _s(32)
+            l_cy += _s(18)
 
         # Supporting points
         if supporting_points:
-            f_pt = _load_font_ss("Poppins-Regular.ttf", 18)
+            f_pt = _load_font_ss("Poppins-Regular.ttf", 17)
             for pt in list(supporting_points)[:3]:
                 dot_cy = l_cy + _s(10)
                 draw.ellipse([margin_x, dot_cy - _s(4), margin_x + _s(8), dot_cy + _s(4)], fill="#FF5B2E")
-                draw.text((margin_x + _s(20), l_cy), str(pt).strip(), font=f_pt, fill="#334155")
-                l_cy += _s(32)
-            l_cy += _s(16)
+                wrapped_pt = _wrap_text(draw, str(pt).strip(), f_pt, left_w - _s(24))
+                for p_line in wrapped_pt:
+                    draw.text((margin_x + _s(20), l_cy), p_line, font=f_pt, fill="#334155")
+                    l_cy += _s(28)
+                l_cy += _s(10)
 
         auth_y = lower_bot - _s(130)
-        draw.text((margin_x, auth_y), author_name, font=_load_font_ss("Poppins-Bold.ttf", 20), fill="#0C1962")
-        draw.text((margin_x, auth_y + _s(26)), author_title, font=_load_font_ss("Poppins-Regular.ttf", 14), fill="#64748B")
+        draw.text((margin_x, auth_y), author_name, font=_load_font_ss("Poppins-Bold.ttf", 22), fill="#0C1962")
+        draw.text((margin_x, auth_y + _s(28)), author_title, font=_load_font_ss("Poppins-Regular.ttf", 15), fill="#64748B")
 
         btn_y = lower_bot - _s(56)
         btn_h = _s(52)
@@ -2029,15 +2049,17 @@ def _render_split_banner(
         elif cand.exists():
             resolved_photo = cand
     if not resolved_photo:
-        def_photo = ROOT / "assets" / "ashish_shah_portrait.png"
-        if def_photo.exists():
-            resolved_photo = def_photo
+        for cand_name in ["ashish_executive_desk.png", "ashish_executive_standing.png", "ashish_portrait_clean_headshot.png", "ashish_shah_portrait.png"]:
+            def_photo = ROOT / "assets" / cand_name
+            if def_photo.exists():
+                resolved_photo = def_photo
+                break
 
     if resolved_photo and resolved_photo.exists():
         try:
             with Image.open(resolved_photo) as pimg:
                 pim = pimg.convert("RGBA")
-                pim_fit = ImageOps.fit(pim, (photo_w, photo_h), centering=(0.5, 0.25))
+                pim_fit = ImageOps.fit(pim, (photo_w, photo_h), centering=(0.5, 0.42))
                 mask_circle = Image.new("L", (photo_w, photo_h), 0)
                 mdraw = ImageDraw.Draw(mask_circle)
                 mdraw.rounded_rectangle([0, 0, photo_w, photo_h], radius=_s(32), fill=255)
