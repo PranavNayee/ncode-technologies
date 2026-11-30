@@ -67,6 +67,56 @@ class PostContent(BaseModel):
     @classmethod
     def populate_aliases(cls, data: Any) -> Any:
         if isinstance(data, dict):
+            # Unpack Master Creative Director AI nested structures if present
+            if isinstance(data.get("caption"), dict):
+                cap_dict = data["caption"]
+                if not data.get("hook_line"):
+                    data["hook_line"] = cap_dict.get("hook_line", "")
+                if not data.get("hashtags"):
+                    data["hashtags"] = cap_dict.get("hashtags", [])
+                if not data.get("cta"):
+                    data["cta"] = cap_dict.get("cta", "")
+                parts = [
+                    cap_dict.get("hook_line", ""),
+                    cap_dict.get("body", ""),
+                    cap_dict.get("takeaway", ""),
+                    cap_dict.get("cta", "")
+                ]
+                data["caption"] = "\n\n".join([str(p).strip() for p in parts if str(p).strip()])
+
+            if isinstance(data.get("image_copy"), dict):
+                copy_dict = data["image_copy"]
+                if not data.get("headline"):
+                    data["headline"] = copy_dict.get("headline", "")
+                if not data.get("supporting_line"):
+                    data["supporting_line"] = copy_dict.get("supporting_text", "")
+                if not data.get("kicker"):
+                    data["kicker"] = copy_dict.get("kicker", "")
+                if not data.get("hook_text"):
+                    data["hook_text"] = copy_dict.get("original_hook", "")
+                if not data.get("highlight_word"):
+                    hw = copy_dict.get("highlighted_words")
+                    if isinstance(hw, list) and hw:
+                        data["highlight_word"] = str(hw[0])
+                if not data.get("cta_text"):
+                    data["cta_text"] = copy_dict.get("cta", "ncodetechnologies.com")
+
+            if isinstance(data.get("creative_concept"), dict):
+                cc = data["creative_concept"]
+                if not data.get("concept"):
+                    data["concept"] = cc.get("concept_name", "")
+                if not data.get("visual_metaphor"):
+                    data["visual_metaphor"] = cc.get("visual_metaphor", "")
+
+            if isinstance(data.get("design_direction"), dict):
+                dd = data["design_direction"]
+                if not data.get("layout"):
+                    data["layout"] = dd.get("layout", "portrait_hero")
+                if not data.get("palette"):
+                    data["palette"] = dd.get("dominant_palette", "A")
+                if not data.get("background_prompt"):
+                    data["background_prompt"] = dd.get("image_generation_prompt", "")
+
             # Synchronize headline <-> image_headline
             if data.get("headline") and not data.get("image_headline"):
                 data["image_headline"] = data["headline"]
@@ -100,6 +150,14 @@ class PostContent(BaseModel):
                 data["hook_line"] = data.get("hook_text") or data.get("headline") or "NCode Technologies"
             if len(data["hook_line"]) > 125:
                 data["hook_line"] = data["hook_line"][:122] + "..."
+
+            # Ensure hashtags has fallback
+            if not data.get("hashtags"):
+                data["hashtags"] = ["#NCodeTechnologies", "#TechLeadership", "#SoftwareDevelopment", "#eCommerce", "#WebApps"]
+
+            # Ensure caption has fallback
+            if not data.get("caption"):
+                data["caption"] = f"{data['hook_line']}\n\nTransforming ideas into digital realities.\n\nConnect with our team at ncodetechnologies.com."
 
             # Ensure alt_text has fallback
             if not data.get("alt_text"):
