@@ -1660,17 +1660,17 @@ html_content = f"""<!DOCTYPE html>
         const dt = new Date(utcDays * 86400 * 1000);
         return dt.toISOString().slice(0, 10);
       }}
-      const firstLine = String(val).trim().split(/\r?\n/)[0].trim();
-      if (/^\d{{4}}-\d{{2}}-\d{{2}}$/.test(firstLine)) return firstLine;
+      const firstLine = String(val).trim().split(/\\r?\\n/)[0].trim();
+      if (/^\\d{{4}}-\\d{{2}}-\\d{{2}}$/.test(firstLine)) return firstLine;
 
       // DD/MM/YYYY or DD-MM-YYYY
-      const dmy = firstLine.match(/^(\d{{1,2}})[\/.-](\d{{1,2}})[\/.-](\d{{4}})$/);
+      const dmy = firstLine.match(/^(\\d{{1,2}})[\\/.\\-](\\d{{1,2}})[\\/.\\-](\\d{{4}})$/);
       if (dmy) {{
         return `${{dmy[3]}}-${{dmy[2].padStart(2, '0')}}-${{dmy[1].padStart(2, '0')}}`;
       }}
 
       // Natural date like "01 Jan 2027" or "Jan 1, 2027"
-      const parsed = new Date(firstLine.replace(/(\d+)(st|nd|rd|th)\b/i, '$1'));
+      const parsed = new Date(firstLine.replace(/(\\d+)(st|nd|rd|th)\\b/i, '$1'));
       if (!isNaN(parsed.getTime())) {{
         const y = parsed.getFullYear();
         const m = String(parsed.getMonth() + 1).padStart(2, '0');
@@ -1729,7 +1729,7 @@ html_content = f"""<!DOCTYPE html>
         if (platRaw.includes('linkedin') || platRaw.includes('linkdin')) plats.push('linkedin');
         if (platRaw.includes('instagram') || platRaw.includes('insta')) plats.push('instagram');
         if (platRaw.includes('facebook') || platRaw.includes('fb')) plats.push('facebook');
-        if (/\bx\b|twitter|x only/.test(platRaw)) plats.push('x');
+        if (/\\bx\\b|twitter|x only/.test(platRaw)) plats.push('x');
         if (plats.length === 0) plats.push('linkedin', 'instagram', 'facebook', 'x');
 
         byDate[isoDate] = {{
@@ -1757,7 +1757,7 @@ html_content = f"""<!DOCTYPE html>
         XLSX.writeFile(wb, 'NCode_Calendar_Template.xlsx');
         showToast('Downloaded NCode_Calendar_Template.xlsx');
       }} else {{
-        const csv = [headers.join(','), sample.map(v => `"${{v}}"`).join(',')].join('\n');
+        const csv = [headers.join(','), sample.map(v => `"${{v}}"`).join(',')].join('\\n');
         const blob = new Blob([csv], {{ type: 'text/csv' }});
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
