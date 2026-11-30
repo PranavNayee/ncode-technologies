@@ -75,6 +75,8 @@ jobs:
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID || '1405555835980877' }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -89,7 +91,7 @@ jobs:
           X_MODE: ${{ secrets.X_MODE || 'auto' }}
           PUBLISH_ENABLED: ${{ secrets.PUBLISH_ENABLED || 'false' }}
           ENABLE_AI_IMAGE_GEN: "true"
-          AI_IMAGE_PROVIDERS: ${{ secrets.AI_IMAGE_PROVIDERS || 'gemini,cloudflare,huggingface,pollinations' }}
+          AI_IMAGE_PROVIDERS: ${{ secrets.AI_IMAGE_PROVIDERS || 'openai,gemini,cloudflare,huggingface,pollinations' }}
           GEMINI_IMAGE_MODEL: ${{ secrets.GEMINI_IMAGE_MODEL || 'gemini-2.5-flash-image,imagen-3.0-generate-002' }}
           GEMINI_IMAGE_DAILY_CAP: ${{ secrets.GEMINI_IMAGE_DAILY_CAP || '12' }}
           GEMINI_IMAGE_CANDIDATES: ${{ secrets.GEMINI_IMAGE_CANDIDATES || '1' }}
@@ -117,7 +119,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A data/posted_log.json data/pending_post.json assets/generated outputs/ data/ai_image_usage.json || true
+          python tools/build_dashboard.py || true
+          git add data/posted_log.json || true
+          git add data/pending_post.json || true
+          git add data/ai_image_usage.json || true
+          git add assets/generated/ || true
+          git add outputs/ || true
+          git add docs/ || true
           if git diff --cached --quiet; then
             echo "Nothing to commit."
           else

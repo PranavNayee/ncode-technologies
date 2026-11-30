@@ -355,6 +355,46 @@ Remember: max 3 emojis, no banned words, no fabricated stats."""
 # Override with the GEMINI_MODEL env var (comma-separated, tried in order).
 DEFAULT_GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.0-flash"]
 DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
+DEFAULT_OPENAI_MODEL = "gpt-4o"
+
+
+def _call_openai(system: str, user: str, api_key: str, model: str = "", max_tokens: int = 4096) -> str:
+    """Call OpenAI Chat Completions API with native JSON mode."""
+    import urllib.request
+    import ssl
+    import certifi
+
+    model = model or os.environ.get("OPENAI_MODEL", DEFAULT_OPENAI_MODEL)
+    url = "https://api.openai.com/v1/chat/completions"
+    payload = {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ],
+        "max_tokens": max_tokens,
+        "temperature": 0.7,
+        "response_format": {"type": "json_object"},
+    }
+    data = json.dumps(payload).encode()
+    ctx = ssl.create_default_context(cafile=certifi.where())
+    req = urllib.request.Request(
+        url,
+        data=data,
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {api_key}",
+            "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, context=ctx, timeout=30) as resp:
+        result = json.loads(resp.read().decode())
+
+    choices = result.get("choices", [])
+    if not choices or "message" not in choices[0]:
+        raise ValueError(f"OpenAI returned no valid choices: {result}")
+    return choices[0]["message"]["content"]
 
 
 def _gemini_models() -> list[str]:
@@ -464,11 +504,20 @@ def _extract_json(text: str) -> str:
 
 
 def call_llm(system_prompt: str, user_prompt: str, response_format: str = "text") -> str:
-    """Unified LLM call interface trying Gemini then Groq. Returns raw or JSON string."""
+    """Unified LLM call interface trying OpenAI, Gemini, then Groq. Returns raw or JSON string."""
+    openai_key = os.environ.get("OPENAI_API_KEY", "")
     gemini_key = os.environ.get("GEMINI_API_KEY", "")
     groq_key = os.environ.get("GROQ_API_KEY", "")
 
     last_err = None
+    if openai_key:
+        try:
+            res = _call_openai(system_prompt, user_prompt, openai_key)
+            if response_format == "json":
+                return _extract_json(res)
+            return res
+        except Exception as e:
+            last_err = e
     if gemini_key:
         for m in _gemini_models():
             try:
@@ -502,12 +551,13 @@ def generate_post_content(
 ) -> PostContent:
     """Generate and validate post content. Retries up to max_retries times.
 
-    Provider order: Gemini → Groq → template fallback.
+    Provider order: OpenAI → Gemini → Groq → template fallback.
     """
     if hook_style_weights is None:
         hook_style_weights = {"how_to": 0.2, "question": 0.2, "stat": 0.2,
                               "myth_buster": 0.2, "bold_claim": 0.2}
 
+    openai_key = os.environ.get("OPENAI_API_KEY", "")
     gemini_key = os.environ.get("GEMINI_API_KEY", "")
     groq_key = os.environ.get("GROQ_API_KEY", "")
 
@@ -515,6 +565,8 @@ def generate_post_content(
     user = _build_user_prompt(plan_dict, brand, hook_style_weights)
 
     providers: list[tuple[str, Any]] = []
+    if openai_key:
+        providers.append(("openai:gpt-4o", lambda s, u: _call_openai(s, u, openai_key, model="gpt-4o")))
     if gemini_key:
         for _m in _gemini_models():
             providers.append((f"gemini:{_m}", lambda s, u, _m=_m: _call_gemini(s, u, gemini_key, _m)))

@@ -449,13 +449,11 @@ def run(
         try:
             from src.multi_publisher import is_facebook_enabled, publish_facebook_photo
             if is_facebook_enabled() and rel_images:
-                repo = os.environ.get("GITHUB_REPOSITORY", "")
-                if not repo:
-                    logger.info("Facebook photo upload requires public image URL (set GITHUB_REPOSITORY or public host)")
-                    return
+                repo = os.environ.get("GITHUB_REPOSITORY", "PranavNayee/ncode-technologies")
                 raw_url = f"https://raw.githubusercontent.com/{repo}/main/{rel_images[0]}"
                 fb_id = publish_facebook_photo(raw_url, full_caption)
                 logger.info("Facebook photo published: %s", fb_id)
+                result["facebook_photo_id"] = fb_id
         except Exception as e:
             logger.warning("Facebook photo publish skipped/failed: %s", e)
 

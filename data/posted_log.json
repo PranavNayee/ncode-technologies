@@ -14,5 +14,21 @@
         "photo_id": "122100146511564841"
       }
     }
+  },
+  {
+    "date": "2026-11-30",
+    "posted_at": "2026-11-30T11:42:16.991617",
+    "topic": "Cyber Monday is not about discounts. It's about site reliability.",
+    "platforms": {
+      "instagram": {
+        "status": "success",
+        "media_id": "18480246919190994",
+        "permalink": "https://www.instagram.com/p/DgXUoDPDcIr/"
+      },
+      "facebook": {
+        "status": "success",
+        "page_id": "1405555835980877"
+      }
+    }
   }
 ]

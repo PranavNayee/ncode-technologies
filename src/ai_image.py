@@ -35,7 +35,7 @@ DEFAULT_GEMINI_IMAGE_MODELS = [
     "gemini-2.5-flash-image",
     "imagen-3.0-generate-002",
 ]
-DEFAULT_PROVIDERS = ["gemini", "cloudflare", "huggingface", "pollinations"]
+DEFAULT_PROVIDERS = ["openai", "gemini", "cloudflare", "huggingface", "pollinations"]
 DEFAULT_DAILY_CAP = 12
 DEFAULT_CANDIDATES = 1
 
@@ -557,6 +557,39 @@ def _score_candidates_with_vision(candidates: list[Image.Image], prompt: str) ->
     return candidates[0]
 
 
+def _generate_openai_dalle(prompt: str, api_key: str, aspect_ratio: str = "4:5") -> Optional[Image.Image]:
+    """Generate image via OpenAI DALL-E 3 API."""
+    import requests
+
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+    }
+    size = "1024x1792" if aspect_ratio == "9:16" else ("1792x1024" if aspect_ratio == "16:9" else "1024x1024")
+    payload = {
+        "model": "dall-e-3",
+        "prompt": prompt[:4000],
+        "n": 1,
+        "size": size,
+        "response_format": "b64_json",
+        "quality": "standard",
+    }
+    try:
+        resp = requests.post("https://api.openai.com/v1/images/generations", headers=headers, json=payload, timeout=60)
+        if resp.status_code == 200:
+            data = resp.json()
+            items = data.get("data", [])
+            if items and "b64_json" in items[0]:
+                raw_bytes = base64.b64decode(items[0]["b64_json"])
+                _record_provider_success("openai")
+                return Image.open(io.BytesIO(raw_bytes)).convert("RGB")
+        else:
+            logger.warning("[AI Image] OpenAI DALL-E 3 returned status %d: %s", resp.status_code, resp.text[:200])
+    except Exception as e:
+        logger.warning("[AI Image] OpenAI DALL-E 3 request failed: %s", e)
+    return None
+
+
 # ---------------------------------------------------------------------------
 # Public Orchestrator with Multi-Tier Fallback
 # ---------------------------------------------------------------------------
@@ -596,8 +629,19 @@ def generate_ai_hero_image(
     num_candidates = max(1, min(num_candidates, 3))
 
     for provider in provider_chain:
+        # Tier: OpenAI DALL-E 3
+        if provider == "openai":
+            openai_key = os.environ.get("OPENAI_API_KEY", "").strip()
+            if openai_key:
+                logger.info("[AI Image] Attempting Provider: OpenAI DALL-E 3...")
+                img = _generate_openai_dalle(prompt, openai_key, aspect_ratio=aspect_ratio)
+                if img is not None:
+                    logger.info("[AI Image] Success: Generated image via OpenAI DALL-E 3")
+                    return img
+                logger.warning("[AI Image] OpenAI DALL-E 3 failed. Failing over to next provider...")
+
         # Tier: Gemini API
-        if provider == "gemini":
+        elif provider == "gemini":
             if gem_key:
                 logger.info("[AI Image] Attempting Provider: Gemini API...")
                 # Candidate selection loop if configured

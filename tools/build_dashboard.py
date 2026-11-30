@@ -41,16 +41,24 @@ try:
             rel = cands[0].relative_to(ROOT / "docs")
             img_url = str(rel).replace("\\", "/")
 
-        # For Nov 29 (the verified live post), load actual published captions & set metadata
-        is_live_post = (d_str == "2026-11-29")
-        instagram_url = "https://www.instagram.com/p/DgUYbvujdzZ/" if is_live_post else ""
-        facebook_photo_id = "122100146511564841" if is_live_post else ""
+        # For Nov 29 & Nov 30 (verified live posts), load actual published captions & set metadata
+        is_live_post = (d_str in ("2026-11-29", "2026-11-30"))
+        if d_str == "2026-11-30":
+            instagram_url = "https://www.instagram.com/p/DgXUoDPDcIr/"
+            facebook_photo_id = "1405555835980877"
+            img_url = "assets/generated/nov_all/2026-11-30_cyber_monday_site_reliability.jpg"
+        elif d_str == "2026-11-29":
+            instagram_url = "https://www.instagram.com/p/DgUYbvujdzZ/"
+            facebook_photo_id = "122100146511564841"
+        else:
+            instagram_url = ""
+            facebook_photo_id = ""
         
         platform_caps = dict(e.platform_captions or {})
         platform_tags = dict(e.platform_hashtags or {})
         
         if is_live_post:
-            out_dir = ROOT / "outputs" / "2026-11-29"
+            out_dir = ROOT / "outputs" / d_str
             if (out_dir / "instagram" / "caption.txt").exists():
                 platform_caps["instagram"] = (out_dir / "instagram" / "caption.txt").read_text(encoding="utf-8").strip()
             if (out_dir / "linkedin" / "caption.txt").exists():
@@ -93,6 +101,7 @@ except Exception as exc:
     print(f"Error loading calendar: {exc}")
 
 cal_json = json.dumps(calendar_entries, indent=2)
+(ROOT / "docs" / "calendar_data.json").write_text(cal_json, encoding="utf-8")
 
 total_count = len(calendar_entries)
 posted_count = len([p for p in calendar_entries if p.get("status") == "POSTED"])
@@ -410,15 +419,15 @@ html_content = f"""<!DOCTYPE html>
 
       </div>
 
-      <!-- CARD 2: NEXT UPCOMING POST (TOMORROW) -->
-      <div class="panel-card rounded-3xl p-5 sm:p-6 relative overflow-hidden flex flex-col justify-between border-cyan-500/30">
+      <!-- CARD 2: PUBLISHED LIVE TODAY -->
+      <div class="panel-card rounded-3xl p-5 sm:p-6 relative overflow-hidden flex flex-col justify-between border-emerald-500/30">
         <div>
           <!-- Header Bar -->
           <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
             <div class="flex items-center space-x-2">
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-cyan-500/20 text-neonCyan border border-cyan-500/40 flex items-center space-x-1.5">
-                <i class="fa-regular fa-clock"></i>
-                <span>NEXT UPCOMING &middot; TOMORROW</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/20 text-neonEmerald border border-emerald-500/40 flex items-center space-x-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-neonEmerald animate-pulse"></span>
+                <span>PUBLISHED LIVE &middot; TODAY</span>
               </span>
             </div>
             <span class="text-xs font-mono font-bold text-slate-300">
@@ -429,16 +438,16 @@ html_content = f"""<!DOCTYPE html>
           <!-- Media & Content Split -->
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-5">
             <!-- Image Thumbnail -->
-            <div class="sm:col-span-5 relative aspect-[1080/1350] rounded-2xl overflow-hidden bg-black group cursor-pointer shadow-xl border border-cyan-500/30" onclick="openMediaModalByDate('2026-11-30')">
+            <div class="sm:col-span-5 relative aspect-[1080/1350] rounded-2xl overflow-hidden bg-black group cursor-pointer shadow-xl border border-emerald-500/30" onclick="openMediaModalByDate('2026-11-30')">
               <img id="upcomingPostImg" src="assets/generated/nov_all/2026-11-30_cyber_monday_site_reliability.jpg" alt="Upcoming Post Photo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='assets/logo.png'">
               <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                <div class="w-10 h-10 rounded-full bg-neonCyan text-black flex items-center justify-center font-bold shadow-lg">
+                <div class="w-10 h-10 rounded-full bg-neonEmerald text-black flex items-center justify-center font-bold shadow-lg">
                   <i class="fa-solid fa-expand"></i>
                 </div>
               </div>
-              <div class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/80 text-[9px] font-mono text-neonCyan font-bold border border-cyan-500/30 flex items-center space-x-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-neonCyan animate-pulse"></span>
-                <span>UPCOMING &middot; 1080x1350</span>
+              <div class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/80 text-[9px] font-mono text-neonEmerald font-bold border border-emerald-500/30 flex items-center space-x-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-neonEmerald animate-pulse"></span>
+                <span>LIVE &middot; 1080x1350</span>
               </div>
             </div>
 
@@ -492,7 +501,12 @@ html_content = f"""<!DOCTYPE html>
         <!-- Action Bar -->
         <div class="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center space-x-2">
-            <button onclick="copyUpcomingCaption()" class="px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-neonCyan text-black hover:bg-cyan-300 transition flex items-center space-x-1.5 active:scale-95 shadow-md">
+            <a href="https://www.instagram.com/p/DgXUoDPDcIr/" target="_blank" class="px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white transition flex items-center space-x-1.5 active:scale-95 shadow-lg shadow-pink-950/40">
+              <i class="fa-brands fa-instagram"></i>
+              <span>View on Instagram</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </a>
+            <button onclick="copyUpcomingCaption()" class="px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-neonEmerald text-black hover:bg-emerald-300 transition flex items-center space-x-1.5 active:scale-95 shadow-md">
               <i class="fa-regular fa-copy"></i>
               <span id="btnCopyUpcomingLabel">Copy Caption</span>
             </button>
@@ -500,9 +514,9 @@ html_content = f"""<!DOCTYPE html>
               <i class="fa-solid fa-download text-neonCyan"></i>
               <span>Download</span>
             </a>
-            <span class="px-3 py-2 rounded-xl text-xs font-mono font-bold bg-white/5 text-slate-300 border border-white/10 flex items-center space-x-1.5 cursor-default">
-              <i class="fa-regular fa-clock text-neonCyan"></i>
-              <span>Scheduled 10:00 AM IST</span>
+            <span class="px-3 py-2 rounded-xl text-xs font-mono font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 flex items-center space-x-1.5 cursor-default">
+              <i class="fa-solid fa-circle-check text-neonEmerald"></i>
+              <span>Live on Feed &amp; Story</span>
             </span>
           </div>
           <button onclick="openMediaModalByDate('2026-11-30')" class="text-xs font-mono text-neonCyan hover:underline flex items-center space-x-1">
