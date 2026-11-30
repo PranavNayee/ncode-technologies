@@ -672,6 +672,15 @@ class DashboardServerHandler(http.server.BaseHTTPRequestHandler):
                 "upcoming": [e.to_dict() for e in entries],
             })
 
+        elif parsed.path == "/api/approval/status":
+            from src.approval_engine import get_approval_state, load_raw_approval_data
+            q = urllib.parse.parse_qs(parsed.query)
+            target_d = q.get("date", [None])[0]
+            if target_d:
+                self._send_json({"ok": True, "record": get_approval_state(target_d)})
+            else:
+                self._send_json({"ok": True, "data": load_raw_approval_data()})
+
         else:
             self.send_error(404, "Not Found")
 
@@ -706,6 +715,14 @@ class DashboardServerHandler(http.server.BaseHTTPRequestHandler):
                 code, out = run_local_bot(["--date", target_date_str])
             elif act in ("dry_run_date",) and target_date_str:
                 code, out = run_local_bot(["--dry-run", "--date", target_date_str])
+            elif act == "approve_post" and target_date_str:
+                from src.approval_engine import approve_post
+                rec = approve_post(target_date_str, approved_by=payload.get("approved_by", "User"))
+                code, out = 0, f"Post for {target_date_str} APPROVED. Will broadcast to all platforms at scheduled slot time."
+            elif act == "decline_post" and target_date_str:
+                from src.approval_engine import decline_post
+                rec = decline_post(target_date_str, reason=payload.get("reason", "Requested regeneration"), auto_regenerate=True)
+                code, out = 0, f"Post for {target_date_str} DECLINED. Regenerated creative draft (v{rec.get('version')}) and re-queued awaiting approval."
             elif act == "generate_reel":
                 code, out = run_local_bot(["--dry-run", "--reel"])
             elif act == "generate_sample_calendar":
@@ -716,6 +733,50 @@ class DashboardServerHandler(http.server.BaseHTTPRequestHandler):
                 code, out = 1, f"Unknown action: {act}"
 
             self._send_json({"ok": code == 0, "returncode": code, "output": out})
+
+        elif parsed.path in ("/api/post/approve", "/api/approval/approve"):
+            length = int(self.headers.get("Content-Length", 0))
+            body = self.rfile.read(length).decode("utf-8") if length > 0 else "{}"
+            try:
+                payload = json.loads(body)
+            except Exception:
+                payload = {}
+
+            target_date_str = payload.get("date")
+            approved_by = payload.get("approved_by", "User")
+            if not target_date_str:
+                self._send_json({"ok": False, "error": "Missing 'date' parameter"}, status=400)
+                return
+
+            from src.approval_engine import approve_post
+            record = approve_post(target_date_str, approved_by=approved_by)
+            self._send_json({
+                "ok": True,
+                "message": f"Post for {target_date_str} successfully APPROVED. Ready for multi-platform broadcasting at slot time.",
+                "record": record,
+            })
+
+        elif parsed.path in ("/api/post/decline", "/api/approval/decline"):
+            length = int(self.headers.get("Content-Length", 0))
+            body = self.rfile.read(length).decode("utf-8") if length > 0 else "{}"
+            try:
+                payload = json.loads(body)
+            except Exception:
+                payload = {}
+
+            target_date_str = payload.get("date")
+            reason = payload.get("reason", "User requested creative regeneration")
+            if not target_date_str:
+                self._send_json({"ok": False, "error": "Missing 'date' parameter"}, status=400)
+                return
+
+            from src.approval_engine import decline_post
+            record = decline_post(target_date_str, reason=reason, auto_regenerate=True)
+            self._send_json({
+                "ok": True,
+                "message": f"Post for {target_date_str} DECLINED and regenerated (v{record.get('version')}). Re-queued for user approval.",
+                "record": record,
+            })
 
         elif parsed.path == "/api/calendar/upload":
             content_type = self.headers.get("Content-Type", "")

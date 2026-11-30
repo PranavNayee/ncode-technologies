@@ -24,6 +24,7 @@ from src.calendar_loader import CalendarLoader, DayPlan
 from src.multi_publisher import publish_day_plan
 from src.qa_gate import QAGate
 from src.renderer import render_day_package
+from src.approval_engine import is_eligible_to_post, record_auto_posted
 
 logger = logging.getLogger(__name__)
 
@@ -246,6 +247,22 @@ class AutopilotScheduler:
                     "packages": {k: str(v) for k, v in packages.items()},
                 }
 
+        # ── Approval Engine Gate ───────────────────────────────────────
+        # Three-state logic:
+        #   APPROVED → eligible to post
+        #   PENDING before slot → hold (not eligible)
+        #   PENDING at/after slot → auto-post fallback (eligible)
+        #   DECLINED → regenerate was triggered, treat as PENDING
+        eligible, reason = is_eligible_to_post(today.isoformat(), slot_time_ist=slot_time)
+        if not eligible:
+            logger.info("Approval engine hold: %s", reason)
+            return {
+                "status": "HELD_BY_APPROVAL",
+                "date": today.isoformat(),
+                "reason": reason,
+            }
+        logger.info("Approval engine: %s", reason)
+
         # Check platforms that have not been posted yet
         due_platforms = [p for p in plan.platforms if not is_already_posted(today.isoformat(), p)]
         if not due_platforms:
@@ -280,6 +297,8 @@ class AutopilotScheduler:
             for plat in due_platforms:
                 record_posted(today.isoformat(), plat, post_id="pub_" + plat)
             update_master_excel_status(self.loader.workbook_path, today, "✅ Posted")
+            # Mark approval engine as auto-posted (for fallback / approved paths)
+            record_auto_posted(today.isoformat())
 
         return {
             "status": "DISPATCH_COMPLETE" if not effective_dry_run else "DRY_RUN_COMPLETE",

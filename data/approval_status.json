@@ -1,7 +1,655 @@
 {
-  "pending_approvals": [],
+  "posts": {
+    "2026-12-01": {
+      "date": "2026-12-01",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T17:55:00+05:30",
+      "draft": {
+        "topic": "Your spreadsheet is reaching its capacity limit.",
+        "hook": "\u201cSpreadsheets are great prototypes. Web apps are enterprise assets.\u201d",
+        "tagline": "Spreadsheet risk vs Dedicated Web Application",
+        "kicker": "CUSTOM WEB APP",
+        "graphic_idea": "3D Obsidian Split: Excel Grid Cracking Under Load vs. Resilient Cloud Microservice Architecture",
+        "highlight": "Spreadsheets cap at 1M rows. Custom web systems scale limitlessly.",
+        "image_path": "assets/generated/nov_all/2026-12-01_your_spreadsheet_is_reaching_its_capacity_limit.jpg",
+        "caption": "Your spreadsheet is reaching its capacity limit. \ud83d\ude80\u2728\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+        "platform_captions": {
+          "instagram": "Your spreadsheet is reaching its capacity limit. \ud83d\ude80\u2728\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+          "linkedin": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nKey Focus:\n\u2192 System stability\n\u2192 Clean user journeys\n\u2192 Predictable scalability\n\nHow is your business addressing this in December?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com",
+          "facebook": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nNeed to modernize your business systems? Connect with our development team:\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #BusinessGrowth #NCodeTechnologies",
+          "x": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nBuild with purpose. \ud83d\ude80\n\n#TechLeadership #NCodeTechnologies"
+        }
+      },
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T17:55:00+05:30",
+          "note": "Draft scheduled awaiting user review or slot auto-post fallback"
+        }
+      ]
+    },
+    "2026-11-29": {
+      "date": "2026-11-29",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.820423+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.820426+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "2026-11-30": {
+      "date": "2026-11-30",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.821561+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.821563+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "2026-12-02": {
+      "date": "2026-12-02",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.822602+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.822603+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "2026-12-03": {
+      "date": "2026-12-03",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.823022+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.823023+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "2026-12-04": {
+      "date": "2026-12-04",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.823414+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.823415+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "2026-12-05": {
+      "date": "2026-12-05",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.823802+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.823804+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "2026-12-06": {
+      "date": "2026-12-06",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.824185+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.824186+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "2026-12-07": {
+      "date": "2026-12-07",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.824600+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.824601+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "2026-12-08": {
+      "date": "2026-12-08",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.825001+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.825002+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "2026-12-09": {
+      "date": "2026-12-09",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.825406+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.825408+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "2026-12-10": {
+      "date": "2026-12-10",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.825846+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.825847+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "2026-12-11": {
+      "date": "2026-12-11",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.826251+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.826252+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "2026-12-12": {
+      "date": "2026-12-12",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.826644+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.826646+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "2026-12-13": {
+      "date": "2026-12-13",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.827044+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.827046+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "2026-12-14": {
+      "date": "2026-12-14",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.827572+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.827574+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "2026-12-15": {
+      "date": "2026-12-15",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.828075+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.828077+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "2026-12-16": {
+      "date": "2026-12-16",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.828541+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.828542+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "2026-12-17": {
+      "date": "2026-12-17",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.828998+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.829000+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "2026-12-18": {
+      "date": "2026-12-18",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.829457+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.829459+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "2026-12-19": {
+      "date": "2026-12-19",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.829955+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.829956+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "2026-12-20": {
+      "date": "2026-12-20",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.830430+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.830431+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "2026-12-21": {
+      "date": "2026-12-21",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.830886+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.830888+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "2026-12-22": {
+      "date": "2026-12-22",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.831343+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.831344+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "2026-12-23": {
+      "date": "2026-12-23",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.831813+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.831815+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "2026-12-24": {
+      "date": "2026-12-24",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.832371+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.832373+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "2026-12-25": {
+      "date": "2026-12-25",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.832794+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.832795+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "2026-12-26": {
+      "date": "2026-12-26",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.833206+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.833207+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "2026-12-27": {
+      "date": "2026-12-27",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.833648+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.833649+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "2026-12-28": {
+      "date": "2026-12-28",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.834075+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.834076+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "2026-12-29": {
+      "date": "2026-12-29",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.834497+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.834499+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "2026-12-30": {
+      "date": "2026-12-30",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.834909+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.834910+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "2026-12-31": {
+      "date": "2026-12-31",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.835470+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.835471+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    }
+  },
   "approved": [],
   "declined": [],
-  "auto_posted": [],
-  "last_updated": "2024-11-29T00:00:00"
+  "pending_approvals": [
+    "2026-12-01",
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26",
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31"
+  ],
+  "auto_posted": [
+    "2026-12-01"
+  ],
+  "last_updated": "2026-11-30T18:23:30.290409+05:30"
 }

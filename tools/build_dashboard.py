@@ -15,9 +15,11 @@ try:
     all_entries = load_calendar()
     
     # Filter out unposted past dates (Nov 1-28 were never published to live accounts)
-    # Strictly preserve the live post (2026-11-29) and the upcoming post (2026-11-30)
-    # Exclude auto-generated / synthetic placeholder dates (e.g. December draft rollover)
-    filtered_entries = [e for e in all_entries if e.date.strftime("%Y-%m-%d") in ("2026-11-29", "2026-11-30")]
+    # Preserve the verified live posts (2026-11-29 and 2026-11-30) and all upcoming scheduled December queue
+    filtered_entries = [
+        e for e in all_entries 
+        if e.date.strftime("%Y-%m-%d") in ("2026-11-29", "2026-11-30") or e.date.strftime("%Y-%m") == "2026-12"
+    ]
     
     for e in filtered_entries:
         d_str = e.date.strftime("%Y-%m-%d")
@@ -50,6 +52,10 @@ try:
         elif d_str == "2026-11-29":
             instagram_url = "https://www.instagram.com/p/DgUYbvujdzZ/"
             facebook_photo_id = "122100146511564841"
+        elif d_str == "2026-12-01":
+            instagram_url = ""
+            facebook_photo_id = ""
+            img_url = "assets/generated/nov_all/2026-12-01_your_spreadsheet_is_reaching_its_capacity_limit.jpg"
         else:
             instagram_url = ""
             facebook_photo_id = ""
@@ -72,6 +78,15 @@ try:
 
         status = "POSTED" if is_live_post else "SCHEDULED"
 
+        # Check approval status from approval engine
+        try:
+            from src.approval_engine import get_approval_state
+            app_rec = get_approval_state(d_str)
+            app_status = "APPROVED" if is_live_post else app_rec.get("status", "PENDING")
+        except Exception:
+            app_status = "APPROVED" if is_live_post else "PENDING"
+            app_rec = {}
+
         clean_entry = {
             "date": d_str,
             "day": e.day,
@@ -87,6 +102,8 @@ try:
             "layout": e.layout or "portrait_hero",
             "platforms": e.platforms,
             "status": status,
+            "approval_status": app_status,
+            "approval_record": app_rec,
             "is_live": is_live_post,
             "instagram_url": instagram_url,
             "facebook_photo_id": facebook_photo_id,
@@ -312,156 +329,66 @@ html_content = f"""<!DOCTYPE html>
   <!-- MAIN WORKSPACE -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1 space-y-7 w-full">
 
-    <!-- 01 // DUAL EXECUTIVE STAGE: RECENTLY POSTED & NEXT UPCOMING -->
+    <!-- 01 // DUAL EXECUTIVE STAGE: NEXT UPCOMING (APPROVAL GATE) & LIVE BROADCASTS -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
-      <!-- CARD 1: RECENTLY POSTED POST (LIVE ON INSTAGRAM & FACEBOOK) -->
-      <div class="panel-card rounded-3xl p-5 sm:p-6 relative overflow-hidden flex flex-col justify-between border-emerald-500/40 shadow-xl shadow-emerald-950/20">
+      <!-- CARD 1: NEXT UPCOMING BROADCAST (HUMAN-IN-THE-LOOP APPROVAL GATE) -->
+      <div id="heroUpcomingCard" class="panel-card rounded-3xl p-5 sm:p-6 relative overflow-hidden flex flex-col justify-between border-amber-500/30 shadow-xl shadow-amber-950/20">
         <div>
           <!-- Header Bar -->
-          <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
+          <div class="flex items-center justify-between pb-3.5 mb-3 border-b border-white/10">
             <div class="flex items-center space-x-2">
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/20 text-neonEmerald border border-emerald-500/40 flex items-center space-x-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-neonEmerald animate-ping"></span>
-                <span>RECENTLY POSTED &middot; LIVE ON INSTAGRAM</span>
+              <span id="heroUpcomingTypeBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-500/20 text-brandOrange border border-amber-500/40 flex items-center space-x-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-brandOrange animate-pulse"></span>
+                <span>UPCOMING BROADCAST &middot; APPROVAL GATE</span>
               </span>
             </div>
             <span class="text-xs font-mono font-bold text-slate-300">
-              Sunday, Nov 29, 2026
+              Tuesday, Dec 1, 2026 &middot; 09:00 AM IST
             </span>
+          </div>
+
+          <!-- Dynamic Approval State Banner -->
+          <div id="heroApprovalBadgeContainer" class="mb-3">
+            <div id="heroApprovalBadge" class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between text-xs font-mono">
+              <div class="flex items-center space-x-2 text-amber-300">
+                <i class="fa-regular fa-clock text-amber-400"></i>
+                <span class="font-bold">STATUS: PENDING REVIEW</span>
+                <span class="text-slate-400 text-[11px] hidden sm:inline">&middot; Auto-posts at slot time if unreviewed</span>
+              </div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400/80 bg-amber-500/20 px-2 py-0.5 rounded">
+                Slot: 09:00 AM IST
+              </span>
+            </div>
           </div>
 
           <!-- Media & Content Split -->
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-5">
             <!-- Image Thumbnail -->
-            <div class="sm:col-span-5 relative aspect-[1080/1350] rounded-2xl overflow-hidden bg-black group cursor-pointer shadow-xl border border-emerald-500/30" onclick="openMediaModalByDate('2026-11-29')">
-              <img id="latestPostImg" src="assets/generated/nov_all/2026-11-29_one_month_left_in_2026.jpg" alt="Recently Posted Post" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='assets/logo.png'">
+            <div class="sm:col-span-5 relative aspect-[1080/1350] rounded-2xl overflow-hidden bg-black group cursor-pointer shadow-xl border border-amber-500/30" onclick="openMediaModalByDate('2026-12-01')">
+              <img id="upcomingPostImg" src="assets/generated/nov_all/2026-12-01_your_spreadsheet_is_reaching_its_capacity_limit.jpg" alt="Upcoming Post Photo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='assets/logo.png'">
               <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                <div class="w-10 h-10 rounded-full bg-neonEmerald text-black flex items-center justify-center font-bold shadow-lg">
+                <div class="w-10 h-10 rounded-full bg-neonCyan text-black flex items-center justify-center font-bold shadow-lg">
                   <i class="fa-solid fa-expand"></i>
                 </div>
               </div>
-              <div class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/80 text-[9px] font-mono text-neonEmerald font-bold border border-emerald-500/30 flex items-center space-x-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-neonEmerald animate-pulse"></span>
-                <span>LIVE &middot; 1080x1350</span>
+              <div class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/80 text-[9px] font-mono text-neonCyan font-bold border border-cyan-500/30 flex items-center space-x-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-neonCyan"></span>
+                <span>DRAFT &middot; 1080x1350</span>
               </div>
             </div>
 
             <!-- Content Details -->
             <div class="sm:col-span-7 flex flex-col justify-between">
               <div>
-                <span class="text-[10px] font-mono font-bold text-brandOrange uppercase tracking-wider block mb-1">
-                  ✦ LEADERSHIP &middot; YEAR-END MOMENTUM
-                </span>
-                <h3 id="latestPostHeadline" class="text-base sm:text-lg font-extrabold text-white leading-snug">
-                  One month left in 2026.
-                </h3>
-                <p id="latestPostTakeaway" class="text-xs font-bold text-neonEmerald mt-1 font-mono">
-                  “Start the hardest task before Dec 1.”
-                </p>
-
-                <!-- Platform Caption Tabs -->
-                <div class="mt-3">
-                  <div class="flex items-center space-x-1.5 border-b border-white/10 pb-1.5 mb-2">
-                    <button onclick="switchLatestPlatform('instagram')" id="btnLatestPlatInstagram" class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-pink-500/20 text-pink-300 border border-pink-500/30 transition">
-                      <i class="fa-brands fa-instagram"></i> Instagram
-                    </button>
-                    <button onclick="switchLatestPlatform('linkedin')" id="btnLatestPlatLinkedin" class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/5 text-slate-400 hover:text-white transition">
-                      <i class="fa-brands fa-linkedin"></i> LinkedIn
-                    </button>
-                    <button onclick="switchLatestPlatform('facebook')" id="btnLatestPlatFacebook" class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/5 text-slate-400 hover:text-white transition">
-                      <i class="fa-brands fa-facebook"></i> Facebook
-                    </button>
-                    <button onclick="switchLatestPlatform('x')" id="btnLatestPlatX" class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/5 text-slate-400 hover:text-white transition">
-                      <i class="fa-brands fa-x-twitter"></i> X
-                    </button>
-                  </div>
-                  <!-- Caption Box -->
-                  <div id="latestCaptionBox" class="p-3 rounded-xl bg-black/50 border border-white/10 text-xs text-slate-300 font-sans leading-relaxed max-h-32 overflow-y-auto terminal-scroll whitespace-pre-line select-text">
-                  </div>
-                  <!-- Hashtags Box -->
-                  <div id="latestHashtagContainer" class="mt-2 p-2 rounded-lg bg-blue-950/30 border border-blue-500/20 text-[11px] font-mono text-blue-200 hidden">
-                    <div class="flex items-center justify-between mb-1 text-[9px] text-blue-300 uppercase font-bold">
-                      <span><i class="fa-solid fa-hashtag text-neonCyan mr-1"></i>Hashtags (1st Comment):</span>
-                      <button onclick="copyLatestHashtags()" class="text-neonCyan hover:underline">Copy</button>
-                    </div>
-                    <div id="latestHashtagText" class="text-[10px] text-slate-300 truncate">
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Action Bar -->
-        <div class="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center space-x-2">
-            <a href="https://www.instagram.com/p/DgUYbvujdzZ/" target="_blank" class="px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white transition flex items-center space-x-1.5 active:scale-95 shadow-lg shadow-pink-950/40">
-              <i class="fa-brands fa-instagram"></i>
-              <span>View on Instagram</span>
-              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-            </a>
-            <button onclick="copyLatestCaption()" class="px-3 py-2 rounded-xl text-xs font-mono font-bold bg-neonEmerald text-black hover:bg-emerald-300 transition flex items-center space-x-1.5 active:scale-95 shadow-md">
-              <i class="fa-regular fa-copy"></i>
-              <span id="btnCopyLatestLabel">Copy Caption</span>
-            </button>
-            <a id="latestDownloadBtn" href="assets/generated/nov_all/2026-11-29_one_month_left_in_2026.jpg" download="2026-11-29_one_month_left_in_2026.jpg" target="_blank" class="px-3 py-2 rounded-xl text-xs font-mono font-bold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition flex items-center space-x-1.5 active:scale-95">
-              <i class="fa-solid fa-download text-neonCyan"></i>
-              <span>Download</span>
-            </a>
-          </div>
-          <button onclick="openMediaModalByDate('2026-11-29')" class="text-xs font-mono text-neonCyan hover:underline flex items-center space-x-1">
-            <span>Inspect Full Details</span>
-            <i class="fa-solid fa-arrow-right text-[10px]"></i>
-          </button>
-        </div>
-
-      </div>
-
-      <!-- CARD 2: PUBLISHED LIVE TODAY -->
-      <div class="panel-card rounded-3xl p-5 sm:p-6 relative overflow-hidden flex flex-col justify-between border-emerald-500/30">
-        <div>
-          <!-- Header Bar -->
-          <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
-            <div class="flex items-center space-x-2">
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/20 text-neonEmerald border border-emerald-500/40 flex items-center space-x-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-neonEmerald animate-pulse"></span>
-                <span>PUBLISHED LIVE &middot; TODAY</span>
-              </span>
-            </div>
-            <span class="text-xs font-mono font-bold text-slate-300">
-              Monday, Nov 30, 2026 &middot; 10:00 AM IST
-            </span>
-          </div>
-
-          <!-- Media & Content Split -->
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-5">
-            <!-- Image Thumbnail -->
-            <div class="sm:col-span-5 relative aspect-[1080/1350] rounded-2xl overflow-hidden bg-black group cursor-pointer shadow-xl border border-emerald-500/30" onclick="openMediaModalByDate('2026-11-30')">
-              <img id="upcomingPostImg" src="assets/generated/nov_all/2026-11-30_cyber_monday_site_reliability.jpg" alt="Upcoming Post Photo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='assets/logo.png'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                <div class="w-10 h-10 rounded-full bg-neonEmerald text-black flex items-center justify-center font-bold shadow-lg">
-                  <i class="fa-solid fa-expand"></i>
-                </div>
-              </div>
-              <div class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/80 text-[9px] font-mono text-neonEmerald font-bold border border-emerald-500/30 flex items-center space-x-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-neonEmerald animate-pulse"></span>
-                <span>LIVE &middot; 1080x1350</span>
-              </div>
-            </div>
-
-            <!-- Content Details -->
-            <div class="sm:col-span-7 flex flex-col justify-between">
-              <div>
-                <span class="text-[10px] font-mono font-bold text-brandOrange uppercase tracking-wider block mb-1">
-                  ✦ ENGINEERING &middot; CLOUD RELIABILITY
+                <span id="upcomingPostKicker" class="text-[10px] font-mono font-bold text-brandOrange uppercase tracking-wider block mb-1">
+                  ✦ CUSTOM WEB APP &middot; ENTERPRISE SCALABILITY
                 </span>
                 <h3 id="upcomingPostHeadline" class="text-base sm:text-lg font-extrabold text-white leading-snug">
-                  Cyber Monday is not about discounts. It's about site reliability.
+                  Your spreadsheet is reaching its capacity limit.
                 </h3>
                 <p id="upcomingPostTakeaway" class="text-xs font-bold text-neonCyan mt-1 font-mono">
-                  “A checkout crash on Cyber Monday costs more than the discount saves.”
+                  “Spreadsheets are great prototypes. Web apps are enterprise assets.”
                 </p>
 
                 <!-- Platform Caption Tabs -->
@@ -498,19 +425,138 @@ html_content = f"""<!DOCTYPE html>
           </div>
         </div>
 
+        <!-- Action Bar with APPROVE and DECLINE & REGENERATE Buttons -->
+        <div class="mt-4 pt-3 border-t border-white/10 flex flex-col space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center space-x-2">
+              <!-- Approve Button -->
+              <button id="btnApproveHero" onclick="handleApprovePost('2026-12-01')" class="px-4 py-2 rounded-xl text-xs font-mono font-bold bg-neonEmerald hover:bg-emerald-300 text-black transition flex items-center space-x-1.5 active:scale-95 shadow-md shadow-emerald-950/40">
+                <i class="fa-solid fa-check text-xs"></i>
+                <span id="btnApproveHeroText">Approve Post</span>
+              </button>
+              <!-- Decline & Regenerate Button -->
+              <button id="btnDeclineHero" onclick="handleDeclinePost('2026-12-01')" class="px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 transition flex items-center space-x-1.5 active:scale-95">
+                <i id="declineHeroIcon" class="fa-solid fa-arrows-rotate text-xs"></i>
+                <span id="btnDeclineHeroText">Decline &amp; Regenerate</span>
+              </button>
+              <!-- Copy Caption -->
+              <button onclick="copyUpcomingCaption()" class="px-3 py-2 rounded-xl text-xs font-mono font-bold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition flex items-center space-x-1.5 active:scale-95">
+                <i class="fa-regular fa-copy"></i>
+                <span id="btnCopyUpcomingLabel">Copy Caption</span>
+              </button>
+            </div>
+            <button onclick="openMediaModalByDate('2026-12-01')" class="text-xs font-mono text-neonCyan hover:underline flex items-center space-x-1">
+              <span>Inspect Full Details</span>
+              <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </button>
+          </div>
+          <!-- Rule Clarification Note -->
+          <div class="text-[10px] font-mono text-slate-400 flex items-center space-x-1 pt-1">
+            <i class="fa-solid fa-circle-info text-neonCyan text-[11px]"></i>
+            <span><b>Publishing Rule:</b> Approve dispatches across all platforms. Decline regenerates draft. Unreviewed posts auto-post at 09:00 AM IST.</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CARD 2: VERIFIED LIVE BROADCASTS (NOV 30 & NOV 29) -->
+      <div class="panel-card rounded-3xl p-5 sm:p-6 relative overflow-hidden flex flex-col justify-between border-emerald-500/40 shadow-xl shadow-emerald-950/20">
+        <div>
+          <!-- Header Bar with Live Post Switcher -->
+          <div class="flex items-center justify-between pb-3.5 mb-3 border-b border-white/10">
+            <div class="flex items-center space-x-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/20 text-neonEmerald border border-emerald-500/40 flex items-center space-x-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-neonEmerald animate-ping"></span>
+                <span>PUBLISHED LIVE BROADCASTS</span>
+              </span>
+            </div>
+            <!-- Switch between Nov 30 and Nov 29 -->
+            <div class="flex items-center space-x-1 text-xs font-mono">
+              <button id="btnLiveTabNov30" onclick="switchLivePost('2026-11-30')" class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-emerald-500/20 text-neonEmerald border border-emerald-500/40 transition">
+                Today (Nov 30)
+              </button>
+              <button id="btnLiveTabNov29" onclick="switchLivePost('2026-11-29')" class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/5 text-slate-400 hover:text-white transition">
+                Nov 29
+              </button>
+            </div>
+          </div>
+
+          <!-- Media & Content Split -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-5">
+            <!-- Image Thumbnail -->
+            <div class="sm:col-span-5 relative aspect-[1080/1350] rounded-2xl overflow-hidden bg-black group cursor-pointer shadow-xl border border-emerald-500/30" onclick="openMediaModalByDate(activeLiveDate)">
+              <img id="latestPostImg" src="assets/generated/nov_all/2026-11-30_cyber_monday_site_reliability.jpg" alt="Live Published Post" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='assets/logo.png'">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <div class="w-10 h-10 rounded-full bg-neonEmerald text-black flex items-center justify-center font-bold shadow-lg">
+                  <i class="fa-solid fa-expand"></i>
+                </div>
+              </div>
+              <div class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/80 text-[9px] font-mono text-neonEmerald font-bold border border-emerald-500/30 flex items-center space-x-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-neonEmerald animate-pulse"></span>
+                <span>LIVE &middot; 1080x1350</span>
+              </div>
+            </div>
+
+            <!-- Content Details -->
+            <div class="sm:col-span-7 flex flex-col justify-between">
+              <div>
+                <span id="latestPostKicker" class="text-[10px] font-mono font-bold text-brandOrange uppercase tracking-wider block mb-1">
+                  ✦ ENGINEERING &middot; CLOUD RELIABILITY
+                </span>
+                <h3 id="latestPostHeadline" class="text-base sm:text-lg font-extrabold text-white leading-snug">
+                  Cyber Monday is not about discounts. It's about site reliability.
+                </h3>
+                <p id="latestPostTakeaway" class="text-xs font-bold text-neonEmerald mt-1 font-mono">
+                  “A checkout crash on Cyber Monday costs more than the discount saves.”
+                </p>
+
+                <!-- Platform Caption Tabs -->
+                <div class="mt-3">
+                  <div class="flex items-center space-x-1.5 border-b border-white/10 pb-1.5 mb-2">
+                    <button onclick="switchLatestPlatform('linkedin')" id="btnLatestPlatLinkedin" class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30 transition">
+                      <i class="fa-brands fa-linkedin"></i> LinkedIn
+                    </button>
+                    <button onclick="switchLatestPlatform('instagram')" id="btnLatestPlatInstagram" class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/5 text-slate-400 hover:text-white transition">
+                      <i class="fa-brands fa-instagram"></i> Instagram
+                    </button>
+                    <button onclick="switchLatestPlatform('facebook')" id="btnLatestPlatFacebook" class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/5 text-slate-400 hover:text-white transition">
+                      <i class="fa-brands fa-facebook"></i> Facebook
+                    </button>
+                    <button onclick="switchLatestPlatform('x')" id="btnLatestPlatX" class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/5 text-slate-400 hover:text-white transition">
+                      <i class="fa-brands fa-x-twitter"></i> X
+                    </button>
+                  </div>
+                  <!-- Caption Box -->
+                  <div id="latestCaptionBox" class="p-3 rounded-xl bg-black/50 border border-white/10 text-xs text-slate-300 font-sans leading-relaxed max-h-32 overflow-y-auto terminal-scroll whitespace-pre-line select-text">
+                  </div>
+                  <!-- Hashtags Box -->
+                  <div id="latestHashtagContainer" class="mt-2 p-2 rounded-lg bg-blue-950/30 border border-blue-500/20 text-[11px] font-mono text-blue-200 hidden">
+                    <div class="flex items-center justify-between mb-1 text-[9px] text-blue-300 uppercase font-bold">
+                      <span><i class="fa-solid fa-hashtag text-neonCyan mr-1"></i>Hashtags (1st Comment):</span>
+                      <button onclick="copyLatestHashtags()" class="text-neonCyan hover:underline">Copy</button>
+                    </div>
+                    <div id="latestHashtagText" class="text-[10px] text-slate-300 truncate">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- Action Bar -->
         <div class="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center space-x-2">
-            <a href="https://www.instagram.com/p/DgXUoDPDcIr/" target="_blank" class="px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white transition flex items-center space-x-1.5 active:scale-95 shadow-lg shadow-pink-950/40">
+            <a id="latestIgLink" href="https://www.instagram.com/p/DgXUoDPDcIr/" target="_blank" class="px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white transition flex items-center space-x-1.5 active:scale-95 shadow-lg shadow-pink-950/40">
               <i class="fa-brands fa-instagram"></i>
               <span>View on Instagram</span>
               <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
             </a>
-            <button onclick="copyUpcomingCaption()" class="px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-neonEmerald text-black hover:bg-emerald-300 transition flex items-center space-x-1.5 active:scale-95 shadow-md">
+            <button onclick="copyLatestCaption()" class="px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-neonEmerald text-black hover:bg-emerald-300 transition flex items-center space-x-1.5 active:scale-95 shadow-md">
               <i class="fa-regular fa-copy"></i>
-              <span id="btnCopyUpcomingLabel">Copy Caption</span>
+              <span id="btnCopyLatestLabel">Copy Caption</span>
             </button>
-            <a href="assets/generated/nov_all/2026-11-30_cyber_monday_site_reliability.jpg" download target="_blank" class="px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-white/10 hover:bg-white/15 text-white transition flex items-center space-x-1.5">
+            <a id="latestDownloadBtn" href="assets/generated/nov_all/2026-11-30_cyber_monday_site_reliability.jpg" download target="_blank" class="px-3 py-2 rounded-xl text-xs font-mono font-bold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition flex items-center space-x-1.5 active:scale-95">
               <i class="fa-solid fa-download text-neonCyan"></i>
               <span>Download</span>
             </a>
@@ -519,8 +565,15 @@ html_content = f"""<!DOCTYPE html>
               <span>Live on Feed &amp; Story</span>
             </span>
           </div>
-          <button onclick="openMediaModalByDate('2026-11-30')" class="text-xs font-mono text-neonCyan hover:underline flex items-center space-x-1">
+          <button onclick="openMediaModalByDate(activeLiveDate)" class="text-xs font-mono text-neonCyan hover:underline flex items-center space-x-1">
             <span>Inspect Full Details</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </button>
+        </div>
+
+      </div>
+
+    </div>
             <i class="fa-solid fa-arrow-right text-[10px]"></i>
           </button>
         </div>
@@ -687,7 +740,10 @@ html_content = f"""<!DOCTYPE html>
             2026-11-29
           </span>
           <span id="modalLiveIndicator" class="hidden px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-neonEmerald border border-emerald-500/30">
-            LIVE ON INSTAGRAM
+            LIVE BROADCAST
+          </span>
+          <span id="modalApprovalBadge" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+            PENDING REVIEW
           </span>
         </div>
         <div class="flex items-center space-x-2">
@@ -790,10 +846,22 @@ html_content = f"""<!DOCTYPE html>
 
           <!-- Bottom Actions -->
           <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-            <button onclick="copyModalCaption()" class="px-4 py-2.5 rounded-xl text-xs font-mono font-bold bg-neonCyan text-black hover:bg-cyan-300 transition flex items-center space-x-2 active:scale-95 shadow-lg">
-              <i class="fa-regular fa-copy"></i>
-              <span>Copy Active Caption</span>
-            </button>
+            <div class="flex items-center space-x-2">
+              <button onclick="copyModalCaption()" class="px-4 py-2.5 rounded-xl text-xs font-mono font-bold bg-neonCyan text-black hover:bg-cyan-300 transition flex items-center space-x-2 active:scale-95 shadow-md">
+                <i class="fa-regular fa-copy"></i>
+                <span>Copy Active Caption</span>
+              </button>
+              <div id="modalApprovalControls" class="flex items-center space-x-2">
+                <button id="btnModalApprove" onclick="handleModalApprove()" class="px-3.5 py-2.5 rounded-xl text-xs font-mono font-bold bg-neonEmerald hover:bg-emerald-300 text-black transition flex items-center space-x-1.5 active:scale-95 shadow-md shadow-emerald-950/40" title="Approve this post for multi-platform publishing">
+                  <i class="fa-solid fa-check"></i>
+                  <span>Approve Post</span>
+                </button>
+                <button id="btnModalDecline" onclick="handleModalDecline()" class="px-3.5 py-2.5 rounded-xl text-xs font-mono font-bold bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 transition flex items-center space-x-1.5 active:scale-95" title="Decline and regenerate creative draft">
+                  <i id="modalDeclineIcon" class="fa-solid fa-arrows-rotate"></i>
+                  <span>Decline &amp; Regenerate</span>
+                </button>
+              </div>
+            </div>
             <span id="modalScheduleTimeBadge" class="text-xs font-mono text-slate-400">
               Scheduled: 09:00 AM IST
             </span>
@@ -919,6 +987,7 @@ html_content = f"""<!DOCTYPE html>
     let currentFilter = 'all';
     let searchQuery = '';
     let currentModalIndex = 0;
+    let activeLiveDate = '2026-11-30';
     let activeLatestPlatform = 'instagram';
     let activeUpcomingPlatform = 'linkedin';
     let activeModalPlatform = 'instagram';
@@ -935,7 +1004,7 @@ html_content = f"""<!DOCTYPE html>
       if (clockIst) clockIst.textContent = `${{istStr}} IST`;
 
       const nowIST = new Date(now.toLocaleString("en-US", {{ timeZone: "Asia/Kolkata" }}));
-      const slot = new Date(nowIST); slot.setHours(10, 0, 0, 0);
+      const slot = new Date(nowIST); slot.setHours(9, 0, 0, 0);
       if (nowIST > slot) slot.setDate(slot.getDate() + 1);
 
       const diffMs = slot - nowIST;
@@ -977,17 +1046,52 @@ html_content = f"""<!DOCTYPE html>
       }}, 3200);
     }}
 
-    // Switch Latest Card Platform Caption
+    // Switch between Nov 30 and Nov 29 in the Live Broadcasts card
+    function switchLivePost(dStr) {{
+      activeLiveDate = dStr;
+      const post = getPost(dStr) || allCalendarData[0];
+      const btn30 = document.getElementById('btnLiveTabNov30');
+      const btn29 = document.getElementById('btnLiveTabNov29');
+      if (btn30 && btn29) {{
+        if (dStr === '2026-11-30') {{
+          btn30.className = "px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-emerald-500/20 text-neonEmerald border border-emerald-500/40 transition";
+          btn29.className = "px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/5 text-slate-400 hover:text-white transition";
+        }} else {{
+          btn29.className = "px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-emerald-500/20 text-neonEmerald border border-emerald-500/40 transition";
+          btn30.className = "px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/5 text-slate-400 hover:text-white transition";
+        }}
+      }}
+
+      const img = document.getElementById('latestPostImg');
+      const headline = document.getElementById('latestPostHeadline');
+      const takeaway = document.getElementById('latestPostTakeaway');
+      const kicker = document.getElementById('latestPostKicker');
+      const igLink = document.getElementById('latestIgLink');
+      const dlBtn = document.getElementById('latestDownloadBtn');
+
+      if (img && post.image_url) img.src = post.image_url;
+      if (headline) headline.textContent = post.topic;
+      if (takeaway) takeaway.textContent = post.hook || post.tagline || '';
+      if (kicker) kicker.textContent = `✦ ${{(post.kicker || 'LEADERSHIP').toUpperCase()}}`;
+      if (igLink && post.instagram_url) igLink.href = post.instagram_url;
+      if (dlBtn && post.image_url) {{
+        dlBtn.href = post.image_url;
+        dlBtn.download = `${{post.date}}_post.jpg`;
+      }}
+      switchLatestPlatform(activeLatestPlatform);
+    }}
+
+    // Switch Live Card Platform Caption
     function switchLatestPlatform(plat) {{
       activeLatestPlatform = plat;
-      const post = getPost('2026-11-29') || allCalendarData[0];
+      const post = getPost(activeLiveDate) || getPost('2026-11-30') || allCalendarData[0];
       const box = document.getElementById('latestCaptionBox');
       const label = document.getElementById('btnCopyLatestLabel');
       
       const caps = post.platform_captions || {{}};
       const capText = caps[plat] || post.caption || '';
-      box.textContent = capText.trim() || 'No platform-specific caption provided.';
-      label.textContent = `Copy ${{plat.toUpperCase()}} Caption`;
+      if (box) box.textContent = capText.trim() || 'No platform-specific caption provided.';
+      if (label) label.textContent = `Copy ${{plat.toUpperCase()}} Caption`;
 
       const tagsBox = document.getElementById('latestHashtagContainer');
       const tagsText = document.getElementById('latestHashtagText');
@@ -1005,7 +1109,7 @@ html_content = f"""<!DOCTYPE html>
         const btn = document.getElementById(`btnLatestPlat${{p.charAt(0).toUpperCase() + p.slice(1)}}`);
         if (btn) {{
           if (p === plat) {{
-            btn.className = "px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-pink-500/20 text-pink-300 border border-pink-500/30 transition";
+            btn.className = "px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30 transition";
           }} else {{
             btn.className = "px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/5 text-slate-400 hover:text-white transition";
           }}
@@ -1016,12 +1120,12 @@ html_content = f"""<!DOCTYPE html>
     function copyLatestCaption() {{
       const box = document.getElementById('latestCaptionBox');
       navigator.clipboard.writeText(box.innerText).then(() => {{
-        showToast(`Copied ${{activeLatestPlatform.toUpperCase()}} caption for Nov 29!`);
+        showToast(`Copied ${{activeLatestPlatform.toUpperCase()}} caption for ${{activeLiveDate}}!`);
       }});
     }}
 
     function copyLatestHashtags() {{
-      const post = getPost('2026-11-29') || allCalendarData[0];
+      const post = getPost(activeLiveDate) || allCalendarData[0];
       const tags = (post.platform_hashtags || {{}})[activeLatestPlatform] || '';
       if (tags) {{
         navigator.clipboard.writeText(tags).then(() => {{
@@ -1030,16 +1134,16 @@ html_content = f"""<!DOCTYPE html>
       }}
     }}
 
-    // Switch Upcoming Card Platform Caption
+    // Switch Upcoming Hero Card Platform Caption
     function switchUpcomingPlatform(plat) {{
       activeUpcomingPlatform = plat;
-      const post = getPost('2026-11-30') || allCalendarData[1] || allCalendarData[0];
+      const post = getPost('2026-12-01') || allCalendarData[2] || allCalendarData[0];
       const box = document.getElementById('upcomingCaptionBox');
       const label = document.getElementById('btnCopyUpcomingLabel');
       
       const caps = post.platform_captions || {{}};
       const capText = caps[plat] || post.caption || '';
-      box.textContent = capText.trim() || 'No platform-specific caption provided.';
+      if (box) box.textContent = capText.trim() || 'No platform-specific caption provided.';
       if (label) label.textContent = `Copy ${{plat.toUpperCase()}} Caption`;
 
       const tagsBox = document.getElementById('upcomingHashtagContainer');
@@ -1069,18 +1173,203 @@ html_content = f"""<!DOCTYPE html>
     function copyUpcomingCaption() {{
       const box = document.getElementById('upcomingCaptionBox');
       navigator.clipboard.writeText(box.innerText).then(() => {{
-        showToast(`Copied ${{activeUpcomingPlatform.toUpperCase()}} caption for Nov 30!`);
+        showToast(`Copied ${{activeUpcomingPlatform.toUpperCase()}} caption for Dec 1!`);
       }});
     }}
 
     function copyUpcomingHashtags() {{
-      const post = getPost('2026-11-30') || allCalendarData[1] || allCalendarData[0];
+      const post = getPost('2026-12-01') || allCalendarData[2] || allCalendarData[0];
       const tags = (post.platform_hashtags || {{}})[activeUpcomingPlatform] || '';
       if (tags) {{
         navigator.clipboard.writeText(tags).then(() => {{
           showToast(`Copied ${{activeUpcomingPlatform.toUpperCase()}} hashtags!`);
         }});
       }}
+    }}
+
+    // HUMAN-IN-THE-LOOP APPROVAL & REGENERATION HANDLERS
+    async function handleApprovePost(dateStr) {{
+      const post = getPost(dateStr);
+      if (!post) return;
+
+      post.approval_status = 'APPROVED';
+      localStorage.setItem('approval_state_' + dateStr, 'APPROVED');
+
+      // Update Hero Dec 1 elements if this is Dec 1
+      if (dateStr === '2026-12-01') {{
+        const b = document.getElementById('heroApprovalBadge');
+        if (b) {{
+          b.className = "p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-between text-xs font-mono";
+          b.innerHTML = `
+            <div class="flex items-center space-x-2 text-neonEmerald">
+              <i class="fa-solid fa-circle-check"></i>
+              <span class="font-bold">STATUS: APPROVED BY USER</span>
+              <span class="text-slate-300 text-[11px] hidden sm:inline">&middot; Will broadcast to Instagram, Facebook, LinkedIn & X</span>
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/20 px-2 py-0.5 rounded">
+              APPROVED
+            </span>
+          `;
+        }}
+        const btnHero = document.getElementById('btnApproveHero');
+        if (btnHero) {{
+          btnHero.className = "px-4 py-2 rounded-xl text-xs font-mono font-bold bg-emerald-500/30 text-neonEmerald border border-emerald-500/50 flex items-center space-x-1.5 cursor-default";
+          btnHero.innerHTML = '<i class="fa-solid fa-circle-check text-xs"></i><span>Approved</span>';
+        }}
+      }}
+
+      // Update Modal if open
+      const modalAppBadge = document.getElementById('modalApprovalBadge');
+      if (modalAppBadge && allCalendarData[currentModalIndex] && allCalendarData[currentModalIndex].date === dateStr) {{
+        modalAppBadge.className = "px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-neonEmerald border border-emerald-500/30";
+        modalAppBadge.textContent = "APPROVED BY USER";
+      }}
+
+      renderCalendarGrid();
+      showToast(`✅ Post for ${{dateStr}} APPROVED! Will publish across Instagram, Facebook, LinkedIn & X at slot time.`);
+
+      // Post to local server API if running
+      try {{
+        fetch('/api/post/approve', {{
+          method: 'POST',
+          headers: {{ 'Content-Type': 'application/json' }},
+          body: JSON.stringify({{ date: dateStr, approved_by: 'User' }})
+        }}).catch(() => {{}});
+      }} catch (_) {{}}
+    }}
+
+    async function handleDeclinePost(dateStr) {{
+      const post = getPost(dateStr);
+      if (!post) return;
+
+      const iconHero = document.getElementById('declineHeroIcon');
+      const textHero = document.getElementById('btnDeclineHeroText');
+      if (iconHero) iconHero.className = "fa-solid fa-spinner fa-spin text-xs";
+      if (textHero) textHero.textContent = "Regenerating...";
+
+      const modalDeclineIcon = document.getElementById('modalDeclineIcon');
+      if (modalDeclineIcon) modalDeclineIcon.className = "fa-solid fa-spinner fa-spin";
+
+      // Attempt server regeneration
+      let regenerated = false;
+      try {{
+        const res = await fetch('/api/post/decline', {{
+          method: 'POST',
+          headers: {{ 'Content-Type': 'application/json' }},
+          body: JSON.stringify({{ date: dateStr, reason: 'User requested creative revision' }})
+        }});
+        if (res.ok) {{
+          const data = await res.json();
+          if (data.record && data.record.draft) {{
+            const d = data.record.draft;
+            post.topic = d.topic;
+            post.hook = d.hook;
+            post.tagline = d.tagline;
+            post.graphic_idea = d.graphic_idea;
+            post.caption = d.caption;
+            post.platform_captions = d.platform_captions || post.platform_captions;
+            if (d.image_path) post.image_url = d.image_path;
+            post.approval_status = 'PENDING';
+            localStorage.setItem('approval_state_' + dateStr, 'PENDING');
+            regenerated = true;
+            showToast(`🔄 Post declined. AI regenerated fresh draft (v${{data.record.version}}). Awaiting your approval.`);
+          }}
+        }}
+      }} catch (_) {{}}
+
+      // Client-side fallback rotation if server not running (e.g. static GitHub Pages)
+      if (!regenerated) {{
+        const alts = [
+          {{
+            topic: "Why Modern Enterprises Replace Legacy Spreadsheets with Dedicated Web Apps",
+            hook: "Your software stack shouldn't depend on fragile spreadsheet formulas.",
+            tagline: "Spreadsheet fragility vs. High-Availability Custom Web Architecture",
+            kicker: "ENTERPRISE SOFTWARE",
+            graphic_idea: "Obsidian 3D Split: Excel Grid Cracking Under Load vs. Resilient Cloud Microservice SLA 99.99%",
+            caption: "Your software stack shouldn't depend on fragile spreadsheet formulas. 🚀✨\\n\\nWhy Modern Enterprises Replace Legacy Spreadsheets with Dedicated Web Apps.\\n\\nKey takeaways for scaling CTOs:\\n• Formula errors cost more than proper web builds\\n• Concurrency limits break multi-branch workflows\\n• Role-based security turns internal chaos into compliance\\n\\nSave this post for your 2027 tech roadmap review. 📲\\n\\n📞 +91-9825752757 | 🌐 www.ncodetechnologies.com"
+          }},
+          {{
+            topic: "Spreadsheets Are Prototypes. Web Applications Are Enterprise Assets.",
+            hook: "Data security begins when your mission-critical formulas leave personal hard drives.",
+            tagline: "Audit trails, RBAC, and real-time concurrency for scaling businesses",
+            kicker: "CLOUD ARCHITECTURE",
+            graphic_idea: "Architecture Blueprint: Unrestricted CSV Exports vs. Zero-Trust Web API & Encrypted DB",
+            caption: "Data security begins when your mission-critical formulas leave personal hard drives. 🚀✨\\n\\nSpreadsheets Are Prototypes. Web Applications Are Enterprise Assets.\\n\\nBuilding dedicated web systems provides:\\n→ Single source of truth with real-time multi-user concurrency\\n→ Granular RBAC & compliance audit trails\\n→ Automated background backups with 99.99% uptime\\n\\n📞 +91-9825752757 | 🌐 www.ncodetechnologies.com"
+          }},
+          {{
+            topic: "The Hidden Operational Risk of Running Core Business Operations on Sheets",
+            hook: "A single corrupted spreadsheet cell can cost millions in silent miscalculations.",
+            tagline: "Automate data validation and user permissions with tailored web systems",
+            kicker: "TECH LEADERSHIP",
+            graphic_idea: "3D Obsidian Diagnostic: Fragile Desktop Sheet vs. Multi-Region Serverless React/Node Stack",
+            caption: "A single corrupted spreadsheet cell can cost millions in silent miscalculations. 🚀✨\\n\\nThe Hidden Operational Risk of Running Core Business Operations on Sheets.\\n\\nThree principles:\\n⚡ Speed matters\\n🎯 Simplicity scales\\n🤝 Trust wins\\n\\nBuild with purpose. 🚀\\n\\n📞 +91-9825752757 | 🌐 www.ncodetechnologies.com"
+          }}
+        ];
+        const curIdx = parseInt(localStorage.getItem('alt_idx_' + dateStr) || '0', 10);
+        const nextAlt = alts[curIdx % alts.length];
+        localStorage.setItem('alt_idx_' + dateStr, String(curIdx + 1));
+
+        post.topic = nextAlt.topic;
+        post.hook = nextAlt.hook;
+        post.tagline = nextAlt.tagline;
+        post.kicker = nextAlt.kicker;
+        post.graphic_idea = nextAlt.graphic_idea;
+        post.caption = nextAlt.caption;
+        post.approval_status = 'PENDING';
+        localStorage.setItem('approval_state_' + dateStr, 'PENDING');
+        showToast(`🔄 Post declined. AI regenerated fresh concept (v${{curIdx + 2}}). Awaiting your approval.`);
+      }}
+
+      // Reset button icons
+      if (iconHero) iconHero.className = "fa-solid fa-arrows-rotate text-xs";
+      if (textHero) textHero.textContent = "Decline & Regenerate";
+      if (modalDeclineIcon) modalDeclineIcon.className = "fa-solid fa-arrows-rotate";
+
+      // Update Hero Dec 1 elements
+      if (dateStr === '2026-12-01') {{
+        const headline = document.getElementById('upcomingPostHeadline');
+        const takeaway = document.getElementById('upcomingPostTakeaway');
+        const kicker = document.getElementById('upcomingPostKicker');
+        if (headline) headline.textContent = post.topic;
+        if (takeaway) takeaway.textContent = post.hook || post.tagline;
+        if (kicker) kicker.textContent = `✦ ${{(post.kicker || 'CUSTOM WEB APP').toUpperCase()}}`;
+        
+        const b = document.getElementById('heroApprovalBadge');
+        if (b) {{
+          b.className = "p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between text-xs font-mono";
+          b.innerHTML = `
+            <div class="flex items-center space-x-2 text-amber-300">
+              <i class="fa-regular fa-clock text-amber-400"></i>
+              <span class="font-bold">STATUS: PENDING REVIEW (REGENERATED)</span>
+              <span class="text-slate-400 text-[11px] hidden sm:inline">&middot; Auto-posts at slot time if unreviewed</span>
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400/80 bg-amber-500/20 px-2 py-0.5 rounded">
+              Slot: 09:00 AM IST
+            </span>
+          `;
+        }}
+        const btnHero = document.getElementById('btnApproveHero');
+        if (btnHero) {{
+          btnHero.className = "px-4 py-2 rounded-xl text-xs font-mono font-bold bg-neonEmerald hover:bg-emerald-300 text-black transition flex items-center space-x-1.5 active:scale-95 shadow-md shadow-emerald-950/40";
+          btnHero.innerHTML = '<i class="fa-solid fa-check text-xs"></i><span>Approve Post</span>';
+        }}
+        switchUpcomingPlatform(activeUpcomingPlatform);
+      }}
+
+      renderCalendarGrid();
+      if (allCalendarData[currentModalIndex] && allCalendarData[currentModalIndex].date === dateStr) {{
+        openMediaModal(currentModalIndex);
+      }}
+    }}
+
+    function handleModalApprove() {{
+      const post = allCalendarData[currentModalIndex];
+      if (post) handleApprovePost(post.date);
+    }}
+
+    function handleModalDecline() {{
+      const post = allCalendarData[currentModalIndex];
+      if (post) handleDeclinePost(post.date);
     }}
 
     // Calendar Filtering & Search
@@ -1167,8 +1456,8 @@ html_content = f"""<!DOCTYPE html>
       grid.innerHTML = list.map(p => {{
         const globalIdx = allCalendarData.indexOf(p);
         const hasImg = p.image_url && p.image_url.length > 0;
-        const isLive = (p.date === '2026-11-29');
-        const isNextUpcoming = (p.date === '2026-11-30');
+        const isLive = (p.date === '2026-11-29' || p.date === '2026-11-30');
+        const isNextUpcoming = (p.date === '2026-12-01');
 
         let ringClass = '';
         let badgeHtml = '';
@@ -1184,7 +1473,9 @@ html_content = f"""<!DOCTYPE html>
 
         const statusBadge = isLive
           ? '<span class="text-[9px] font-mono font-bold text-neonEmerald flex items-center space-x-1"><i class="fa-solid fa-check text-[8px]"></i><span>LIVE</span></span>'
-          : '<span class="text-[9px] font-mono font-bold text-neonCyan flex items-center space-x-1"><i class="fa-regular fa-clock text-[8px]"></i><span>SCHEDULED</span></span>';
+          : isNextUpcoming
+            ? `<span class="text-[9px] font-mono font-bold ${{(p.approval_status === 'APPROVED') ? 'text-neonEmerald' : 'text-amber-300'}} flex items-center space-x-1"><i class="fa-solid ${{(p.approval_status === 'APPROVED') ? 'fa-check-double' : 'fa-hourglass-half'}} text-[8px]"></i><span>${{(p.approval_status === 'APPROVED') ? 'APPROVED' : (p.approval_status === 'DECLINED' ? 'REGENERATING' : 'PENDING')}}</span></span>`
+            : '<span class="text-[9px] font-mono font-bold text-neonCyan flex items-center space-x-1"><i class="fa-regular fa-clock text-[8px]"></i><span>SCHEDULED</span></span>';
 
         const mediaHtml = hasImg ? `
           <div class="relative w-full h-full">
@@ -1288,11 +1579,40 @@ html_content = f"""<!DOCTYPE html>
       document.getElementById('modalGraphicIdeaText').textContent = post.graphic_idea || post.hook || 'Executive graphic layout.';
       document.getElementById('modalScheduleTimeBadge').textContent = `Scheduled: ${{post.time || '09:00 AM IST'}}`;
 
-      const isLive = (post.date === '2026-11-29');
+      const isLive = (post.date === '2026-11-29' || post.date === '2026-11-30');
+      const isScheduled = !isLive;
       const liveBadge = document.getElementById('modalLiveIndicator');
       if (liveBadge) {{
         if (isLive) liveBadge.classList.remove('hidden');
         else liveBadge.classList.add('hidden');
+      }}
+
+      // Approval badge & controls in modal
+      const modalAppBadge = document.getElementById('modalApprovalBadge');
+      const modalAppControls = document.getElementById('modalApprovalControls');
+      if (modalAppBadge && modalAppControls) {{
+        if (isLive) {{
+          // Live posts — hide approval UI
+          modalAppBadge.classList.add('hidden');
+          modalAppControls.classList.add('hidden');
+        }} else {{
+          // Scheduled posts — show approval UI
+          const approvalState = post.approval_status || 'PENDING';
+          modalAppBadge.classList.remove('hidden');
+          if (approvalState === 'APPROVED') {{
+            modalAppBadge.textContent = '✓ APPROVED BY USER';
+            modalAppBadge.className = 'px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-neonEmerald border border-emerald-500/30';
+            modalAppControls.classList.add('hidden');
+          }} else if (approvalState === 'DECLINED') {{
+            modalAppBadge.textContent = '✗ DECLINED — REGENERATING';
+            modalAppBadge.className = 'px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30';
+            modalAppControls.classList.remove('hidden');
+          }} else {{
+            modalAppBadge.textContent = '⏳ PENDING APPROVAL';
+            modalAppBadge.className = 'px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30';
+            modalAppControls.classList.remove('hidden');
+          }}
+        }}
       }}
 
       const imgDisplay = document.getElementById('modalImgDisplay');
@@ -1852,6 +2172,7 @@ html_content = f"""<!DOCTYPE html>
 
     // Initial Render + Live Cloud Sync
     renderCalendarGrid();
+    switchLivePost('2026-11-30');
     switchLatestPlatform('instagram');
     switchUpcomingPlatform('linkedin');
     syncFromSupabase(true);

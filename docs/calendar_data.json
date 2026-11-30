@@ -19,6 +19,25 @@
       "twitter"
     ],
     "status": "POSTED",
+    "approval_status": "APPROVED",
+    "approval_record": {
+      "date": "2026-11-29",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.820423+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.820426+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
     "is_live": true,
     "instagram_url": "https://www.instagram.com/p/DgUYbvujdzZ/",
     "facebook_photo_id": "122100146511564841",
@@ -56,6 +75,25 @@
       "twitter"
     ],
     "status": "POSTED",
+    "approval_status": "APPROVED",
+    "approval_record": {
+      "date": "2026-11-30",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.821561+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.821563+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
     "is_live": true,
     "instagram_url": "https://www.instagram.com/p/DgXUoDPDcIr/",
     "facebook_photo_id": "1405555835980877",
@@ -70,6 +108,1711 @@
     },
     "platform_hashtags": {
       "linkedin": "#CyberMonday #eCommerce #SiteReliability #WebDevelopment #ShopifyDevelopment #NCodeTechnologies #DevOps #Scalability"
+    }
+  },
+  {
+    "date": "2026-12-01",
+    "day": "Tuesday",
+    "time": "9:00 AM",
+    "topic": "Your spreadsheet is reaching its capacity limit.",
+    "hook": "Your spreadsheet is reaching its capacity limit.",
+    "graphic_idea": "Comparison card: 'Spreadsheet risk vs Dedicated Web Application'",
+    "tagline": "Spreadsheet risk vs Dedicated Web Application",
+    "caption": "Your spreadsheet is reaching its capacity limit. \ud83d\ude80\u2728\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+    "kicker": "\ud83c\udf10 Custom Web App",
+    "highlight": "Spreadsheet risk vs Dedicated Web Application",
+    "points": "",
+    "layout": "executive_quote",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "linkedin",
+      "twitter"
+    ],
+    "status": "SCHEDULED",
+    "approval_status": "PENDING",
+    "approval_record": {
+      "date": "2026-12-01",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T17:55:00+05:30",
+      "draft": {
+        "topic": "Your spreadsheet is reaching its capacity limit.",
+        "hook": "\u201cSpreadsheets are great prototypes. Web apps are enterprise assets.\u201d",
+        "tagline": "Spreadsheet risk vs Dedicated Web Application",
+        "kicker": "CUSTOM WEB APP",
+        "graphic_idea": "3D Obsidian Split: Excel Grid Cracking Under Load vs. Resilient Cloud Microservice Architecture",
+        "highlight": "Spreadsheets cap at 1M rows. Custom web systems scale limitlessly.",
+        "image_path": "assets/generated/nov_all/2026-12-01_your_spreadsheet_is_reaching_its_capacity_limit.jpg",
+        "caption": "Your spreadsheet is reaching its capacity limit. \ud83d\ude80\u2728\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+        "platform_captions": {
+          "instagram": "Your spreadsheet is reaching its capacity limit. \ud83d\ude80\u2728\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+          "linkedin": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nKey Focus:\n\u2192 System stability\n\u2192 Clean user journeys\n\u2192 Predictable scalability\n\nHow is your business addressing this in December?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com",
+          "facebook": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nNeed to modernize your business systems? Connect with our development team:\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #BusinessGrowth #NCodeTechnologies",
+          "x": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nBuild with purpose. \ud83d\ude80\n\n#TechLeadership #NCodeTechnologies"
+        }
+      },
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T17:55:00+05:30",
+          "note": "Draft scheduled awaiting user review or slot auto-post fallback"
+        }
+      ]
+    },
+    "is_live": false,
+    "instagram_url": "",
+    "facebook_photo_id": "",
+    "image_url": "assets/generated/nov_all/2026-12-01_your_spreadsheet_is_reaching_its_capacity_limit.jpg",
+    "author": "Ashish Shah",
+    "author_role": "Managing Director \u00b7 NCode Technologies",
+    "platform_captions": {
+      "instagram": "Your spreadsheet is reaching its capacity limit. \ud83d\ude80\u2728\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+      "linkedin": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nKey Focus:\n\u2192 System stability\n\u2192 Clean user journeys\n\u2192 Predictable scalability\n\nHow is your business addressing this in December?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com",
+      "facebook": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nNeed to modernize your business systems? Connect with our development team:\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #BusinessGrowth #NCodeTechnologies",
+      "twitter": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
+    },
+    "platform_hashtags": {
+      "linkedin": "#CustomSoftware #WebDevelopment #eCommerce #NCodeTechnologies #TechLeadership #BusinessGrowth"
+    }
+  },
+  {
+    "date": "2026-12-02",
+    "day": "Wednesday",
+    "time": "9:00 AM",
+    "topic": "Cart recovery starts with transparent shipping.",
+    "hook": "Cart recovery starts with transparent shipping.",
+    "graphic_idea": "Friction checklist: '3 checkout leaks to seal before Q1'",
+    "tagline": "3 checkout leaks to seal before Q1",
+    "caption": "Cart recovery starts with transparent shipping. \ud83d\ude80\u2728\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+    "kicker": "\ud83d\uded2 eCommerce",
+    "highlight": "3 checkout leaks to seal before Q1",
+    "points": "",
+    "layout": "editorial_bold",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "linkedin",
+      "twitter"
+    ],
+    "status": "SCHEDULED",
+    "approval_status": "PENDING",
+    "approval_record": {
+      "date": "2026-12-02",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.822602+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.822603+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "is_live": false,
+    "instagram_url": "",
+    "facebook_photo_id": "",
+    "image_url": "",
+    "author": "Ashish Shah",
+    "author_role": "Managing Director \u00b7 NCode Technologies",
+    "platform_captions": {
+      "instagram": "Cart recovery starts with transparent shipping. \ud83d\ude80\u2728\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+      "linkedin": "Cart recovery starts with transparent shipping.\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nKey Focus:\n\u2192 System stability\n\u2192 Clean user journeys\n\u2192 Predictable scalability\n\nHow is your business addressing this in December?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com",
+      "facebook": "Cart recovery starts with transparent shipping.\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nNeed to modernize your business systems? Connect with our development team:\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #BusinessGrowth #NCodeTechnologies",
+      "twitter": "Cart recovery starts with transparent shipping.\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
+    },
+    "platform_hashtags": {
+      "linkedin": "#CustomSoftware #WebDevelopment #eCommerce #NCodeTechnologies #TechLeadership #BusinessGrowth"
+    }
+  },
+  {
+    "date": "2026-12-03",
+    "day": "Thursday",
+    "time": "9:00 AM",
+    "topic": "Focus on the feature that unblocks the customer.",
+    "hook": "Focus on the feature that unblocks the customer.",
+    "graphic_idea": "Minimal pull quote: 'Unblocking beats feature count.'",
+    "tagline": "Unblocking beats feature count.",
+    "caption": "Focus on the feature that unblocks the customer. \ud83d\ude80\u2728\n\nHalf of software engineering is removing complexity nobody asked for.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+    "kicker": "\ud83d\udca1 Thoughtful",
+    "highlight": "Unblocking beats feature count.",
+    "points": "",
+    "layout": "minimal_luxury",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "linkedin",
+      "twitter"
+    ],
+    "status": "SCHEDULED",
+    "approval_status": "PENDING",
+    "approval_record": {
+      "date": "2026-12-03",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.823022+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.823023+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "is_live": false,
+    "instagram_url": "",
+    "facebook_photo_id": "",
+    "image_url": "",
+    "author": "Ashish Shah",
+    "author_role": "Managing Director \u00b7 NCode Technologies",
+    "platform_captions": {
+      "instagram": "Focus on the feature that unblocks the customer. \ud83d\ude80\u2728\n\nHalf of software engineering is removing complexity nobody asked for.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+      "linkedin": "Focus on the feature that unblocks the customer.\n\nHalf of software engineering is removing complexity nobody asked for.\n\nKey Focus:\n\u2192 System stability\n\u2192 Clean user journeys\n\u2192 Predictable scalability\n\nHow is your business addressing this in December?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com",
+      "facebook": "Focus on the feature that unblocks the customer.\n\nHalf of software engineering is removing complexity nobody asked for.\n\nNeed to modernize your business systems? Connect with our development team:\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #BusinessGrowth #NCodeTechnologies",
+      "twitter": "Focus on the feature that unblocks the customer.\n\nHalf of software engineering is removing complexity nobody asked for.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
+    },
+    "platform_hashtags": {
+      "linkedin": "#CustomSoftware #WebDevelopment #eCommerce #NCodeTechnologies #TechLeadership #BusinessGrowth"
+    }
+  },
+  {
+    "date": "2026-12-04",
+    "day": "Friday",
+    "time": "9:00 AM",
+    "topic": "Monolith or Microservices? The pragmatic answer.",
+    "hook": "Monolith or Microservices? The pragmatic answer.",
+    "graphic_idea": "Decision branching node: 'Start unified. Decouple when load demands.'",
+    "tagline": "Start unified. Decouple when load demands.",
+    "caption": "Monolith or Microservices? The pragmatic answer. \ud83d\ude80\u2728\n\nPremature microservices add network latency before you have user traction.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+    "kicker": "\u2699\ufe0f Architecture",
+    "highlight": "Start unified. Decouple when load demands.",
+    "points": "",
+    "layout": "executive_quote",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "linkedin",
+      "twitter"
+    ],
+    "status": "SCHEDULED",
+    "approval_status": "PENDING",
+    "approval_record": {
+      "date": "2026-12-04",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.823414+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.823415+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "is_live": false,
+    "instagram_url": "",
+    "facebook_photo_id": "",
+    "image_url": "",
+    "author": "Ashish Shah",
+    "author_role": "Managing Director \u00b7 NCode Technologies",
+    "platform_captions": {
+      "instagram": "Monolith or Microservices? The pragmatic answer. \ud83d\ude80\u2728\n\nPremature microservices add network latency before you have user traction.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+      "linkedin": "Monolith or Microservices? The pragmatic answer.\n\nPremature microservices add network latency before you have user traction.\n\nKey Focus:\n\u2192 System stability\n\u2192 Clean user journeys\n\u2192 Predictable scalability\n\nHow is your business addressing this in December?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com",
+      "facebook": "Monolith or Microservices? The pragmatic answer.\n\nPremature microservices add network latency before you have user traction.\n\nNeed to modernize your business systems? Connect with our development team:\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #BusinessGrowth #NCodeTechnologies",
+      "twitter": "Monolith or Microservices? The pragmatic answer.\n\nPremature microservices add network latency before you have user traction.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
+    },
+    "platform_hashtags": {
+      "linkedin": "#CustomSoftware #WebDevelopment #eCommerce #NCodeTechnologies #TechLeadership #BusinessGrowth"
+    }
+  },
+  {
+    "date": "2026-12-05",
+    "day": "Saturday",
+    "time": "10:00 AM",
+    "topic": "What did your team ship with confidence this week?",
+    "hook": "What did your team ship with confidence this week?",
+    "graphic_idea": "3-step milestone progress: 'Finished beats perfect.'",
+    "tagline": "Finished beats perfect.",
+    "caption": "What did your team ship with confidence this week?\n\nCelebrate shipped increments to build unstoppable team momentum.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies",
+    "kicker": "\ud83c\udfc6 Leadership",
+    "highlight": "Finished beats perfect.",
+    "points": "",
+    "layout": "executive_quote",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "linkedin",
+      "twitter"
+    ],
+    "status": "SCHEDULED",
+    "approval_status": "PENDING",
+    "approval_record": {
+      "date": "2026-12-05",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.823802+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.823804+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "is_live": false,
+    "instagram_url": "",
+    "facebook_photo_id": "",
+    "image_url": "",
+    "author": "Ashish Shah",
+    "author_role": "Managing Director \u00b7 NCode Technologies",
+    "platform_captions": {
+      "instagram": "What did your team ship with confidence this week?\n\nCelebrate shipped increments to build unstoppable team momentum.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies",
+      "linkedin": "What did your team ship with confidence this week?\n\nCelebrate shipped increments to build unstoppable team momentum.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies",
+      "facebook": "What did your team ship with confidence this week?\n\nCelebrate shipped increments to build unstoppable team momentum.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies",
+      "twitter": "What did your team ship with confidence this week?\n\nCelebrate shipped increments to build unstoppable team momentum.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
+    },
+    "platform_hashtags": {}
+  },
+  {
+    "date": "2026-12-06",
+    "day": "Sunday",
+    "time": "10:00 AM",
+    "topic": "Your spreadsheet is reaching its capacity limit.",
+    "hook": "Your spreadsheet is reaching its capacity limit.",
+    "graphic_idea": "Comparison card: 'Spreadsheet risk vs Dedicated Web Application'",
+    "tagline": "Spreadsheet risk vs Dedicated Web Application",
+    "caption": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies",
+    "kicker": "\ud83c\udf10 Custom Web App",
+    "highlight": "Spreadsheet risk vs Dedicated Web Application",
+    "points": "",
+    "layout": "executive_quote",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "linkedin",
+      "twitter"
+    ],
+    "status": "SCHEDULED",
+    "approval_status": "PENDING",
+    "approval_record": {
+      "date": "2026-12-06",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.824185+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.824186+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "is_live": false,
+    "instagram_url": "",
+    "facebook_photo_id": "",
+    "image_url": "",
+    "author": "Ashish Shah",
+    "author_role": "Managing Director \u00b7 NCode Technologies",
+    "platform_captions": {
+      "instagram": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies",
+      "linkedin": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies",
+      "facebook": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies",
+      "twitter": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
+    },
+    "platform_hashtags": {}
+  },
+  {
+    "date": "2026-12-07",
+    "day": "Monday",
+    "time": "9:00 AM",
+    "topic": "Cart recovery starts with transparent shipping.",
+    "hook": "Cart recovery starts with transparent shipping.",
+    "graphic_idea": "Friction checklist: '3 checkout leaks to seal before Q1'",
+    "tagline": "3 checkout leaks to seal before Q1",
+    "caption": "Cart recovery starts with transparent shipping. \ud83d\ude80\u2728\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+    "kicker": "\ud83d\uded2 eCommerce",
+    "highlight": "3 checkout leaks to seal before Q1",
+    "points": "",
+    "layout": "editorial_bold",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "linkedin",
+      "twitter"
+    ],
+    "status": "SCHEDULED",
+    "approval_status": "PENDING",
+    "approval_record": {
+      "date": "2026-12-07",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.824600+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.824601+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "is_live": false,
+    "instagram_url": "",
+    "facebook_photo_id": "",
+    "image_url": "",
+    "author": "Ashish Shah",
+    "author_role": "Managing Director \u00b7 NCode Technologies",
+    "platform_captions": {
+      "instagram": "Cart recovery starts with transparent shipping. \ud83d\ude80\u2728\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+      "linkedin": "Cart recovery starts with transparent shipping.\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nKey Focus:\n\u2192 System stability\n\u2192 Clean user journeys\n\u2192 Predictable scalability\n\nHow is your business addressing this in December?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com",
+      "facebook": "Cart recovery starts with transparent shipping.\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nNeed to modernize your business systems? Connect with our development team:\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #BusinessGrowth #NCodeTechnologies",
+      "twitter": "Cart recovery starts with transparent shipping.\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
+    },
+    "platform_hashtags": {
+      "linkedin": "#CustomSoftware #WebDevelopment #eCommerce #NCodeTechnologies #TechLeadership #BusinessGrowth"
+    }
+  },
+  {
+    "date": "2026-12-08",
+    "day": "Tuesday",
+    "time": "9:00 AM",
+    "topic": "Focus on the feature that unblocks the customer.",
+    "hook": "Focus on the feature that unblocks the customer.",
+    "graphic_idea": "Minimal pull quote: 'Unblocking beats feature count.'",
+    "tagline": "Unblocking beats feature count.",
+    "caption": "Focus on the feature that unblocks the customer. \ud83d\ude80\u2728\n\nHalf of software engineering is removing complexity nobody asked for.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+    "kicker": "\ud83d\udca1 Thoughtful",
+    "highlight": "Unblocking beats feature count.",
+    "points": "",
+    "layout": "minimal_luxury",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "linkedin",
+      "twitter"
+    ],
+    "status": "SCHEDULED",
+    "approval_status": "PENDING",
+    "approval_record": {
+      "date": "2026-12-08",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.825001+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.825002+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "is_live": false,
+    "instagram_url": "",
+    "facebook_photo_id": "",
+    "image_url": "",
+    "author": "Ashish Shah",
+    "author_role": "Managing Director \u00b7 NCode Technologies",
+    "platform_captions": {
+      "instagram": "Focus on the feature that unblocks the customer. \ud83d\ude80\u2728\n\nHalf of software engineering is removing complexity nobody asked for.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+      "linkedin": "Focus on the feature that unblocks the customer.\n\nHalf of software engineering is removing complexity nobody asked for.\n\nKey Focus:\n\u2192 System stability\n\u2192 Clean user journeys\n\u2192 Predictable scalability\n\nHow is your business addressing this in December?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com",
+      "facebook": "Focus on the feature that unblocks the customer.\n\nHalf of software engineering is removing complexity nobody asked for.\n\nNeed to modernize your business systems? Connect with our development team:\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #BusinessGrowth #NCodeTechnologies",
+      "twitter": "Focus on the feature that unblocks the customer.\n\nHalf of software engineering is removing complexity nobody asked for.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
+    },
+    "platform_hashtags": {
+      "linkedin": "#CustomSoftware #WebDevelopment #eCommerce #NCodeTechnologies #TechLeadership #BusinessGrowth"
+    }
+  },
+  {
+    "date": "2026-12-09",
+    "day": "Wednesday",
+    "time": "9:00 AM",
+    "topic": "Monolith or Microservices? The pragmatic answer.",
+    "hook": "Monolith or Microservices? The pragmatic answer.",
+    "graphic_idea": "Decision branching node: 'Start unified. Decouple when load demands.'",
+    "tagline": "Start unified. Decouple when load demands.",
+    "caption": "Monolith or Microservices? The pragmatic answer. \ud83d\ude80\u2728\n\nPremature microservices add network latency before you have user traction.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+    "kicker": "\u2699\ufe0f Architecture",
+    "highlight": "Start unified. Decouple when load demands.",
+    "points": "",
+    "layout": "executive_quote",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "linkedin",
+      "twitter"
+    ],
+    "status": "SCHEDULED",
+    "approval_status": "PENDING",
+    "approval_record": {
+      "date": "2026-12-09",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.825406+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.825408+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "is_live": false,
+    "instagram_url": "",
+    "facebook_photo_id": "",
+    "image_url": "",
+    "author": "Ashish Shah",
+    "author_role": "Managing Director \u00b7 NCode Technologies",
+    "platform_captions": {
+      "instagram": "Monolith or Microservices? The pragmatic answer. \ud83d\ude80\u2728\n\nPremature microservices add network latency before you have user traction.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+      "linkedin": "Monolith or Microservices? The pragmatic answer.\n\nPremature microservices add network latency before you have user traction.\n\nKey Focus:\n\u2192 System stability\n\u2192 Clean user journeys\n\u2192 Predictable scalability\n\nHow is your business addressing this in December?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com",
+      "facebook": "Monolith or Microservices? The pragmatic answer.\n\nPremature microservices add network latency before you have user traction.\n\nNeed to modernize your business systems? Connect with our development team:\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #BusinessGrowth #NCodeTechnologies",
+      "twitter": "Monolith or Microservices? The pragmatic answer.\n\nPremature microservices add network latency before you have user traction.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
+    },
+    "platform_hashtags": {
+      "linkedin": "#CustomSoftware #WebDevelopment #eCommerce #NCodeTechnologies #TechLeadership #BusinessGrowth"
+    }
+  },
+  {
+    "date": "2026-12-10",
+    "day": "Thursday",
+    "time": "9:00 AM",
+    "topic": "What did your team ship with confidence this week?",
+    "hook": "What did your team ship with confidence this week?",
+    "graphic_idea": "3-step milestone progress: 'Finished beats perfect.'",
+    "tagline": "Finished beats perfect.",
+    "caption": "What did your team ship with confidence this week? \ud83d\ude80\u2728\n\nCelebrate shipped increments to build unstoppable team momentum.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+    "kicker": "\ud83c\udfc6 Leadership",
+    "highlight": "Finished beats perfect.",
+    "points": "",
+    "layout": "executive_quote",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "linkedin",
+      "twitter"
+    ],
+    "status": "SCHEDULED",
+    "approval_status": "PENDING",
+    "approval_record": {
+      "date": "2026-12-10",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.825846+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.825847+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "is_live": false,
+    "instagram_url": "",
+    "facebook_photo_id": "",
+    "image_url": "",
+    "author": "Ashish Shah",
+    "author_role": "Managing Director \u00b7 NCode Technologies",
+    "platform_captions": {
+      "instagram": "What did your team ship with confidence this week? \ud83d\ude80\u2728\n\nCelebrate shipped increments to build unstoppable team momentum.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+      "linkedin": "What did your team ship with confidence this week?\n\nCelebrate shipped increments to build unstoppable team momentum.\n\nKey Focus:\n\u2192 System stability\n\u2192 Clean user journeys\n\u2192 Predictable scalability\n\nHow is your business addressing this in December?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com",
+      "facebook": "What did your team ship with confidence this week?\n\nCelebrate shipped increments to build unstoppable team momentum.\n\nNeed to modernize your business systems? Connect with our development team:\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #BusinessGrowth #NCodeTechnologies",
+      "twitter": "What did your team ship with confidence this week?\n\nCelebrate shipped increments to build unstoppable team momentum.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
+    },
+    "platform_hashtags": {
+      "linkedin": "#CustomSoftware #WebDevelopment #eCommerce #NCodeTechnologies #TechLeadership #BusinessGrowth"
+    }
+  },
+  {
+    "date": "2026-12-11",
+    "day": "Friday",
+    "time": "9:00 AM",
+    "topic": "Your spreadsheet is reaching its capacity limit.",
+    "hook": "Your spreadsheet is reaching its capacity limit.",
+    "graphic_idea": "Comparison card: 'Spreadsheet risk vs Dedicated Web Application'",
+    "tagline": "Spreadsheet risk vs Dedicated Web Application",
+    "caption": "Your spreadsheet is reaching its capacity limit. \ud83d\ude80\u2728\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+    "kicker": "\ud83c\udf10 Custom Web App",
+    "highlight": "Spreadsheet risk vs Dedicated Web Application",
+    "points": "",
+    "layout": "executive_quote",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "linkedin",
+      "twitter"
+    ],
+    "status": "SCHEDULED",
+    "approval_status": "PENDING",
+    "approval_record": {
+      "date": "2026-12-11",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.826251+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.826252+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "is_live": false,
+    "instagram_url": "",
+    "facebook_photo_id": "",
+    "image_url": "",
+    "author": "Ashish Shah",
+    "author_role": "Managing Director \u00b7 NCode Technologies",
+    "platform_captions": {
+      "instagram": "Your spreadsheet is reaching its capacity limit. \ud83d\ude80\u2728\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+      "linkedin": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nKey Focus:\n\u2192 System stability\n\u2192 Clean user journeys\n\u2192 Predictable scalability\n\nHow is your business addressing this in December?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com",
+      "facebook": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nNeed to modernize your business systems? Connect with our development team:\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #BusinessGrowth #NCodeTechnologies",
+      "twitter": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
+    },
+    "platform_hashtags": {
+      "linkedin": "#CustomSoftware #WebDevelopment #eCommerce #NCodeTechnologies #TechLeadership #BusinessGrowth"
+    }
+  },
+  {
+    "date": "2026-12-12",
+    "day": "Saturday",
+    "time": "10:00 AM",
+    "topic": "Cart recovery starts with transparent shipping.",
+    "hook": "Cart recovery starts with transparent shipping.",
+    "graphic_idea": "Friction checklist: '3 checkout leaks to seal before Q1'",
+    "tagline": "3 checkout leaks to seal before Q1",
+    "caption": "Cart recovery starts with transparent shipping.\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies",
+    "kicker": "\ud83d\uded2 eCommerce",
+    "highlight": "3 checkout leaks to seal before Q1",
+    "points": "",
+    "layout": "editorial_bold",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "linkedin",
+      "twitter"
+    ],
+    "status": "SCHEDULED",
+    "approval_status": "PENDING",
+    "approval_record": {
+      "date": "2026-12-12",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.826644+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.826646+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "is_live": false,
+    "instagram_url": "",
+    "facebook_photo_id": "",
+    "image_url": "",
+    "author": "Ashish Shah",
+    "author_role": "Managing Director \u00b7 NCode Technologies",
+    "platform_captions": {
+      "instagram": "Cart recovery starts with transparent shipping.\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies",
+      "linkedin": "Cart recovery starts with transparent shipping.\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies",
+      "facebook": "Cart recovery starts with transparent shipping.\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies",
+      "twitter": "Cart recovery starts with transparent shipping.\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
+    },
+    "platform_hashtags": {}
+  },
+  {
+    "date": "2026-12-13",
+    "day": "Sunday",
+    "time": "10:00 AM",
+    "topic": "Focus on the feature that unblocks the customer.",
+    "hook": "Focus on the feature that unblocks the customer.",
+    "graphic_idea": "Minimal pull quote: 'Unblocking beats feature count.'",
+    "tagline": "Unblocking beats feature count.",
+    "caption": "Focus on the feature that unblocks the customer.\n\nHalf of software engineering is removing complexity nobody asked for.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies",
+    "kicker": "\ud83d\udca1 Thoughtful",
+    "highlight": "Unblocking beats feature count.",
+    "points": "",
+    "layout": "minimal_luxury",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "linkedin",
+      "twitter"
+    ],
+    "status": "SCHEDULED",
+    "approval_status": "PENDING",
+    "approval_record": {
+      "date": "2026-12-13",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.827044+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.827046+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "is_live": false,
+    "instagram_url": "",
+    "facebook_photo_id": "",
+    "image_url": "",
+    "author": "Ashish Shah",
+    "author_role": "Managing Director \u00b7 NCode Technologies",
+    "platform_captions": {
+      "instagram": "Focus on the feature that unblocks the customer.\n\nHalf of software engineering is removing complexity nobody asked for.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies",
+      "linkedin": "Focus on the feature that unblocks the customer.\n\nHalf of software engineering is removing complexity nobody asked for.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies",
+      "facebook": "Focus on the feature that unblocks the customer.\n\nHalf of software engineering is removing complexity nobody asked for.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies",
+      "twitter": "Focus on the feature that unblocks the customer.\n\nHalf of software engineering is removing complexity nobody asked for.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
+    },
+    "platform_hashtags": {}
+  },
+  {
+    "date": "2026-12-14",
+    "day": "Monday",
+    "time": "9:00 AM",
+    "topic": "Monolith or Microservices? The pragmatic answer.",
+    "hook": "Monolith or Microservices? The pragmatic answer.",
+    "graphic_idea": "Decision branching node: 'Start unified. Decouple when load demands.'",
+    "tagline": "Start unified. Decouple when load demands.",
+    "caption": "Monolith or Microservices? The pragmatic answer. \ud83d\ude80\u2728\n\nPremature microservices add network latency before you have user traction.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+    "kicker": "\u2699\ufe0f Architecture",
+    "highlight": "Start unified. Decouple when load demands.",
+    "points": "",
+    "layout": "executive_quote",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "linkedin",
+      "twitter"
+    ],
+    "status": "SCHEDULED",
+    "approval_status": "PENDING",
+    "approval_record": {
+      "date": "2026-12-14",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.827572+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.827574+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "is_live": false,
+    "instagram_url": "",
+    "facebook_photo_id": "",
+    "image_url": "",
+    "author": "Ashish Shah",
+    "author_role": "Managing Director \u00b7 NCode Technologies",
+    "platform_captions": {
+      "instagram": "Monolith or Microservices? The pragmatic answer. \ud83d\ude80\u2728\n\nPremature microservices add network latency before you have user traction.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+      "linkedin": "Monolith or Microservices? The pragmatic answer.\n\nPremature microservices add network latency before you have user traction.\n\nKey Focus:\n\u2192 System stability\n\u2192 Clean user journeys\n\u2192 Predictable scalability\n\nHow is your business addressing this in December?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com",
+      "facebook": "Monolith or Microservices? The pragmatic answer.\n\nPremature microservices add network latency before you have user traction.\n\nNeed to modernize your business systems? Connect with our development team:\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #BusinessGrowth #NCodeTechnologies",
+      "twitter": "Monolith or Microservices? The pragmatic answer.\n\nPremature microservices add network latency before you have user traction.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
+    },
+    "platform_hashtags": {
+      "linkedin": "#CustomSoftware #WebDevelopment #eCommerce #NCodeTechnologies #TechLeadership #BusinessGrowth"
+    }
+  },
+  {
+    "date": "2026-12-15",
+    "day": "Tuesday",
+    "time": "9:00 AM",
+    "topic": "What did your team ship with confidence this week?",
+    "hook": "What did your team ship with confidence this week?",
+    "graphic_idea": "3-step milestone progress: 'Finished beats perfect.'",
+    "tagline": "Finished beats perfect.",
+    "caption": "What did your team ship with confidence this week? \ud83d\ude80\u2728\n\nCelebrate shipped increments to build unstoppable team momentum.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+    "kicker": "\ud83c\udfc6 Leadership",
+    "highlight": "Finished beats perfect.",
+    "points": "",
+    "layout": "executive_quote",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "linkedin",
+      "twitter"
+    ],
+    "status": "SCHEDULED",
+    "approval_status": "PENDING",
+    "approval_record": {
+      "date": "2026-12-15",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.828075+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.828077+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "is_live": false,
+    "instagram_url": "",
+    "facebook_photo_id": "",
+    "image_url": "",
+    "author": "Ashish Shah",
+    "author_role": "Managing Director \u00b7 NCode Technologies",
+    "platform_captions": {
+      "instagram": "What did your team ship with confidence this week? \ud83d\ude80\u2728\n\nCelebrate shipped increments to build unstoppable team momentum.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+      "linkedin": "What did your team ship with confidence this week?\n\nCelebrate shipped increments to build unstoppable team momentum.\n\nKey Focus:\n\u2192 System stability\n\u2192 Clean user journeys\n\u2192 Predictable scalability\n\nHow is your business addressing this in December?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com",
+      "facebook": "What did your team ship with confidence this week?\n\nCelebrate shipped increments to build unstoppable team momentum.\n\nNeed to modernize your business systems? Connect with our development team:\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #BusinessGrowth #NCodeTechnologies",
+      "twitter": "What did your team ship with confidence this week?\n\nCelebrate shipped increments to build unstoppable team momentum.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
+    },
+    "platform_hashtags": {
+      "linkedin": "#CustomSoftware #WebDevelopment #eCommerce #NCodeTechnologies #TechLeadership #BusinessGrowth"
+    }
+  },
+  {
+    "date": "2026-12-16",
+    "day": "Wednesday",
+    "time": "9:00 AM",
+    "topic": "Your spreadsheet is reaching its capacity limit.",
+    "hook": "Your spreadsheet is reaching its capacity limit.",
+    "graphic_idea": "Comparison card: 'Spreadsheet risk vs Dedicated Web Application'",
+    "tagline": "Spreadsheet risk vs Dedicated Web Application",
+    "caption": "Your spreadsheet is reaching its capacity limit. \ud83d\ude80\u2728\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+    "kicker": "\ud83c\udf10 Custom Web App",
+    "highlight": "Spreadsheet risk vs Dedicated Web Application",
+    "points": "",
+    "layout": "executive_quote",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "linkedin",
+      "twitter"
+    ],
+    "status": "SCHEDULED",
+    "approval_status": "PENDING",
+    "approval_record": {
+      "date": "2026-12-16",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.828541+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.828542+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "is_live": false,
+    "instagram_url": "",
+    "facebook_photo_id": "",
+    "image_url": "",
+    "author": "Ashish Shah",
+    "author_role": "Managing Director \u00b7 NCode Technologies",
+    "platform_captions": {
+      "instagram": "Your spreadsheet is reaching its capacity limit. \ud83d\ude80\u2728\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+      "linkedin": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nKey Focus:\n\u2192 System stability\n\u2192 Clean user journeys\n\u2192 Predictable scalability\n\nHow is your business addressing this in December?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com",
+      "facebook": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nNeed to modernize your business systems? Connect with our development team:\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #BusinessGrowth #NCodeTechnologies",
+      "twitter": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
+    },
+    "platform_hashtags": {
+      "linkedin": "#CustomSoftware #WebDevelopment #eCommerce #NCodeTechnologies #TechLeadership #BusinessGrowth"
+    }
+  },
+  {
+    "date": "2026-12-17",
+    "day": "Thursday",
+    "time": "9:00 AM",
+    "topic": "Cart recovery starts with transparent shipping.",
+    "hook": "Cart recovery starts with transparent shipping.",
+    "graphic_idea": "Friction checklist: '3 checkout leaks to seal before Q1'",
+    "tagline": "3 checkout leaks to seal before Q1",
+    "caption": "Cart recovery starts with transparent shipping. \ud83d\ude80\u2728\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+    "kicker": "\ud83d\uded2 eCommerce",
+    "highlight": "3 checkout leaks to seal before Q1",
+    "points": "",
+    "layout": "editorial_bold",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "linkedin",
+      "twitter"
+    ],
+    "status": "SCHEDULED",
+    "approval_status": "PENDING",
+    "approval_record": {
+      "date": "2026-12-17",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.828998+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.829000+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "is_live": false,
+    "instagram_url": "",
+    "facebook_photo_id": "",
+    "image_url": "",
+    "author": "Ashish Shah",
+    "author_role": "Managing Director \u00b7 NCode Technologies",
+    "platform_captions": {
+      "instagram": "Cart recovery starts with transparent shipping. \ud83d\ude80\u2728\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+      "linkedin": "Cart recovery starts with transparent shipping.\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nKey Focus:\n\u2192 System stability\n\u2192 Clean user journeys\n\u2192 Predictable scalability\n\nHow is your business addressing this in December?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com",
+      "facebook": "Cart recovery starts with transparent shipping.\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nNeed to modernize your business systems? Connect with our development team:\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #BusinessGrowth #NCodeTechnologies",
+      "twitter": "Cart recovery starts with transparent shipping.\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
+    },
+    "platform_hashtags": {
+      "linkedin": "#CustomSoftware #WebDevelopment #eCommerce #NCodeTechnologies #TechLeadership #BusinessGrowth"
+    }
+  },
+  {
+    "date": "2026-12-18",
+    "day": "Friday",
+    "time": "9:00 AM",
+    "topic": "Focus on the feature that unblocks the customer.",
+    "hook": "Focus on the feature that unblocks the customer.",
+    "graphic_idea": "Minimal pull quote: 'Unblocking beats feature count.'",
+    "tagline": "Unblocking beats feature count.",
+    "caption": "Focus on the feature that unblocks the customer. \ud83d\ude80\u2728\n\nHalf of software engineering is removing complexity nobody asked for.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+    "kicker": "\ud83d\udca1 Thoughtful",
+    "highlight": "Unblocking beats feature count.",
+    "points": "",
+    "layout": "minimal_luxury",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "linkedin",
+      "twitter"
+    ],
+    "status": "SCHEDULED",
+    "approval_status": "PENDING",
+    "approval_record": {
+      "date": "2026-12-18",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.829457+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.829459+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "is_live": false,
+    "instagram_url": "",
+    "facebook_photo_id": "",
+    "image_url": "",
+    "author": "Ashish Shah",
+    "author_role": "Managing Director \u00b7 NCode Technologies",
+    "platform_captions": {
+      "instagram": "Focus on the feature that unblocks the customer. \ud83d\ude80\u2728\n\nHalf of software engineering is removing complexity nobody asked for.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+      "linkedin": "Focus on the feature that unblocks the customer.\n\nHalf of software engineering is removing complexity nobody asked for.\n\nKey Focus:\n\u2192 System stability\n\u2192 Clean user journeys\n\u2192 Predictable scalability\n\nHow is your business addressing this in December?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com",
+      "facebook": "Focus on the feature that unblocks the customer.\n\nHalf of software engineering is removing complexity nobody asked for.\n\nNeed to modernize your business systems? Connect with our development team:\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #BusinessGrowth #NCodeTechnologies",
+      "twitter": "Focus on the feature that unblocks the customer.\n\nHalf of software engineering is removing complexity nobody asked for.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
+    },
+    "platform_hashtags": {
+      "linkedin": "#CustomSoftware #WebDevelopment #eCommerce #NCodeTechnologies #TechLeadership #BusinessGrowth"
+    }
+  },
+  {
+    "date": "2026-12-19",
+    "day": "Saturday",
+    "time": "10:00 AM",
+    "topic": "Monolith or Microservices? The pragmatic answer.",
+    "hook": "Monolith or Microservices? The pragmatic answer.",
+    "graphic_idea": "Decision branching node: 'Start unified. Decouple when load demands.'",
+    "tagline": "Start unified. Decouple when load demands.",
+    "caption": "Monolith or Microservices? The pragmatic answer.\n\nPremature microservices add network latency before you have user traction.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies",
+    "kicker": "\u2699\ufe0f Architecture",
+    "highlight": "Start unified. Decouple when load demands.",
+    "points": "",
+    "layout": "executive_quote",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "linkedin",
+      "twitter"
+    ],
+    "status": "SCHEDULED",
+    "approval_status": "PENDING",
+    "approval_record": {
+      "date": "2026-12-19",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.829955+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.829956+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "is_live": false,
+    "instagram_url": "",
+    "facebook_photo_id": "",
+    "image_url": "",
+    "author": "Ashish Shah",
+    "author_role": "Managing Director \u00b7 NCode Technologies",
+    "platform_captions": {
+      "instagram": "Monolith or Microservices? The pragmatic answer.\n\nPremature microservices add network latency before you have user traction.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies",
+      "linkedin": "Monolith or Microservices? The pragmatic answer.\n\nPremature microservices add network latency before you have user traction.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies",
+      "facebook": "Monolith or Microservices? The pragmatic answer.\n\nPremature microservices add network latency before you have user traction.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies",
+      "twitter": "Monolith or Microservices? The pragmatic answer.\n\nPremature microservices add network latency before you have user traction.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
+    },
+    "platform_hashtags": {}
+  },
+  {
+    "date": "2026-12-20",
+    "day": "Sunday",
+    "time": "10:00 AM",
+    "topic": "What did your team ship with confidence this week?",
+    "hook": "What did your team ship with confidence this week?",
+    "graphic_idea": "3-step milestone progress: 'Finished beats perfect.'",
+    "tagline": "Finished beats perfect.",
+    "caption": "What did your team ship with confidence this week?\n\nCelebrate shipped increments to build unstoppable team momentum.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies",
+    "kicker": "\ud83c\udfc6 Leadership",
+    "highlight": "Finished beats perfect.",
+    "points": "",
+    "layout": "executive_quote",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "linkedin",
+      "twitter"
+    ],
+    "status": "SCHEDULED",
+    "approval_status": "PENDING",
+    "approval_record": {
+      "date": "2026-12-20",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.830430+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.830431+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "is_live": false,
+    "instagram_url": "",
+    "facebook_photo_id": "",
+    "image_url": "",
+    "author": "Ashish Shah",
+    "author_role": "Managing Director \u00b7 NCode Technologies",
+    "platform_captions": {
+      "instagram": "What did your team ship with confidence this week?\n\nCelebrate shipped increments to build unstoppable team momentum.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies",
+      "linkedin": "What did your team ship with confidence this week?\n\nCelebrate shipped increments to build unstoppable team momentum.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies",
+      "facebook": "What did your team ship with confidence this week?\n\nCelebrate shipped increments to build unstoppable team momentum.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies",
+      "twitter": "What did your team ship with confidence this week?\n\nCelebrate shipped increments to build unstoppable team momentum.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
+    },
+    "platform_hashtags": {}
+  },
+  {
+    "date": "2026-12-21",
+    "day": "Monday",
+    "time": "9:00 AM",
+    "topic": "Your spreadsheet is reaching its capacity limit.",
+    "hook": "Your spreadsheet is reaching its capacity limit.",
+    "graphic_idea": "Comparison card: 'Spreadsheet risk vs Dedicated Web Application'",
+    "tagline": "Spreadsheet risk vs Dedicated Web Application",
+    "caption": "Your spreadsheet is reaching its capacity limit. \ud83d\ude80\u2728\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+    "kicker": "\ud83c\udf10 Custom Web App",
+    "highlight": "Spreadsheet risk vs Dedicated Web Application",
+    "points": "",
+    "layout": "executive_quote",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "linkedin",
+      "twitter"
+    ],
+    "status": "SCHEDULED",
+    "approval_status": "PENDING",
+    "approval_record": {
+      "date": "2026-12-21",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.830886+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.830888+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "is_live": false,
+    "instagram_url": "",
+    "facebook_photo_id": "",
+    "image_url": "",
+    "author": "Ashish Shah",
+    "author_role": "Managing Director \u00b7 NCode Technologies",
+    "platform_captions": {
+      "instagram": "Your spreadsheet is reaching its capacity limit. \ud83d\ude80\u2728\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+      "linkedin": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nKey Focus:\n\u2192 System stability\n\u2192 Clean user journeys\n\u2192 Predictable scalability\n\nHow is your business addressing this in December?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com",
+      "facebook": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nNeed to modernize your business systems? Connect with our development team:\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #BusinessGrowth #NCodeTechnologies",
+      "twitter": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
+    },
+    "platform_hashtags": {
+      "linkedin": "#CustomSoftware #WebDevelopment #eCommerce #NCodeTechnologies #TechLeadership #BusinessGrowth"
+    }
+  },
+  {
+    "date": "2026-12-22",
+    "day": "Tuesday",
+    "time": "9:00 AM",
+    "topic": "Cart recovery starts with transparent shipping.",
+    "hook": "Cart recovery starts with transparent shipping.",
+    "graphic_idea": "Friction checklist: '3 checkout leaks to seal before Q1'",
+    "tagline": "3 checkout leaks to seal before Q1",
+    "caption": "Cart recovery starts with transparent shipping. \ud83d\ude80\u2728\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+    "kicker": "\ud83d\uded2 eCommerce",
+    "highlight": "3 checkout leaks to seal before Q1",
+    "points": "",
+    "layout": "editorial_bold",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "linkedin",
+      "twitter"
+    ],
+    "status": "SCHEDULED",
+    "approval_status": "PENDING",
+    "approval_record": {
+      "date": "2026-12-22",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.831343+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.831344+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "is_live": false,
+    "instagram_url": "",
+    "facebook_photo_id": "",
+    "image_url": "",
+    "author": "Ashish Shah",
+    "author_role": "Managing Director \u00b7 NCode Technologies",
+    "platform_captions": {
+      "instagram": "Cart recovery starts with transparent shipping. \ud83d\ude80\u2728\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+      "linkedin": "Cart recovery starts with transparent shipping.\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nKey Focus:\n\u2192 System stability\n\u2192 Clean user journeys\n\u2192 Predictable scalability\n\nHow is your business addressing this in December?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com",
+      "facebook": "Cart recovery starts with transparent shipping.\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nNeed to modernize your business systems? Connect with our development team:\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #BusinessGrowth #NCodeTechnologies",
+      "twitter": "Cart recovery starts with transparent shipping.\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
+    },
+    "platform_hashtags": {
+      "linkedin": "#CustomSoftware #WebDevelopment #eCommerce #NCodeTechnologies #TechLeadership #BusinessGrowth"
+    }
+  },
+  {
+    "date": "2026-12-23",
+    "day": "Wednesday",
+    "time": "9:00 AM",
+    "topic": "Focus on the feature that unblocks the customer.",
+    "hook": "Focus on the feature that unblocks the customer.",
+    "graphic_idea": "Minimal pull quote: 'Unblocking beats feature count.'",
+    "tagline": "Unblocking beats feature count.",
+    "caption": "Focus on the feature that unblocks the customer. \ud83d\ude80\u2728\n\nHalf of software engineering is removing complexity nobody asked for.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+    "kicker": "\ud83d\udca1 Thoughtful",
+    "highlight": "Unblocking beats feature count.",
+    "points": "",
+    "layout": "minimal_luxury",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "linkedin",
+      "twitter"
+    ],
+    "status": "SCHEDULED",
+    "approval_status": "PENDING",
+    "approval_record": {
+      "date": "2026-12-23",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.831813+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.831815+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "is_live": false,
+    "instagram_url": "",
+    "facebook_photo_id": "",
+    "image_url": "",
+    "author": "Ashish Shah",
+    "author_role": "Managing Director \u00b7 NCode Technologies",
+    "platform_captions": {
+      "instagram": "Focus on the feature that unblocks the customer. \ud83d\ude80\u2728\n\nHalf of software engineering is removing complexity nobody asked for.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+      "linkedin": "Focus on the feature that unblocks the customer.\n\nHalf of software engineering is removing complexity nobody asked for.\n\nKey Focus:\n\u2192 System stability\n\u2192 Clean user journeys\n\u2192 Predictable scalability\n\nHow is your business addressing this in December?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com",
+      "facebook": "Focus on the feature that unblocks the customer.\n\nHalf of software engineering is removing complexity nobody asked for.\n\nNeed to modernize your business systems? Connect with our development team:\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #BusinessGrowth #NCodeTechnologies",
+      "twitter": "Focus on the feature that unblocks the customer.\n\nHalf of software engineering is removing complexity nobody asked for.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
+    },
+    "platform_hashtags": {
+      "linkedin": "#CustomSoftware #WebDevelopment #eCommerce #NCodeTechnologies #TechLeadership #BusinessGrowth"
+    }
+  },
+  {
+    "date": "2026-12-24",
+    "day": "Thursday",
+    "time": "9:00 AM",
+    "topic": "Monolith or Microservices? The pragmatic answer.",
+    "hook": "Monolith or Microservices? The pragmatic answer.",
+    "graphic_idea": "Decision branching node: 'Start unified. Decouple when load demands.'",
+    "tagline": "Start unified. Decouple when load demands.",
+    "caption": "Monolith or Microservices? The pragmatic answer. \ud83d\ude80\u2728\n\nPremature microservices add network latency before you have user traction.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+    "kicker": "\u2699\ufe0f Architecture",
+    "highlight": "Start unified. Decouple when load demands.",
+    "points": "",
+    "layout": "executive_quote",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "linkedin",
+      "twitter"
+    ],
+    "status": "SCHEDULED",
+    "approval_status": "PENDING",
+    "approval_record": {
+      "date": "2026-12-24",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.832371+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.832373+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "is_live": false,
+    "instagram_url": "",
+    "facebook_photo_id": "",
+    "image_url": "",
+    "author": "Ashish Shah",
+    "author_role": "Managing Director \u00b7 NCode Technologies",
+    "platform_captions": {
+      "instagram": "Monolith or Microservices? The pragmatic answer. \ud83d\ude80\u2728\n\nPremature microservices add network latency before you have user traction.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+      "linkedin": "Monolith or Microservices? The pragmatic answer.\n\nPremature microservices add network latency before you have user traction.\n\nKey Focus:\n\u2192 System stability\n\u2192 Clean user journeys\n\u2192 Predictable scalability\n\nHow is your business addressing this in December?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com",
+      "facebook": "Monolith or Microservices? The pragmatic answer.\n\nPremature microservices add network latency before you have user traction.\n\nNeed to modernize your business systems? Connect with our development team:\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #BusinessGrowth #NCodeTechnologies",
+      "twitter": "Monolith or Microservices? The pragmatic answer.\n\nPremature microservices add network latency before you have user traction.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
+    },
+    "platform_hashtags": {
+      "linkedin": "#CustomSoftware #WebDevelopment #eCommerce #NCodeTechnologies #TechLeadership #BusinessGrowth"
+    }
+  },
+  {
+    "date": "2026-12-25",
+    "day": "Friday",
+    "time": "9:00 AM",
+    "topic": "What did your team ship with confidence this week?",
+    "hook": "What did your team ship with confidence this week?",
+    "graphic_idea": "3-step milestone progress: 'Finished beats perfect.'",
+    "tagline": "Finished beats perfect.",
+    "caption": "What did your team ship with confidence this week? \ud83d\ude80\u2728\n\nCelebrate shipped increments to build unstoppable team momentum.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+    "kicker": "\ud83c\udfc6 Leadership",
+    "highlight": "Finished beats perfect.",
+    "points": "",
+    "layout": "executive_quote",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "linkedin",
+      "twitter"
+    ],
+    "status": "SCHEDULED",
+    "approval_status": "PENDING",
+    "approval_record": {
+      "date": "2026-12-25",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.832794+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.832795+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "is_live": false,
+    "instagram_url": "",
+    "facebook_photo_id": "",
+    "image_url": "",
+    "author": "Ashish Shah",
+    "author_role": "Managing Director \u00b7 NCode Technologies",
+    "platform_captions": {
+      "instagram": "What did your team ship with confidence this week? \ud83d\ude80\u2728\n\nCelebrate shipped increments to build unstoppable team momentum.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+      "linkedin": "What did your team ship with confidence this week?\n\nCelebrate shipped increments to build unstoppable team momentum.\n\nKey Focus:\n\u2192 System stability\n\u2192 Clean user journeys\n\u2192 Predictable scalability\n\nHow is your business addressing this in December?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com",
+      "facebook": "What did your team ship with confidence this week?\n\nCelebrate shipped increments to build unstoppable team momentum.\n\nNeed to modernize your business systems? Connect with our development team:\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #BusinessGrowth #NCodeTechnologies",
+      "twitter": "What did your team ship with confidence this week?\n\nCelebrate shipped increments to build unstoppable team momentum.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
+    },
+    "platform_hashtags": {
+      "linkedin": "#CustomSoftware #WebDevelopment #eCommerce #NCodeTechnologies #TechLeadership #BusinessGrowth"
+    }
+  },
+  {
+    "date": "2026-12-26",
+    "day": "Saturday",
+    "time": "10:00 AM",
+    "topic": "Your spreadsheet is reaching its capacity limit.",
+    "hook": "Your spreadsheet is reaching its capacity limit.",
+    "graphic_idea": "Comparison card: 'Spreadsheet risk vs Dedicated Web Application'",
+    "tagline": "Spreadsheet risk vs Dedicated Web Application",
+    "caption": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies",
+    "kicker": "\ud83c\udf10 Custom Web App",
+    "highlight": "Spreadsheet risk vs Dedicated Web Application",
+    "points": "",
+    "layout": "executive_quote",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "linkedin",
+      "twitter"
+    ],
+    "status": "SCHEDULED",
+    "approval_status": "PENDING",
+    "approval_record": {
+      "date": "2026-12-26",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.833206+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.833207+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "is_live": false,
+    "instagram_url": "",
+    "facebook_photo_id": "",
+    "image_url": "",
+    "author": "Ashish Shah",
+    "author_role": "Managing Director \u00b7 NCode Technologies",
+    "platform_captions": {
+      "instagram": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies",
+      "linkedin": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies",
+      "facebook": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies",
+      "twitter": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
+    },
+    "platform_hashtags": {}
+  },
+  {
+    "date": "2026-12-27",
+    "day": "Sunday",
+    "time": "10:00 AM",
+    "topic": "Cart recovery starts with transparent shipping.",
+    "hook": "Cart recovery starts with transparent shipping.",
+    "graphic_idea": "Friction checklist: '3 checkout leaks to seal before Q1'",
+    "tagline": "3 checkout leaks to seal before Q1",
+    "caption": "Cart recovery starts with transparent shipping.\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies",
+    "kicker": "\ud83d\uded2 eCommerce",
+    "highlight": "3 checkout leaks to seal before Q1",
+    "points": "",
+    "layout": "editorial_bold",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "linkedin",
+      "twitter"
+    ],
+    "status": "SCHEDULED",
+    "approval_status": "PENDING",
+    "approval_record": {
+      "date": "2026-12-27",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.833648+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.833649+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "is_live": false,
+    "instagram_url": "",
+    "facebook_photo_id": "",
+    "image_url": "",
+    "author": "Ashish Shah",
+    "author_role": "Managing Director \u00b7 NCode Technologies",
+    "platform_captions": {
+      "instagram": "Cart recovery starts with transparent shipping.\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies",
+      "linkedin": "Cart recovery starts with transparent shipping.\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies",
+      "facebook": "Cart recovery starts with transparent shipping.\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies",
+      "twitter": "Cart recovery starts with transparent shipping.\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
+    },
+    "platform_hashtags": {}
+  },
+  {
+    "date": "2026-12-28",
+    "day": "Monday",
+    "time": "9:00 AM",
+    "topic": "Focus on the feature that unblocks the customer.",
+    "hook": "Focus on the feature that unblocks the customer.",
+    "graphic_idea": "Minimal pull quote: 'Unblocking beats feature count.'",
+    "tagline": "Unblocking beats feature count.",
+    "caption": "Focus on the feature that unblocks the customer. \ud83d\ude80\u2728\n\nHalf of software engineering is removing complexity nobody asked for.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+    "kicker": "\ud83d\udca1 Thoughtful",
+    "highlight": "Unblocking beats feature count.",
+    "points": "",
+    "layout": "minimal_luxury",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "linkedin",
+      "twitter"
+    ],
+    "status": "SCHEDULED",
+    "approval_status": "PENDING",
+    "approval_record": {
+      "date": "2026-12-28",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.834075+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.834076+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "is_live": false,
+    "instagram_url": "",
+    "facebook_photo_id": "",
+    "image_url": "",
+    "author": "Ashish Shah",
+    "author_role": "Managing Director \u00b7 NCode Technologies",
+    "platform_captions": {
+      "instagram": "Focus on the feature that unblocks the customer. \ud83d\ude80\u2728\n\nHalf of software engineering is removing complexity nobody asked for.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+      "linkedin": "Focus on the feature that unblocks the customer.\n\nHalf of software engineering is removing complexity nobody asked for.\n\nKey Focus:\n\u2192 System stability\n\u2192 Clean user journeys\n\u2192 Predictable scalability\n\nHow is your business addressing this in December?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com",
+      "facebook": "Focus on the feature that unblocks the customer.\n\nHalf of software engineering is removing complexity nobody asked for.\n\nNeed to modernize your business systems? Connect with our development team:\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #BusinessGrowth #NCodeTechnologies",
+      "twitter": "Focus on the feature that unblocks the customer.\n\nHalf of software engineering is removing complexity nobody asked for.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
+    },
+    "platform_hashtags": {
+      "linkedin": "#CustomSoftware #WebDevelopment #eCommerce #NCodeTechnologies #TechLeadership #BusinessGrowth"
+    }
+  },
+  {
+    "date": "2026-12-29",
+    "day": "Tuesday",
+    "time": "9:00 AM",
+    "topic": "Monolith or Microservices? The pragmatic answer.",
+    "hook": "Monolith or Microservices? The pragmatic answer.",
+    "graphic_idea": "Decision branching node: 'Start unified. Decouple when load demands.'",
+    "tagline": "Start unified. Decouple when load demands.",
+    "caption": "Monolith or Microservices? The pragmatic answer. \ud83d\ude80\u2728\n\nPremature microservices add network latency before you have user traction.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+    "kicker": "\u2699\ufe0f Architecture",
+    "highlight": "Start unified. Decouple when load demands.",
+    "points": "",
+    "layout": "executive_quote",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "linkedin",
+      "twitter"
+    ],
+    "status": "SCHEDULED",
+    "approval_status": "PENDING",
+    "approval_record": {
+      "date": "2026-12-29",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.834497+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.834499+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "is_live": false,
+    "instagram_url": "",
+    "facebook_photo_id": "",
+    "image_url": "",
+    "author": "Ashish Shah",
+    "author_role": "Managing Director \u00b7 NCode Technologies",
+    "platform_captions": {
+      "instagram": "Monolith or Microservices? The pragmatic answer. \ud83d\ude80\u2728\n\nPremature microservices add network latency before you have user traction.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+      "linkedin": "Monolith or Microservices? The pragmatic answer.\n\nPremature microservices add network latency before you have user traction.\n\nKey Focus:\n\u2192 System stability\n\u2192 Clean user journeys\n\u2192 Predictable scalability\n\nHow is your business addressing this in December?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com",
+      "facebook": "Monolith or Microservices? The pragmatic answer.\n\nPremature microservices add network latency before you have user traction.\n\nNeed to modernize your business systems? Connect with our development team:\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #BusinessGrowth #NCodeTechnologies",
+      "twitter": "Monolith or Microservices? The pragmatic answer.\n\nPremature microservices add network latency before you have user traction.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
+    },
+    "platform_hashtags": {
+      "linkedin": "#CustomSoftware #WebDevelopment #eCommerce #NCodeTechnologies #TechLeadership #BusinessGrowth"
+    }
+  },
+  {
+    "date": "2026-12-30",
+    "day": "Wednesday",
+    "time": "9:00 AM",
+    "topic": "What did your team ship with confidence this week?",
+    "hook": "What did your team ship with confidence this week?",
+    "graphic_idea": "3-step milestone progress: 'Finished beats perfect.'",
+    "tagline": "Finished beats perfect.",
+    "caption": "What did your team ship with confidence this week? \ud83d\ude80\u2728\n\nCelebrate shipped increments to build unstoppable team momentum.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+    "kicker": "\ud83c\udfc6 Leadership",
+    "highlight": "Finished beats perfect.",
+    "points": "",
+    "layout": "executive_quote",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "linkedin",
+      "twitter"
+    ],
+    "status": "SCHEDULED",
+    "approval_status": "PENDING",
+    "approval_record": {
+      "date": "2026-12-30",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.834909+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.834910+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "is_live": false,
+    "instagram_url": "",
+    "facebook_photo_id": "",
+    "image_url": "",
+    "author": "Ashish Shah",
+    "author_role": "Managing Director \u00b7 NCode Technologies",
+    "platform_captions": {
+      "instagram": "What did your team ship with confidence this week? \ud83d\ude80\u2728\n\nCelebrate shipped increments to build unstoppable team momentum.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+      "linkedin": "What did your team ship with confidence this week?\n\nCelebrate shipped increments to build unstoppable team momentum.\n\nKey Focus:\n\u2192 System stability\n\u2192 Clean user journeys\n\u2192 Predictable scalability\n\nHow is your business addressing this in December?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com",
+      "facebook": "What did your team ship with confidence this week?\n\nCelebrate shipped increments to build unstoppable team momentum.\n\nNeed to modernize your business systems? Connect with our development team:\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #BusinessGrowth #NCodeTechnologies",
+      "twitter": "What did your team ship with confidence this week?\n\nCelebrate shipped increments to build unstoppable team momentum.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
+    },
+    "platform_hashtags": {
+      "linkedin": "#CustomSoftware #WebDevelopment #eCommerce #NCodeTechnologies #TechLeadership #BusinessGrowth"
+    }
+  },
+  {
+    "date": "2026-12-31",
+    "day": "Thursday",
+    "time": "9:00 AM",
+    "topic": "Your spreadsheet is reaching its capacity limit.",
+    "hook": "Your spreadsheet is reaching its capacity limit.",
+    "graphic_idea": "Comparison card: 'Spreadsheet risk vs Dedicated Web Application'",
+    "tagline": "Spreadsheet risk vs Dedicated Web Application",
+    "caption": "Your spreadsheet is reaching its capacity limit. \ud83d\ude80\u2728\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+    "kicker": "\ud83c\udf10 Custom Web App",
+    "highlight": "Spreadsheet risk vs Dedicated Web Application",
+    "points": "",
+    "layout": "executive_quote",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "linkedin",
+      "twitter"
+    ],
+    "status": "SCHEDULED",
+    "approval_status": "PENDING",
+    "approval_record": {
+      "date": "2026-12-31",
+      "status": "PENDING",
+      "approved_at": null,
+      "approved_by": null,
+      "declined_at": null,
+      "declined_reason": null,
+      "regenerated_count": 0,
+      "version": 1,
+      "last_updated": "2026-11-30T18:22:44.835470+05:30",
+      "history": [
+        {
+          "action": "INIT_PENDING",
+          "timestamp": "2026-11-30T18:22:44.835471+05:30",
+          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+        }
+      ]
+    },
+    "is_live": false,
+    "instagram_url": "",
+    "facebook_photo_id": "",
+    "image_url": "",
+    "author": "Ashish Shah",
+    "author_role": "Managing Director \u00b7 NCode Technologies",
+    "platform_captions": {
+      "instagram": "Your spreadsheet is reaching its capacity limit. \ud83d\ude80\u2728\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+      "linkedin": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nKey Focus:\n\u2192 System stability\n\u2192 Clean user journeys\n\u2192 Predictable scalability\n\nHow is your business addressing this in December?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com",
+      "facebook": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nNeed to modernize your business systems? Connect with our development team:\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #BusinessGrowth #NCodeTechnologies",
+      "twitter": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
+    },
+    "platform_hashtags": {
+      "linkedin": "#CustomSoftware #WebDevelopment #eCommerce #NCodeTechnologies #TechLeadership #BusinessGrowth"
     }
   }
 ]
