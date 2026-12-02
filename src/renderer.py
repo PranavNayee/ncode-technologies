@@ -153,8 +153,8 @@ def render_portrait(
     if ai_img is None:
         ai_img = _get_ai_visual(brief, "4:5")
 
-    # If AI hero visual is present, Obsidian Tech (Palette B) creates optimal cinematic contrast
-    effective_palette = "B" if ai_img is not None else brief.palette
+    # Respect brief.palette so light and dark themes alternate cleanly
+    effective_palette = brief.palette if brief.palette in PALETTES else "A"
     pal = PALETTES.get(effective_palette, PALETTES["A"])
     rgb_top = _hex_to_rgb(pal["bg_top"])
     rgb_bottom = _hex_to_rgb(pal["bg_bottom"])
@@ -368,7 +368,7 @@ def render_banner(
     if ai_img is None:
         ai_img = _get_ai_visual(brief, "16:9")
 
-    effective_palette = "B" if ai_img is not None else brief.palette
+    effective_palette = brief.palette if brief.palette in PALETTES else "A"
     pal = PALETTES.get(effective_palette, PALETTES["A"])
     rgb_top = _hex_to_rgb(pal["bg_top"])
     rgb_bottom = _hex_to_rgb(pal["bg_bottom"])
@@ -578,7 +578,7 @@ def render_story(
     if ai_img is None:
         ai_img = _get_ai_visual(brief, "9:16")
 
-    effective_palette = "B" if ai_img is not None else brief.palette
+    effective_palette = brief.palette if brief.palette in PALETTES else "A"
     pal = PALETTES.get(effective_palette, PALETTES["A"])
     rgb_top = _hex_to_rgb(pal["bg_top"])
     rgb_bottom = _hex_to_rgb(pal["bg_bottom"])

@@ -104,8 +104,12 @@ def get_recent_layouts(n: int = 5) -> list[str]:
         return []
 
 
-def _pick_palette_for_topic(topic: str, graphic_idea: str) -> str:
-    """Palette A for leadership/culture/eCommerce/festivals; Palette B for AI/cloud/architecture."""
+def _pick_palette_for_topic(topic: str, graphic_idea: str, post_date: Optional[date] = None) -> str:
+    """Alternate between Palette A (Light) and Palette B (Dark) across consecutive days."""
+    if post_date is not None:
+        # 2026-12-02 -> A (Light), 2026-12-03 -> B (Dark), 2026-12-04 -> A (Light), etc.
+        anchor = date(2026, 12, 2).toordinal()
+        return "A" if ((post_date.toordinal() - anchor) % 2 == 0) else "B"
     text = f"{topic} {graphic_idea}".lower()
     if any(k in text for k in ("ai", "artificial intelligence", "cloud", "aws", "architecture", "devops", "benchmark", "database")):
         return "B"
@@ -115,7 +119,7 @@ def _pick_palette_for_topic(topic: str, graphic_idea: str) -> str:
 def _generate_deterministic_brief(plan: DayPlan, recent_layouts: list[str]) -> CreativeBrief:
     """Heuristic, 100% deterministic Creative Director fallback that guarantees craft standards."""
     topic_low = (plan.topic + " " + plan.hook + " " + plan.graphic_idea).lower()
-    palette = _pick_palette_for_topic(plan.topic, plan.graphic_idea)
+    palette = _pick_palette_for_topic(plan.topic, plan.graphic_idea, post_date=plan.date)
 
     # 1. Metaphor Generation & Scoring
     m1 = VisualMetaphor(

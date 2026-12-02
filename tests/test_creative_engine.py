@@ -184,3 +184,55 @@ def test_portrait_hero_and_split_banner():
     assert isinstance(img_banner, Image.Image)
     assert img_banner.size == (1600, 838)
     assert img_banner.mode == "RGB"
+
+
+def test_alternating_brand_themes_by_date():
+    from src.templates.themes import get_theme
+    from src.creative_director import _pick_palette_for_topic
+
+    t_dec2 = get_theme(date(2026, 12, 2))
+    t_dec3 = get_theme(date(2026, 12, 3))
+    t_dec4 = get_theme(date(2026, 12, 4))
+    t_dec5 = get_theme(date(2026, 12, 5))
+    t_dec6 = get_theme(date(2026, 12, 6))
+
+    assert [t.key for t in (t_dec2, t_dec3, t_dec4, t_dec5, t_dec6)] == [
+        "peach_editorial",
+        "obsidian_command",
+        "studio_ivory",
+        "midnight_royal",
+        "mint_blueprint",
+    ]
+    assert [t.is_dark for t in (t_dec2, t_dec3, t_dec4, t_dec5, t_dec6)] == [
+        False,
+        True,
+        False,
+        True,
+        False,
+    ]
+    assert _pick_palette_for_topic("Cloud", "Node", post_date=date(2026, 12, 2)) == "A"
+    assert _pick_palette_for_topic("Cloud", "Node", post_date=date(2026, 12, 3)) == "B"
+    assert _pick_palette_for_topic("Cloud", "Node", post_date=date(2026, 12, 4)) == "A"
+
+
+def test_multi_theme_card_renders(tmp_path):
+    from src.templates.character_checklist import render_character_checklist_post
+    from src.templates.multi_theme_cards import (
+        render_editorial_quote_post,
+        render_branching_architecture_post,
+        render_milestone_progress_post,
+        render_comparison_split_post,
+    )
+
+    outputs = [
+        render_character_checklist_post(tmp_path / "p1.jpg", theme="peach_editorial"),
+        render_editorial_quote_post(tmp_path / "p2.jpg", theme="obsidian_command"),
+        render_branching_architecture_post(tmp_path / "p3.jpg", theme="studio_ivory"),
+        render_milestone_progress_post(tmp_path / "p4.jpg", theme="midnight_royal"),
+        render_comparison_split_post(tmp_path / "p5.jpg", theme="mint_blueprint"),
+    ]
+    for p in outputs:
+        assert p.exists()
+        with Image.open(p) as im:
+            assert im.size == (1080, 1350)
+            assert im.mode == "RGB"

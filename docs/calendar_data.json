@@ -29,11 +29,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T11:53:57.540164+05:30",
+      "last_updated": "2026-12-02T12:38:16.854959+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T11:53:57.540164+05:30",
+          "timestamp": "2026-12-02T12:38:16.854959+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -85,11 +85,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T11:53:57.540741+05:30",
+      "last_updated": "2026-12-02T12:38:16.855587+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T11:53:57.540741+05:30",
+          "timestamp": "2026-12-02T12:38:16.855587+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -219,14 +219,15 @@
         "kicker": "FRICTION CHECKLIST \u00b7 CART RECOVERY",
         "graphic_idea": "Friction checklist: '3 checkout leaks to seal before Q1'",
         "highlight": "3 Checkout Leaks to Seal Before Q1",
-        "image_path": "assets/generated/2026-12-02_checkout_leaks_hq_v2.jpg",
+        "image_path": "assets/generated/2026-12-02_checkout_leaks_peach_v3.jpg",
         "caption": "Cart recovery starts with transparent shipping. \ud83d\ude80\u2728\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
         "platform_captions": {
           "linkedin": "Cart recovery starts with transparent shipping.\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nKey Focus:\n\u2192 System stability\n\u2192 Clean user journeys\n\u2192 Predictable scalability\n\nHow is your business addressing this in December?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com",
           "instagram": "Cart recovery starts with transparent shipping. \ud83d\ude80\u2728\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
           "facebook": "Cart recovery starts with transparent shipping.\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nNeed to modernize your business systems? Connect with our development team:\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #BusinessGrowth #NCodeTechnologies",
           "x": "Cart recovery starts with transparent shipping.\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
-        }
+        },
+        "theme": "peach_editorial"
       },
       "history": [
         {
@@ -239,7 +240,7 @@
     "is_live": false,
     "instagram_url": "",
     "facebook_photo_id": "",
-    "image_url": "assets/generated/2026-12-02_checkout_leaks_hq_v2.jpg",
+    "image_url": "assets/generated/2026-12-02_checkout_leaks_peach_v3.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies",
     "platform_captions": {
@@ -282,11 +283,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T11:53:57.541441+05:30",
+      "last_updated": "2026-12-02T12:38:16.856140+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T11:53:57.541441+05:30",
+          "timestamp": "2026-12-02T12:38:16.856140+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -294,7 +295,7 @@
     "is_live": false,
     "instagram_url": "",
     "facebook_photo_id": "",
-    "image_url": "",
+    "image_url": "assets/generated/2026-12-03_unblocking_quote_obsidian.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies",
     "platform_captions": {
@@ -337,11 +338,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T11:53:57.541658+05:30",
+      "last_updated": "2026-12-02T12:38:16.856316+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T11:53:57.541658+05:30",
+          "timestamp": "2026-12-02T12:38:16.856316+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -349,7 +350,7 @@
     "is_live": false,
     "instagram_url": "",
     "facebook_photo_id": "",
-    "image_url": "",
+    "image_url": "assets/generated/2026-12-04_monolith_branching_studio.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies",
     "platform_captions": {
@@ -392,11 +393,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T11:53:57.541870+05:30",
+      "last_updated": "2026-12-02T12:38:16.856486+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T11:53:57.541870+05:30",
+          "timestamp": "2026-12-02T12:38:16.856486+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -404,7 +405,7 @@
     "is_live": false,
     "instagram_url": "",
     "facebook_photo_id": "",
-    "image_url": "",
+    "image_url": "assets/generated/2026-12-05_milestone_progress_royal.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies",
     "platform_captions": {
@@ -445,11 +446,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T11:53:57.542079+05:30",
+      "last_updated": "2026-12-02T12:38:16.856659+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T11:53:57.542079+05:30",
+          "timestamp": "2026-12-02T12:38:16.856659+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -457,7 +458,7 @@
     "is_live": false,
     "instagram_url": "",
     "facebook_photo_id": "",
-    "image_url": "",
+    "image_url": "assets/generated/2026-12-06_spreadsheet_comparison_mint.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies",
     "platform_captions": {
@@ -498,11 +499,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T11:53:57.542284+05:30",
+      "last_updated": "2026-12-02T12:38:16.856870+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T11:53:57.542284+05:30",
+          "timestamp": "2026-12-02T12:38:16.856870+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -553,11 +554,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T11:53:57.542487+05:30",
+      "last_updated": "2026-12-02T12:38:16.857066+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T11:53:57.542487+05:30",
+          "timestamp": "2026-12-02T12:38:16.857066+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -608,11 +609,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T11:53:57.542688+05:30",
+      "last_updated": "2026-12-02T12:38:16.857256+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T11:53:57.542688+05:30",
+          "timestamp": "2026-12-02T12:38:16.857256+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -663,11 +664,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T11:53:57.542885+05:30",
+      "last_updated": "2026-12-02T12:38:16.857442+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T11:53:57.542885+05:30",
+          "timestamp": "2026-12-02T12:38:16.857442+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -718,11 +719,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T11:53:57.543085+05:30",
+      "last_updated": "2026-12-02T12:38:16.857629+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T11:53:57.543085+05:30",
+          "timestamp": "2026-12-02T12:38:16.857629+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -773,11 +774,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T11:53:57.543290+05:30",
+      "last_updated": "2026-12-02T12:38:16.857817+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T11:53:57.543290+05:30",
+          "timestamp": "2026-12-02T12:38:16.857817+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -826,11 +827,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T11:53:57.543493+05:30",
+      "last_updated": "2026-12-02T12:38:16.858004+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T11:53:57.543493+05:30",
+          "timestamp": "2026-12-02T12:38:16.858004+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -879,11 +880,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T11:53:57.543699+05:30",
+      "last_updated": "2026-12-02T12:38:16.858192+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T11:53:57.543699+05:30",
+          "timestamp": "2026-12-02T12:38:16.858192+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -934,11 +935,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T11:53:57.543865+05:30",
+      "last_updated": "2026-12-02T12:38:16.858379+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T11:53:57.543865+05:30",
+          "timestamp": "2026-12-02T12:38:16.858379+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -989,11 +990,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T11:53:57.544022+05:30",
+      "last_updated": "2026-12-02T12:38:16.858563+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T11:53:57.544022+05:30",
+          "timestamp": "2026-12-02T12:38:16.858563+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1044,11 +1045,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T11:53:57.544184+05:30",
+      "last_updated": "2026-12-02T12:38:16.858746+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T11:53:57.544184+05:30",
+          "timestamp": "2026-12-02T12:38:16.858746+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1099,11 +1100,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T11:53:57.544343+05:30",
+      "last_updated": "2026-12-02T12:38:16.858929+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T11:53:57.544343+05:30",
+          "timestamp": "2026-12-02T12:38:16.858929+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1154,11 +1155,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T11:53:57.544511+05:30",
+      "last_updated": "2026-12-02T12:38:16.859113+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T11:53:57.544511+05:30",
+          "timestamp": "2026-12-02T12:38:16.859113+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1207,11 +1208,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T11:53:57.544670+05:30",
+      "last_updated": "2026-12-02T12:38:16.859295+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T11:53:57.544670+05:30",
+          "timestamp": "2026-12-02T12:38:16.859295+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1260,11 +1261,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T11:53:57.544827+05:30",
+      "last_updated": "2026-12-02T12:38:16.859474+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T11:53:57.544827+05:30",
+          "timestamp": "2026-12-02T12:38:16.859474+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1315,11 +1316,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T11:53:57.544982+05:30",
+      "last_updated": "2026-12-02T12:38:16.859655+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T11:53:57.544982+05:30",
+          "timestamp": "2026-12-02T12:38:16.859655+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1370,11 +1371,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T11:53:57.545140+05:30",
+      "last_updated": "2026-12-02T12:38:16.859838+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T11:53:57.545140+05:30",
+          "timestamp": "2026-12-02T12:38:16.859838+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1425,11 +1426,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T11:53:57.545297+05:30",
+      "last_updated": "2026-12-02T12:38:16.860027+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T11:53:57.545297+05:30",
+          "timestamp": "2026-12-02T12:38:16.860027+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1480,11 +1481,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T11:53:57.545453+05:30",
+      "last_updated": "2026-12-02T12:38:16.860210+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T11:53:57.545453+05:30",
+          "timestamp": "2026-12-02T12:38:16.860210+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1535,11 +1536,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T11:53:57.545612+05:30",
+      "last_updated": "2026-12-02T12:38:16.860394+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T11:53:57.545612+05:30",
+          "timestamp": "2026-12-02T12:38:16.860394+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1588,11 +1589,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T11:53:57.545768+05:30",
+      "last_updated": "2026-12-02T12:38:16.860578+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T11:53:57.545768+05:30",
+          "timestamp": "2026-12-02T12:38:16.860578+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1641,11 +1642,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T11:53:57.545925+05:30",
+      "last_updated": "2026-12-02T12:38:16.860761+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T11:53:57.545925+05:30",
+          "timestamp": "2026-12-02T12:38:16.860761+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1696,11 +1697,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T11:53:57.546083+05:30",
+      "last_updated": "2026-12-02T12:38:16.860946+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T11:53:57.546083+05:30",
+          "timestamp": "2026-12-02T12:38:16.860946+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1751,11 +1752,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T11:53:57.546241+05:30",
+      "last_updated": "2026-12-02T12:38:16.861129+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T11:53:57.546241+05:30",
+          "timestamp": "2026-12-02T12:38:16.861129+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1806,11 +1807,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T11:53:57.546400+05:30",
+      "last_updated": "2026-12-02T12:38:16.861313+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T11:53:57.546400+05:30",
+          "timestamp": "2026-12-02T12:38:16.861313+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]

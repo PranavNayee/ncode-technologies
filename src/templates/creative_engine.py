@@ -2498,7 +2498,7 @@ def _draw_agency_footer(draw: ImageDraw.Draw, margin_x: int, content_w: int, sh:
     draw.line([(margin_x, footer_y - _s(20)), (margin_x + content_w, footer_y - _s(20))], fill=(226, 232, 240, 255), width=_s(1.5))
     f_foot_bold = _load_font_ss("Poppins-SemiBold.ttf", 13)
     f_foot_reg = _load_font_ss("DMSans-Variable.ttf", 13)
-    draw.text((margin_x, footer_y), "ISO 9001:2015 Certified · 20+ Years Excellence in Software", font=f_foot_reg, fill="#64748B", anchor="lm")
+    draw.text((margin_x, footer_y), "ISO 9001:2015 Certified · 10+ Years · 1048+ Projects", font=f_foot_reg, fill="#64748B", anchor="lm")
     draw.text((margin_x + content_w, footer_y), "ncodetechnologies.com", font=f_foot_bold, fill="#0C1862", anchor="rm")
 
 
@@ -2997,9 +2997,18 @@ def render_from_graphic_idea(
     entry: Any,
     use_ai_image: bool = False,
     output_path: Optional[Union[str, Path]] = None,
+    theme: Optional[Union[str, date]] = None,
 ) -> tuple[Image.Image, Path]:
-    """Generate an extreme creativity, perfectly composed, 100% postable graphic from a Master Calendar entry."""
+    """Generate an extreme creativity, perfectly composed, alternating-theme graphic from a Master Calendar entry."""
     import shutil
+    from src.templates.themes import get_theme
+    from src.templates.character_checklist import render_character_checklist_post
+    from src.templates.multi_theme_cards import (
+        render_editorial_quote_post,
+        render_branching_architecture_post,
+        render_milestone_progress_post,
+        render_comparison_split_post,
+    )
 
     hook = getattr(entry, "hook", "") or getattr(entry, "topic", "")
     graphic_idea = getattr(entry, "graphic_idea", "") or getattr(entry, "notes", "")
@@ -3007,12 +3016,58 @@ def render_from_graphic_idea(
     caption = getattr(entry, "caption", "")
     target_date = getattr(entry, "date", None)
     d_str = target_date.isoformat() if target_date else "post"
+    active_theme = get_theme(theme or target_date)
+    date_tag = target_date.strftime("%b %d").upper() if target_date else "PREVIEW"
+
+    # Compute deterministic target path up-front so specialized renderers can write directly
+    if output_path is None:
+        safe_slug = re.sub(r"[^\w\-]", "_", hook.lower())[:30].strip("_")
+        resolved_out = ROOT / "assets" / "generated" / f"{d_str}_{safe_slug}_{active_theme.key}.jpg"
+    else:
+        resolved_out = Path(output_path)
 
     text_corpus = f"{topic} {hook} {graphic_idea} {caption}".lower()
 
     # Extract quote if present in single or double quotes
     q_match = re.search(r"['\"]([^'\"]{4,80})['\"]", graphic_idea)
     quote_text = q_match.group(1).strip() if q_match else ""
+
+    # -1. Alternating multi-theme archetypes tailored to December & company data
+    if any(k in text_corpus for k in ("checkout leaks", "cart recovery", "transparent shipping")):
+        render_character_checklist_post(
+            out_path=resolved_out,
+            date_tag=f"{date_tag} · Q1 AUDIT",
+            theme=active_theme,
+        )
+        return Image.open(resolved_out), resolved_out
+    if any(k in text_corpus for k in ("monolith", "microservices", "branching node")):
+        render_branching_architecture_post(
+            out_path=resolved_out,
+            date_tag=f"{date_tag} · ARCHITECTURE",
+            theme=active_theme,
+        )
+        return Image.open(resolved_out), resolved_out
+    if any(k in text_corpus for k in ("unblocking beats", "unblocks the customer", "feature count")):
+        render_editorial_quote_post(
+            out_path=resolved_out,
+            date_tag=f"{date_tag} · LEADERSHIP",
+            theme=active_theme,
+        )
+        return Image.open(resolved_out), resolved_out
+    if any(k in text_corpus for k in ("finished beats perfect", "milestone progress", "ship with confidence")):
+        render_milestone_progress_post(
+            out_path=resolved_out,
+            date_tag=f"{date_tag} · EXECUTION",
+            theme=active_theme,
+        )
+        return Image.open(resolved_out), resolved_out
+    if any(k in text_corpus for k in ("reaching its capacity limit", "spreadsheet risk")):
+        render_comparison_split_post(
+            out_path=resolved_out,
+            date_tag=f"{date_tag} · WEB APPS",
+            theme=active_theme,
+        )
+        return Image.open(resolved_out), resolved_out
 
     # 0. Check for E-Commerce Retention & Year-End Momentum Flywheel Archetype (Gold Standard)
     if "second purchase" in text_corpus or d_str == "2026-11-28":
