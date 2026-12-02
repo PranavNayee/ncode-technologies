@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import ssl
 import time
 import urllib.error
 import urllib.parse
@@ -23,6 +24,15 @@ logger = logging.getLogger(__name__)
 
 BASE_URL = "https://graph.facebook.com/v19.0"
 GITHUB_RAW = "https://raw.githubusercontent.com"
+
+
+def _ssl_context() -> ssl.SSLContext:
+    """Return default TLS context using certifi CA bundle when available (fixes macOS Python SSL)."""
+    try:
+        import certifi
+        return ssl.create_default_context(cafile=certifi.where())
+    except ImportError:
+        return ssl.create_default_context()
 
 
 def _get_credentials() -> tuple[str, str]:
@@ -52,7 +62,7 @@ def _api_post(
     for attempt in range(1, retries + 1):
         try:
             req = urllib.request.Request(url, data=data, method="POST")
-            with urllib.request.urlopen(req, timeout=30) as resp:
+            with urllib.request.urlopen(req, timeout=30, context=_ssl_context()) as resp:
                 result = json.loads(resp.read().decode())
                 return result
         except urllib.error.HTTPError as e:
@@ -97,7 +107,7 @@ def _api_get(endpoint: str, params: dict) -> dict:
     params["access_token"] = token
     qs = urllib.parse.urlencode(params)
     url = f"{BASE_URL}/{endpoint}?{qs}"
-    with urllib.request.urlopen(url, timeout=30) as resp:
+    with urllib.request.urlopen(url, timeout=30, context=_ssl_context()) as resp:
         return json.loads(resp.read().decode())
 
 
@@ -123,7 +133,7 @@ def _poll_until_200(url: str, max_wait: int = 120) -> bool:
     for attempt in range(max_wait // 5):
         try:
             req = urllib.request.Request(url, method="HEAD")
-            with urllib.request.urlopen(req, timeout=10) as resp:
+            with urllib.request.urlopen(req, timeout=10, context=_ssl_context()) as resp:
                 if resp.status == 200:
                     logger.info("Image URL is live: %s", url)
                     return True
@@ -419,7 +429,7 @@ def check_token_health() -> dict:
     try:
         url = f"https://graph.facebook.com/debug_token?input_token={token}&access_token={token}"
         req = urllib.request.Request(url, method="GET")
-        with urllib.request.urlopen(req, timeout=15) as resp:
+        with urllib.request.urlopen(req, timeout=15, context=_ssl_context()) as resp:
             data = json.loads(resp.read().decode()).get("data", {})
 
         is_valid = data.get("is_valid", False)
