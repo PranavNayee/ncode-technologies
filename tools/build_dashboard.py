@@ -573,7 +573,7 @@ html_content = f"""<!DOCTYPE html>
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-5">
             <!-- Image Thumbnail -->
             <div class="sm:col-span-5 relative aspect-[1080/1350] rounded-2xl overflow-hidden bg-black group cursor-pointer shadow-xl border border-emerald-500/30" onclick="openMediaModalByDate(activeLiveDate)">
-              <img id="latestPostImg" src="assets/generated/nov_all/2026-11-30_cyber_monday_site_reliability.jpg" alt="Live Published Post" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='assets/logo.png'">
+              <img id="latestPostImg" src="{latest_live_img}" alt="Live Published Post" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='assets/logo.png'">
               <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                 <div class="w-10 h-10 rounded-full bg-neonEmerald text-black flex items-center justify-center font-bold shadow-lg">
                   <i class="fa-solid fa-expand"></i>
@@ -589,13 +589,13 @@ html_content = f"""<!DOCTYPE html>
             <div class="sm:col-span-7 flex flex-col justify-between">
               <div>
                 <span id="latestPostKicker" class="text-[10px] font-mono font-bold text-brandOrange uppercase tracking-wider block mb-1">
-                  ✦ ENGINEERING &middot; CLOUD RELIABILITY
+                  {latest_live_kicker}
                 </span>
                 <h3 id="latestPostHeadline" class="text-base sm:text-lg font-extrabold text-white leading-snug">
-                  Cyber Monday is not about discounts. It's about site reliability.
+                  {latest_live_topic}
                 </h3>
                 <p id="latestPostTakeaway" class="text-xs font-bold text-neonEmerald mt-1 font-mono">
-                  “A checkout crash on Cyber Monday costs more than the discount saves.”
+                  {latest_live_hook}
                 </p>
 
                 <!-- Platform Caption Tabs -->
@@ -635,7 +635,7 @@ html_content = f"""<!DOCTYPE html>
         <!-- Action Bar -->
         <div class="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center space-x-2">
-            <a id="latestIgLink" href="https://www.instagram.com/p/DgXUoDPDcIr/" target="_blank" class="px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white transition flex items-center space-x-1.5 active:scale-95 shadow-lg shadow-pink-950/40">
+            <a id="latestIgLink" href="{latest_live_ig}" target="_blank" class="px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white transition flex items-center space-x-1.5 active:scale-95 shadow-lg shadow-pink-950/40">
               <i class="fa-brands fa-instagram"></i>
               <span>View on Instagram</span>
               <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
@@ -644,7 +644,7 @@ html_content = f"""<!DOCTYPE html>
               <i class="fa-regular fa-copy"></i>
               <span id="btnCopyLatestLabel">Copy Caption</span>
             </button>
-            <a id="latestDownloadBtn" href="assets/generated/nov_all/2026-11-30_cyber_monday_site_reliability.jpg" download target="_blank" class="px-3 py-2 rounded-xl text-xs font-mono font-bold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition flex items-center space-x-1.5 active:scale-95">
+            <a id="latestDownloadBtn" href="{latest_live_img}" download target="_blank" class="px-3 py-2 rounded-xl text-xs font-mono font-bold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition flex items-center space-x-1.5 active:scale-95">
               <i class="fa-solid fa-download text-neonCyan"></i>
               <span>Download</span>
             </a>

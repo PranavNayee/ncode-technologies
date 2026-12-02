@@ -661,3 +661,112 @@ def render_comparison_split_post(
     final_rgb.save(out_path, format="JPEG", quality=95, optimize=True)
     logger.info("Comparison split artwork saved [%s]: %s", th.key, out_path)
     return out_path
+
+
+def render_phone_quote_post(
+    out_path: Path,
+    kicker: str = "MOBILE APP ENGINEERING · PRODUCT HABITS",
+    headline: str = "An app isn't a smaller website.",
+    subtext: str = "Websites get visited. Apps get opened daily.",
+    phone_quote: str = "Build for the habit first. Features second.",
+    pillars: Sequence[tuple[str, str]] = (
+        ("01  DAILY UTILITY LOOP", "Design for quick repeat sessions that solve one real job fast."),
+        ("02  NATIVE SPEED", "Flutter & React Native engineering built for smooth transitions."),
+        ("03  RETENTION BY TRUST", "Offline resilience and timely alerts users actually appreciate."),
+    ),
+    date_tag: str = "DEC 03 · MOBILE APPS",
+    theme: Optional[Union[str, date, BrandTheme]] = "obsidian_command",
+) -> Path:
+    """Render 1080x1350 Split Phone-Mockup + One-Line Quote post across any BrandTheme."""
+    th = get_theme(theme)
+    facts = load_verified_company_facts()
+    canvas = _paint_canvas_bg(th)
+    _draw_header(canvas, th, date_tag, facts)
+    draw = ImageDraw.Draw(canvas)
+
+    # Hero Left Copy
+    draw.rounded_rectangle([_s(64), _s(154), _s(70), _s(178)], radius=_s(3), fill=_hex(th.accent_primary))
+    draw.text((_s(84), _s(154)), kicker.upper(), font=_font("Poppins-SemiBold", 15), fill=_hex(th.accent_primary))
+
+    f_hl = _font("Poppins-Bold", 56)
+    hl_lines = _wrap_text(draw, headline, f_hl, _s(900))[:2]
+    cy = _s(192)
+    for ln in hl_lines:
+        draw.text((_s(64), cy), ln, font=f_hl, fill=_hex(th.text_primary))
+        cy += _s(68)
+
+    draw.rounded_rectangle([_s(64), cy + _s(6), _s(236), cy + _s(13)], radius=_s(4), fill=_hex(th.accent_primary))
+    draw.text((_s(64), cy + _s(30)), subtext, font=_font("Poppins-Medium", 22), fill=_hex(th.text_secondary))
+
+    # Asymmetric Stage (y: 446..1178) -> Left 3 Pillars, Right Sleek Phone Mockup
+    stage_y0, stage_y1 = _s(446), _s(1176)
+    card_rgb = _hex_rgb(th.card_bg)
+    col_cycle = [th.accent_primary, th.accent_secondary, th.success]
+
+    py = stage_y0
+    p_h = _s(222)
+    p_gap = _s(28)
+    for idx, (pt_title, pt_desc) in enumerate(list(pillars)[:3]):
+        box = [_s(64), py, _s(616), py + p_h]
+        _add_card_shadow(canvas, box, _s(22), th)
+        draw = ImageDraw.Draw(canvas)
+        col = col_cycle[idx % len(col_cycle)]
+        draw.rounded_rectangle(box, radius=_s(22), fill=(*card_rgb, 255), outline=_hex(th.card_border), width=_s(1.6))
+        draw.rounded_rectangle([_s(64), py + _s(20), _s(70), py + p_h - _s(20)], radius=_s(3), fill=_hex(col))
+        draw.rounded_rectangle([_s(90), py + _s(26), _s(230), py + _s(54)], radius=_s(10), fill=_blend(col, card_rgb, 0.14), outline=_hex(col), width=_s(1.2))
+        draw.text((_s(104), py + _s(33)), f"PILLAR 0{idx+1}", font=_font("Poppins-Bold", 11), fill=_hex(col))
+        draw.text((_s(90), py + _s(74)), pt_title, font=_font("Poppins-Bold", 22), fill=_hex(th.text_primary))
+        d_lines = _wrap_text(draw, pt_desc, _font("Poppins-Regular", 17), _s(492))[:2]
+        dy = py + _s(118)
+        for dl in d_lines:
+            draw.text((_s(90), dy), dl, font=_font("Poppins-Regular", 17), fill=_hex(th.text_secondary))
+            dy += _s(26)
+        py += p_h + p_gap
+
+    # Right Phone Mockup Frame (x: 650..1016, y: 446..1176)
+    px0, py0, px1, py1 = _s(650), stage_y0, _s(1016), stage_y1
+    _add_card_shadow(canvas, [px0, py0, px1, py1], _s(46), th)
+    draw = ImageDraw.Draw(canvas)
+
+    bezel_rgb = (18, 28, 54) if th.is_dark else (15, 23, 42)
+    draw.rounded_rectangle([px0, py0, px1, py1], radius=_s(46), fill=(*bezel_rgb, 255), outline=_hex(th.accent_secondary), width=_s(2.5))
+
+    # Inner Phone Screen
+    sx0, sy0, sx1, sy1 = px0 + _s(14), py0 + _s(14), px1 - _s(14), py1 - _s(14)
+    scr_rgb = _hex_rgb(th.stage_bg)
+    draw.rounded_rectangle([sx0, sy0, sx1, sy1], radius=_s(36), fill=(*scr_rgb, 255))
+
+    # Dynamic Island Pill at top center
+    scx = (sx0 + sx1) // 2
+    draw.rounded_rectangle([scx - _s(54), sy0 + _s(14), scx + _s(54), sy0 + _s(38)], radius=_s(12), fill=(0, 0, 0, 255))
+    draw.ellipse([scx + _s(24), sy0 + _s(21), scx + _s(34), sy0 + _s(31)], fill=_hex(th.accent_secondary))
+
+    # Mobile App UI Top Tag
+    draw.rounded_rectangle([sx0 + _s(24), sy0 + _s(66), sx0 + _s(176), sy0 + _s(98)], radius=_s(12), fill=_blend(th.accent_primary, scr_rgb, 0.16), outline=_hex(th.accent_primary), width=_s(1.2))
+    draw.text((sx0 + _s(38), sy0 + _s(74)), "APP PRINCIPLE", font=_font("Poppins-Bold", 11), fill=_hex(th.accent_primary))
+
+    # Big One-Line Quote inside Screen
+    f_pq = _font("DMSerifDisplay-Regular", 44)
+    pq_lines = _wrap_text(draw, f"“{phone_quote}”", f_pq, (sx1 - sx0) - _s(48))[:5]
+    pqy = sy0 + _s(146)
+    for ln in pq_lines:
+        draw.text((sx0 + _s(24), pqy), ln, font=f_pq, fill=_hex(th.text_primary))
+        pqy += _s(56)
+
+    draw.rounded_rectangle([sx0 + _s(24), pqy + _s(14), sx0 + _s(144), pqy + _s(21)], radius=_s(4), fill=_hex(th.accent_primary))
+
+    # Bottom Mobile Stack Telemetry Dock inside phone screen
+    dock_y0 = sy1 - _s(176)
+    draw.rounded_rectangle([sx0 + _s(20), dock_y0, sx1 - _s(20), sy1 - _s(34)], radius=_s(20), fill=(*card_rgb, 255), outline=_hex(th.card_border), width=_s(1.2))
+    draw.text((sx0 + _s(38), dock_y0 + _s(18)), "NCODE MOBILE ENGINEERING", font=_font("Poppins-Bold", 12), fill=_hex(th.accent_secondary))
+    draw.text((sx0 + _s(38), dock_y0 + _s(46)), "Flutter · React Native · iOS · Android", font=_font("Poppins-SemiBold", 14), fill=_hex(th.text_primary))
+    draw.text((sx0 + _s(38), dock_y0 + _s(78)), f"{facts['projects_delivered']} Apps & Systems Shipped", font=_font("Poppins-Regular", 13), fill=_hex(th.text_muted))
+    # Home indicator bar
+    draw.rounded_rectangle([scx - _s(52), sy1 - _s(18), scx + _s(52), sy1 - _s(12)], radius=_s(3), fill=_hex(th.text_muted, 160))
+
+    _draw_footer(canvas, th, facts)
+    final_rgb = canvas.resize((W, H), Image.Resampling.LANCZOS).convert("RGB")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    final_rgb.save(out_path, format="JPEG", quality=95, optimize=True)
+    logger.info("Phone quote artwork saved [%s]: %s", th.key, out_path)
+    return out_path

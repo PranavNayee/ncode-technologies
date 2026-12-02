@@ -3008,6 +3008,7 @@ def render_from_graphic_idea(
         render_branching_architecture_post,
         render_milestone_progress_post,
         render_comparison_split_post,
+        render_phone_quote_post,
     )
 
     hook = getattr(entry, "hook", "") or getattr(entry, "topic", "")
@@ -3081,6 +3082,13 @@ def render_from_graphic_idea(
             theme=active_theme,
             item_tag_prefix="SIGN",
             show_cart_motif=False,
+        )
+        return _sync_docs_and_return(resolved_out)
+    if any(k in text_corpus for k in ("smaller website", "phone mockup with one-line quote", "build for that habit")):
+        render_phone_quote_post(
+            out_path=resolved_out,
+            date_tag=f"{date_tag} · MOBILE APPS",
+            theme=active_theme,
         )
         return _sync_docs_and_return(resolved_out)
     if any(k in text_corpus for k in ("checkout leaks", "cart recovery", "transparent shipping")):

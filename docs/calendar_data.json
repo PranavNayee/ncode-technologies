@@ -29,11 +29,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T18:43:41.430603+05:30",
+      "last_updated": "2026-12-02T18:49:41.717382+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T18:43:41.430603+05:30",
+          "timestamp": "2026-12-02T18:49:41.717382+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -85,11 +85,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T18:43:41.431154+05:30",
+      "last_updated": "2026-12-02T18:49:41.717943+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T18:43:41.431154+05:30",
+          "timestamp": "2026-12-02T18:49:41.717943+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -140,11 +140,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T18:43:41.431701+05:30",
+      "last_updated": "2026-12-02T18:49:41.718211+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T18:43:41.431701+05:30",
+          "timestamp": "2026-12-02T18:49:41.718211+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -285,19 +285,36 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T18:43:41.432096+05:30",
+      "last_updated": "2026-12-02T18:49:00+05:30",
+      "draft": {
+        "topic": "An app isn't a smaller website.",
+        "hook": "An app isn't a smaller website.",
+        "tagline": "Phone mockup with one-line quote",
+        "kicker": "MOBILE APP ENGINEERING \u00b7 PRODUCT HABITS",
+        "graphic_idea": "Phone mockup with one-line quote",
+        "highlight": "An app isn't a smaller website.",
+        "image_path": "assets/generated/2026-12-03_an_app_isn_t_a_smaller_website_obsidian_command.jpg",
+        "caption": "An app isn't a smaller website.\n\nWebsites get visited.\nApps get opened daily.\n\nIf customers should come back every week, build for that habit first. Features second.\n\nWhat habit does your app create?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com",
+        "platform_captions": {
+          "instagram": "An app isn't a smaller website.\n\nWebsites get visited.\nApps get opened daily.\n\nIf customers should come back every week, build for that habit first. Features second.\n\nWhat habit does your app create?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com",
+          "linkedin": "An app isn't a smaller website.\n\nWebsites get visited.\nApps get opened daily.\n\nIf customers should come back every week, build for that habit first. Features second.\n\nWhat habit does your app create?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com",
+          "facebook": "An app isn't a smaller website.\n\nWebsites get visited.\nApps get opened daily.\n\nIf customers should come back every week, build for that habit first. Features second.\n\nWhat habit does your app create?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com",
+          "twitter": "An app isn't a smaller website.\n\nWebsites get visited. Apps get opened.\n\nBuild for the habit first. Features second.\n\nWhat habit does your app create?"
+        },
+        "theme": "obsidian_command"
+      },
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T18:43:41.432096+05:30",
-          "note": "Draft scheduled awaiting human review or slot auto-post fallback"
+          "timestamp": "2026-12-02T18:49:00+05:30",
+          "note": "Generated Dec 3 Mobile App Phone Mockup draft from CEO_December2026_Calendar.xlsx awaiting user approval"
         }
       ]
     },
     "is_live": false,
     "instagram_url": "",
     "facebook_photo_id": "",
-    "image_url": "",
+    "image_url": "assets/generated/2026-12-03_an_app_isn_t_a_smaller_website_obsidian_command.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies",
     "platform_captions": {
@@ -341,11 +358,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T18:43:41.432280+05:30",
+      "last_updated": "2026-12-02T18:49:41.718845+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T18:43:41.432280+05:30",
+          "timestamp": "2026-12-02T18:49:41.718845+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -394,11 +411,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T18:43:41.432461+05:30",
+      "last_updated": "2026-12-02T18:49:41.719049+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T18:43:41.432461+05:30",
+          "timestamp": "2026-12-02T18:49:41.719049+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -441,11 +458,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T18:43:41.432639+05:30",
+      "last_updated": "2026-12-02T18:49:41.719247+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T18:43:41.432639+05:30",
+          "timestamp": "2026-12-02T18:49:41.719247+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -491,11 +508,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T18:43:41.432814+05:30",
+      "last_updated": "2026-12-02T18:49:41.719445+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T18:43:41.432814+05:30",
+          "timestamp": "2026-12-02T18:49:41.719445+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -551,11 +568,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T18:43:41.432988+05:30",
+      "last_updated": "2026-12-02T18:49:41.719641+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T18:43:41.432988+05:30",
+          "timestamp": "2026-12-02T18:49:41.719641+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -607,11 +624,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T18:43:41.433161+05:30",
+      "last_updated": "2026-12-02T18:49:41.719832+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T18:43:41.433161+05:30",
+          "timestamp": "2026-12-02T18:49:41.719832+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -667,11 +684,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T18:43:41.433334+05:30",
+      "last_updated": "2026-12-02T18:49:41.720024+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T18:43:41.433334+05:30",
+          "timestamp": "2026-12-02T18:49:41.720024+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -723,11 +740,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T18:43:41.433507+05:30",
+      "last_updated": "2026-12-02T18:49:41.720214+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T18:43:41.433507+05:30",
+          "timestamp": "2026-12-02T18:49:41.720214+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -776,11 +793,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T18:43:41.433681+05:30",
+      "last_updated": "2026-12-02T18:49:41.720404+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T18:43:41.433681+05:30",
+          "timestamp": "2026-12-02T18:49:41.720404+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -823,11 +840,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T18:43:41.433856+05:30",
+      "last_updated": "2026-12-02T18:49:41.720593+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T18:43:41.433856+05:30",
+          "timestamp": "2026-12-02T18:49:41.720593+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -877,11 +894,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T18:43:41.434027+05:30",
+      "last_updated": "2026-12-02T18:49:41.720782+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T18:43:41.434027+05:30",
+          "timestamp": "2026-12-02T18:49:41.720782+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -933,11 +950,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T18:43:41.434197+05:30",
+      "last_updated": "2026-12-02T18:49:41.720973+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T18:43:41.434197+05:30",
+          "timestamp": "2026-12-02T18:49:41.720973+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -989,11 +1006,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T18:43:41.434367+05:30",
+      "last_updated": "2026-12-02T18:49:41.721165+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T18:43:41.434367+05:30",
+          "timestamp": "2026-12-02T18:49:41.721165+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1045,11 +1062,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T18:43:41.434539+05:30",
+      "last_updated": "2026-12-02T18:49:41.721357+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T18:43:41.434539+05:30",
+          "timestamp": "2026-12-02T18:49:41.721357+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1101,11 +1118,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T18:43:41.434707+05:30",
+      "last_updated": "2026-12-02T18:49:41.721545+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T18:43:41.434707+05:30",
+          "timestamp": "2026-12-02T18:49:41.721545+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1154,11 +1171,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T18:43:41.434877+05:30",
+      "last_updated": "2026-12-02T18:49:41.721733+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T18:43:41.434877+05:30",
+          "timestamp": "2026-12-02T18:49:41.721733+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1201,11 +1218,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T18:43:41.435049+05:30",
+      "last_updated": "2026-12-02T18:49:41.721923+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T18:43:41.435049+05:30",
+          "timestamp": "2026-12-02T18:49:41.721923+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1251,11 +1268,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T18:43:41.435221+05:30",
+      "last_updated": "2026-12-02T18:49:41.722113+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T18:43:41.435221+05:30",
+          "timestamp": "2026-12-02T18:49:41.722113+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1307,11 +1324,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T18:43:41.435394+05:30",
+      "last_updated": "2026-12-02T18:49:41.722303+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T18:43:41.435394+05:30",
+          "timestamp": "2026-12-02T18:49:41.722303+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1367,11 +1384,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T18:43:41.435565+05:30",
+      "last_updated": "2026-12-02T18:49:41.722493+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T18:43:41.435565+05:30",
+          "timestamp": "2026-12-02T18:49:41.722493+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1423,11 +1440,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T18:43:41.435735+05:30",
+      "last_updated": "2026-12-02T18:49:41.722684+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T18:43:41.435735+05:30",
+          "timestamp": "2026-12-02T18:49:41.722684+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1479,11 +1496,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T18:43:41.435902+05:30",
+      "last_updated": "2026-12-02T18:49:41.722873+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T18:43:41.435902+05:30",
+          "timestamp": "2026-12-02T18:49:41.722873+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1532,11 +1549,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T18:43:41.436072+05:30",
+      "last_updated": "2026-12-02T18:49:41.723062+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T18:43:41.436072+05:30",
+          "timestamp": "2026-12-02T18:49:41.723062+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1579,11 +1596,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T18:43:41.436243+05:30",
+      "last_updated": "2026-12-02T18:49:41.723249+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T18:43:41.436243+05:30",
+          "timestamp": "2026-12-02T18:49:41.723249+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1629,11 +1646,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T18:43:41.436417+05:30",
+      "last_updated": "2026-12-02T18:49:41.723440+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T18:43:41.436417+05:30",
+          "timestamp": "2026-12-02T18:49:41.723440+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1689,11 +1706,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T18:43:41.436588+05:30",
+      "last_updated": "2026-12-02T18:49:41.723630+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T18:43:41.436588+05:30",
+          "timestamp": "2026-12-02T18:49:41.723630+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1745,11 +1762,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T18:43:41.436760+05:30",
+      "last_updated": "2026-12-02T18:49:41.723819+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T18:43:41.436760+05:30",
+          "timestamp": "2026-12-02T18:49:41.723819+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1801,11 +1818,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T18:43:41.436930+05:30",
+      "last_updated": "2026-12-02T18:49:41.724007+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T18:43:41.436930+05:30",
+          "timestamp": "2026-12-02T18:49:41.724007+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
