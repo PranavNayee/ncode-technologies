@@ -27,7 +27,10 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from src.reels.voice import AUDIO_DSP_FILTER, get_audio_duration
+from dotenv import load_dotenv
+load_dotenv(ROOT / ".env")
+
+from src.reels.voice import AUDIO_DSP_FILTER, get_audio_duration, try_gemini_tts
 from src.templates.base import _wrap_text
 
 logging.basicConfig(level=logging.INFO, format="[%(levelname)s] %(message)s")
@@ -35,11 +38,12 @@ logger = logging.getLogger("system_video")
 
 VW, VH = 1920, 1080
 FPS = 30
-VOICE_NAME = "en-US-AndrewMultilingualNeural"
+VOICE_NAME = "Charon"
+FALLBACK_EDGE_VOICE = "hi-IN-MadhurNeural"
 
 OUT_MP4 = ROOT / "outputs" / "ncode_system_overview_video.mp4"
 DOCS_MP4 = ROOT / "docs" / "assets" / "generated" / "ncode_system_overview_video.mp4"
-WORK_DIR = Path("/tmp/ncode_system_video_build")
+WORK_DIR = Path("/tmp/ncode_system_video_hinglish")
 
 
 @dataclass
@@ -48,6 +52,7 @@ class SceneSpec:
     badge: str
     title: str
     narration: str
+    speech: str
     renderer: Callable[[float, float, dict], Image.Image]
 
 
@@ -514,60 +519,67 @@ def _scene_closing(p: float, dt: float, assets: dict) -> Image.Image:
 # Voiceover Synthesis & Ambient Background Music Bed
 # ---------------------------------------------------------------------------
 
-async def _edge_synthesize(text: str, out_mp3: Path, voice_name: str = VOICE_NAME) -> None:
+async def _edge_synthesize(text: str, out_mp3: Path, voice_name: str = FALLBACK_EDGE_VOICE) -> None:
     import edge_tts
-    comm = edge_tts.Communicate(text, voice_name, rate="+4%", pitch="-2Hz")
+    comm = edge_tts.Communicate(text, voice_name, rate="+4%", pitch="-3Hz")
     await comm.save(str(out_mp3))
 
 
-def _synthesize_scene_wav(text: str, out_wav: Path) -> float:
+def _synthesize_scene_wav(speech_text: str, out_wav: Path) -> float:
     import time
 
-    # Reuse already-synthesized valid scene wav if present
     if out_wav.exists() and out_wav.stat().st_size > 16000:
         return get_audio_duration(out_wav)
 
-    clean_text = text.replace("—", ",").replace("·", ",")
-    raw_mp3 = out_wav.with_suffix(".raw.mp3")
+    clean_text = speech_text.replace("—", ",").replace("·", ",")
+    raw_src = out_wav.with_suffix(".raw_tts.wav")
     synthesized = False
 
-    # Try Edge-TTS with backoff across top studio neural voices
-    for voice_try in (VOICE_NAME, "en-US-ChristopherNeural", "en-US-GuyNeural"):
-        for attempt in range(3):
-            try:
-                asyncio.run(_edge_synthesize(clean_text, raw_mp3, voice_name=voice_try))
-                if raw_mp3.exists() and raw_mp3.stat().st_size > 2000:
-                    synthesized = True
-                    break
-            except Exception as e:
-                logger.warning("Edge-TTS (%s, attempt %d) failed: %s", voice_try, attempt + 1, e)
-                time.sleep(1.0 + attempt)
-        if synthesized:
-            break
+    # 1. Primary: Gemini TTS with prebuilt "Charon" voice in Hinglish
+    for attempt in range(3):
+        try:
+            res = try_gemini_tts(clean_text, raw_src, voice_name="Charon", language="hinglish")
+            if res and raw_src.exists() and raw_src.stat().st_size > 2000:
+                synthesized = True
+                logger.info("Synthesized [%s] via Gemini Charon TTS (%.2fs)", out_wav.stem, res[0])
+                break
+        except Exception as e:
+            logger.warning("Gemini Charon attempt %d failed: %s", attempt + 1, e)
+        time.sleep(2.5 + attempt * 2.0)
 
-    # Fallback: macOS local `say` if cloud TTS blocked
+    # 2. Secondary fallback: Edge-TTS Hinglish (hi-IN-MadhurNeural)
     if not synthesized:
-        raw_aiff = out_wav.with_suffix(".raw.aiff")
-        subprocess.run(["say", "-v", "Daniel", "-r", "178", "-o", str(raw_aiff), clean_text], check=True)
-        subprocess.run(
-            ["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw_aiff), "-af", AUDIO_DSP_FILTER, "-ar", "44100", "-ac", "2", str(out_wav)],
-            check=True,
-        )
-        if raw_aiff.exists():
-            raw_aiff.unlink()
-        return get_audio_duration(out_wav)
+        raw_mp3 = out_wav.with_suffix(".raw.mp3")
+        for voice_try in (FALLBACK_EDGE_VOICE, "en-IN-PrabhatNeural"):
+            for attempt in range(2):
+                try:
+                    asyncio.run(_edge_synthesize(clean_text, raw_mp3, voice_name=voice_try))
+                    if raw_mp3.exists() and raw_mp3.stat().st_size > 2000:
+                        raw_src = raw_mp3
+                        synthesized = True
+                        logger.info("Synthesized [%s] via Edge-TTS fallback (%s)", out_wav.stem, voice_try)
+                        break
+                except Exception as e:
+                    logger.warning("Edge-TTS (%s, attempt %d) failed: %s", voice_try, attempt + 1, e)
+                    time.sleep(1.5)
+            if synthesized:
+                break
 
+    if not synthesized:
+        raise RuntimeError(f"TTS synthesis failed for {out_wav.stem}")
+
+    # Broadcast audio polish (warmth + compression + clean peak limiting)
     cmd = [
         "ffmpeg", "-y", "-loglevel", "error",
-        "-i", str(raw_mp3),
+        "-i", str(raw_src),
         "-af", AUDIO_DSP_FILTER,
         "-ar", "44100", "-ac", "2",
         str(out_wav),
     ]
     subprocess.run(cmd, check=True)
-    if raw_mp3.exists():
-        raw_mp3.unlink()
-    time.sleep(0.5)
+    if raw_src.exists():
+        raw_src.unlink()
+    time.sleep(1.2)
     return get_audio_duration(out_wav)
 
 
@@ -622,9 +634,12 @@ def build_video() -> tuple[Path, float]:
             badge="01 / 06 · OVERVIEW",
             title="Autonomous Social Media Autopilot",
             narration=(
-                "Welcome to NCode Social Autopilot, an end-to-end automated publishing system "
-                "built for NCode Technologies, backed by over one thousand systems delivered "
-                "and ISO 9001 quality standards."
+                "NCode Social Autopilot mein aapka swagat hai — yeh hamara end-to-end automated system hai, "
+                "1048 plus projects aur ISO 9001 quality standards ke saath."
+            ),
+            speech=(
+                "NCode Social Autopilot में आपका स्वागत है! यह हमारा end-to-end automated social media system है, "
+                "एक हज़ार अड़तालीस से ज़्यादा systems और ISO 9001 quality standards के साथ।"
             ),
             renderer=_scene_hero,
         ),
@@ -633,9 +648,12 @@ def build_video() -> tuple[Path, float]:
             badge="02 / 06 · ARCHITECTURE",
             title="Automated Content Pipeline",
             narration=(
-                "Every morning, the scheduler reads your master Excel content calendar, "
-                "generates structured copy using Gemini and Groq, validates verified facts, "
-                "and passes every creative through a strict quality gate."
+                "Har subah scheduler aapka Excel calendar padhta hai, Gemini aur Groq se copy banata hai, "
+                "aur har creative ko strict QA gate se verify karta hai."
+            ),
+            speech=(
+                "हर सुबह हमारा scheduler आपका master Excel calendar पढ़ता है, Gemini और Groq से structured copy generate करता है, "
+                "और हर creative को strict QA gate से verify करता है।"
             ),
             renderer=_scene_pipeline,
         ),
@@ -644,9 +662,12 @@ def build_video() -> tuple[Path, float]:
             badge="03 / 06 · MULTI-THEME ENGINE",
             title="Alternating 5-Theme Engine",
             narration=(
-                "Instead of repeating one dark template, the design engine alternates automatically "
-                "across five curated brand themes — Peach Editorial, Obsidian Command, Studio Ivory, "
-                "Midnight Royal, and Mint Blueprint."
+                "Ab har post sirf dark theme mein nahi banta — design engine 5 brand themes alternate karta hai: "
+                "Peach Editorial, Obsidian, Studio Ivory, Midnight Royal, aur Mint Blueprint."
+            ),
+            speech=(
+                "अब हर post सिर्फ़ dark theme में नहीं बनता। हमारा design engine अपने आप पाँच brand themes alternate करता है — "
+                "Peach Editorial, Obsidian Command, Studio Ivory, Midnight Royal, और Mint Blueprint।"
             ),
             renderer=_scene_themes,
         ),
@@ -655,9 +676,12 @@ def build_video() -> tuple[Path, float]:
             badge="04 / 06 · BRAND GUARDRAILS",
             title="Executive Portrait & Verified Facts",
             narration=(
-                "Leadership posts seamlessly stage high-resolution executive portraits alongside "
-                "verified metrics from facts dot yaml, ensuring crisp facial clarity and zero "
-                "unverified claims on every platform."
+                "Leadership posts mein Ashish Shah ka high-resolution portrait crisp clarity se stage hota hai, "
+                "aur facts.yaml ke verified company metrics hi use hote hain."
+            ),
+            speech=(
+                "Leadership posts में Ashish Shah का high-resolution executive portrait बिल्कुल crisp clarity के साथ stage होता है, "
+                "और facts dot yaml के verified company metrics ही use होते हैं।"
             ),
             renderer=_scene_character,
         ),
@@ -666,8 +690,12 @@ def build_video() -> tuple[Path, float]:
             badge="05 / 06 · APPROVAL COMMAND",
             title="Three-State Approval Dashboard",
             narration=(
-                "Before going live, every graphic publishes straight to your GitHub Pages Command Center "
-                "with three clear states: Pending Review, Approved to Publish, or Declined for instant AI regeneration."
+                "Live jaane se pehle har post GitHub Pages Command Center par preview hota hai — "
+                "Pending Review, One-Click Approve, ya Decline par instant AI regeneration ke saath."
+            ),
+            speech=(
+                "Live जाने से पहले हर graphic सीधे आपके GitHub Pages Command Center पर preview होता है — तीन clear states के साथ: "
+                "Pending Review, Approved to Publish, या Decline करने पर instant AI regeneration।"
             ),
             renderer=_scene_dashboard,
         ),
@@ -676,8 +704,12 @@ def build_video() -> tuple[Path, float]:
             badge="06 / 06 · LIVE BROADCAST",
             title="Multi-Channel Live Distribution",
             narration=(
-                "With permanent Meta tokens verified for Instagram and Facebook, and LinkedIn ready to join, "
-                "NCode Social Autopilot turns daily strategy into reliable brand momentum. Visit ncodetechnologies.com."
+                "Instagram aur Facebook ke permanent Meta tokens verified hain aur LinkedIn bhi ready hai — "
+                "NCode Autopilot daily strategy ko brand momentum mein badalta hai. Visit ncodetechnologies.com."
+            ),
+            speech=(
+                "Instagram और Facebook के permanent Meta tokens अब verified हैं और LinkedIn भी जुड़ने के लिए तैयार है। "
+                "NCode Social Autopilot आपकी daily strategy को reliable brand momentum में बदलता है। आज ही visit करें ncodetechnologies.com।"
             ),
             renderer=_scene_closing,
         ),
@@ -689,7 +721,7 @@ def build_video() -> tuple[Path, float]:
     for sc in scenes:
         wpath = WORK_DIR / f"{sc.key}.wav"
         padded_wpath = WORK_DIR / f"{sc.key}_padded.wav"
-        dur = _synthesize_scene_wav(sc.narration, wpath)
+        dur = _synthesize_scene_wav(sc.speech, wpath)
         pad_dur = dur + 0.65
         subprocess.run(
             [

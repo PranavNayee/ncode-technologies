@@ -16,6 +16,7 @@ import json
 import logging
 import os
 import re
+import ssl
 import subprocess
 import urllib.request
 import urllib.error
@@ -47,9 +48,9 @@ AUDIO_DSP_FILTER = (
 
 
 def clean_for_tts(text: str) -> str:
-    """Strip emojis, markdown asterisks/tags, and odd symbols for clean speech."""
+    """Strip emojis, markdown asterisks/tags, and odd symbols while preserving Devanagari."""
     text = re.sub(r"[\*\_#`~]", "", text)
-    text = re.sub(r"[^\w\s,.?!'\-%:]", " ", text)
+    text = re.sub(r"[^\w\s\u0900-\u097F,.?!'\-%:।]", " ", text)
     return re.sub(r"\s+", " ", text).strip()
 
 
@@ -112,10 +113,10 @@ def try_gemini_tts(
     if not api_key:
         return None
 
-    # Priority order: 2.5 Pro TTS for maximum quality, followed by 2.5 Flash / 2.0
+    # Priority order: 2.5 Flash TTS for reliable high-rate output, then 2.5 Pro / 2.0
     models = [
-        "gemini-2.5-pro-preview-tts",
         "gemini-2.5-flash-preview-tts",
+        "gemini-2.5-pro-preview-tts",
         "gemini-2.0-flash",
         "gemini-1.5-flash",
     ]
@@ -136,6 +137,12 @@ def try_gemini_tts(
         },
     }
 
+    try:
+        import certifi
+        ssl_ctx = ssl.create_default_context(cafile=certifi.where())
+    except ImportError:
+        ssl_ctx = ssl.create_default_context()
+
     for model in models:
         url = f"{GEM_URL}/models/{model}:generateContent?key={api_key}"
         try:
@@ -145,7 +152,7 @@ def try_gemini_tts(
                 headers={"Content-Type": "application/json"},
                 method="POST",
             )
-            with urllib.request.urlopen(req, timeout=30) as resp:
+            with urllib.request.urlopen(req, timeout=30, context=ssl_ctx) as resp:
                 data = json.loads(resp.read().decode())
                 cand = (data.get("candidates") or [{}])[0]
                 part = cand.get("content", {}).get("parts", [{}])[0].get("inlineData", {})
