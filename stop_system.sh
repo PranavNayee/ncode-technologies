@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Zentora System Shutdown Script
+# NCode Technologies System Shutdown Script
 #
 
 GREEN='\033[0;32m'
@@ -11,7 +11,7 @@ NC='\033[0m'
 
 echo -e "${BLUE}╔═══════════════════════════════════════════════════════════════╗${NC}"
 echo -e "${BLUE}║                                                               ║${NC}"
-echo -e "${BLUE}║           🛑 STOPPING ZENTORA SYSTEM 🛑                       ║${NC}"
+echo -e "${BLUE}║       🛑 STOPPING NCODE TECHNOLOGIES SYSTEM 🛑                ║${NC}"
 echo -e "${BLUE}║                                                               ║${NC}"
 echo -e "${BLUE}╚═══════════════════════════════════════════════════════════════╝${NC}"
 echo

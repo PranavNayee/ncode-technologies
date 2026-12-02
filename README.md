@@ -1,4 +1,4 @@
-# 🚀 Zentora - Social Media Approval System
+# 🚀 NCode Technologies - Social Media Approval System
 
 **Production-ready social media automation with AI-powered approval workflow**
 
@@ -11,7 +11,7 @@
 ## ⚡ Quick Start (30 seconds)
 
 ```bash
-cd zentora
+cd ncode-technologies
 ./start_system.sh
 ```
 
@@ -21,7 +21,7 @@ cd zentora
 
 ## 🎯 What This Does
 
-Zentora is a complete social media automation system with approval workflow:
+NCode Technologies Social Autopilot is a complete social media automation system with approval workflow:
 
 - 📱 **Approval Dashboard** - Shows current, pending, and next posts (not all 61)
 - ⏰ **Countdown Timer** - Real-time countdown to auto-post deadline
@@ -60,7 +60,7 @@ Post Scheduled → Pending Approval → User Decision:
 ## 📦 What's Included
 
 ```
-zentora/
+ncode-technologies/
 ├── docs/                      # Frontend (GitHub Pages)
 │   ├── index.html            # Approval dashboard
 │   ├── all-posts.html        # Complete calendar
@@ -275,7 +275,7 @@ Proprietary - NCode Technologies
 
 ```bash
 # Clone or navigate to project
-cd zentora
+cd ncode-technologies
 
 # Start system (one command!)
 ./start_system.sh

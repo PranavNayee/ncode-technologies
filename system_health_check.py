@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Zentora System Health Check & Auto-Fix
+NCode Technologies System Health Check & Auto-Fix
 Comprehensive diagnostic and repair tool
 """
 
@@ -125,7 +125,7 @@ class SystemHealthCheck:
         if not valid:
             return False
         
-        calendar = data.get('calendar', [])
+        calendar = data if isinstance(data, list) else data.get('calendar', [])
         if not calendar:
             print_error("Calendar is empty!")
             self.errors.append("Empty calendar")
@@ -226,7 +226,7 @@ class SystemHealthCheck:
             'requests',
             'google.generativeai',
             'groq',
-            'python-dotenv'
+            'dotenv'
         ]
         
         print_info("Checking Python dependencies...")
@@ -311,7 +311,7 @@ class SystemHealthCheck:
             return 2
 
 def main():
-    print_header("ZENTORA SYSTEM HEALTH CHECK")
+    print_header("NCODE TECHNOLOGIES SYSTEM HEALTH CHECK")
     print(f"Starting comprehensive system diagnostic...\n")
     
     checker = SystemHealthCheck()

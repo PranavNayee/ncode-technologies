@@ -188,7 +188,7 @@ def update_json(posts):
 
 def main():
     print("=" * 60)
-    print("🚀 ZENTORA ADMIN PANEL DATA IMPORT")
+    print("🚀 NCODE TECHNOLOGIES ADMIN PANEL DATA IMPORT")
     print("=" * 60)
     
     # Check for download files
@@ -204,7 +204,7 @@ def main():
     
     if not json_files and not excel_files:
         print(f"\n❌ Error: No JSON or Excel files found in {downloads_dir}/")
-        print("Expected files: zentora_posts_YYYYMMDD.json or zentora_posts_YYYYMMDD.xlsx")
+        print("Expected files: ncode_posts_YYYYMMDD.json or ncode_posts_YYYYMMDD.xlsx")
         return
     
     # Backup existing data

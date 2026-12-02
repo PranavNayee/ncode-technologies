@@ -77,13 +77,13 @@ Choose your method:
 ### Step 4: Import to System
 1. Create `downloads/` folder in project root:
    ```bash
-   cd /Users/pranavdipakbhainayee/Desktop/zentora
+   cd ~/ncode-technologies
    mkdir downloads
    ```
 
 2. Move downloaded file to `downloads/`:
    ```bash
-   mv ~/Downloads/zentora_posts_*.json downloads/
+   mv ~/Downloads/ncode_posts_*.json downloads/
    ```
 
 3. Run import script:
@@ -112,7 +112,7 @@ git push origin main
 ## File Structure
 
 ```
-zentora/
+ncode-technologies/
 ├── docs/
 │   ├── admin.html          ← Admin Panel (web interface)
 │   ├── index.html          ← Dashboard (view posts)

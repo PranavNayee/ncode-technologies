@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Panel · Add Content | Zentora</title>
+  <title>Admin Panel · Add Content | NCode Technologies</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -344,7 +344,7 @@
         <p class="text-sm text-gray-400 mb-3">After adding your posts, follow these steps:</p>
         <ol class="text-sm text-gray-400 space-y-2">
           <li><strong>1.</strong> Click "Download JSON" or "Download Excel" to save your data</li>
-          <li><strong>2.</strong> Copy the downloaded file to your Zentora <code class="text-blue-400 bg-black/30 px-2 py-1 rounded">data/</code> folder</li>
+          <li><strong>2.</strong> Copy the downloaded file to your NCode Technologies <code class="text-blue-400 bg-black/30 px-2 py-1 rounded">data/</code> folder</li>
           <li><strong>3.</strong> Run the import command:
             <div class="bg-black/30 rounded-lg p-3 mt-2 font-mono text-xs">
               <code class="text-green-400">python3 -m src.calendar_manager --import path/to/your_file.xlsx</code>
@@ -629,7 +629,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `zentora_posts_${new Date().toISOString().split('T')[0]}.json`;
+      a.download = `ncode_posts_${new Date().toISOString().split('T')[0]}.json`;
       a.click();
     }
 
@@ -657,7 +657,7 @@
       const ws = XLSX.utils.json_to_sheet(data);
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, 'Content Calendar');
-      XLSX.writeFile(wb, `zentora_calendar_${new Date().toISOString().split('T')[0]}.xlsx`);
+      XLSX.writeFile(wb, `ncode_calendar_${new Date().toISOString().split('T')[0]}.xlsx`);
     }
 
     function downloadTemplate() {
@@ -679,7 +679,7 @@
       const ws = XLSX.utils.json_to_sheet(templateData);
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, 'Content Calendar');
-      XLSX.writeFile(wb, 'zentora_template.xlsx');
+      XLSX.writeFile(wb, 'ncode_template.xlsx');
     }
 
     // Helper functions

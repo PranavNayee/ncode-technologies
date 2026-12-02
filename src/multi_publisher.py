@@ -615,7 +615,8 @@ def publish_day_plan(
 
     # 2. Instagram
     if "instagram" in plan.platforms:
-        ig_caption = plan.captions.get("instagram", "")
+        ig_caption = plan.captions.get("instagram", "") or getattr(plan, "caption", "")
+        portrait_path = image_paths.get("portrait")
         if ig_caption:
             if dry_run or not is_instagram_enabled():
                 # Generate pack / simulated success
@@ -623,15 +624,25 @@ def publish_day_plan(
                     "success": True,
                     "mode": "dry_run" if dry_run else "pack",
                     "status": "SIMULATED_POST",
-                    "image": str(image_paths.get("portrait", "")),
+                    "image": str(portrait_path or ""),
                 }
             else:
                 try:
-                    p_id = publish_post(
-                        image_url=str(image_paths.get("portrait")),
+                    if not portrait_path or not Path(portrait_path).exists():
+                        raise FileNotFoundError(f"Portrait image missing for Instagram: {portrait_path}")
+                    ig_res = publish_post(
+                        image_paths=[Path(portrait_path)],
                         caption=ig_caption,
+                        alt_text=(getattr(plan, "topic", "") or "NCode Technologies")[:500],
+                        dry_run=False,
                     )
-                    results["instagram"] = {"success": True, "mode": "api", "post_id": p_id, "status": "POSTED"}
+                    results["instagram"] = {
+                        "success": True,
+                        "mode": "api",
+                        "post_id": ig_res.get("media_id", ""),
+                        "permalink": ig_res.get("permalink", ""),
+                        "status": "POSTED",
+                    }
                 except Exception as e:
                     logger.error("Instagram publish failed: %s", e)
                     results["instagram"] = {"success": False, "error": str(e)}
@@ -639,19 +650,22 @@ def publish_day_plan(
 
     # 3. Facebook
     if "facebook" in plan.platforms:
-        fb_caption = plan.captions.get("facebook", "")
+        fb_caption = plan.captions.get("facebook", "") or getattr(plan, "caption", "")
+        portrait_path = image_paths.get("portrait")
         if fb_caption:
             if dry_run or not is_facebook_enabled():
                 results["facebook"] = {
                     "success": True,
                     "mode": "dry_run" if dry_run else "pack",
                     "status": "SIMULATED_POST",
-                    "image": str(image_paths.get("portrait", "")),
+                    "image": str(portrait_path or ""),
                 }
             else:
                 try:
+                    if not portrait_path or not Path(portrait_path).exists():
+                        raise FileNotFoundError(f"Portrait image missing for Facebook: {portrait_path}")
                     p_id = publish_facebook_photo(
-                        image_url=str(image_paths.get("portrait")),
+                        image_url_or_path=Path(portrait_path),
                         caption=fb_caption,
                     )
                     results["facebook"] = {"success": True, "mode": "api", "post_id": p_id, "status": "POSTED"}

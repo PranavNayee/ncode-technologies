@@ -1,10 +1,10 @@
-"""Zero-cost SQLite database engine and schema manager for Zentora.
+"""Zero-cost SQLite database engine and schema manager for NCode Technologies.
 
 Features:
 - 100% Free & Serverless (Uses Python standard library `sqlite3`).
 - ACID compliant with WAL mode for concurrent reads and atomic writes.
 - Auto-initialization and automatic migration from flat JSON/Excel files.
-- Single-file storage in data/zentora.db.
+- Single-file storage in data/ncode.db.
 """
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ from typing import Any, Optional, Union
 logger = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parent.parent
-DB_PATH = ROOT / "data" / "zentora.db"
+DB_PATH = ROOT / "data" / "ncode.db"
 
 
 def get_connection(db_path: Optional[Path] = None) -> sqlite3.Connection:
@@ -108,7 +108,7 @@ def init_db(db_path: Optional[Path] = None) -> None:
         conn.execute("CREATE INDEX IF NOT EXISTS idx_insights_date ON social_insights(recorded_date);")
 
     conn.close()
-    logger.info("Zentora database initialized successfully at %s", db_path or DB_PATH)
+    logger.info("NCode Technologies database initialized successfully at %s", db_path or DB_PATH)
 
 
 def is_already_posted(date_str: str, platform: str, db_path: Optional[Path] = None) -> bool:
@@ -322,7 +322,7 @@ def get_db_stats(db_path: Optional[Path] = None) -> dict[str, Any]:
 
 if __name__ == "__main__":
     import argparse
-    parser = argparse.ArgumentParser(description="Zentora SQLite Database Manager")
+    parser = argparse.ArgumentParser(description="NCode Technologies SQLite Database Manager")
     parser.add_argument("--init", action="store_true", help="Initialize database schema and indexes")
     parser.add_argument("--migrate", action="store_true", help="Migrate flat JSON/Excel files into SQLite")
     parser.add_argument("--status", action="store_true", help="Display database summary and statistics")
@@ -330,7 +330,7 @@ if __name__ == "__main__":
 
     if args.init:
         init_db()
-        print(f"✅ Zentora SQLite database initialized: {DB_PATH}")
+        print(f"✅ NCode Technologies SQLite database initialized: {DB_PATH}")
 
     elif args.migrate:
         res = migrate_from_flat_files()
@@ -339,7 +339,7 @@ if __name__ == "__main__":
     elif args.status:
         stats = get_db_stats()
         print("\n" + "=" * 65)
-        print("📊 ZENTORA SQLITE DATABASE HEALTH & STATUS")
+        print("📊 NCODE TECHNOLOGIES SQLITE DATABASE HEALTH & STATUS")
         print("=" * 65)
         print(f"📁 Database Path:     {stats['database_file']} ({stats['file_size_kb']} KB)")
         print(f"📅 Calendar Entries:  {stats['scheduled_calendar_entries']} posts ({stats['date_range']})")

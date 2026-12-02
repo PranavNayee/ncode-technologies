@@ -15,7 +15,7 @@ from src.db import (
 
 
 def test_db_initialization(tmp_path):
-    test_db = tmp_path / "test_zentora.db"
+    test_db = tmp_path / "test_ncode.db"
     init_db(test_db)
     assert test_db.exists()
 
@@ -32,7 +32,7 @@ def test_db_initialization(tmp_path):
 
 
 def test_db_idempotency_flow(tmp_path):
-    test_db = tmp_path / "test_zentora.db"
+    test_db = tmp_path / "test_ncode.db"
     init_db(test_db)
 
     # Initially not posted
@@ -48,7 +48,7 @@ def test_db_idempotency_flow(tmp_path):
 
 
 def test_db_calendar_upsert(tmp_path):
-    test_db = tmp_path / "test_zentora.db"
+    test_db = tmp_path / "test_ncode.db"
     init_db(test_db)
 
     entry = {

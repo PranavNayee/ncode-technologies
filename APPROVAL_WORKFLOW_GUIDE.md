@@ -69,7 +69,7 @@ Post Scheduled
 ### 1. Install Dependencies
 
 ```bash
-cd /Users/pranavdipakbhainayee/Desktop/zentora
+cd ~/ncode-technologies
 
 # Install Python packages
 pip3 install flask flask-cors python-dotenv requests google-generativeai groq
@@ -84,7 +84,7 @@ python3 approval_api.py
 
 **Expected output:**
 ```
-🚀 Zentora Approval API Server
+🚀 NCode Technologies Approval API Server
 ============================================================
 📡 Starting server on http://localhost:5000
 📂 Approval file: data/approval_status.json
@@ -109,7 +109,7 @@ python3 -m http.server 8000 --directory docs
 ## 📋 Files Created
 
 ```
-zentora/
+ncode-technologies/
 ├── docs/
 │   ├── index.html              ← NEW: Approval-based dashboard
 │   ├── all-posts.html          ← NEW: Complete calendar view
@@ -298,7 +298,7 @@ Create a cron job to check and auto-post:
 crontab -e
 
 # Add this line (checks every 5 minutes)
-*/5 * * * * cd /Users/pranavdipakbhainayee/Desktop/zentora && /usr/bin/python3 auto_post_checker.py >> logs/autopost.log 2>&1
+*/5 * * * * cd ~/ncode-technologies && /usr/bin/python3 auto_post_checker.py >> logs/autopost.log 2>&1
 ```
 
 Create `auto_post_checker.py`:

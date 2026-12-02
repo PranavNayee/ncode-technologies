@@ -1,4 +1,4 @@
-"""Production-grade Supabase REST client and synchronization engine for Zentora.
+"""Production-grade Supabase REST client and synchronization engine for NCode Technologies.
 
 Features:
 - Zero third-party dependencies (Built purely with Python's standard `urllib.request`).
@@ -287,7 +287,7 @@ def sync_all_to_supabase() -> dict[str, int]:
 
 if __name__ == "__main__":
     import argparse
-    parser = argparse.ArgumentParser(description="Zentora Supabase Synchronization Client")
+    parser = argparse.ArgumentParser(description="NCode Technologies Supabase Synchronization Client")
     parser.add_argument("--test", action="store_true", help="Test Supabase connection and table permissions")
     parser.add_argument("--sync", action="store_true", help="Push all local calendar entries & logs to Supabase")
     parser.add_argument("--list", action="store_true", help="Fetch and list calendar entries from Supabase")

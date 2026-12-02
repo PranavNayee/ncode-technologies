@@ -1,4 +1,4 @@
-# 🎯 Zentora Approval Workflow System
+# 🎯 NCode Technologies Approval Workflow System
 
 ## What Was Built
 
@@ -85,7 +85,7 @@ A complete **approval-based social media management system** that transforms you
 ### 1. Install Dependencies
 
 ```bash
-cd /Users/pranavdipakbhainayee/Desktop/zentora
+cd ~/ncode-technologies
 pip3 install flask flask-cors python-dotenv requests google-generativeai groq
 ```
 
@@ -98,7 +98,7 @@ python3 approval_api.py
 
 Expected output:
 ```
-🚀 Zentora Approval API Server
+🚀 NCode Technologies Approval API Server
 ============================================================
 📡 Starting server on http://localhost:5000
 📂 Approval file: data/approval_status.json
@@ -127,7 +127,7 @@ Then open: **http://localhost:8000**
 ## 📂 File Structure
 
 ```
-zentora/
+ncode-technologies/
 ├── docs/                                    # Frontend (GitHub Pages)
 │   ├── index.html              ✨ NEW      Approval dashboard
 │   ├── all-posts.html          ✨ NEW      Complete calendar (61 posts)
@@ -379,7 +379,7 @@ cat data/posted_log.json
 
 ## 🎊 Success!
 
-Your Zentora social media system now has:
+Your NCode Technologies social media system now has:
 
 - **Focused dashboard** (3 posts instead of 61)
 - **Approval workflow** (approve/decline)

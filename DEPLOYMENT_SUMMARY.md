@@ -1,4 +1,4 @@
-# 🚀 ZENTORA ADMIN PANEL - DEPLOYMENT COMPLETE
+# 🚀 NCODE TECHNOLOGIES ADMIN PANEL - DEPLOYMENT COMPLETE
 
 ## ✅ What Was Built
 
@@ -113,11 +113,11 @@ Created comprehensive guides:
 https://pranavnayee.github.io/ncode-technologies/admin.html
 
 # 2. Upload December content (bulk or one-by-one)
-# 3. Download JSON file: zentora_posts_20241201.json
+# 3. Download JSON file: ncode_posts_20241201.json
 
 # 4. Move to downloads folder
-cd /Users/pranavdipakbhainayee/Desktop/zentora
-mv ~/Downloads/zentora_posts_*.json downloads/
+cd ~/ncode-technologies
+mv ~/Downloads/ncode_posts_*.json downloads/
 
 # 5. Run import (auto-merges with Nov data)
 python3 import_admin_data.py
@@ -207,8 +207,8 @@ git push origin main
 5. Download to user's computer
 
 **Output:**
-1. `zentora_posts_YYYYMMDD.json` (for import)
-2. `zentora_posts_YYYYMMDD.xlsx` (for backup)
+1. `ncode_posts_YYYYMMDD.json` (for import)
+2. `ncode_posts_YYYYMMDD.xlsx` (for backup)
 
 **Integration:**
 1. Import script merges with existing data
@@ -292,7 +292,7 @@ All changes tracked in Git:
 ## 📝 File Structure
 
 ```
-zentora/
+ncode-technologies/
 ├── docs/                           # GitHub Pages site
 │   ├── index.html                 # Dashboard (view posts)
 │   ├── admin.html                 # Admin Panel (add posts) ✨ NEW

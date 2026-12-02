@@ -425,7 +425,7 @@ https://pranavnayee.github.io/ncode-technologies/
 
 ### Local Development:
 ```bash
-cd ~/Desktop/zentora
+cd ~/ncode-technologies
 ./start_dashboard.sh
 # Opens http://localhost:8080
 ```

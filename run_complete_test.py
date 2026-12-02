@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Complete System Test Suite
-Tests all components of the Zentora approval system
+Tests all components of the NCode Technologies approval system
 """
 
 import sys
@@ -92,15 +92,18 @@ class SystemTester:
             with open('docs/calendar_data.json', 'r') as f:
                 data = json.load(f)
             
-            if 'calendar' in data:
+            if isinstance(data, list):
+                print_pass(f"Calendar JSON is valid list ({len(data)} posts)")
+                self.passed += 1
+                posts = data
+            elif isinstance(data, dict) and 'calendar' in data:
                 print_pass(f"Has 'calendar' key")
                 self.passed += 1
+                posts = data['calendar']
             else:
-                print_fail("Missing 'calendar' key")
+                print_fail("Unexpected calendar JSON format")
                 self.failed += 1
                 return
-            
-            posts = data['calendar']
             if len(posts) > 0:
                 print_pass(f"Has {len(posts)} posts")
                 self.passed += 1
@@ -252,7 +255,7 @@ class SystemTester:
 
 def main():
     print(f"{BLUE}{'='*70}{RESET}")
-    print(f"{BLUE}🚀 ZENTORA COMPLETE SYSTEM TEST{RESET}".center(70))
+    print(f"{BLUE}🚀 NCODE TECHNOLOGIES COMPLETE SYSTEM TEST{RESET}".center(70))
     print(f"{BLUE}{'='*70}{RESET}\n")
     
     tester = SystemTester()

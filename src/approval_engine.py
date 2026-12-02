@@ -77,13 +77,18 @@ def save_raw_approval_data(data: dict[str, Any]) -> None:
     tmp_path.replace(APPROVAL_STATE_PATH)
 
 
-def get_approval_state(date_str: str) -> dict[str, Any]:
-    """Get the current approval record for a specific date, initializing if absent."""
+def get_approval_state(date_str: str, create_if_missing: bool = False) -> dict[str, Any]:
+    """Get the current approval record for a specific date.
+
+    When create_if_missing is False (default), returns an in-memory PENDING template
+    without mutating approval_status.json on disk.
+    """
     data = load_raw_approval_data()
     post_record = data["posts"].get(date_str)
 
     if not post_record:
-        # Initialize default pending state
+        # Build default pending state
+        now_str = _now_ist_str()
         post_record = {
             "date": date_str,
             "status": "PENDING",  # "PENDING" | "APPROVED" | "DECLINED"
@@ -93,19 +98,20 @@ def get_approval_state(date_str: str) -> dict[str, Any]:
             "declined_reason": None,
             "regenerated_count": 0,
             "version": 1,
-            "last_updated": _now_ist_str(),
+            "last_updated": now_str,
             "history": [
                 {
                     "action": "INIT_PENDING",
-                    "timestamp": _now_ist_str(),
+                    "timestamp": now_str,
                     "note": "Draft scheduled awaiting human review or slot auto-post fallback",
                 }
             ],
         }
-        data["posts"][date_str] = post_record
-        if date_str not in data["pending_approvals"]:
-            data["pending_approvals"].append(date_str)
-        save_raw_approval_data(data)
+        if create_if_missing:
+            data["posts"][date_str] = post_record
+            if date_str not in data["pending_approvals"]:
+                data["pending_approvals"].append(date_str)
+            save_raw_approval_data(data)
 
     return post_record
 

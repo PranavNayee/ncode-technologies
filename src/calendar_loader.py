@@ -436,7 +436,11 @@ class CalendarLoader:
                 thread=thread_list,
                 story_prompt=story_prompt,
                 row_idx=row_idx,
-                raw_data={"post_on_raw": post_on_raw, "row_values": r},
+                raw_data={
+                    "post_on_raw": post_on_raw,
+                    "row_values": r,
+                    "_workbook_path": str(workbook_path),
+                },
             )
             day_plans.append(plan)
 

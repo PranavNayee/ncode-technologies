@@ -1,4 +1,4 @@
-# 🎉 Zentora Dashboard - Complete & Live!
+# 🎉 NCode Technologies Dashboard - Complete & Live!
 
 ## ✅ ALL ISSUES FIXED & DASHBOARD PERFECT!
 
@@ -74,7 +74,7 @@
 ## 📂 New Project Structure
 
 ```
-zentora/
+ncode-technologies/
 ├── docs/                              # 🌐 Live GitHub Pages site
 │   ├── index.html                    # ✅ Updated dashboard
 │   ├── calendar_data.json            # ✅ 30 entries, live data
@@ -102,7 +102,7 @@ zentora/
 
 ### Daily Update
 ```bash
-cd /Users/pranavdipakbhainayee/Desktop/zentora
+cd ~/ncode-technologies
 
 # 1. Rebuild data
 python3 rebuild_dashboard.py
@@ -284,7 +284,7 @@ python3 rebuild_dashboard.py && python3 update_dashboard_data.py && git add docs
 
 ### Update Dashboard
 ```bash
-cd ~/Desktop/zentora
+cd ~/ncode-technologies
 python3 rebuild_dashboard.py && python3 update_dashboard_data.py
 git add docs/ && git commit -m "update" && git push
 ```

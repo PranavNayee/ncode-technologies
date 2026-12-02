@@ -20,11 +20,11 @@ from pathlib import Path
 from typing import Any, Optional, Union
 from zoneinfo import ZoneInfo
 
-from src.calendar_loader import CalendarLoader, DayPlan
+from src.calendar_loader import CalendarLoader, DayPlan, parse_multiline_date
 from src.multi_publisher import publish_day_plan
 from src.qa_gate import QAGate
 from src.renderer import render_day_package
-from src.approval_engine import is_eligible_to_post, record_auto_posted
+from src.approval_engine import get_approval_state, is_eligible_to_post, record_auto_posted
 
 logger = logging.getLogger(__name__)
 
@@ -170,8 +170,13 @@ def update_master_excel_status(
             if not date_val:
                 continue
             d_str = str(date_val).splitlines()[0]
-            # Match date
-            if target_date.strftime("%d %b %Y").lower() in d_str.lower() or target_date.strftime("%Y-%m-%d") in d_str:
+            parsed_d = parse_multiline_date(date_val)
+            # Match date cleanly (handles datetime cells, '01 Dec 2026', '1 Dec 2026', '2026-12-01')
+            if (
+                parsed_d == target_date
+                or target_date.strftime("%d %b %Y").lower() in d_str.lower()
+                or target_date.strftime("%Y-%m-%d") in d_str
+            ):
                 # Column J is Status (col index 10)
                 ws_m.cell(r, 10).value = full_status_text
                 status_updated = True
@@ -233,12 +238,17 @@ class AutopilotScheduler:
                 "now_ist": now_ist.strftime("%I:%M %p"),
             }
 
-        # Human-in-the-loop Gate: Check if approval is required
-        if plan.requires_approval and not os.environ.get("FORCE_PUBLISH"):
-            # Check if Telegram / manual approval was recorded
-            if "approved" not in plan.status.lower():
-                logger.info("Post for %s requires approval ('%s'). Halting auto-dispatch.", today, plan.needs_input)
-                # Render preview package for Telegram review
+        # Human-in-the-loop Gate:
+        # Legacy manual-input rows (e.g. missing drafted copy) block until Telegram/manual override.
+        # Drafted calendar rows ("Review drafted copy" / "Draft (Awaiting Approval)") follow the
+        # 3-State Approval Engine (Approve -> post, Decline -> regenerate, Unreviewed -> auto-post at slot).
+        needs_low = str(plan.needs_input or "").lower()
+        status_low = str(plan.status or "").lower()
+        is_auto_draft_row = ("review drafted copy" in needs_low) or ("awaiting approval" in status_low)
+
+        if plan.requires_approval and not is_auto_draft_row and not os.environ.get("FORCE_PUBLISH"):
+            if "approved" not in status_low:
+                logger.info("Post for %s requires manual input ('%s'). Halting auto-dispatch.", today, plan.needs_input)
                 packages = render_day_package(plan)
                 return {
                     "status": "NEEDS_APPROVAL",
@@ -247,13 +257,22 @@ class AutopilotScheduler:
                     "packages": {k: str(v) for k, v in packages.items()},
                 }
 
-        # ── Approval Engine Gate ───────────────────────────────────────
-        # Three-state logic:
-        #   APPROVED → eligible to post
-        #   PENDING before slot → hold (not eligible)
-        #   PENDING at/after slot → auto-post fallback (eligible)
-        #   DECLINED → regenerate was triggered, treat as PENDING
-        eligible, reason = is_eligible_to_post(today.isoformat(), slot_time_ist=slot_time)
+        # ── 3-State Approval Engine Gate ───────────────────────────────
+        #   APPROVED -> eligible to post across all platforms
+        #   PENDING before slot -> hold (awaiting user review)
+        #   PENDING at/after slot -> auto-post fallback (eligible)
+        #   DECLINED -> regenerate triggered, hold until approved
+        approval_state = get_approval_state(today.isoformat())
+        if "approved" in status_low and approval_state.get("status") == "PENDING":
+            # Respect explicit Excel ✅ APPROVED override when approval_status.json has not recorded decline
+            eligible, reason = True, f"APPROVED_IN_CALENDAR: {today.isoformat()} marked approved in workbook."
+        else:
+            eligible, reason = is_eligible_to_post(
+                today.isoformat(),
+                mock_now=mock_now,
+                slot_time_ist=slot_time,
+            )
+
         if not eligible:
             logger.info("Approval engine hold: %s", reason)
             return {
@@ -263,6 +282,20 @@ class AutopilotScheduler:
             }
         logger.info("Approval engine: %s", reason)
 
+        # Apply regenerated draft if user previously declined and regenerated
+        regen_draft = approval_state.get("draft")
+        if isinstance(regen_draft, dict) and approval_state.get("regenerated_count", 0) > 0:
+            if regen_draft.get("topic"):
+                plan.topic = regen_draft["topic"]
+            if regen_draft.get("hook"):
+                plan.hook = regen_draft["hook"]
+            if regen_draft.get("graphic_idea"):
+                plan.graphic_idea = regen_draft["graphic_idea"]
+            if isinstance(regen_draft.get("platform_captions"), dict):
+                plan.captions.update(regen_draft["platform_captions"])
+            if regen_draft.get("platform_captions", {}).get("x"):
+                plan.tweet = regen_draft["platform_captions"]["x"]
+
         # Check platforms that have not been posted yet
         due_platforms = [p for p in plan.platforms if not is_already_posted(today.isoformat(), p)]
         if not due_platforms:
@@ -270,6 +303,10 @@ class AutopilotScheduler:
 
         # Render assets
         packages = render_day_package(plan)
+        if isinstance(regen_draft, dict) and approval_state.get("regenerated_count", 0) > 0:
+            regen_img = regen_draft.get("image_path")
+            if regen_img and (ROOT / regen_img).exists():
+                packages["portrait"] = ROOT / regen_img
 
         # Run QA Gate on portrait
         p_img = packages.get("portrait")
@@ -290,13 +327,26 @@ class AutopilotScheduler:
         publish_enabled = os.environ.get("PUBLISH_ENABLED", "false").lower() == "true"
         effective_dry_run = dry_run or not publish_enabled
 
+        # Ensure portrait image is pushed to GitHub before IG Graph API fetches raw.githubusercontent.com URL
+        if not effective_dry_run and p_img and Path(p_img).exists():
+            try:
+                from src.utils import commit_and_push
+                rel_p = str(Path(p_img).resolve().relative_to(ROOT.resolve()))
+                commit_and_push([rel_p], f"bot: scheduler media {today.isoformat()} [skip ci]")
+            except Exception as push_exc:
+                logger.warning("Pre-publish image commit skipped/failed: %s", push_exc)
+
         pub_res = publish_day_plan(plan, packages, dry_run=effective_dry_run)
 
         # Record idempotency and update Excel on live success
         if not effective_dry_run and pub_res.get("success"):
+            plat_results = pub_res.get("results", {})
             for plat in due_platforms:
-                record_posted(today.isoformat(), plat, post_id="pub_" + plat)
-            update_master_excel_status(self.loader.workbook_path, today, "✅ Posted")
+                p_detail = plat_results.get(plat, {}) if isinstance(plat_results, dict) else {}
+                pid = str(p_detail.get("post_id") or p_detail.get("media_id") or f"pub_{plat}")
+                record_posted(today.isoformat(), plat, post_id=pid)
+            target_wb = Path(plan.raw_data["_workbook_path"]) if plan.raw_data.get("_workbook_path") else self.loader.workbook_path
+            update_master_excel_status(target_wb, today, "✅ Posted")
             # Mark approval engine as auto-posted (for fallback / approved paths)
             record_auto_posted(today.isoformat())
 

@@ -9,7 +9,7 @@ Place files downloaded from the Admin Panel here.
 
 2. Move file to this folder:
    ```bash
-   mv ~/Downloads/zentora_posts_*.json ./downloads/
+   mv ~/Downloads/ncode_posts_*.json ./downloads/
    ```
 
 3. Run import script:
@@ -25,7 +25,7 @@ Place files downloaded from the Admin Panel here.
    ```
 
 ## Supported Formats
-- `zentora_posts_YYYYMMDD.json`
-- `zentora_posts_YYYYMMDD.xlsx`
+- `ncode_posts_YYYYMMDD.json`
+- `ncode_posts_YYYYMMDD.xlsx`
 
 See `ADMIN_PANEL_GUIDE.md` for complete documentation.

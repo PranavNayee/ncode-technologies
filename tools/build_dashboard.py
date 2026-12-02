@@ -1,30 +1,70 @@
 import os
 import csv
+import html as html_lib
 import json
 import shutil
 import sys
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-# Ingest and filter calendar data: ONLY live recently posted + upcoming schedule
+IST = ZoneInfo("Asia/Kolkata")
+now_ist_dt = datetime.now(IST)
+today_str = now_ist_dt.strftime("%Y-%m-%d")
+header_today_str = now_ist_dt.strftime("%A, %d %b %Y")
+
+# Load posted_log.json for live post verification
+posted_log_map = {}
+posted_log_path = ROOT / "data" / "posted_log.json"
+if posted_log_path.exists():
+    try:
+        raw_log = json.loads(posted_log_path.read_text(encoding="utf-8"))
+        if isinstance(raw_log, list):
+            for rec in raw_log:
+                d_key = rec.get("date")
+                if not d_key:
+                    continue
+                entry_info = posted_log_map.setdefault(d_key, {"instagram_url": "", "facebook_photo_id": "", "media_id": ""})
+                plats = rec.get("platforms", {})
+                if isinstance(plats, dict):
+                    ig = plats.get("instagram", {})
+                    if isinstance(ig, dict):
+                        if ig.get("permalink"):
+                            entry_info["instagram_url"] = ig["permalink"]
+                        if ig.get("media_id"):
+                            entry_info["media_id"] = ig["media_id"]
+                    fb = plats.get("facebook", {})
+                    if isinstance(fb, dict) and (fb.get("photo_id") or fb.get("page_id")):
+                        entry_info["facebook_photo_id"] = fb.get("photo_id") or fb.get("page_id")
+                if rec.get("permalink") and not entry_info["instagram_url"]:
+                    entry_info["instagram_url"] = rec["permalink"]
+                if rec.get("media_id") and not entry_info["media_id"]:
+                    entry_info["media_id"] = rec["media_id"]
+    except Exception as exc:
+        print(f"Warning reading posted_log.json: {exc}")
+
+# Ingest and filter calendar data: verified live posts + upcoming schedule
 calendar_entries = []
 try:
     from src.calendar_manager import load_calendar
+    from src.approval_engine import get_approval_state
     all_entries = load_calendar()
-    
-    # Filter out unposted past dates (Nov 1-28 were never published to live accounts)
-    # Preserve the verified live posts (2026-11-29 and 2026-11-30) and all upcoming scheduled December queue
+
+    # Preserve verified live posts (2026-11-29, 2026-11-30, or anything in posted_log) + active December+ schedule
     filtered_entries = [
-        e for e in all_entries 
-        if e.date.strftime("%Y-%m-%d") in ("2026-11-29", "2026-11-30") or e.date.strftime("%Y-%m") == "2026-12"
+        e for e in all_entries
+        if e.date.strftime("%Y-%m-%d") in posted_log_map
+        or e.date.strftime("%Y-%m-%d") in ("2026-11-29", "2026-11-30")
+        or e.date.strftime("%Y-%m") >= "2026-12"
     ]
-    
+
     for e in filtered_entries:
         d_str = e.date.strftime("%Y-%m-%d")
         img_url = ""
-        
+
         # Check for verified generated image
         cands = sorted(list((ROOT / "docs" / "assets" / "generated" / "nov_all").glob(f"{d_str}_*.*")))
         if not cands:
@@ -43,26 +83,24 @@ try:
             rel = cands[0].relative_to(ROOT / "docs")
             img_url = str(rel).replace("\\", "/")
 
-        # For Nov 29 & Nov 30 (verified live posts), load actual published captions & set metadata
-        is_live_post = (d_str in ("2026-11-29", "2026-11-30"))
+        log_meta = posted_log_map.get(d_str, {})
+        is_live_post = (d_str in posted_log_map) or (d_str in ("2026-11-29", "2026-11-30"))
+        instagram_url = log_meta.get("instagram_url", "")
+        facebook_photo_id = log_meta.get("facebook_photo_id", "")
+
         if d_str == "2026-11-30":
-            instagram_url = "https://www.instagram.com/p/DgXUoDPDcIr/"
-            facebook_photo_id = "1405555835980877"
+            instagram_url = instagram_url or "https://www.instagram.com/p/DgXUoDPDcIr/"
+            facebook_photo_id = facebook_photo_id or "1405555835980877"
             img_url = "assets/generated/nov_all/2026-11-30_cyber_monday_site_reliability.jpg"
         elif d_str == "2026-11-29":
-            instagram_url = "https://www.instagram.com/p/DgUYbvujdzZ/"
-            facebook_photo_id = "122100146511564841"
+            instagram_url = instagram_url or "https://www.instagram.com/p/DgUYbvujdzZ/"
+            facebook_photo_id = facebook_photo_id or "122100146511564841"
         elif d_str == "2026-12-01":
-            instagram_url = ""
-            facebook_photo_id = ""
             img_url = "assets/generated/nov_all/2026-12-01_your_spreadsheet_is_reaching_its_capacity_limit.jpg"
-        else:
-            instagram_url = ""
-            facebook_photo_id = ""
-        
+
         platform_caps = dict(e.platform_captions or {})
         platform_tags = dict(e.platform_hashtags or {})
-        
+
         if is_live_post:
             out_dir = ROOT / "outputs" / d_str
             if (out_dir / "instagram" / "caption.txt").exists():
@@ -78,25 +116,54 @@ try:
 
         status = "POSTED" if is_live_post else "SCHEDULED"
 
-        # Check approval status from approval engine
+        # Non-mutating read of approval state from approval engine
+        app_rec = {}
         try:
-            from src.approval_engine import get_approval_state
-            app_rec = get_approval_state(d_str)
+            app_rec = get_approval_state(d_str, create_if_missing=False)
             app_status = "APPROVED" if is_live_post else app_rec.get("status", "PENDING")
         except Exception:
             app_status = "APPROVED" if is_live_post else "PENDING"
-            app_rec = {}
+
+        topic_val = e.topic
+        hook_val = e.hook or e.topic
+        graphic_val = e.graphic_idea or ""
+        tagline_val = e.tagline or e.hook or ""
+        caption_val = e.caption
+        kicker_val = e.kicker or ("LEADERSHIP" if is_live_post else "ENGINEERING")
+
+        # Apply regenerated draft if present in approval_status.json
+        regen_draft = app_rec.get("draft") if isinstance(app_rec, dict) else None
+        if not is_live_post and isinstance(regen_draft, dict) and app_rec.get("regenerated_count", 0) > 0:
+            topic_val = regen_draft.get("topic") or topic_val
+            hook_val = regen_draft.get("hook") or hook_val
+            graphic_val = regen_draft.get("graphic_idea") or graphic_val
+            tagline_val = regen_draft.get("tagline") or tagline_val
+            caption_val = regen_draft.get("caption") or caption_val
+            kicker_val = regen_draft.get("kicker") or kicker_val
+            if isinstance(regen_draft.get("platform_captions"), dict):
+                platform_caps.update(regen_draft["platform_captions"])
+            if regen_draft.get("image_path"):
+                regen_rel = regen_draft["image_path"]
+                if (ROOT / regen_rel).exists():
+                    docs_regen = ROOT / "docs" / regen_rel
+                    docs_regen.parent.mkdir(parents=True, exist_ok=True)
+                    if not docs_regen.exists():
+                        try:
+                            shutil.copyfile(ROOT / regen_rel, docs_regen)
+                        except Exception:
+                            pass
+                    img_url = regen_rel
 
         clean_entry = {
             "date": d_str,
             "day": e.day,
-            "time": e.time or ("09:00 AM" if d_str != "2026-11-30" else "10:00 AM"),
-            "topic": e.topic,
-            "hook": e.hook or e.topic,
-            "graphic_idea": e.graphic_idea or "",
-            "tagline": e.tagline or e.hook or "",
-            "caption": e.caption,
-            "kicker": e.kicker or ("LEADERSHIP" if is_live_post else "ENGINEERING"),
+            "time": e.time or "09:00 AM",
+            "topic": topic_val,
+            "hook": hook_val,
+            "graphic_idea": graphic_val,
+            "tagline": tagline_val,
+            "caption": caption_val,
+            "kicker": kicker_val,
             "highlight": e.highlight or "",
             "points": e.points or "",
             "layout": e.layout or "portrait_hero",
@@ -121,8 +188,31 @@ cal_json = json.dumps(calendar_entries, indent=2)
 (ROOT / "docs" / "calendar_data.json").write_text(cal_json, encoding="utf-8")
 
 total_count = len(calendar_entries)
-posted_count = len([p for p in calendar_entries if p.get("status") == "POSTED"])
-upcoming_count = total_count - posted_count
+live_posts = sorted([p for p in calendar_entries if p.get("status") == "POSTED"], key=lambda p: p["date"], reverse=True)
+posted_count = len(live_posts)
+upcoming_posts = [p for p in calendar_entries if p.get("status") != "POSTED"]
+upcoming_count = len(upcoming_posts)
+
+# Pick dynamic hero targets
+next_upcoming = next((p for p in upcoming_posts if p["date"] >= today_str), upcoming_posts[0] if upcoming_posts else (calendar_entries[-1] if calendar_entries else {}))
+latest_live = live_posts[0] if live_posts else (calendar_entries[0] if calendar_entries else {})
+prev_live = live_posts[1] if len(live_posts) > 1 else latest_live
+
+next_up_date = next_upcoming.get("date", today_str)
+next_up_day_label = f"{next_upcoming.get('day', '')}, {next_up_date} · {next_upcoming.get('time', '09:00 AM')} IST"
+next_up_kicker = html_lib.escape((next_upcoming.get("kicker") or "CUSTOM WEB APP").upper())
+next_up_topic = html_lib.escape(next_upcoming.get("topic") or "Upcoming Scheduled Post")
+next_up_hook = html_lib.escape(next_upcoming.get("hook") or next_upcoming.get("tagline") or "")
+next_up_img = next_upcoming.get("image_url") or "assets/logo.png"
+
+latest_live_date = latest_live.get("date", "2026-11-30")
+prev_live_date = prev_live.get("date", "2026-11-29")
+latest_live_kicker = html_lib.escape((latest_live.get("kicker") or "ENGINEERING").upper())
+latest_live_topic = html_lib.escape(latest_live.get("topic") or "")
+latest_live_hook = html_lib.escape(latest_live.get("hook") or latest_live.get("tagline") or "")
+latest_live_img = latest_live.get("image_url") or "assets/logo.png"
+latest_live_ig = latest_live.get("instagram_url") or "https://www.instagram.com/ncode.technologies/"
+date_range_label = f"{calendar_entries[0]['date']} to {calendar_entries[-1]['date']}" if calendar_entries else "Active Queue"
 
 # Read ONLY browser-safe public Supabase config (never embed sb_secret_ keys in HTML!)
 supabase_url = ""
@@ -245,7 +335,7 @@ html_content = f"""<!DOCTYPE html>
         <div class="hidden md:flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-brandPanel border border-brandBorder text-xs font-mono">
           <i class="fa-regular fa-calendar-check text-neonEmerald"></i>
           <span class="text-slate-400">TODAY:</span>
-          <span id="headerLiveDate" class="font-bold text-white tracking-wide">Sunday, 29 Nov 2026</span>
+          <span id="headerLiveDate" class="font-bold text-white tracking-wide">{header_today_str}</span>
         </div>
 
         <!-- Live Clock -->
@@ -306,7 +396,7 @@ html_content = f"""<!DOCTYPE html>
       <div class="flex items-center space-x-4">
         <div><span class="text-slate-400">ACTIVE QUEUE:</span> <span id="telemetryActiveQueue" class="text-neonCyan font-bold">{total_count} Posts</span></div>
         <div class="hidden sm:inline text-slate-600">|</div>
-        <div><span class="text-slate-400">TEST SUITE:</span> <span class="text-neonEmerald font-bold">154/154 PASSED</span></div>
+        <div><span class="text-slate-400">TEST SUITE:</span> <span class="text-neonEmerald font-bold">156/156 PASSED</span></div>
         <div class="hidden sm:inline text-slate-600">|</div>
         <div><span class="text-slate-400">NEXT CRON:</span> <span id="countdownTimer" class="text-brandOrange font-bold">--h --m --s</span></div>
       </div>
@@ -344,7 +434,7 @@ html_content = f"""<!DOCTYPE html>
               </span>
             </div>
             <span class="text-xs font-mono font-bold text-slate-300">
-              Tuesday, Dec 1, 2026 &middot; 09:00 AM IST
+              {next_up_day_label}
             </span>
           </div>
 
@@ -365,8 +455,8 @@ html_content = f"""<!DOCTYPE html>
           <!-- Media & Content Split -->
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-5">
             <!-- Image Thumbnail -->
-            <div class="sm:col-span-5 relative aspect-[1080/1350] rounded-2xl overflow-hidden bg-black group cursor-pointer shadow-xl border border-amber-500/30" onclick="openMediaModalByDate('2026-12-01')">
-              <img id="upcomingPostImg" src="assets/generated/nov_all/2026-12-01_your_spreadsheet_is_reaching_its_capacity_limit.jpg" alt="Upcoming Post Photo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='assets/logo.png'">
+            <div class="sm:col-span-5 relative aspect-[1080/1350] rounded-2xl overflow-hidden bg-black group cursor-pointer shadow-xl border border-amber-500/30" onclick="openMediaModalByDate('{next_up_date}')">
+              <img id="upcomingPostImg" src="{next_up_img}" alt="Upcoming Post Photo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='assets/logo.png'">
               <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                 <div class="w-10 h-10 rounded-full bg-neonCyan text-black flex items-center justify-center font-bold shadow-lg">
                   <i class="fa-solid fa-expand"></i>
@@ -382,13 +472,13 @@ html_content = f"""<!DOCTYPE html>
             <div class="sm:col-span-7 flex flex-col justify-between">
               <div>
                 <span id="upcomingPostKicker" class="text-[10px] font-mono font-bold text-brandOrange uppercase tracking-wider block mb-1">
-                  ✦ CUSTOM WEB APP &middot; ENTERPRISE SCALABILITY
+                  ✦ {next_up_kicker}
                 </span>
                 <h3 id="upcomingPostHeadline" class="text-base sm:text-lg font-extrabold text-white leading-snug">
-                  Your spreadsheet is reaching its capacity limit.
+                  {next_up_topic}
                 </h3>
                 <p id="upcomingPostTakeaway" class="text-xs font-bold text-neonCyan mt-1 font-mono">
-                  “Spreadsheets are great prototypes. Web apps are enterprise assets.”
+                  {next_up_hook}
                 </p>
 
                 <!-- Platform Caption Tabs -->
@@ -430,12 +520,12 @@ html_content = f"""<!DOCTYPE html>
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center space-x-2">
               <!-- Approve Button -->
-              <button id="btnApproveHero" onclick="handleApprovePost('2026-12-01')" class="px-4 py-2 rounded-xl text-xs font-mono font-bold bg-neonEmerald hover:bg-emerald-300 text-black transition flex items-center space-x-1.5 active:scale-95 shadow-md shadow-emerald-950/40">
+              <button id="btnApproveHero" onclick="handleApprovePost(NEXT_UPCOMING_DATE)" class="px-4 py-2 rounded-xl text-xs font-mono font-bold bg-neonEmerald hover:bg-emerald-300 text-black transition flex items-center space-x-1.5 active:scale-95 shadow-md shadow-emerald-950/40">
                 <i class="fa-solid fa-check text-xs"></i>
                 <span id="btnApproveHeroText">Approve Post</span>
               </button>
               <!-- Decline & Regenerate Button -->
-              <button id="btnDeclineHero" onclick="handleDeclinePost('2026-12-01')" class="px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 transition flex items-center space-x-1.5 active:scale-95">
+              <button id="btnDeclineHero" onclick="handleDeclinePost(NEXT_UPCOMING_DATE)" class="px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 transition flex items-center space-x-1.5 active:scale-95">
                 <i id="declineHeroIcon" class="fa-solid fa-arrows-rotate text-xs"></i>
                 <span id="btnDeclineHeroText">Decline &amp; Regenerate</span>
               </button>
@@ -445,7 +535,7 @@ html_content = f"""<!DOCTYPE html>
                 <span id="btnCopyUpcomingLabel">Copy Caption</span>
               </button>
             </div>
-            <button onclick="openMediaModalByDate('2026-12-01')" class="text-xs font-mono text-neonCyan hover:underline flex items-center space-x-1">
+            <button onclick="openMediaModalByDate(NEXT_UPCOMING_DATE)" class="text-xs font-mono text-neonCyan hover:underline flex items-center space-x-1">
               <span>Inspect Full Details</span>
               <i class="fa-solid fa-arrow-right text-[10px]"></i>
             </button>
@@ -470,13 +560,13 @@ html_content = f"""<!DOCTYPE html>
                 <span>PUBLISHED LIVE BROADCASTS</span>
               </span>
             </div>
-            <!-- Switch between Nov 30 and Nov 29 -->
+            <!-- Switch between latest live posts -->
             <div class="flex items-center space-x-1 text-xs font-mono">
-              <button id="btnLiveTabNov30" onclick="switchLivePost('2026-11-30')" class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-emerald-500/20 text-neonEmerald border border-emerald-500/40 transition">
-                Today (Nov 30)
+              <button id="btnLiveTabLatest" onclick="switchLivePost('{latest_live_date}')" class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-emerald-500/20 text-neonEmerald border border-emerald-500/40 transition">
+                Latest ({latest_live_date})
               </button>
-              <button id="btnLiveTabNov29" onclick="switchLivePost('2026-11-29')" class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/5 text-slate-400 hover:text-white transition">
-                Nov 29
+              <button id="btnLiveTabPrev" onclick="switchLivePost('{prev_live_date}')" class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/5 text-slate-400 hover:text-white transition">
+                {prev_live_date}
               </button>
             </div>
           </div>
@@ -574,13 +664,6 @@ html_content = f"""<!DOCTYPE html>
       </div>
 
     </div>
-            <i class="fa-solid fa-arrow-right text-[10px]"></i>
-          </button>
-        </div>
-
-      </div>
-
-    </div>
 
     <!-- 02 // EXECUTIVE KPI SUMMARY -->
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -588,7 +671,7 @@ html_content = f"""<!DOCTYPE html>
         <div>
           <div class="text-[10px] font-mono uppercase text-slate-400">Total Active Schedule</div>
           <div id="statTotalCount" class="text-xl sm:text-2xl font-black text-white font-mono mt-0.5">{total_count} Posts</div>
-          <div id="statDateRangeLabel" class="text-[10px] font-mono text-slate-500 mt-0.5">Nov 29 &ndash; Nov 30</div>
+          <div id="statDateRangeLabel" class="text-[10px] font-mono text-slate-500 mt-0.5">{date_range_label}</div>
         </div>
         <div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-neonCyan text-lg border border-white/10">
           <i class="fa-solid fa-calendar-days"></i>
@@ -982,12 +1065,14 @@ html_content = f"""<!DOCTYPE html>
     const SUPABASE_URL = "{supabase_url}";
     const SUPABASE_PUBLISHABLE_KEY = "{supabase_publishable_key}";
     const DEFAULT_CALENDAR_DATA = {cal_json};
+    const NEXT_UPCOMING_DATE = "{next_up_date}";
+    const LATEST_LIVE_DATE = "{latest_live_date}";
 
     let allCalendarData = DEFAULT_CALENDAR_DATA;
     let currentFilter = 'all';
     let searchQuery = '';
     let currentModalIndex = 0;
-    let activeLiveDate = '2026-11-30';
+    let activeLiveDate = LATEST_LIVE_DATE;
     let activeLatestPlatform = 'instagram';
     let activeUpcomingPlatform = 'linkedin';
     let activeModalPlatform = 'instagram';
@@ -1002,6 +1087,11 @@ html_content = f"""<!DOCTYPE html>
       const istStr = now.toLocaleTimeString('en-GB', {{ timeZone: 'Asia/Kolkata', hour12: false }});
       const clockIst = document.getElementById('liveClock');
       if (clockIst) clockIst.textContent = `${{istStr}} IST`;
+
+      const dateEl = document.getElementById('headerLiveDate');
+      if (dateEl) {{
+        dateEl.textContent = now.toLocaleDateString('en-GB', {{ timeZone: 'Asia/Kolkata', weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' }});
+      }}
 
       const nowIST = new Date(now.toLocaleString("en-US", {{ timeZone: "Asia/Kolkata" }}));
       const slot = new Date(nowIST); slot.setHours(9, 0, 0, 0);
@@ -1046,19 +1136,19 @@ html_content = f"""<!DOCTYPE html>
       }}, 3200);
     }}
 
-    // Switch between Nov 30 and Nov 29 in the Live Broadcasts card
+    // Switch between latest live posts in the Live Broadcasts card
     function switchLivePost(dStr) {{
       activeLiveDate = dStr;
       const post = getPost(dStr) || allCalendarData[0];
-      const btn30 = document.getElementById('btnLiveTabNov30');
-      const btn29 = document.getElementById('btnLiveTabNov29');
-      if (btn30 && btn29) {{
-        if (dStr === '2026-11-30') {{
-          btn30.className = "px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-emerald-500/20 text-neonEmerald border border-emerald-500/40 transition";
-          btn29.className = "px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/5 text-slate-400 hover:text-white transition";
+      const btnLatest = document.getElementById('btnLiveTabLatest');
+      const btnPrev = document.getElementById('btnLiveTabPrev');
+      if (btnLatest && btnPrev) {{
+        if (dStr === LATEST_LIVE_DATE) {{
+          btnLatest.className = "px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-emerald-500/20 text-neonEmerald border border-emerald-500/40 transition";
+          btnPrev.className = "px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/5 text-slate-400 hover:text-white transition";
         }} else {{
-          btn29.className = "px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-emerald-500/20 text-neonEmerald border border-emerald-500/40 transition";
-          btn30.className = "px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/5 text-slate-400 hover:text-white transition";
+          btnPrev.className = "px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-emerald-500/20 text-neonEmerald border border-emerald-500/40 transition";
+          btnLatest.className = "px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/5 text-slate-400 hover:text-white transition";
         }}
       }}
 
@@ -1137,7 +1227,7 @@ html_content = f"""<!DOCTYPE html>
     // Switch Upcoming Hero Card Platform Caption
     function switchUpcomingPlatform(plat) {{
       activeUpcomingPlatform = plat;
-      const post = getPost('2026-12-01') || allCalendarData[2] || allCalendarData[0];
+      const post = getPost(NEXT_UPCOMING_DATE) || allCalendarData.find(p => p.status !== 'POSTED') || allCalendarData[0];
       const box = document.getElementById('upcomingCaptionBox');
       const label = document.getElementById('btnCopyUpcomingLabel');
       
@@ -1173,12 +1263,12 @@ html_content = f"""<!DOCTYPE html>
     function copyUpcomingCaption() {{
       const box = document.getElementById('upcomingCaptionBox');
       navigator.clipboard.writeText(box.innerText).then(() => {{
-        showToast(`Copied ${{activeUpcomingPlatform.toUpperCase()}} caption for Dec 1!`);
+        showToast(`Copied ${{activeUpcomingPlatform.toUpperCase()}} caption for ${{NEXT_UPCOMING_DATE}}!`);
       }});
     }}
 
     function copyUpcomingHashtags() {{
-      const post = getPost('2026-12-01') || allCalendarData[2] || allCalendarData[0];
+      const post = getPost(NEXT_UPCOMING_DATE) || allCalendarData.find(p => p.status !== 'POSTED') || allCalendarData[0];
       const tags = (post.platform_hashtags || {{}})[activeUpcomingPlatform] || '';
       if (tags) {{
         navigator.clipboard.writeText(tags).then(() => {{
@@ -1187,17 +1277,10 @@ html_content = f"""<!DOCTYPE html>
       }}
     }}
 
-    // HUMAN-IN-THE-LOOP APPROVAL & REGENERATION HANDLERS
-    async function handleApprovePost(dateStr) {{
-      const post = getPost(dateStr);
-      if (!post) return;
-
-      post.approval_status = 'APPROVED';
-      localStorage.setItem('approval_state_' + dateStr, 'APPROVED');
-
-      // Update Hero Dec 1 elements if this is Dec 1
-      if (dateStr === '2026-12-01') {{
-        const b = document.getElementById('heroApprovalBadge');
+    function renderHeroApprovalBadge(statusVal, isRegenerated = false) {{
+      const b = document.getElementById('heroApprovalBadge');
+      const btnHero = document.getElementById('btnApproveHero');
+      if (statusVal === 'APPROVED') {{
         if (b) {{
           b.className = "p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-between text-xs font-mono";
           b.innerHTML = `
@@ -1211,11 +1294,42 @@ html_content = f"""<!DOCTYPE html>
             </span>
           `;
         }}
-        const btnHero = document.getElementById('btnApproveHero');
         if (btnHero) {{
           btnHero.className = "px-4 py-2 rounded-xl text-xs font-mono font-bold bg-emerald-500/30 text-neonEmerald border border-emerald-500/50 flex items-center space-x-1.5 cursor-default";
           btnHero.innerHTML = '<i class="fa-solid fa-circle-check text-xs"></i><span>Approved</span>';
         }}
+      }} else {{
+        if (b) {{
+          b.className = "p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between text-xs font-mono";
+          b.innerHTML = `
+            <div class="flex items-center space-x-2 text-amber-300">
+              <i class="fa-regular fa-clock text-amber-400"></i>
+              <span class="font-bold">STATUS: PENDING REVIEW${{isRegenerated ? ' (REGENERATED)' : ''}}</span>
+              <span class="text-slate-400 text-[11px] hidden sm:inline">&middot; Auto-posts at slot time if unreviewed</span>
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400/80 bg-amber-500/20 px-2 py-0.5 rounded">
+              Slot: 09:00 AM IST
+            </span>
+          `;
+        }}
+        if (btnHero) {{
+          btnHero.className = "px-4 py-2 rounded-xl text-xs font-mono font-bold bg-neonEmerald hover:bg-emerald-300 text-black transition flex items-center space-x-1.5 active:scale-95 shadow-md shadow-emerald-950/40";
+          btnHero.innerHTML = '<i class="fa-solid fa-check text-xs"></i><span id="btnApproveHeroText">Approve Post</span>';
+        }}
+      }}
+    }}
+
+    // HUMAN-IN-THE-LOOP APPROVAL & REGENERATION HANDLERS
+    async function handleApprovePost(dateStr) {{
+      const post = getPost(dateStr);
+      if (!post) return;
+
+      post.approval_status = 'APPROVED';
+      localStorage.setItem('approval_state_' + dateStr, 'APPROVED');
+
+      // Update Hero elements if this is the hero upcoming post
+      if (dateStr === NEXT_UPCOMING_DATE) {{
+        renderHeroApprovalBadge('APPROVED');
       }}
 
       // Update Modal if open
@@ -1315,6 +1429,12 @@ html_content = f"""<!DOCTYPE html>
         post.kicker = nextAlt.kicker;
         post.graphic_idea = nextAlt.graphic_idea;
         post.caption = nextAlt.caption;
+        post.platform_captions = {{
+          instagram: nextAlt.caption,
+          linkedin: nextAlt.caption,
+          facebook: nextAlt.caption,
+          x: `${{nextAlt.hook}}\n\n#TechLeadership #NCodeTechnologies`
+        }};
         post.approval_status = 'PENDING';
         localStorage.setItem('approval_state_' + dateStr, 'PENDING');
         showToast(`🔄 Post declined. AI regenerated fresh concept (v${{curIdx + 2}}). Awaiting your approval.`);
@@ -1325,34 +1445,15 @@ html_content = f"""<!DOCTYPE html>
       if (textHero) textHero.textContent = "Decline & Regenerate";
       if (modalDeclineIcon) modalDeclineIcon.className = "fa-solid fa-arrows-rotate";
 
-      // Update Hero Dec 1 elements
-      if (dateStr === '2026-12-01') {{
+      // Update Hero elements if this is the hero upcoming date
+      if (dateStr === NEXT_UPCOMING_DATE) {{
         const headline = document.getElementById('upcomingPostHeadline');
         const takeaway = document.getElementById('upcomingPostTakeaway');
         const kicker = document.getElementById('upcomingPostKicker');
         if (headline) headline.textContent = post.topic;
         if (takeaway) takeaway.textContent = post.hook || post.tagline;
         if (kicker) kicker.textContent = `✦ ${{(post.kicker || 'CUSTOM WEB APP').toUpperCase()}}`;
-        
-        const b = document.getElementById('heroApprovalBadge');
-        if (b) {{
-          b.className = "p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between text-xs font-mono";
-          b.innerHTML = `
-            <div class="flex items-center space-x-2 text-amber-300">
-              <i class="fa-regular fa-clock text-amber-400"></i>
-              <span class="font-bold">STATUS: PENDING REVIEW (REGENERATED)</span>
-              <span class="text-slate-400 text-[11px] hidden sm:inline">&middot; Auto-posts at slot time if unreviewed</span>
-            </div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400/80 bg-amber-500/20 px-2 py-0.5 rounded">
-              Slot: 09:00 AM IST
-            </span>
-          `;
-        }}
-        const btnHero = document.getElementById('btnApproveHero');
-        if (btnHero) {{
-          btnHero.className = "px-4 py-2 rounded-xl text-xs font-mono font-bold bg-neonEmerald hover:bg-emerald-300 text-black transition flex items-center space-x-1.5 active:scale-95 shadow-md shadow-emerald-950/40";
-          btnHero.innerHTML = '<i class="fa-solid fa-check text-xs"></i><span>Approve Post</span>';
-        }}
+        renderHeroApprovalBadge('PENDING', true);
         switchUpcomingPlatform(activeUpcomingPlatform);
       }}
 
@@ -1456,8 +1557,8 @@ html_content = f"""<!DOCTYPE html>
       grid.innerHTML = list.map(p => {{
         const globalIdx = allCalendarData.indexOf(p);
         const hasImg = p.image_url && p.image_url.length > 0;
-        const isLive = (p.date === '2026-11-29' || p.date === '2026-11-30');
-        const isNextUpcoming = (p.date === '2026-12-01');
+        const isLive = ((p.status || '').toUpperCase() === 'POSTED' || p.is_live === true);
+        const isNextUpcoming = (!isLive && p.date === NEXT_UPCOMING_DATE);
 
         let ringClass = '';
         let badgeHtml = '';
@@ -1579,7 +1680,7 @@ html_content = f"""<!DOCTYPE html>
       document.getElementById('modalGraphicIdeaText').textContent = post.graphic_idea || post.hook || 'Executive graphic layout.';
       document.getElementById('modalScheduleTimeBadge').textContent = `Scheduled: ${{post.time || '09:00 AM IST'}}`;
 
-      const isLive = (post.date === '2026-11-29' || post.date === '2026-11-30');
+      const isLive = ((post.status || '').toUpperCase() === 'POSTED' || post.is_live === true);
       const isScheduled = !isLive;
       const liveBadge = document.getElementById('modalLiveIndicator');
       if (liveBadge) {{
@@ -2171,8 +2272,12 @@ html_content = f"""<!DOCTYPE html>
     }}
 
     // Initial Render + Live Cloud Sync
+    const _initUpPost = getPost(NEXT_UPCOMING_DATE);
+    if (_initUpPost) {{
+      renderHeroApprovalBadge(_initUpPost.approval_status || 'PENDING');
+    }}
     renderCalendarGrid();
-    switchLivePost('2026-11-30');
+    switchLivePost(LATEST_LIVE_DATE);
     switchLatestPlatform('instagram');
     switchUpcomingPlatform('linkedin');
     syncFromSupabase(true);

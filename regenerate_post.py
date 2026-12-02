@@ -32,8 +32,9 @@ def load_calendar():
 
 def find_post(date, calendar_data):
     """Find post by date"""
-    for post in calendar_data['calendar']:
-        if post['date'] == date:
+    posts = calendar_data if isinstance(calendar_data, list) else calendar_data.get('calendar', [])
+    for post in posts:
+        if post.get('date') == date:
             return post
     return None
 
@@ -63,14 +64,15 @@ Requirements:
 
 Write ONLY the caption, nothing else."""
 
-    model = genai.GenerativeModel('gemini-1.5-flash')
+    model = genai.GenerativeModel('gemini-2.5-flash')
     response = model.generate_content(
         prompt,
         generation_config={
             'temperature': temperature,
             'top_p': 0.95,
             'top_k': 40,
-        }
+        },
+        request_options={'timeout': 20},
     )
     
     return response.text.strip()
@@ -91,7 +93,7 @@ Include: Emojis, hashtags, contact info (📞 +91-9825752757 | 🌐 www.ncodetec
 Write only the caption:"""
 
     response = groq_client.chat.completions.create(
-        model="llama-3.1-70b-versatile",
+        model="llama-3.3-70b-versatile",
         messages=[{"role": "user", "content": prompt}],
         temperature=1.0,
         max_tokens=600
@@ -105,9 +107,10 @@ def update_post_captions(date, new_caption):
     with open('docs/calendar_data.json', 'r', encoding='utf-8') as f:
         data = json.load(f)
     
+    posts = data if isinstance(data, list) else data.get('calendar', [])
     # Find and update post
-    for post in data['calendar']:
-        if post['date'] == date:
+    for post in posts:
+        if post.get('date') == date:
             post['caption'] = new_caption
             
             # Update platform-specific captions

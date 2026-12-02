@@ -269,6 +269,7 @@ def test_gemini_quota_error_fast_failover_and_telegram(mock_tele, mock_post, moc
     import src.ai_image as ai_mod
     monkeypatch.setattr(ai_mod, "CACHE_DIR", tmp_path / "cache")
     monkeypatch.setattr(ai_mod, "USAGE_FILE", tmp_path / "usage.json")
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     ai_mod._TELEGRAM_WARNING_SENT = False  # Reset warning guard
 
     # Gemini returns 429 quota error

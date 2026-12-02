@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Comprehensive Bug Fix Script
-Fixes all known issues in the Zentora system
+Fixes all known issues in the NCode Technologies system
 """
 
 import json
@@ -10,7 +10,7 @@ import re
 from datetime import datetime, timedelta
 from pathlib import Path
 
-print("🔧 ZENTORA BUG FIX UTILITY")
+print("🔧 NCODE TECHNOLOGIES BUG FIX UTILITY")
 print("=" * 70)
 
 fixes_applied = []

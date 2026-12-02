@@ -67,7 +67,9 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run tests
-        run: pytest tests -x -q --timeout=60
+        run: |
+          pytest tests -x -q --timeout=60
+          git checkout -- data/ai_image_usage.json outputs/2026-11-02/ || true
         env:
           PYTHONPATH: .
 
@@ -103,15 +105,24 @@ jobs:
           IN_REEL: ${{ inputs.reel }}
           IN_AI_IMAGE: ${{ inputs.ai_image }}
           IN_APPROVE: ${{ inputs.approve }}
+          IN_POST_NOW: ${{ inputs.post_now }}
+          EVENT_NAME: ${{ github.event_name }}
           PYTHONPATH: .
         run: |
           args=()
-          [ "$IN_DRY_RUN" = "true" ] && args+=(--dry-run)
-          [ "$IN_REEL" = "true" ] && args+=(--reel)
-          [ "$IN_AI_IMAGE" = "true" ] && args+=(--ai-image)
-          [ "$IN_APPROVE" = "true" ] && args+=(--approve)
-          [ -n "$IN_FORCE_TOPIC" ] && args+=(--force-topic "$IN_FORCE_TOPIC")
-          [ -n "$IN_DATE" ] && args+=(--date "$IN_DATE")
+          if [ "$EVENT_NAME" = "schedule" ] && [ "$IN_POST_NOW" != "true" ] && [ "$IN_REEL" != "true" ] && [ -z "$IN_FORCE_TOPIC" ] && [ "$IN_APPROVE" != "true" ]; then
+            args+=(--scheduler)
+          else
+            [ "$IN_DRY_RUN" = "true" ] && args+=(--dry-run)
+            [ "$IN_REEL" = "true" ] && args+=(--reel)
+            [ "$IN_AI_IMAGE" = "true" ] && args+=(--ai-image)
+            [ "$IN_APPROVE" = "true" ] && args+=(--approve)
+            [ -n "$IN_FORCE_TOPIC" ] && args+=(--force-topic "$IN_FORCE_TOPIC")
+            [ -n "$IN_DATE" ] && args+=(--date "$IN_DATE")
+            if [ "$IN_POST_NOW" != "true" ] && [ "$IN_REEL" != "true" ] && [ -z "$IN_FORCE_TOPIC" ] && [ "$IN_APPROVE" != "true" ]; then
+              args+=(--scheduler)
+            fi
+          fi
           python -m src.main "${args[@]}"
 
       - name: Commit post log & calendar status
@@ -122,7 +133,9 @@ jobs:
           python tools/build_dashboard.py || true
           git add data/posted_log.json || true
           git add data/pending_post.json || true
+          git add data/approval_status.json || true
           git add data/ai_image_usage.json || true
+          git add CEO_*.xlsx || true
           git add assets/generated/ || true
           git add outputs/ || true
           git add docs/ || true

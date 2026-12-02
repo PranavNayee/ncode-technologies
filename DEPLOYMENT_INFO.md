@@ -1,4 +1,4 @@
-# 🚀 Zentora / NCode Technologies - Deployment Information
+# 🚀 NCode Technologies - Deployment Information
 
 ## 📍 Live Links
 
@@ -25,7 +25,7 @@
 
 ## 🎯 What This Project Does
 
-**Zentora** is an enterprise-grade autonomous social media management system for **NCode Technologies** featuring:
+**NCode Technologies Social Autopilot** is an enterprise-grade autonomous social media management system featuring:
 
 ### Key Features:
 - 🎨 **6 Creative Design Layouts** (Executive Quote, Bento Cyber, Tech Blueprint, Editorial Bold, Stat Spotlight, Minimal Luxury)
@@ -70,7 +70,7 @@ pytest tests -v
 ## 📂 Project Structure
 
 ```
-zentora/
+ncode-technologies/
 ├── docs/               # GitHub Pages site (live at the URL above)
 │   ├── index.html     # Command Center Dashboard
 │   ├── about.html     # About page
@@ -160,7 +160,7 @@ c645441 - feat(design): upgrade retention flywheel graphics
 
 ## 🎉 You're All Set!
 
-Your Zentora social media management system is now:
+Your NCode Technologies social media management system is now:
 ✅ Pushed to GitHub
 ✅ Live on GitHub Pages
 ✅ Ready for use

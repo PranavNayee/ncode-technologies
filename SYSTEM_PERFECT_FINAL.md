@@ -1,4 +1,4 @@
-# ✅ ZENTORA SYSTEM - 100% PERFECT & COMPLETE!
+# ✅ NCODE TECHNOLOGIES SYSTEM - 100% PERFECT & COMPLETE!
 
 ## 🎉 **FULLY FUNCTIONAL PROFESSIONAL SYSTEM**
 
@@ -191,7 +191,7 @@ python3 sync_realtime_data.py
 ## 📂 FILE STRUCTURE (Complete)
 
 ```
-zentora/
+ncode-technologies/
 ├── 📱 CORE APPLICATION
 │   ├── src/
 │   │   ├── calendar_manager.py      # Excel reader & updater
@@ -206,7 +206,7 @@ zentora/
 │   │   ├── content_calendar.xlsx    # ✨ Master calendar
 │   │   ├── posted_log.json          # 📱 Publishing history
 │   │   ├── festivals.json           # Holiday calendar
-│   │   └── zentora.db               # Supabase local
+│   │   └── ncode.db               # Supabase local
 │   │
 │   ├── 🎨 OUTPUTS
 │   │   └── YYYY-MM-DD/
@@ -376,7 +376,7 @@ Status Update → Dashboard JSON → Live Website
 
 ### Daily Update:
 ```bash
-cd ~/Desktop/zentora
+cd ~/ncode-technologies
 
 # 1. Sync real-time data
 python3 sync_realtime_data.py

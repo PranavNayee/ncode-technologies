@@ -25,7 +25,7 @@ def load_calendar():
     """Load calendar data"""
     with open('docs/calendar_data.json', 'r', encoding='utf-8') as f:
         data = json.load(f)
-    return data.get('calendar', [])
+    return data if isinstance(data, list) else data.get('calendar', [])
 
 def find_post(date):
     """Find post by date"""
@@ -168,10 +168,11 @@ def update_calendar_status(date):
     with open('docs/calendar_data.json', 'r', encoding='utf-8') as f:
         data = json.load(f)
     
-    for post in data['calendar']:
-        if post['date'] == date:
+    posts = data if isinstance(data, list) else data.get('calendar', [])
+    for post in posts:
+        if post.get('date') == date:
             post['is_live'] = True
-            post['status'] = '✅ Posted'
+            post['status'] = 'POSTED'
             break
     
     with open('docs/calendar_data.json', 'w', encoding='utf-8') as f:

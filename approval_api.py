@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Zentora Approval API
+NCode Technologies Approval API
 Handles post approvals, declines, regeneration, and auto-posting
 """
 
@@ -32,6 +32,13 @@ def save_json(filepath, data):
     with open(filepath, 'w', encoding='utf-8') as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
 
+def _extract_posts(calendar_data):
+    if isinstance(calendar_data, list):
+        return calendar_data
+    if isinstance(calendar_data, dict):
+        return calendar_data.get('calendar', [])
+    return []
+
 @app.route('/api/status', methods=['GET'])
 def get_status():
     """Get current approval status"""
@@ -41,8 +48,8 @@ def get_status():
     
     return jsonify({
         'approval_status': approval_data,
-        'total_posts': len(calendar_data.get('calendar', [])),
-        'posted_count': len(posted_data),
+        'total_posts': len(_extract_posts(calendar_data)),
+        'posted_count': len(posted_data) if isinstance(posted_data, list) else 0,
         'status': 'ok'
     })
 
@@ -62,8 +69,8 @@ def post_content():
     # Find the post
     calendar_data = load_json(CALENDAR_FILE)
     post = None
-    for p in calendar_data.get('calendar', []):
-        if p['date'] == date:
+    for p in _extract_posts(calendar_data):
+        if p.get('date') == date:
             post = p
             break
     
@@ -229,7 +236,7 @@ if __name__ == '__main__':
     # Use port 5001 to avoid conflict with macOS AirPlay on port 5000
     port = int(os.getenv('API_PORT', 5001))
     
-    print("🚀 Zentora Approval API Server")
+    print("🚀 NCode Technologies Approval API Server")
     print("=" * 60)
     print(f"📡 Starting server on http://localhost:{port}")
     print(f"📂 Approval file: {APPROVAL_FILE}")

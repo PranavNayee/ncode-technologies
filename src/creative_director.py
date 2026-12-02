@@ -354,7 +354,8 @@ Strict Rules:
 
                 resp = model.generate_content(
                     prompt,
-                    generation_config={"temperature": 0.8, "response_mime_type": "application/json"}
+                    generation_config={"temperature": 0.8, "response_mime_type": "application/json"},
+                    request_options={"timeout": 15},
                 )
                 if resp.text:
                     parsed = json.loads(resp.text)

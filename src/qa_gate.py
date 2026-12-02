@@ -167,7 +167,7 @@ class QAGate:
                     "Evaluate on a 1-10 scale: clarity_in_3_seconds, visual_hierarchy, brand_craft, originality.\n"
                     "Return JSON with: {'score': float, 'clarity': int, 'hierarchy': int, 'craft': int, 'originality': int, 'feedback': str}"
                 )
-                resp = model.generate_content([prompt, img])
+                resp = model.generate_content([prompt, img], request_options={"timeout": 15})
                 if resp.text:
                     m = re.search(r"\{.*?\}", resp.text, re.DOTALL)
                     if m:

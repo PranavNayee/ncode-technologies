@@ -26,10 +26,10 @@ Master calendar (Excel) is complete? Need to add December content without manual
 ### Step 3: Import to System
 ```bash
 # Navigate to project
-cd /Users/pranavdipakbhainayee/Desktop/zentora
+cd ~/ncode-technologies
 
 # Move downloaded file
-mv ~/Downloads/zentora_posts_*.json downloads/
+mv ~/Downloads/ncode_posts_*.json downloads/
 
 # Run import (auto-merges with existing data)
 python3 import_admin_data.py

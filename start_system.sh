@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Zentora System Startup Script
+# NCode Technologies System Startup Script
 # Starts both API server and frontend in one command
 #
 
@@ -15,7 +15,7 @@ NC='\033[0m' # No Color
 
 echo -e "${BLUE}╔═══════════════════════════════════════════════════════════════╗${NC}"
 echo -e "${BLUE}║                                                               ║${NC}"
-echo -e "${BLUE}║           🚀 ZENTORA APPROVAL SYSTEM STARTUP 🚀               ║${NC}"
+echo -e "${BLUE}║      🚀 NCODE TECHNOLOGIES APPROVAL SYSTEM STARTUP 🚀         ║${NC}"
 echo -e "${BLUE}║                                                               ║${NC}"
 echo -e "${BLUE}╚═══════════════════════════════════════════════════════════════╝${NC}"
 echo
@@ -23,7 +23,7 @@ echo
 # Check if we're in the right directory
 if [ ! -f "approval_api.py" ]; then
     echo -e "${RED}❌ Error: approval_api.py not found${NC}"
-    echo -e "${YELLOW}Please run this script from the zentora directory${NC}"
+    echo -e "${YELLOW}Please run this script from the project directory${NC}"
     exit 1
 fi
 

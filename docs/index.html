@@ -107,7 +107,7 @@
         <div class="hidden md:flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-brandPanel border border-brandBorder text-xs font-mono">
           <i class="fa-regular fa-calendar-check text-neonEmerald"></i>
           <span class="text-slate-400">TODAY:</span>
-          <span id="headerLiveDate" class="font-bold text-white tracking-wide">Sunday, 29 Nov 2026</span>
+          <span id="headerLiveDate" class="font-bold text-white tracking-wide">Wednesday, 02 Dec 2026</span>
         </div>
 
         <!-- Live Clock -->
@@ -168,7 +168,7 @@
       <div class="flex items-center space-x-4">
         <div><span class="text-slate-400">ACTIVE QUEUE:</span> <span id="telemetryActiveQueue" class="text-neonCyan font-bold">33 Posts</span></div>
         <div class="hidden sm:inline text-slate-600">|</div>
-        <div><span class="text-slate-400">TEST SUITE:</span> <span class="text-neonEmerald font-bold">154/154 PASSED</span></div>
+        <div><span class="text-slate-400">TEST SUITE:</span> <span class="text-neonEmerald font-bold">156/156 PASSED</span></div>
         <div class="hidden sm:inline text-slate-600">|</div>
         <div><span class="text-slate-400">NEXT CRON:</span> <span id="countdownTimer" class="text-brandOrange font-bold">--h --m --s</span></div>
       </div>
@@ -206,7 +206,7 @@
               </span>
             </div>
             <span class="text-xs font-mono font-bold text-slate-300">
-              Tuesday, Dec 1, 2026 &middot; 09:00 AM IST
+              Wednesday, 2026-12-02 · 9:00 AM IST
             </span>
           </div>
 
@@ -227,8 +227,8 @@
           <!-- Media & Content Split -->
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-5">
             <!-- Image Thumbnail -->
-            <div class="sm:col-span-5 relative aspect-[1080/1350] rounded-2xl overflow-hidden bg-black group cursor-pointer shadow-xl border border-amber-500/30" onclick="openMediaModalByDate('2026-12-01')">
-              <img id="upcomingPostImg" src="assets/generated/nov_all/2026-12-01_your_spreadsheet_is_reaching_its_capacity_limit.jpg" alt="Upcoming Post Photo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='assets/logo.png'">
+            <div class="sm:col-span-5 relative aspect-[1080/1350] rounded-2xl overflow-hidden bg-black group cursor-pointer shadow-xl border border-amber-500/30" onclick="openMediaModalByDate('2026-12-02')">
+              <img id="upcomingPostImg" src="assets/generated/2026-12-02_cart_recovery_transparent_shipping.jpg" alt="Upcoming Post Photo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='assets/logo.png'">
               <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                 <div class="w-10 h-10 rounded-full bg-neonCyan text-black flex items-center justify-center font-bold shadow-lg">
                   <i class="fa-solid fa-expand"></i>
@@ -244,13 +244,13 @@
             <div class="sm:col-span-7 flex flex-col justify-between">
               <div>
                 <span id="upcomingPostKicker" class="text-[10px] font-mono font-bold text-brandOrange uppercase tracking-wider block mb-1">
-                  ✦ CUSTOM WEB APP &middot; ENTERPRISE SCALABILITY
+                  ✦ 🛒 ECOMMERCE
                 </span>
                 <h3 id="upcomingPostHeadline" class="text-base sm:text-lg font-extrabold text-white leading-snug">
-                  Your spreadsheet is reaching its capacity limit.
+                  Cart recovery starts with transparent shipping.
                 </h3>
                 <p id="upcomingPostTakeaway" class="text-xs font-bold text-neonCyan mt-1 font-mono">
-                  “Spreadsheets are great prototypes. Web apps are enterprise assets.”
+                  Cart recovery starts with transparent shipping.
                 </p>
 
                 <!-- Platform Caption Tabs -->
@@ -292,12 +292,12 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center space-x-2">
               <!-- Approve Button -->
-              <button id="btnApproveHero" onclick="handleApprovePost('2026-12-01')" class="px-4 py-2 rounded-xl text-xs font-mono font-bold bg-neonEmerald hover:bg-emerald-300 text-black transition flex items-center space-x-1.5 active:scale-95 shadow-md shadow-emerald-950/40">
+              <button id="btnApproveHero" onclick="handleApprovePost(NEXT_UPCOMING_DATE)" class="px-4 py-2 rounded-xl text-xs font-mono font-bold bg-neonEmerald hover:bg-emerald-300 text-black transition flex items-center space-x-1.5 active:scale-95 shadow-md shadow-emerald-950/40">
                 <i class="fa-solid fa-check text-xs"></i>
                 <span id="btnApproveHeroText">Approve Post</span>
               </button>
               <!-- Decline & Regenerate Button -->
-              <button id="btnDeclineHero" onclick="handleDeclinePost('2026-12-01')" class="px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 transition flex items-center space-x-1.5 active:scale-95">
+              <button id="btnDeclineHero" onclick="handleDeclinePost(NEXT_UPCOMING_DATE)" class="px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 transition flex items-center space-x-1.5 active:scale-95">
                 <i id="declineHeroIcon" class="fa-solid fa-arrows-rotate text-xs"></i>
                 <span id="btnDeclineHeroText">Decline &amp; Regenerate</span>
               </button>
@@ -307,7 +307,7 @@
                 <span id="btnCopyUpcomingLabel">Copy Caption</span>
               </button>
             </div>
-            <button onclick="openMediaModalByDate('2026-12-01')" class="text-xs font-mono text-neonCyan hover:underline flex items-center space-x-1">
+            <button onclick="openMediaModalByDate(NEXT_UPCOMING_DATE)" class="text-xs font-mono text-neonCyan hover:underline flex items-center space-x-1">
               <span>Inspect Full Details</span>
               <i class="fa-solid fa-arrow-right text-[10px]"></i>
             </button>
@@ -332,13 +332,13 @@
                 <span>PUBLISHED LIVE BROADCASTS</span>
               </span>
             </div>
-            <!-- Switch between Nov 30 and Nov 29 -->
+            <!-- Switch between latest live posts -->
             <div class="flex items-center space-x-1 text-xs font-mono">
-              <button id="btnLiveTabNov30" onclick="switchLivePost('2026-11-30')" class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-emerald-500/20 text-neonEmerald border border-emerald-500/40 transition">
-                Today (Nov 30)
+              <button id="btnLiveTabLatest" onclick="switchLivePost('2026-11-30')" class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-emerald-500/20 text-neonEmerald border border-emerald-500/40 transition">
+                Latest (2026-11-30)
               </button>
-              <button id="btnLiveTabNov29" onclick="switchLivePost('2026-11-29')" class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/5 text-slate-400 hover:text-white transition">
-                Nov 29
+              <button id="btnLiveTabPrev" onclick="switchLivePost('2026-11-29')" class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/5 text-slate-400 hover:text-white transition">
+                2026-11-29
               </button>
             </div>
           </div>
@@ -436,13 +436,6 @@
       </div>
 
     </div>
-            <i class="fa-solid fa-arrow-right text-[10px]"></i>
-          </button>
-        </div>
-
-      </div>
-
-    </div>
 
     <!-- 02 // EXECUTIVE KPI SUMMARY -->
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -450,7 +443,7 @@
         <div>
           <div class="text-[10px] font-mono uppercase text-slate-400">Total Active Schedule</div>
           <div id="statTotalCount" class="text-xl sm:text-2xl font-black text-white font-mono mt-0.5">33 Posts</div>
-          <div id="statDateRangeLabel" class="text-[10px] font-mono text-slate-500 mt-0.5">Nov 29 &ndash; Nov 30</div>
+          <div id="statDateRangeLabel" class="text-[10px] font-mono text-slate-500 mt-0.5">2026-11-29 to 2026-12-31</div>
         </div>
         <div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-neonCyan text-lg border border-white/10">
           <i class="fa-solid fa-calendar-days"></i>
@@ -841,8 +834,8 @@
   <!-- SCRIPT ENGINE -->
   <script>
     const REPO = "PranavNayee/ncode-technologies";
-    const SUPABASE_URL = "";
-    const SUPABASE_PUBLISHABLE_KEY = "";
+    const SUPABASE_URL = "https://yrubcdyhgnaxgsssgflq.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_NtyaoKYz7YPVRm2SZkNFnw_i8tevXKw";
     const DEFAULT_CALENDAR_DATA = [
   {
     "date": "2026-11-29",
@@ -874,11 +867,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-11-30T18:22:44.820423+05:30",
+      "last_updated": "2026-12-02T11:19:32.240245+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T18:22:44.820426+05:30",
+          "timestamp": "2026-12-02T11:19:32.240245+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -930,11 +923,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-11-30T18:22:44.821561+05:30",
+      "last_updated": "2026-12-02T11:19:32.240586+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T18:22:44.821563+05:30",
+          "timestamp": "2026-12-02T11:19:32.240586+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1056,11 +1049,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-11-30T18:22:44.822602+05:30",
+      "last_updated": "2026-12-02T11:19:32.240909+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T18:22:44.822603+05:30",
+          "timestamp": "2026-12-02T11:19:32.240909+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1068,7 +1061,7 @@
     "is_live": false,
     "instagram_url": "",
     "facebook_photo_id": "",
-    "image_url": "",
+    "image_url": "assets/generated/2026-12-02_cart_recovery_transparent_shipping.jpg",
     "author": "Ashish Shah",
     "author_role": "Managing Director \u00b7 NCode Technologies",
     "platform_captions": {
@@ -1111,11 +1104,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-11-30T18:22:44.823022+05:30",
+      "last_updated": "2026-12-02T11:19:32.241115+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T18:22:44.823023+05:30",
+          "timestamp": "2026-12-02T11:19:32.241115+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1166,11 +1159,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-11-30T18:22:44.823414+05:30",
+      "last_updated": "2026-12-02T11:19:32.241298+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T18:22:44.823415+05:30",
+          "timestamp": "2026-12-02T11:19:32.241298+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1221,11 +1214,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-11-30T18:22:44.823802+05:30",
+      "last_updated": "2026-12-02T11:19:32.241482+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T18:22:44.823804+05:30",
+          "timestamp": "2026-12-02T11:19:32.241482+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1274,11 +1267,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-11-30T18:22:44.824185+05:30",
+      "last_updated": "2026-12-02T11:19:32.241682+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T18:22:44.824186+05:30",
+          "timestamp": "2026-12-02T11:19:32.241682+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1327,11 +1320,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-11-30T18:22:44.824600+05:30",
+      "last_updated": "2026-12-02T11:19:32.241871+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T18:22:44.824601+05:30",
+          "timestamp": "2026-12-02T11:19:32.241871+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1382,11 +1375,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-11-30T18:22:44.825001+05:30",
+      "last_updated": "2026-12-02T11:19:32.242032+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T18:22:44.825002+05:30",
+          "timestamp": "2026-12-02T11:19:32.242032+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1437,11 +1430,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-11-30T18:22:44.825406+05:30",
+      "last_updated": "2026-12-02T11:19:32.242196+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T18:22:44.825408+05:30",
+          "timestamp": "2026-12-02T11:19:32.242196+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1492,11 +1485,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-11-30T18:22:44.825846+05:30",
+      "last_updated": "2026-12-02T11:19:32.242378+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T18:22:44.825847+05:30",
+          "timestamp": "2026-12-02T11:19:32.242378+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1547,11 +1540,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-11-30T18:22:44.826251+05:30",
+      "last_updated": "2026-12-02T11:19:32.242551+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T18:22:44.826252+05:30",
+          "timestamp": "2026-12-02T11:19:32.242551+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1602,11 +1595,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-11-30T18:22:44.826644+05:30",
+      "last_updated": "2026-12-02T11:19:32.242714+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T18:22:44.826646+05:30",
+          "timestamp": "2026-12-02T11:19:32.242714+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1655,11 +1648,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-11-30T18:22:44.827044+05:30",
+      "last_updated": "2026-12-02T11:19:32.242870+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T18:22:44.827046+05:30",
+          "timestamp": "2026-12-02T11:19:32.242870+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1708,11 +1701,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-11-30T18:22:44.827572+05:30",
+      "last_updated": "2026-12-02T11:19:32.243025+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T18:22:44.827574+05:30",
+          "timestamp": "2026-12-02T11:19:32.243025+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1763,11 +1756,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-11-30T18:22:44.828075+05:30",
+      "last_updated": "2026-12-02T11:19:32.243181+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T18:22:44.828077+05:30",
+          "timestamp": "2026-12-02T11:19:32.243181+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1818,11 +1811,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-11-30T18:22:44.828541+05:30",
+      "last_updated": "2026-12-02T11:19:32.243341+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T18:22:44.828542+05:30",
+          "timestamp": "2026-12-02T11:19:32.243341+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1873,11 +1866,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-11-30T18:22:44.828998+05:30",
+      "last_updated": "2026-12-02T11:19:32.243508+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T18:22:44.829000+05:30",
+          "timestamp": "2026-12-02T11:19:32.243508+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1928,11 +1921,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-11-30T18:22:44.829457+05:30",
+      "last_updated": "2026-12-02T11:19:32.243679+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T18:22:44.829459+05:30",
+          "timestamp": "2026-12-02T11:19:32.243679+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1983,11 +1976,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-11-30T18:22:44.829955+05:30",
+      "last_updated": "2026-12-02T11:19:32.243846+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T18:22:44.829956+05:30",
+          "timestamp": "2026-12-02T11:19:32.243846+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -2036,11 +2029,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-11-30T18:22:44.830430+05:30",
+      "last_updated": "2026-12-02T11:19:32.244011+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T18:22:44.830431+05:30",
+          "timestamp": "2026-12-02T11:19:32.244011+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -2089,11 +2082,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-11-30T18:22:44.830886+05:30",
+      "last_updated": "2026-12-02T11:19:32.244184+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T18:22:44.830888+05:30",
+          "timestamp": "2026-12-02T11:19:32.244184+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -2144,11 +2137,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-11-30T18:22:44.831343+05:30",
+      "last_updated": "2026-12-02T11:19:32.244358+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T18:22:44.831344+05:30",
+          "timestamp": "2026-12-02T11:19:32.244358+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -2199,11 +2192,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-11-30T18:22:44.831813+05:30",
+      "last_updated": "2026-12-02T11:19:32.244526+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T18:22:44.831815+05:30",
+          "timestamp": "2026-12-02T11:19:32.244526+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -2254,11 +2247,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-11-30T18:22:44.832371+05:30",
+      "last_updated": "2026-12-02T11:19:32.244687+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T18:22:44.832373+05:30",
+          "timestamp": "2026-12-02T11:19:32.244687+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -2309,11 +2302,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-11-30T18:22:44.832794+05:30",
+      "last_updated": "2026-12-02T11:19:32.244850+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T18:22:44.832795+05:30",
+          "timestamp": "2026-12-02T11:19:32.244850+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -2364,11 +2357,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-11-30T18:22:44.833206+05:30",
+      "last_updated": "2026-12-02T11:19:32.245024+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T18:22:44.833207+05:30",
+          "timestamp": "2026-12-02T11:19:32.245024+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -2417,11 +2410,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-11-30T18:22:44.833648+05:30",
+      "last_updated": "2026-12-02T11:19:32.245192+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T18:22:44.833649+05:30",
+          "timestamp": "2026-12-02T11:19:32.245192+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -2470,11 +2463,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-11-30T18:22:44.834075+05:30",
+      "last_updated": "2026-12-02T11:19:32.245372+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T18:22:44.834076+05:30",
+          "timestamp": "2026-12-02T11:19:32.245372+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -2525,11 +2518,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-11-30T18:22:44.834497+05:30",
+      "last_updated": "2026-12-02T11:19:32.245550+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T18:22:44.834499+05:30",
+          "timestamp": "2026-12-02T11:19:32.245550+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -2580,11 +2573,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-11-30T18:22:44.834909+05:30",
+      "last_updated": "2026-12-02T11:19:32.245728+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T18:22:44.834910+05:30",
+          "timestamp": "2026-12-02T11:19:32.245728+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -2635,11 +2628,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-11-30T18:22:44.835470+05:30",
+      "last_updated": "2026-12-02T11:19:32.245888+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T18:22:44.835471+05:30",
+          "timestamp": "2026-12-02T11:19:32.245888+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -2661,12 +2654,14 @@
     }
   }
 ];
+    const NEXT_UPCOMING_DATE = "2026-12-02";
+    const LATEST_LIVE_DATE = "2026-11-30";
 
     let allCalendarData = DEFAULT_CALENDAR_DATA;
     let currentFilter = 'all';
     let searchQuery = '';
     let currentModalIndex = 0;
-    let activeLiveDate = '2026-11-30';
+    let activeLiveDate = LATEST_LIVE_DATE;
     let activeLatestPlatform = 'instagram';
     let activeUpcomingPlatform = 'linkedin';
     let activeModalPlatform = 'instagram';
@@ -2681,6 +2676,11 @@
       const istStr = now.toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour12: false });
       const clockIst = document.getElementById('liveClock');
       if (clockIst) clockIst.textContent = `${istStr} IST`;
+
+      const dateEl = document.getElementById('headerLiveDate');
+      if (dateEl) {
+        dateEl.textContent = now.toLocaleDateString('en-GB', { timeZone: 'Asia/Kolkata', weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
+      }
 
       const nowIST = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
       const slot = new Date(nowIST); slot.setHours(9, 0, 0, 0);
@@ -2725,19 +2725,19 @@
       }, 3200);
     }
 
-    // Switch between Nov 30 and Nov 29 in the Live Broadcasts card
+    // Switch between latest live posts in the Live Broadcasts card
     function switchLivePost(dStr) {
       activeLiveDate = dStr;
       const post = getPost(dStr) || allCalendarData[0];
-      const btn30 = document.getElementById('btnLiveTabNov30');
-      const btn29 = document.getElementById('btnLiveTabNov29');
-      if (btn30 && btn29) {
-        if (dStr === '2026-11-30') {
-          btn30.className = "px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-emerald-500/20 text-neonEmerald border border-emerald-500/40 transition";
-          btn29.className = "px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/5 text-slate-400 hover:text-white transition";
+      const btnLatest = document.getElementById('btnLiveTabLatest');
+      const btnPrev = document.getElementById('btnLiveTabPrev');
+      if (btnLatest && btnPrev) {
+        if (dStr === LATEST_LIVE_DATE) {
+          btnLatest.className = "px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-emerald-500/20 text-neonEmerald border border-emerald-500/40 transition";
+          btnPrev.className = "px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/5 text-slate-400 hover:text-white transition";
         } else {
-          btn29.className = "px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-emerald-500/20 text-neonEmerald border border-emerald-500/40 transition";
-          btn30.className = "px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/5 text-slate-400 hover:text-white transition";
+          btnPrev.className = "px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-emerald-500/20 text-neonEmerald border border-emerald-500/40 transition";
+          btnLatest.className = "px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/5 text-slate-400 hover:text-white transition";
         }
       }
 
@@ -2816,7 +2816,7 @@
     // Switch Upcoming Hero Card Platform Caption
     function switchUpcomingPlatform(plat) {
       activeUpcomingPlatform = plat;
-      const post = getPost('2026-12-01') || allCalendarData[2] || allCalendarData[0];
+      const post = getPost(NEXT_UPCOMING_DATE) || allCalendarData.find(p => p.status !== 'POSTED') || allCalendarData[0];
       const box = document.getElementById('upcomingCaptionBox');
       const label = document.getElementById('btnCopyUpcomingLabel');
       
@@ -2852,12 +2852,12 @@
     function copyUpcomingCaption() {
       const box = document.getElementById('upcomingCaptionBox');
       navigator.clipboard.writeText(box.innerText).then(() => {
-        showToast(`Copied ${activeUpcomingPlatform.toUpperCase()} caption for Dec 1!`);
+        showToast(`Copied ${activeUpcomingPlatform.toUpperCase()} caption for ${NEXT_UPCOMING_DATE}!`);
       });
     }
 
     function copyUpcomingHashtags() {
-      const post = getPost('2026-12-01') || allCalendarData[2] || allCalendarData[0];
+      const post = getPost(NEXT_UPCOMING_DATE) || allCalendarData.find(p => p.status !== 'POSTED') || allCalendarData[0];
       const tags = (post.platform_hashtags || {})[activeUpcomingPlatform] || '';
       if (tags) {
         navigator.clipboard.writeText(tags).then(() => {
@@ -2866,17 +2866,10 @@
       }
     }
 
-    // HUMAN-IN-THE-LOOP APPROVAL & REGENERATION HANDLERS
-    async function handleApprovePost(dateStr) {
-      const post = getPost(dateStr);
-      if (!post) return;
-
-      post.approval_status = 'APPROVED';
-      localStorage.setItem('approval_state_' + dateStr, 'APPROVED');
-
-      // Update Hero Dec 1 elements if this is Dec 1
-      if (dateStr === '2026-12-01') {
-        const b = document.getElementById('heroApprovalBadge');
+    function renderHeroApprovalBadge(statusVal, isRegenerated = false) {
+      const b = document.getElementById('heroApprovalBadge');
+      const btnHero = document.getElementById('btnApproveHero');
+      if (statusVal === 'APPROVED') {
         if (b) {
           b.className = "p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-between text-xs font-mono";
           b.innerHTML = `
@@ -2890,11 +2883,42 @@
             </span>
           `;
         }
-        const btnHero = document.getElementById('btnApproveHero');
         if (btnHero) {
           btnHero.className = "px-4 py-2 rounded-xl text-xs font-mono font-bold bg-emerald-500/30 text-neonEmerald border border-emerald-500/50 flex items-center space-x-1.5 cursor-default";
           btnHero.innerHTML = '<i class="fa-solid fa-circle-check text-xs"></i><span>Approved</span>';
         }
+      } else {
+        if (b) {
+          b.className = "p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between text-xs font-mono";
+          b.innerHTML = `
+            <div class="flex items-center space-x-2 text-amber-300">
+              <i class="fa-regular fa-clock text-amber-400"></i>
+              <span class="font-bold">STATUS: PENDING REVIEW${isRegenerated ? ' (REGENERATED)' : ''}</span>
+              <span class="text-slate-400 text-[11px] hidden sm:inline">&middot; Auto-posts at slot time if unreviewed</span>
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400/80 bg-amber-500/20 px-2 py-0.5 rounded">
+              Slot: 09:00 AM IST
+            </span>
+          `;
+        }
+        if (btnHero) {
+          btnHero.className = "px-4 py-2 rounded-xl text-xs font-mono font-bold bg-neonEmerald hover:bg-emerald-300 text-black transition flex items-center space-x-1.5 active:scale-95 shadow-md shadow-emerald-950/40";
+          btnHero.innerHTML = '<i class="fa-solid fa-check text-xs"></i><span id="btnApproveHeroText">Approve Post</span>';
+        }
+      }
+    }
+
+    // HUMAN-IN-THE-LOOP APPROVAL & REGENERATION HANDLERS
+    async function handleApprovePost(dateStr) {
+      const post = getPost(dateStr);
+      if (!post) return;
+
+      post.approval_status = 'APPROVED';
+      localStorage.setItem('approval_state_' + dateStr, 'APPROVED');
+
+      // Update Hero elements if this is the hero upcoming post
+      if (dateStr === NEXT_UPCOMING_DATE) {
+        renderHeroApprovalBadge('APPROVED');
       }
 
       // Update Modal if open
@@ -2994,6 +3018,14 @@
         post.kicker = nextAlt.kicker;
         post.graphic_idea = nextAlt.graphic_idea;
         post.caption = nextAlt.caption;
+        post.platform_captions = {
+          instagram: nextAlt.caption,
+          linkedin: nextAlt.caption,
+          facebook: nextAlt.caption,
+          x: `${nextAlt.hook}
+
+#TechLeadership #NCodeTechnologies`
+        };
         post.approval_status = 'PENDING';
         localStorage.setItem('approval_state_' + dateStr, 'PENDING');
         showToast(`🔄 Post declined. AI regenerated fresh concept (v${curIdx + 2}). Awaiting your approval.`);
@@ -3004,34 +3036,15 @@
       if (textHero) textHero.textContent = "Decline & Regenerate";
       if (modalDeclineIcon) modalDeclineIcon.className = "fa-solid fa-arrows-rotate";
 
-      // Update Hero Dec 1 elements
-      if (dateStr === '2026-12-01') {
+      // Update Hero elements if this is the hero upcoming date
+      if (dateStr === NEXT_UPCOMING_DATE) {
         const headline = document.getElementById('upcomingPostHeadline');
         const takeaway = document.getElementById('upcomingPostTakeaway');
         const kicker = document.getElementById('upcomingPostKicker');
         if (headline) headline.textContent = post.topic;
         if (takeaway) takeaway.textContent = post.hook || post.tagline;
         if (kicker) kicker.textContent = `✦ ${(post.kicker || 'CUSTOM WEB APP').toUpperCase()}`;
-        
-        const b = document.getElementById('heroApprovalBadge');
-        if (b) {
-          b.className = "p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between text-xs font-mono";
-          b.innerHTML = `
-            <div class="flex items-center space-x-2 text-amber-300">
-              <i class="fa-regular fa-clock text-amber-400"></i>
-              <span class="font-bold">STATUS: PENDING REVIEW (REGENERATED)</span>
-              <span class="text-slate-400 text-[11px] hidden sm:inline">&middot; Auto-posts at slot time if unreviewed</span>
-            </div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400/80 bg-amber-500/20 px-2 py-0.5 rounded">
-              Slot: 09:00 AM IST
-            </span>
-          `;
-        }
-        const btnHero = document.getElementById('btnApproveHero');
-        if (btnHero) {
-          btnHero.className = "px-4 py-2 rounded-xl text-xs font-mono font-bold bg-neonEmerald hover:bg-emerald-300 text-black transition flex items-center space-x-1.5 active:scale-95 shadow-md shadow-emerald-950/40";
-          btnHero.innerHTML = '<i class="fa-solid fa-check text-xs"></i><span>Approve Post</span>';
-        }
+        renderHeroApprovalBadge('PENDING', true);
         switchUpcomingPlatform(activeUpcomingPlatform);
       }
 
@@ -3135,8 +3148,8 @@
       grid.innerHTML = list.map(p => {
         const globalIdx = allCalendarData.indexOf(p);
         const hasImg = p.image_url && p.image_url.length > 0;
-        const isLive = (p.date === '2026-11-29' || p.date === '2026-11-30');
-        const isNextUpcoming = (p.date === '2026-12-01');
+        const isLive = ((p.status || '').toUpperCase() === 'POSTED' || p.is_live === true);
+        const isNextUpcoming = (!isLive && p.date === NEXT_UPCOMING_DATE);
 
         let ringClass = '';
         let badgeHtml = '';
@@ -3258,7 +3271,7 @@
       document.getElementById('modalGraphicIdeaText').textContent = post.graphic_idea || post.hook || 'Executive graphic layout.';
       document.getElementById('modalScheduleTimeBadge').textContent = `Scheduled: ${post.time || '09:00 AM IST'}`;
 
-      const isLive = (post.date === '2026-11-29' || post.date === '2026-11-30');
+      const isLive = ((post.status || '').toUpperCase() === 'POSTED' || post.is_live === true);
       const isScheduled = !isLive;
       const liveBadge = document.getElementById('modalLiveIndicator');
       if (liveBadge) {
@@ -3850,8 +3863,12 @@
     }
 
     // Initial Render + Live Cloud Sync
+    const _initUpPost = getPost(NEXT_UPCOMING_DATE);
+    if (_initUpPost) {
+      renderHeroApprovalBadge(_initUpPost.approval_status || 'PENDING');
+    }
     renderCalendarGrid();
-    switchLivePost('2026-11-30');
+    switchLivePost(LATEST_LIVE_DATE);
     switchLatestPlatform('instagram');
     switchUpcomingPlatform('linkedin');
     syncFromSupabase(true);

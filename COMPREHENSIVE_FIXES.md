@@ -1,4 +1,4 @@
-# ✅ Zentora Dashboard - Comprehensive Fixes & Improvements
+# ✅ NCode Technologies Dashboard - Comprehensive Fixes & Improvements
 
 ## 🎯 Issues Fixed
 
@@ -142,7 +142,7 @@ git push origin main
 
 ### Daily Refresh (Recommended)
 ```bash
-cd /Users/pranavdipakbhainayee/Desktop/zentora
+cd ~/ncode-technologies
 
 # 1. Generate today's post (if needed)
 python3 -m src.main --dry-run
@@ -262,7 +262,7 @@ git add docs/ && git commit -m "update: dashboard weekly" && git push
 
 ### Scripts Location
 ```
-zentora/
+ncode-technologies/
 ├── rebuild_dashboard.py        # Data extraction
 ├── update_dashboard_data.py    # HTML updates
 ├── docs/

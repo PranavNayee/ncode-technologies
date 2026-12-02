@@ -854,7 +854,15 @@ def _read_ceo_workbook(wb: Any, file_path: Path) -> tuple[list[str], list[list[A
             final_layout = "minimal_luxury" if "thoughtful" in topic_val.lower() else "executive_quote"
 
         caption_text = p_caps.get("instagram") or p_caps.get("linkedin") or p_caps.get("twitter") or final_topic
-        status = "POSTED" if any(w in status_raw.lower() for w in ("posted", "✅", "published")) else status_raw
+        status_low = status_raw.lower()
+        if any(w in status_low for w in ("posted", "published")):
+            status = "POSTED"
+        elif "approved" in status_low:
+            status = "APPROVED"
+        elif "✅" in status_raw:
+            status = "POSTED"
+        else:
+            status = status_raw
 
         p_low = platforms_raw.lower()
         plat_list = []
@@ -1598,7 +1606,7 @@ def import_calendar_file(
 
 if __name__ == "__main__":
     import argparse
-    parser = argparse.ArgumentParser(description="Zentora Content Calendar Manager")
+    parser = argparse.ArgumentParser(description="NCode Technologies Content Calendar Manager")
     parser.add_argument("--import", "-i", dest="import_file", type=str, help="Import an upcoming Excel/CSV calendar file")
     parser.add_argument("--list", "-l", action="store_true", help="List all scheduled entries across all months")
     parser.add_argument("--status", "-s", type=str, help="Check scheduled status for date (YYYY-MM-DD)")
@@ -1615,7 +1623,7 @@ if __name__ == "__main__":
 
     elif args.list:
         entries = load_calendar()
-        print(f"\n📅 Zentora Master Calendar — Total Scheduled: {len(entries)} posts")
+        print(f"\n📅 NCode Technologies Master Calendar — Total Scheduled: {len(entries)} posts")
         print("-" * 75)
         for e in entries:
             stat_icon = "✅" if e.is_posted() else "⏳"
