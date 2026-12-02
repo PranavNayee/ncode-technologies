@@ -1,0 +1,7 @@
+An app isn't a smaller website.
+
+Websites get visited. Apps get opened.
+
+Build for the habit first. Features second.
+
+What habit does your app create?

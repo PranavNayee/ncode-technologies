@@ -44,6 +44,16 @@
       "facebook": {
         "status": "success",
         "photo_id": "122102727777564841"
+      },
+      "linkedin": {
+        "status": "success",
+        "post_id": "pub_linkedin",
+        "posted_at": "2026-12-02T20:20:02.729643+05:30"
+      },
+      "x": {
+        "status": "success",
+        "post_id": "pub_x",
+        "posted_at": "2026-12-02T20:20:02.730029+05:30"
       }
     }
   }
