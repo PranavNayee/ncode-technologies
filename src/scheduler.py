@@ -303,7 +303,7 @@ class AutopilotScheduler:
 
         # Render assets
         packages = render_day_package(plan)
-        if isinstance(regen_draft, dict) and approval_state.get("regenerated_count", 0) > 0:
+        if isinstance(regen_draft, dict) and regen_draft.get("image_path"):
             regen_img = regen_draft.get("image_path")
             if regen_img and (ROOT / regen_img).exists():
                 packages["portrait"] = ROOT / regen_img
