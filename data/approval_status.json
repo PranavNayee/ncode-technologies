@@ -1,39 +1,5 @@
 {
   "posts": {
-    "2026-12-01": {
-      "date": "2026-12-01",
-      "status": "PENDING",
-      "approved_at": null,
-      "approved_by": null,
-      "declined_at": null,
-      "declined_reason": null,
-      "regenerated_count": 0,
-      "version": 1,
-      "last_updated": "2026-11-30T17:55:00+05:30",
-      "draft": {
-        "topic": "Your spreadsheet is reaching its capacity limit.",
-        "hook": "\u201cSpreadsheets are great prototypes. Web apps are enterprise assets.\u201d",
-        "tagline": "Spreadsheet risk vs Dedicated Web Application",
-        "kicker": "CUSTOM WEB APP",
-        "graphic_idea": "3D Obsidian Split: Excel Grid Cracking Under Load vs. Resilient Cloud Microservice Architecture",
-        "highlight": "Spreadsheets cap at 1M rows. Custom web systems scale limitlessly.",
-        "image_path": "assets/generated/nov_all/2026-12-01_your_spreadsheet_is_reaching_its_capacity_limit.jpg",
-        "caption": "Your spreadsheet is reaching its capacity limit. \ud83d\ude80\u2728\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
-        "platform_captions": {
-          "instagram": "Your spreadsheet is reaching its capacity limit. \ud83d\ude80\u2728\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
-          "linkedin": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nKey Focus:\n\u2192 System stability\n\u2192 Clean user journeys\n\u2192 Predictable scalability\n\nHow is your business addressing this in December?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com",
-          "facebook": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nNeed to modernize your business systems? Connect with our development team:\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #BusinessGrowth #NCodeTechnologies",
-          "x": "Your spreadsheet is reaching its capacity limit.\n\nA web application turns fragile spreadsheets into permanent business assets.\n\nBuild with purpose. \ud83d\ude80\n\n#TechLeadership #NCodeTechnologies"
-        }
-      },
-      "history": [
-        {
-          "action": "INIT_PENDING",
-          "timestamp": "2026-11-30T17:55:00+05:30",
-          "note": "Draft scheduled awaiting user review or slot auto-post fallback"
-        }
-      ]
-    },
     "2026-12-02": {
       "date": "2026-12-02",
       "status": "PENDING",
@@ -43,29 +9,29 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T11:36:00+05:30",
+      "last_updated": "2026-12-02T18:33:00+05:30",
       "draft": {
-        "topic": "Cart recovery starts with transparent shipping.",
-        "hook": "Cart recovery starts with transparent shipping.",
-        "tagline": "3 checkout leaks to seal before Q1",
-        "kicker": "FRICTION CHECKLIST \u00b7 CART RECOVERY",
-        "graphic_idea": "Friction checklist: '3 checkout leaks to seal before Q1'",
-        "highlight": "3 Checkout Leaks to Seal Before Q1",
-        "image_path": "assets/generated/2026-12-02_checkout_leaks_peach_v3.jpg",
-        "caption": "Cart recovery starts with transparent shipping. \ud83d\ude80\u2728\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
+        "topic": "Your business outgrew its software. Here's how you know.",
+        "hook": "Your business outgrew its software. Here's how you know.",
+        "tagline": "3-point checklist card",
+        "kicker": "CUSTOM WEB APP · 3-POINT CHECKLIST",
+        "graphic_idea": "3-point checklist card",
+        "highlight": "Your Business Outgrew Its Software",
+        "image_path": "assets/generated/2026-12-02_your_business_outgrew_its_soft_peach_editorial.jpg",
+        "caption": "Your business outgrew its software. Here's how you know.\n\n3 signs:\n\n1. Your team works around the tool, not with it\n2. Data lives in 4 spreadsheets\n3. Every new idea hears 'the system can't do that'\n\nThat's when custom beats off-the-shelf.\n\n📞 +91-9825752757 | 🌐 www.ncodetechnologies.com",
         "platform_captions": {
-          "linkedin": "Cart recovery starts with transparent shipping.\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nKey Focus:\n\u2192 System stability\n\u2192 Clean user journeys\n\u2192 Predictable scalability\n\nHow is your business addressing this in December?\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com",
-          "instagram": "Cart recovery starts with transparent shipping. \ud83d\ude80\u2728\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nThree principles:\n\u26a1 Speed matters\n\ud83c\udfaf Simplicity scales\n\ud83e\udd1d Trust wins\n\nSave this post for your next architecture review! \ud83d\udcf2\n\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #eCommerce #NCodeTechnologies #TechLeadership #WebApps",
-          "facebook": "Cart recovery starts with transparent shipping.\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nNeed to modernize your business systems? Connect with our development team:\n\ud83d\udcde +91-9825752757 | \ud83c\udf10 www.ncodetechnologies.com\n\n#SoftwareDevelopment #BusinessGrowth #NCodeTechnologies",
-          "x": "Cart recovery starts with transparent shipping.\n\nShoppers don't abandon products; they abandon unexpected checkout friction.\n\nBuild with purpose.\n\n#TechLeadership #NCodeTechnologies"
+          "instagram": "Your business outgrew its software. Here's how you know.\n\n3 signs:\n\n1. Your team works around the tool, not with it\n2. Data lives in 4 spreadsheets\n3. Every new idea hears 'the system can't do that'\n\nThat's when custom beats off-the-shelf.\n\n📞 +91-9825752757 | 🌐 www.ncodetechnologies.com",
+          "linkedin": "Your business outgrew its software. Here's how you know.\n\n3 signs:\n\n1. Your team works around the tool, not with it\n2. Data lives in 4 spreadsheets\n3. Every new idea hears 'the system can't do that'\n\nThat's when custom beats off-the-shelf.\n\n📞 +91-9825752757 | 🌐 www.ncodetechnologies.com",
+          "facebook": "Your business outgrew its software. Here's how you know.\n\n3 signs:\n\n1. Your team works around the tool, not with it\n2. Data lives in 4 spreadsheets\n3. Every new idea hears 'the system can't do that'\n\nThat's when custom beats off-the-shelf.\n\n📞 +91-9825752757 | 🌐 www.ncodetechnologies.com",
+          "twitter": "Your business outgrew its software when:\n\n1. Staff work around the tool\n2. Data lives in 4 spreadsheets\n3. Every idea hears 'system can't do that'\n\nThat's when custom beats off-the-shelf.\n\nncodetechnologies.com"
         },
         "theme": "peach_editorial"
       },
       "history": [
         {
-          "action": "CUSTOM_CHARACTER_PREVIEW",
-          "timestamp": "2026-12-02T11:36:00+05:30",
-          "note": "Generated creative character-integrated Friction Checklist artwork awaiting user approval on dashboard"
+          "action": "GENERATED_FROM_SHEET",
+          "timestamp": "2026-12-02T18:33:00+05:30",
+          "note": "Generated from updated CEO_December2026_Calendar.xlsx (3-point checklist card)"
         }
       ]
     }
@@ -73,7 +39,6 @@
   "approved": [],
   "declined": [],
   "pending_approvals": [
-    "2026-12-01",
     "2026-12-02"
   ],
   "auto_posted": [],

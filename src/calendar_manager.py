@@ -739,7 +739,7 @@ def _read_ceo_workbook(wb: Any, file_path: Path) -> tuple[list[str], list[list[A
         col_cap = 2
         col_tags = None
         for idx, h in enumerate(headers):
-            if "caption" in h:
+            if any(k in h for k in ("post text", "caption", "tweet", "thread", "content", "body", "message")):
                 col_cap = idx
             elif "hashtag" in h or "first comment" in h:
                 col_tags = idx
@@ -787,8 +787,25 @@ def _read_ceo_workbook(wb: Any, file_path: Path) -> tuple[list[str], list[list[A
             continue
 
         day_val = str(r[col_map["day"]] if "day" in col_map and col_map["day"] < len(r) and r[col_map["day"]] is not None else (r[2] if len(r) > 2 else "")).strip()
-        platforms_raw = str(r[col_map["platforms"]] if "platforms" in col_map and col_map["platforms"] < len(r) and r[col_map["platforms"]] is not None else (r[3] if len(r) > 3 else "instagram")).strip()
-        topic_val = str(r[col_map["topic"]] if "topic" in col_map and col_map["topic"] < len(r) and r[col_map["topic"]] is not None else (r[4] if len(r) > 4 else "")).strip()
+        # Handle both 'Post On' and 'Type' ('Full post' / 'X only') columns across monthly sheets
+        c_plat = col_map.get("platforms")
+        if c_plat is None:
+            for hi, hv in enumerate(raw_headers):
+                hl = hv.strip().lower()
+                if "post on" in hl or hl == "type":
+                    c_plat = hi
+                    break
+        platforms_raw = str(r[c_plat] if c_plat is not None and c_plat < len(r) and r[c_plat] is not None else "Full post").strip()
+        if platforms_raw.lower() in ("full post", "full", "all"):
+            platforms_raw = "LinkedIn · Instagram · Facebook · X"
+
+        c_top = col_map.get("topic")
+        if c_top is None:
+            for hi, hv in enumerate(raw_headers):
+                if "category" in hv.strip().lower():
+                    c_top = hi
+                    break
+        topic_val = str(r[c_top] if c_top is not None and c_top < len(r) and r[c_top] is not None else (r[4] if len(r) > 4 else "")).strip()
         hook_val = str(r[col_map["hook"]] if "hook" in col_map and col_map["hook"] < len(r) and r[col_map["hook"]] is not None else (r[col_map.get("tagline", 5)] if "tagline" in col_map and col_map["tagline"] < len(r) else (r[5] if len(r) > 5 else ""))).strip()
         graphic_val = str(r[col_map["graphic_idea"]] if "graphic_idea" in col_map and col_map["graphic_idea"] < len(r) and r[col_map["graphic_idea"]] is not None else (r[col_map.get("layout", 6)] if "layout" in col_map and col_map["layout"] < len(r) else (r[6] if len(r) > 6 else ""))).strip()
         time_val = str(r[col_map["time"]] if "time" in col_map and col_map["time"] < len(r) and r[col_map["time"]] is not None else (r[7] if len(r) > 7 else "9:00 AM")).strip()

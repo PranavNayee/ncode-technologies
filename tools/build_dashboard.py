@@ -95,8 +95,6 @@ try:
         elif d_str == "2026-11-29":
             instagram_url = instagram_url or "https://www.instagram.com/p/DgUYbvujdzZ/"
             facebook_photo_id = facebook_photo_id or "122100146511564841"
-        elif d_str == "2026-12-01":
-            img_url = "assets/generated/nov_all/2026-12-01_your_spreadsheet_is_reaching_its_capacity_limit.jpg"
 
         platform_caps = dict(e.platform_captions or {})
         platform_tags = dict(e.platform_hashtags or {})

@@ -58,17 +58,17 @@ def test_scheduler_respects_mock_now_and_regenerated_draft(tmp_path, monkeypatch
     monkeypatch.setattr(ae, "APPROVAL_STATE_PATH", state_file)
     monkeypatch.setattr(ae, "_sync_calendar_status", lambda *a, **k: None)
 
-    # Dec 2 is scheduled at 9:00 AM IST in CEO_December2026_Calendar.xlsx
+    # Dec 3 is scheduled at 9:00 AM IST in CEO_December2026_Calendar.xlsx
     scheduler = AutopilotScheduler()
 
     # At 08:50 AM IST -> waiting for slot
-    mock_before_slot = datetime(2026, 12, 2, 8, 50, tzinfo=IST)
+    mock_before_slot = datetime(2026, 12, 3, 8, 50, tzinfo=IST)
     res_wait = scheduler.run_cycle(mock_now=mock_before_slot, dry_run=True)
     assert res_wait["status"] == "WAITING_FOR_SLOT"
 
-    # At 09:05 AM IST -> slot reached, unreviewed Dec 2 triggers fallback auto-post (dry_run)
-    mock_after_slot = datetime(2026, 12, 2, 9, 5, tzinfo=IST)
+    # At 09:05 AM IST -> slot reached, unreviewed Dec 3 triggers fallback auto-post (dry_run)
+    mock_after_slot = datetime(2026, 12, 3, 9, 5, tzinfo=IST)
     res_post = scheduler.run_cycle(mock_now=mock_after_slot, dry_run=True)
     assert res_post["status"] == "DRY_RUN_COMPLETE"
-    assert res_post["date"] == "2026-12-02"
+    assert res_post["date"] == "2026-12-03"
     assert set(res_post["platforms"]) >= {"linkedin", "instagram", "facebook", "x"}

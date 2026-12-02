@@ -3032,42 +3032,92 @@ def render_from_graphic_idea(
     q_match = re.search(r"['\"]([^'\"]{4,80})['\"]", graphic_idea)
     quote_text = q_match.group(1).strip() if q_match else ""
 
-    # -1. Alternating multi-theme archetypes tailored to December & company data
+    def _sync_docs_and_return(out_p: Path) -> tuple[Image.Image, Path]:
+        dash_root = ROOT / "docs" / "assets" / "generated"
+        dash_root.mkdir(parents=True, exist_ok=True)
+        try:
+            if out_p.resolve().parent != dash_root.resolve():
+                shutil.copy2(out_p, dash_root / out_p.name)
+        except Exception:
+            pass
+        return Image.open(out_p), out_p
+
+    # -1. Alternating multi-theme archetypes tailored to active Excel Calendar rows & company data
+    if any(k in text_corpus for k in ("outgrew its software", "works around the tool", "system can't do that")):
+        render_character_checklist_post(
+            out_path=resolved_out,
+            kicker="CUSTOM WEB APP · 3-POINT CHECKLIST",
+            headline_line1="Your Business Outgrew",
+            headline_line2_prefix="Its Software. ",
+            headline_highlight="3 Signs:",
+            hook_text="That's when custom beats off-the-shelf — scalable systems tailored to your real workflows.",
+            date_tag=f"{date_tag} · WEB APPS",
+            checklist_items=[
+                {
+                    "num": "01",
+                    "color": active_theme.accent_primary,
+                    "status": "SIGN 01",
+                    "title": "Team Works Around the Tool",
+                    "desc": "Staff invent manual workarounds around rigid software instead of working with it.",
+                    "pill": "WORKFLOW  ·  Built Around Your Team",
+                },
+                {
+                    "num": "02",
+                    "color": active_theme.accent_tertiary,
+                    "status": "SIGN 02",
+                    "title": "Data Lives in 4 Spreadsheets",
+                    "desc": "Critical operations, billing, and status updates are split across manual sheets.",
+                    "pill": "SYSTEMS  ·  Single Source of Truth",
+                },
+                {
+                    "num": "03",
+                    "color": active_theme.success,
+                    "status": "SIGN 03",
+                    "title": "'The System Can't Do That'",
+                    "desc": "Every new customer idea gets blocked by inflexible off-the-shelf product limits.",
+                    "pill": "SCALE  ·  Custom Engineering IP",
+                },
+            ],
+            theme=active_theme,
+            item_tag_prefix="SIGN",
+            show_cart_motif=False,
+        )
+        return _sync_docs_and_return(resolved_out)
     if any(k in text_corpus for k in ("checkout leaks", "cart recovery", "transparent shipping")):
         render_character_checklist_post(
             out_path=resolved_out,
             date_tag=f"{date_tag} · Q1 AUDIT",
             theme=active_theme,
         )
-        return Image.open(resolved_out), resolved_out
+        return _sync_docs_and_return(resolved_out)
     if any(k in text_corpus for k in ("monolith", "microservices", "branching node")):
         render_branching_architecture_post(
             out_path=resolved_out,
             date_tag=f"{date_tag} · ARCHITECTURE",
             theme=active_theme,
         )
-        return Image.open(resolved_out), resolved_out
+        return _sync_docs_and_return(resolved_out)
     if any(k in text_corpus for k in ("unblocking beats", "unblocks the customer", "feature count")):
         render_editorial_quote_post(
             out_path=resolved_out,
             date_tag=f"{date_tag} · LEADERSHIP",
             theme=active_theme,
         )
-        return Image.open(resolved_out), resolved_out
+        return _sync_docs_and_return(resolved_out)
     if any(k in text_corpus for k in ("finished beats perfect", "milestone progress", "ship with confidence")):
         render_milestone_progress_post(
             out_path=resolved_out,
             date_tag=f"{date_tag} · EXECUTION",
             theme=active_theme,
         )
-        return Image.open(resolved_out), resolved_out
+        return _sync_docs_and_return(resolved_out)
     if any(k in text_corpus for k in ("reaching its capacity limit", "spreadsheet risk")):
         render_comparison_split_post(
             out_path=resolved_out,
             date_tag=f"{date_tag} · WEB APPS",
             theme=active_theme,
         )
-        return Image.open(resolved_out), resolved_out
+        return _sync_docs_and_return(resolved_out)
 
     # 0. Check for E-Commerce Retention & Year-End Momentum Flywheel Archetype (Gold Standard)
     if "second purchase" in text_corpus or d_str == "2026-11-28":

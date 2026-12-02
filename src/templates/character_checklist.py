@@ -155,6 +155,8 @@ def render_character_checklist_post(
     character_path: Optional[Path] = None,
     checklist_items: Optional[list[dict[str, str]]] = None,
     theme: Optional[Union[str, date, BrandTheme]] = "peach_editorial",
+    item_tag_prefix: str = "CHECKOUT LEAK",
+    show_cart_motif: Optional[bool] = None,
 ) -> Path:
     """Render 1080x1350 character-integrated diagnostic checklist post using any BrandTheme."""
     th = get_theme(theme)
@@ -189,7 +191,9 @@ def render_character_checklist_post(
 
     canvas = Image.new("RGBA", (_s(W), _s(H)), (*_hex_rgb(th.bg_top), 255))
     _draw_bg(canvas, th)
-    _draw_checkout_wireframe_motif(canvas, th)
+    use_cart = show_cart_motif if show_cart_motif is not None else ("checkout" in item_tag_prefix.lower() or "cart" in kicker.lower())
+    if use_cart:
+        _draw_checkout_wireframe_motif(canvas, th)
     draw = ImageDraw.Draw(canvas)
 
     # ── 1. TOP HEADER STRIP (y: 52..114) ────────────────────────────────────
@@ -255,7 +259,8 @@ def render_character_checklist_post(
     f_kicker = _font("Poppins-SemiBold", 15)
     draw.text((_s(84), _s(154)), kicker.upper(), font=f_kicker, fill=_hex(th.accent_primary))
 
-    f_head = _font("Poppins-Bold", 62)
+    head_size = 54 if max(len(headline_line1), len(headline_line2_prefix + headline_highlight)) > 19 else 62
+    f_head = _font("Poppins-Bold", head_size)
     draw.text((_s(64), _s(192)), headline_line1, font=f_head, fill=_hex(th.text_primary))
 
     y_line2 = _s(264)
@@ -349,7 +354,7 @@ def render_character_checklist_post(
             font=f_num,
             fill=_hex(col_hex),
         )
-        draw.text((nx + _s(60), ny + _s(10)), f"CHECKOUT LEAK {item['num']}", font=f_tag_sm, fill=_hex(th.text_muted))
+        draw.text((nx + _s(60), ny + _s(10)), f"{item_tag_prefix} {item['num']}", font=f_tag_sm, fill=_hex(th.text_muted))
 
         # Status badge
         stat_txt = item["status"]

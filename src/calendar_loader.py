@@ -290,11 +290,21 @@ class CalendarLoader:
 
             # Locate header row (Date / Day / Time)
             h_idx = 2
-            for idx, r in enumerate(rows[:5]):
-                first_cell = str(r[0] or "").lower()
-                if "date" in first_cell and ("day" in first_cell or "time" in first_cell):
+            for idx, r in enumerate(rows[:6]):
+                row_text = " ".join(str(c or "").lower() for c in (r[:4] if r else ()))
+                first_cell = str(r[0] or "").lower() if r else ""
+                if "date" in first_cell and ("day" in row_text or "time" in row_text):
                     h_idx = idx
                     break
+
+            headers_p = [str(c or "").strip().lower() for c in rows[h_idx]]
+            c_cap = 2
+            c_tags = 3
+            for idx, h in enumerate(headers_p):
+                if any(k in h for k in ("post text", "caption", "tweet", "thread", "content", "body", "message")):
+                    c_cap = idx
+                elif "hashtag" in h or "first comment" in h:
+                    c_tags = idx
 
             for r in rows[h_idx + 1:]:
                 if not r or not r[0]:
@@ -302,8 +312,8 @@ class CalendarLoader:
                 d = parse_multiline_date(r[0])
                 if not d:
                     continue
-                cap = str(r[2] or "").strip() if len(r) > 2 and r[2] is not None else ""
-                tags = str(r[3] or "").strip() if len(r) > 3 and r[3] is not None else ""
+                cap = str(r[c_cap] or "").strip() if c_cap < len(r) and r[c_cap] is not None else ""
+                tags = str(r[c_tags] or "").strip() if c_tags < len(r) and r[c_tags] is not None else ""
                 data[d] = {"caption": cap, "hashtags": tags}
             return data
 
@@ -320,14 +330,14 @@ class CalendarLoader:
             return []
 
         h_idx_m = 1
-        for idx, r in enumerate(master_rows[:4]):
+        for idx, r in enumerate(master_rows[:6]):
             norm = [str(c or "").strip().lower() for c in r if c is not None]
-            if "date" in norm and ("day" in norm or "post on" in norm or "topic" in norm):
+            if "date" in norm and ("day" in norm or "post on" in norm or "topic" in norm or "category" in norm):
                 h_idx_m = idx
                 break
 
         headers = [str(c or "").strip().lower() for c in master_rows[h_idx_m]]
-        
+
         # Col indices
         c_date = 1
         c_day = 2
@@ -342,8 +352,8 @@ class CalendarLoader:
         for idx, h in enumerate(headers):
             if h == "date": c_date = idx
             elif h == "day": c_day = idx
-            elif "post on" in h: c_post_on = idx
-            elif "topic" in h: c_topic = idx
+            elif "post on" in h or h == "type": c_post_on = idx
+            elif "topic" in h or "category" in h: c_topic = idx
             elif "hook" in h: c_hook = idx
             elif "graphic" in h: c_graphic = idx
             elif "time" in h: c_time = idx
