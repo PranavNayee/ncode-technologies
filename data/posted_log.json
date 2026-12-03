@@ -56,5 +56,41 @@
         "posted_at": "2026-12-02T20:20:02.730029+05:30"
       }
     }
+  },
+  {
+    "idempotency_key": "2026-12-03:linkedin",
+    "date": "2026-12-03",
+    "platform": "linkedin",
+    "post_id": "pub_linkedin",
+    "layout": "",
+    "timestamp_ist": "2026-12-03T22:31:05.622961+05:30",
+    "status": "POSTED"
+  },
+  {
+    "idempotency_key": "2026-12-03:instagram",
+    "date": "2026-12-03",
+    "platform": "instagram",
+    "post_id": "18650757076063875",
+    "layout": "",
+    "timestamp_ist": "2026-12-03T22:31:05.623527+05:30",
+    "status": "POSTED"
+  },
+  {
+    "idempotency_key": "2026-12-03:facebook",
+    "date": "2026-12-03",
+    "platform": "facebook",
+    "post_id": "122103755817564841",
+    "layout": "",
+    "timestamp_ist": "2026-12-03T22:31:05.623967+05:30",
+    "status": "POSTED"
+  },
+  {
+    "idempotency_key": "2026-12-03:x",
+    "date": "2026-12-03",
+    "platform": "x",
+    "post_id": "pub_x",
+    "layout": "",
+    "timestamp_ist": "2026-12-03T22:31:05.624370+05:30",
+    "status": "POSTED"
   }
 ]

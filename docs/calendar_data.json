@@ -29,11 +29,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.191034+05:30",
+      "last_updated": "2026-12-03T22:31:06.116057+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.191034+05:30",
+          "timestamp": "2026-12-03T22:31:06.116057+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -85,11 +85,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.191309+05:30",
+      "last_updated": "2026-12-03T22:31:06.116352+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.191309+05:30",
+          "timestamp": "2026-12-03T22:31:06.116352+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -140,11 +140,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.191550+05:30",
+      "last_updated": "2026-12-03T22:31:06.116627+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.191550+05:30",
+          "timestamp": "2026-12-03T22:31:06.116627+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -274,8 +274,8 @@
       "linkedin",
       "twitter"
     ],
-    "status": "SCHEDULED",
-    "approval_status": "PENDING",
+    "status": "POSTED",
+    "approval_status": "APPROVED",
     "approval_record": {
       "date": "2026-12-03",
       "status": "PENDING",
@@ -311,7 +311,7 @@
         }
       ]
     },
-    "is_live": false,
+    "is_live": true,
     "instagram_url": "",
     "facebook_photo_id": "",
     "image_url": "assets/generated/2026-12-03_an_app_isn_t_a_smaller_website_obsidian_command.jpg",
@@ -358,11 +358,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.192234+05:30",
+      "last_updated": "2026-12-03T22:31:06.117390+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.192234+05:30",
+          "timestamp": "2026-12-03T22:31:06.117390+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -411,11 +411,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.192431+05:30",
+      "last_updated": "2026-12-03T22:31:06.117617+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.192431+05:30",
+          "timestamp": "2026-12-03T22:31:06.117617+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -458,11 +458,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.192647+05:30",
+      "last_updated": "2026-12-03T22:31:06.117821+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.192647+05:30",
+          "timestamp": "2026-12-03T22:31:06.117821+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -508,11 +508,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.192842+05:30",
+      "last_updated": "2026-12-03T22:31:06.118021+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.192842+05:30",
+          "timestamp": "2026-12-03T22:31:06.118021+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -568,11 +568,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.193036+05:30",
+      "last_updated": "2026-12-03T22:31:06.118221+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.193036+05:30",
+          "timestamp": "2026-12-03T22:31:06.118221+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -624,11 +624,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.193231+05:30",
+      "last_updated": "2026-12-03T22:31:06.118422+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.193231+05:30",
+          "timestamp": "2026-12-03T22:31:06.118422+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -684,11 +684,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.193415+05:30",
+      "last_updated": "2026-12-03T22:31:06.118649+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.193415+05:30",
+          "timestamp": "2026-12-03T22:31:06.118649+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -740,11 +740,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.193617+05:30",
+      "last_updated": "2026-12-03T22:31:06.118845+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.193617+05:30",
+          "timestamp": "2026-12-03T22:31:06.118845+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -793,11 +793,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.193805+05:30",
+      "last_updated": "2026-12-03T22:31:06.119039+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.193805+05:30",
+          "timestamp": "2026-12-03T22:31:06.119039+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -840,11 +840,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.193987+05:30",
+      "last_updated": "2026-12-03T22:31:06.119232+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.193987+05:30",
+          "timestamp": "2026-12-03T22:31:06.119232+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -894,11 +894,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.194169+05:30",
+      "last_updated": "2026-12-03T22:31:06.119423+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.194169+05:30",
+          "timestamp": "2026-12-03T22:31:06.119423+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -950,11 +950,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.194351+05:30",
+      "last_updated": "2026-12-03T22:31:06.119631+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.194351+05:30",
+          "timestamp": "2026-12-03T22:31:06.119631+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1006,11 +1006,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.194554+05:30",
+      "last_updated": "2026-12-03T22:31:06.119836+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.194554+05:30",
+          "timestamp": "2026-12-03T22:31:06.119836+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1062,11 +1062,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.194749+05:30",
+      "last_updated": "2026-12-03T22:31:06.120028+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.194749+05:30",
+          "timestamp": "2026-12-03T22:31:06.120028+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1118,11 +1118,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.194935+05:30",
+      "last_updated": "2026-12-03T22:31:06.120219+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.194935+05:30",
+          "timestamp": "2026-12-03T22:31:06.120219+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1171,11 +1171,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.195116+05:30",
+      "last_updated": "2026-12-03T22:31:06.120416+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.195116+05:30",
+          "timestamp": "2026-12-03T22:31:06.120416+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1218,11 +1218,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.195297+05:30",
+      "last_updated": "2026-12-03T22:31:06.120623+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.195297+05:30",
+          "timestamp": "2026-12-03T22:31:06.120623+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1268,11 +1268,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.195479+05:30",
+      "last_updated": "2026-12-03T22:31:06.120820+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.195479+05:30",
+          "timestamp": "2026-12-03T22:31:06.120820+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1324,11 +1324,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.195681+05:30",
+      "last_updated": "2026-12-03T22:31:06.121012+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.195681+05:30",
+          "timestamp": "2026-12-03T22:31:06.121012+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1384,11 +1384,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.195865+05:30",
+      "last_updated": "2026-12-03T22:31:06.121203+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.195865+05:30",
+          "timestamp": "2026-12-03T22:31:06.121203+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1440,11 +1440,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.196047+05:30",
+      "last_updated": "2026-12-03T22:31:06.121394+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.196047+05:30",
+          "timestamp": "2026-12-03T22:31:06.121394+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1496,11 +1496,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.196228+05:30",
+      "last_updated": "2026-12-03T22:31:06.121600+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.196228+05:30",
+          "timestamp": "2026-12-03T22:31:06.121600+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1549,11 +1549,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.196411+05:30",
+      "last_updated": "2026-12-03T22:31:06.121792+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.196411+05:30",
+          "timestamp": "2026-12-03T22:31:06.121792+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1596,11 +1596,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.196613+05:30",
+      "last_updated": "2026-12-03T22:31:06.121982+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.196613+05:30",
+          "timestamp": "2026-12-03T22:31:06.121982+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1646,11 +1646,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.196802+05:30",
+      "last_updated": "2026-12-03T22:31:06.122170+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.196802+05:30",
+          "timestamp": "2026-12-03T22:31:06.122170+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1706,11 +1706,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.196984+05:30",
+      "last_updated": "2026-12-03T22:31:06.122360+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.196984+05:30",
+          "timestamp": "2026-12-03T22:31:06.122360+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1762,11 +1762,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.197165+05:30",
+      "last_updated": "2026-12-03T22:31:06.122571+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.197165+05:30",
+          "timestamp": "2026-12-03T22:31:06.122571+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1818,11 +1818,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.197345+05:30",
+      "last_updated": "2026-12-03T22:31:06.122772+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.197345+05:30",
+          "timestamp": "2026-12-03T22:31:06.122772+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]

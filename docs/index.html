@@ -107,7 +107,7 @@
         <div class="hidden md:flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-brandPanel border border-brandBorder text-xs font-mono">
           <i class="fa-regular fa-calendar-check text-neonEmerald"></i>
           <span class="text-slate-400">TODAY:</span>
-          <span id="headerLiveDate" class="font-bold text-white tracking-wide">Wednesday, 02 Dec 2026</span>
+          <span id="headerLiveDate" class="font-bold text-white tracking-wide">Thursday, 03 Dec 2026</span>
         </div>
 
         <!-- Live Clock -->
@@ -206,7 +206,7 @@
               </span>
             </div>
             <span class="text-xs font-mono font-bold text-slate-300">
-              Thursday, 2026-12-03 · Phone mockup with one-line quote IST
+              Friday, 2026-12-04 · Minimal quote card, calm blue IST
             </span>
           </div>
 
@@ -227,8 +227,8 @@
           <!-- Media & Content Split -->
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-5">
             <!-- Image Thumbnail -->
-            <div class="sm:col-span-5 relative aspect-[1080/1350] rounded-2xl overflow-hidden bg-black group cursor-pointer shadow-xl border border-amber-500/30" onclick="openMediaModalByDate('2026-12-03')">
-              <img id="upcomingPostImg" src="assets/generated/2026-12-03_an_app_isn_t_a_smaller_website_obsidian_command.jpg" alt="Upcoming Post Photo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='assets/logo.png'">
+            <div class="sm:col-span-5 relative aspect-[1080/1350] rounded-2xl overflow-hidden bg-black group cursor-pointer shadow-xl border border-amber-500/30" onclick="openMediaModalByDate('2026-12-04')">
+              <img id="upcomingPostImg" src="assets/logo.png" alt="Upcoming Post Photo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='assets/logo.png'">
               <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                 <div class="w-10 h-10 rounded-full bg-neonCyan text-black flex items-center justify-center font-bold shadow-lg">
                   <i class="fa-solid fa-expand"></i>
@@ -244,13 +244,13 @@
             <div class="sm:col-span-7 flex flex-col justify-between">
               <div>
                 <span id="upcomingPostKicker" class="text-[10px] font-mono font-bold text-brandOrange uppercase tracking-wider block mb-1">
-                  ✦ 📱 MOBILE APP
+                  ✦ 💭 THOUGHTFUL
                 </span>
                 <h3 id="upcomingPostHeadline" class="text-base sm:text-lg font-extrabold text-white leading-snug">
-                  An app isn&#x27;t a smaller website.
+                  Slow progress is still progress.
                 </h3>
                 <p id="upcomingPostTakeaway" class="text-xs font-bold text-neonCyan mt-1 font-mono">
-                  An app isn&#x27;t a smaller website.
+                  Slow progress is still progress.
                 </p>
 
                 <!-- Platform Caption Tabs -->
@@ -334,11 +334,11 @@
             </div>
             <!-- Switch between latest live posts -->
             <div class="flex items-center space-x-1 text-xs font-mono">
-              <button id="btnLiveTabLatest" onclick="switchLivePost('2026-12-02')" class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-emerald-500/20 text-neonEmerald border border-emerald-500/40 transition">
-                Latest (2026-12-02)
+              <button id="btnLiveTabLatest" onclick="switchLivePost('2026-12-03')" class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-emerald-500/20 text-neonEmerald border border-emerald-500/40 transition">
+                Latest (2026-12-03)
               </button>
-              <button id="btnLiveTabPrev" onclick="switchLivePost('2026-11-30')" class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/5 text-slate-400 hover:text-white transition">
-                2026-11-30
+              <button id="btnLiveTabPrev" onclick="switchLivePost('2026-12-02')" class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/5 text-slate-400 hover:text-white transition">
+                2026-12-02
               </button>
             </div>
           </div>
@@ -347,7 +347,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-5">
             <!-- Image Thumbnail -->
             <div class="sm:col-span-5 relative aspect-[1080/1350] rounded-2xl overflow-hidden bg-black group cursor-pointer shadow-xl border border-emerald-500/30" onclick="openMediaModalByDate(activeLiveDate)">
-              <img id="latestPostImg" src="assets/generated/2026-12-02_your_business_outgrew_its_soft_peach_editorial.jpg" alt="Live Published Post" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='assets/logo.png'">
+              <img id="latestPostImg" src="assets/generated/2026-12-03_an_app_isn_t_a_smaller_website_obsidian_command.jpg" alt="Live Published Post" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='assets/logo.png'">
               <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                 <div class="w-10 h-10 rounded-full bg-neonEmerald text-black flex items-center justify-center font-bold shadow-lg">
                   <i class="fa-solid fa-expand"></i>
@@ -363,13 +363,13 @@
             <div class="sm:col-span-7 flex flex-col justify-between">
               <div>
                 <span id="latestPostKicker" class="text-[10px] font-mono font-bold text-brandOrange uppercase tracking-wider block mb-1">
-                  💻 CUSTOM WEB APP
+                  📱 MOBILE APP
                 </span>
                 <h3 id="latestPostHeadline" class="text-base sm:text-lg font-extrabold text-white leading-snug">
-                  Your business outgrew its software. Here&#x27;s how you know.
+                  An app isn&#x27;t a smaller website.
                 </h3>
                 <p id="latestPostTakeaway" class="text-xs font-bold text-neonEmerald mt-1 font-mono">
-                  Your business outgrew its software. Here&#x27;s how you know.
+                  An app isn&#x27;t a smaller website.
                 </p>
 
                 <!-- Platform Caption Tabs -->
@@ -409,7 +409,7 @@
         <!-- Action Bar -->
         <div class="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center space-x-2">
-            <a id="latestIgLink" href="https://www.instagram.com/p/DgcooD0DLx4/" target="_blank" class="px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white transition flex items-center space-x-1.5 active:scale-95 shadow-lg shadow-pink-950/40">
+            <a id="latestIgLink" href="https://www.instagram.com/ncode.technologies/" target="_blank" class="px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white transition flex items-center space-x-1.5 active:scale-95 shadow-lg shadow-pink-950/40">
               <i class="fa-brands fa-instagram"></i>
               <span>View on Instagram</span>
               <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
@@ -418,7 +418,7 @@
               <i class="fa-regular fa-copy"></i>
               <span id="btnCopyLatestLabel">Copy Caption</span>
             </button>
-            <a id="latestDownloadBtn" href="assets/generated/2026-12-02_your_business_outgrew_its_soft_peach_editorial.jpg" download target="_blank" class="px-3 py-2 rounded-xl text-xs font-mono font-bold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition flex items-center space-x-1.5 active:scale-95">
+            <a id="latestDownloadBtn" href="assets/generated/2026-12-03_an_app_isn_t_a_smaller_website_obsidian_command.jpg" download target="_blank" class="px-3 py-2 rounded-xl text-xs font-mono font-bold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition flex items-center space-x-1.5 active:scale-95">
               <i class="fa-solid fa-download text-neonCyan"></i>
               <span>Download</span>
             </a>
@@ -452,7 +452,7 @@
       <div class="panel-card rounded-2xl p-4 flex items-center justify-between">
         <div>
           <div class="text-[10px] font-mono uppercase text-slate-400">Live on Instagram</div>
-          <div id="statPublishedCount" class="text-xl sm:text-2xl font-black text-neonEmerald font-mono mt-0.5">3 Post</div>
+          <div id="statPublishedCount" class="text-xl sm:text-2xl font-black text-neonEmerald font-mono mt-0.5">4 Post</div>
           <div class="text-[10px] font-mono text-neonEmerald mt-0.5">Verified Published</div>
         </div>
         <div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-neonEmerald text-lg border border-emerald-500/30">
@@ -462,7 +462,7 @@
       <div class="panel-card rounded-2xl p-4 flex items-center justify-between">
         <div>
           <div class="text-[10px] font-mono uppercase text-slate-400">Upcoming Scheduled</div>
-          <div id="statUpcomingCount" class="text-xl sm:text-2xl font-black text-brandOrange font-mono mt-0.5">30 Posts</div>
+          <div id="statUpcomingCount" class="text-xl sm:text-2xl font-black text-brandOrange font-mono mt-0.5">29 Posts</div>
           <div class="text-[10px] font-mono text-brandOrange mt-0.5">Ready in Queue</div>
         </div>
         <div class="w-10 h-10 rounded-xl bg-orange-500/10 flex items-center justify-center text-brandOrange text-lg border border-orange-500/30">
@@ -515,10 +515,10 @@
               All (33)
             </button>
             <button id="btnFilterPosted" onclick="filterCalendar('posted')" data-filter="posted" class="px-3 py-1.5 rounded-lg bg-brandPanel hover:bg-slate-800 text-slate-300 border border-brandBorder transition filter-btn">
-              Live (3)
+              Live (4)
             </button>
             <button id="btnFilterUpcoming" onclick="filterCalendar('upcoming')" data-filter="upcoming" class="px-3 py-1.5 rounded-lg bg-brandPanel hover:bg-slate-800 text-slate-300 border border-brandBorder transition filter-btn">
-              Upcoming (30)
+              Upcoming (29)
             </button>
           </div>
 
@@ -867,11 +867,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.191034+05:30",
+      "last_updated": "2026-12-03T22:31:06.116057+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.191034+05:30",
+          "timestamp": "2026-12-03T22:31:06.116057+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -923,11 +923,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.191309+05:30",
+      "last_updated": "2026-12-03T22:31:06.116352+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.191309+05:30",
+          "timestamp": "2026-12-03T22:31:06.116352+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -978,11 +978,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.191550+05:30",
+      "last_updated": "2026-12-03T22:31:06.116627+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.191550+05:30",
+          "timestamp": "2026-12-03T22:31:06.116627+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1112,8 +1112,8 @@
       "linkedin",
       "twitter"
     ],
-    "status": "SCHEDULED",
-    "approval_status": "PENDING",
+    "status": "POSTED",
+    "approval_status": "APPROVED",
     "approval_record": {
       "date": "2026-12-03",
       "status": "PENDING",
@@ -1149,7 +1149,7 @@
         }
       ]
     },
-    "is_live": false,
+    "is_live": true,
     "instagram_url": "",
     "facebook_photo_id": "",
     "image_url": "assets/generated/2026-12-03_an_app_isn_t_a_smaller_website_obsidian_command.jpg",
@@ -1196,11 +1196,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.192234+05:30",
+      "last_updated": "2026-12-03T22:31:06.117390+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.192234+05:30",
+          "timestamp": "2026-12-03T22:31:06.117390+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1249,11 +1249,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.192431+05:30",
+      "last_updated": "2026-12-03T22:31:06.117617+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.192431+05:30",
+          "timestamp": "2026-12-03T22:31:06.117617+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1296,11 +1296,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.192647+05:30",
+      "last_updated": "2026-12-03T22:31:06.117821+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.192647+05:30",
+          "timestamp": "2026-12-03T22:31:06.117821+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1346,11 +1346,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.192842+05:30",
+      "last_updated": "2026-12-03T22:31:06.118021+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.192842+05:30",
+          "timestamp": "2026-12-03T22:31:06.118021+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1406,11 +1406,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.193036+05:30",
+      "last_updated": "2026-12-03T22:31:06.118221+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.193036+05:30",
+          "timestamp": "2026-12-03T22:31:06.118221+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1462,11 +1462,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.193231+05:30",
+      "last_updated": "2026-12-03T22:31:06.118422+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.193231+05:30",
+          "timestamp": "2026-12-03T22:31:06.118422+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1522,11 +1522,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.193415+05:30",
+      "last_updated": "2026-12-03T22:31:06.118649+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.193415+05:30",
+          "timestamp": "2026-12-03T22:31:06.118649+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1578,11 +1578,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.193617+05:30",
+      "last_updated": "2026-12-03T22:31:06.118845+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.193617+05:30",
+          "timestamp": "2026-12-03T22:31:06.118845+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1631,11 +1631,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.193805+05:30",
+      "last_updated": "2026-12-03T22:31:06.119039+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.193805+05:30",
+          "timestamp": "2026-12-03T22:31:06.119039+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1678,11 +1678,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.193987+05:30",
+      "last_updated": "2026-12-03T22:31:06.119232+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.193987+05:30",
+          "timestamp": "2026-12-03T22:31:06.119232+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1732,11 +1732,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.194169+05:30",
+      "last_updated": "2026-12-03T22:31:06.119423+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.194169+05:30",
+          "timestamp": "2026-12-03T22:31:06.119423+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1788,11 +1788,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.194351+05:30",
+      "last_updated": "2026-12-03T22:31:06.119631+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.194351+05:30",
+          "timestamp": "2026-12-03T22:31:06.119631+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1844,11 +1844,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.194554+05:30",
+      "last_updated": "2026-12-03T22:31:06.119836+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.194554+05:30",
+          "timestamp": "2026-12-03T22:31:06.119836+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1900,11 +1900,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.194749+05:30",
+      "last_updated": "2026-12-03T22:31:06.120028+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.194749+05:30",
+          "timestamp": "2026-12-03T22:31:06.120028+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -1956,11 +1956,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.194935+05:30",
+      "last_updated": "2026-12-03T22:31:06.120219+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.194935+05:30",
+          "timestamp": "2026-12-03T22:31:06.120219+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -2009,11 +2009,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.195116+05:30",
+      "last_updated": "2026-12-03T22:31:06.120416+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.195116+05:30",
+          "timestamp": "2026-12-03T22:31:06.120416+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -2056,11 +2056,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.195297+05:30",
+      "last_updated": "2026-12-03T22:31:06.120623+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.195297+05:30",
+          "timestamp": "2026-12-03T22:31:06.120623+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -2106,11 +2106,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.195479+05:30",
+      "last_updated": "2026-12-03T22:31:06.120820+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.195479+05:30",
+          "timestamp": "2026-12-03T22:31:06.120820+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -2162,11 +2162,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.195681+05:30",
+      "last_updated": "2026-12-03T22:31:06.121012+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.195681+05:30",
+          "timestamp": "2026-12-03T22:31:06.121012+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -2222,11 +2222,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.195865+05:30",
+      "last_updated": "2026-12-03T22:31:06.121203+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.195865+05:30",
+          "timestamp": "2026-12-03T22:31:06.121203+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -2278,11 +2278,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.196047+05:30",
+      "last_updated": "2026-12-03T22:31:06.121394+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.196047+05:30",
+          "timestamp": "2026-12-03T22:31:06.121394+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -2334,11 +2334,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.196228+05:30",
+      "last_updated": "2026-12-03T22:31:06.121600+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.196228+05:30",
+          "timestamp": "2026-12-03T22:31:06.121600+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -2387,11 +2387,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.196411+05:30",
+      "last_updated": "2026-12-03T22:31:06.121792+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.196411+05:30",
+          "timestamp": "2026-12-03T22:31:06.121792+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -2434,11 +2434,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.196613+05:30",
+      "last_updated": "2026-12-03T22:31:06.121982+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.196613+05:30",
+          "timestamp": "2026-12-03T22:31:06.121982+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -2484,11 +2484,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.196802+05:30",
+      "last_updated": "2026-12-03T22:31:06.122170+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.196802+05:30",
+          "timestamp": "2026-12-03T22:31:06.122170+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -2544,11 +2544,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.196984+05:30",
+      "last_updated": "2026-12-03T22:31:06.122360+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.196984+05:30",
+          "timestamp": "2026-12-03T22:31:06.122360+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -2600,11 +2600,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.197165+05:30",
+      "last_updated": "2026-12-03T22:31:06.122571+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.197165+05:30",
+          "timestamp": "2026-12-03T22:31:06.122571+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -2656,11 +2656,11 @@
       "declined_reason": null,
       "regenerated_count": 0,
       "version": 1,
-      "last_updated": "2026-12-02T20:20:03.197345+05:30",
+      "last_updated": "2026-12-03T22:31:06.122772+05:30",
       "history": [
         {
           "action": "INIT_PENDING",
-          "timestamp": "2026-12-02T20:20:03.197345+05:30",
+          "timestamp": "2026-12-03T22:31:06.122772+05:30",
           "note": "Draft scheduled awaiting human review or slot auto-post fallback"
         }
       ]
@@ -2683,8 +2683,8 @@
     }
   }
 ];
-    const NEXT_UPCOMING_DATE = "2026-12-03";
-    const LATEST_LIVE_DATE = "2026-12-02";
+    const NEXT_UPCOMING_DATE = "2026-12-04";
+    const LATEST_LIVE_DATE = "2026-12-03";
 
     let allCalendarData = DEFAULT_CALENDAR_DATA;
     let currentFilter = 'all';
