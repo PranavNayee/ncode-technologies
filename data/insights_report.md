@@ -1,5 +1,5 @@
 # NCode Technologies — Weekly Instagram Insights
-Generated: 2026-11-29T15:54:41
+Generated: 2026-12-06T16:00:09
 Posts analyzed: 0
 
 ## Pillar Performance
